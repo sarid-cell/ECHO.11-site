@@ -2,6 +2,8 @@
 
 > ECHO.11 is Shira Sarid's site on how the brain rewires: free sound sessions for calm, focus and sleep, generated live in the browser, and plain-language pages on brainwaves, neuroplasticity and perception that say what the research shows and what it does not.
 
+Also known as: echo11, Echo 11 (official site: https://echo11.app)
+
 ECHO.11 started during the 2025 war nights in Israel, when Shira used sound and AI-made visuals to steady her own nervous system. Today the site has three free sessions and a reference section on the five EEG bands. Every claim is hedged to the evidence, and every session page carries a full disclaimer: these are self-care tools, not medical treatment.
 
 ## Sessions (free, no signup, no download)
