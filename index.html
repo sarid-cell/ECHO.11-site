@@ -389,7 +389,20 @@ footer .footer-inner .footer-h { font-weight: 600; }
             --text-light: #666666;
             --white: #fff;
             --border: #e0e0e0;
+            /* Brand accent. --aqua is for fills and glows; text and
+               borders use --accent-ink: --aqua-deep in the light theme,
+               --aqua in the dark one. --aqua-deep is #1F6F75 taken 28%
+               deeper (same hue): #1F6F75 measured only ~3.3:1 on the
+               grey-white hero photo; this clears 4.5:1 there and is
+               8.9:1 on --bg. */
+            --aqua: #85CED1;
+            --aqua-pale: #CFF5FE;
+            --aqua-deep: #165054;
+            --accent-ink: var(--aqua-deep);
         }
+        html[data-theme="dark"] { --accent-ink: var(--aqua); }
+        /* High-contrast mode keeps every hero line in plain --text */
+        body.a11y-high-contrast { --accent-ink: var(--text); }
 
         * {
             margin: 0;
@@ -1104,10 +1117,17 @@ footer .footer-inner .footer-h { font-weight: 600; }
             font-weight: 500;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--text-secondary);
+            color: var(--accent-ink);
             line-height: 1.5;
             max-width: none;
             margin-bottom: 1.25rem;
+        }
+        /* Phone/tablet dark hero: the eyebrow sits where the night scrim
+           is thinnest, and --aqua measured ~4.1:1 there; the pale tint
+           of the same accent clears 4.5:1. Desktop keeps --aqua. */
+        @media (max-width: 1023px) {
+            html[data-theme="dark"] .hero .hero-eyebrow { color: var(--aqua-pale); }
+            body.a11y-high-contrast .hero .hero-eyebrow { color: var(--text); }
         }
         .hero .hero-sub { max-width: 520px; }
         .hero-rows {
@@ -1128,21 +1148,52 @@ footer .footer-inner .footer-h { font-weight: 600; }
             text-decoration: none;
         }
         .hero-row-icon {
+            position: relative;
             flex-shrink: 0;
             width: 40px; height: 40px;
             box-sizing: border-box;
             border-radius: 50%;
-            border: 1px solid var(--text);
+            border: 1px solid var(--accent-ink);
             color: var(--text);
             display: flex; align-items: center; justify-content: center;
             transition: background .25s ease, color .25s ease;
         }
         .hero-row-icon svg { margin-left: 2px; }
+        /* filled circle: --aqua in both themes, with a fixed dark glyph
+           (the theme's --bg would vanish on aqua in light mode) */
         .hero-row-icon.is-filled,
         .hero-row:hover .hero-row-icon,
         .hero-row:focus-visible .hero-row-icon {
-            background: var(--text);
-            color: var(--bg);
+            background: var(--aqua);
+            color: #0e1013;
+        }
+        /* Glow lives on a pseudo-element so hover and the playing pulse
+           only animate opacity (compositor-only, no repaint per frame). */
+        .hero-row-icon::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px var(--aqua), 0 0 24px rgba(133,206,209,.45);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+        .hero-row:hover .hero-row-icon::after,
+        .hero-row:focus-visible .hero-row-icon::after,
+        .hero-row-icon.is-playing::after,
+        .hero-row.is-playing .hero-row-icon::after {
+            opacity: 1;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-row-icon.is-playing::after,
+            .hero-row.is-playing .hero-row-icon::after {
+                animation: hero-icon-breathe 5s ease-in-out infinite;
+            }
+        }
+        @keyframes hero-icon-breathe {
+            0%, 100% { opacity: .35; }
+            50%      { opacity: 1; }
         }
         .hero-row-text {
             flex: 1;
@@ -1204,7 +1255,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             .hero-cue { margin-top: 1rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .hero-row-icon { transition: none; }
+            .hero-row-icon, .hero-row-icon::after { transition: none; }
         }
 
         /* Header inline links — desktop only; the drawer stays as is */
