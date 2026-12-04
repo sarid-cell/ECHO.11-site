@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://echo11.app/</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -45,7 +45,7 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/40hz.html"/>
         <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/teder-40hz.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/40hz.html"/>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -54,7 +54,7 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/sleep.html"/>
         <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/sheina.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/sleep.html"/>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -105,38 +105,74 @@
     </url>
     <url>
         <loc>https://echo11.app/bands/delta.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/bands/delta.html"/>
+        <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/delta-waves.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/delta.html"/>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://echo11.app/bands/theta.html</loc>
-        <lastmod>2026-11-09</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://echo11.app/bands/alpha.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/bands/alpha.html"/>
+        <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/alpha-waves.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/alpha.html"/>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://echo11.app/bands/beta.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://echo11.app/bands/gamma.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://echo11.app/rem-sleep.html</loc>
-        <lastmod>2026-11-09</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/rem-sleep.html"/>
+        <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/shnat-rem.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/rem-sleep.html"/>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://echo11.app/he/alpha-waves.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/bands/alpha.html"/>
+        <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/alpha-waves.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/alpha.html"/>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://echo11.app/he/delta-waves.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/bands/delta.html"/>
+        <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/delta-waves.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/delta.html"/>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://echo11.app/he/shnat-rem.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/rem-sleep.html"/>
+        <xhtml:link rel="alternate" hreflang="he" href="https://echo11.app/he/shnat-rem.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://echo11.app/rem-sleep.html"/>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
     </url>
 </urlset>
