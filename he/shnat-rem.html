@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="supports-dark">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('js', new Date());
+      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+      var echoInternal = false;
+      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          // production only: Vercel previews and local copies send nothing to GA
+          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+          document.head.appendChild(s);
+        }
+        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+      })();
+    </script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
+    <title>מה זה שנת REM? חלומות, שלבי שינה + סשן שינה חינם</title>
+    <meta name="description" content="שנת REM היא שלב החלומות: העיניים זזות, השרירים רפויים והמוח נראה כמעט ער. מתי היא מגיעה, כמה פעמים בלילה, האם חולמים רק בה, וסשן שינה להאזנה.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://echo11.app/he/shnat-rem.html" />
+
+    <!-- Reciprocal hreflang: this page, its English twin, and the default -->
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/shnat-rem.html" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/rem-sleep.html" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/rem-sleep.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="מה זה שנת REM? חלומות, שלבי שינה + סשן שינה חינם">
+    <meta property="og:description" content="שנת REM היא שלב החלומות: העיניים זזות, השרירים רפויים והמוח נראה כמעט ער. מתי היא מגיעה, כמה פעמים בלילה, האם חולמים רק בה, וסשן שינה להאזנה.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://echo11.app/he/shnat-rem.html">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://echo11.app/assets/images/astro-sleep-960.webp">
+    <meta property="article:modified_time" content="2026-12-04">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="מה זה שנת REM? חלומות, שלבי שינה + סשן שינה חינם">
+    <meta name="twitter:description" content="שנת REM היא שלב החלומות: העיניים זזות, השרירים רפויים והמוח נראה כמעט ער. מתי היא מגיעה, כמה פעמים בלילה, האם חולמים רק בה, וסשן שינה להאזנה.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/astro-sleep-960.webp">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --bg: #0e1013;
+    --text: #e9e9e7;
+    --text-secondary: #b3b3b0;
+    --text-light: #8f8f8c;
+    --white: #16181c;
+    --border: #2a2d31;
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css">
+    <link rel="stylesheet" href="/assets/css/essay.css">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261204">
+    <link rel="stylesheet" href="/assets/css/rtl.css">
+    <style>
+        /* Hebrew band pages: flip the few band.css rules that carry a direction */
+        /* play icons are not mirrored in RTL (media controls keep their direction) */
+        [dir="rtl"] .band-table th, [dir="rtl"] .band-table td { text-align: right; }
+        [dir="rtl"] .band-refs { direction: ltr; text-align: left; }
+        [dir="rtl"] .band-refs li { unicode-bidi: isolate; }
+        [dir="rtl"] .band-ref { margin-left: 0; margin-right: 1px; }
+        .he-en { font-size: 0.85em; color: var(--text-light); }
+    </style>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://echo11.app/#shira-sarid",
+            "name": "Shira Sarid",
+            "alternateName": "שירה שריד",
+            "url": "https://echo11.app/shira-sarid.html",
+            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
+            "sameAs": [
+                "https://www.linkedin.com/in/shirasarid",
+                "https://www.youtube.com/@shira_sarid",
+                "https://shirasarid.substack.com/",
+                "https://www.instagram.com/shira.sarid/",
+                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://echo11.app/#website",
+            "name": "ECHO.11",
+            "alternateName": [
+                "Echo.11",
+                "echo11",
+                "Echo 11"
+            ],
+            "url": "https://echo11.app/",
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://echo11.app/he/shnat-rem.html#webpage",
+            "url": "https://echo11.app/he/shnat-rem.html",
+            "name": "מה זה שנת REM? חלומות, שלבי שינה + סשן שינה חינם",
+            "description": "שנת REM היא שלב החלומות: העיניים זזות, השרירים רפויים והמוח נראה כמעט ער. מתי היא מגיעה, כמה פעמים בלילה, האם חולמים רק בה, וסשן שינה להאזנה.",
+            "inLanguage": "he",
+            "isPartOf": {
+                "@id": "https://echo11.app/#website"
+            },
+            "breadcrumb": {
+                "@id": "https://echo11.app/he/shnat-rem.html#breadcrumbs"
+            },
+            "mainEntity": {
+                "@id": "https://echo11.app/he/shnat-rem.html#article"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://echo11.app/he/shnat-rem.html#article",
+            "headline": "מה זה שנת REM?",
+            "description": "שנת REM היא שלב החלומות: העיניים זזות, השרירים רפויים והמוח נראה כמעט ער. מתי היא מגיעה, כמה פעמים בלילה, האם חולמים רק בה, וסשן שינה להאזנה.",
+            "image": "https://echo11.app/assets/images/astro-sleep-960.webp",
+            "inLanguage": "he",
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-04",
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://echo11.app/he/shnat-rem.html#webpage"
+            },
+            "about": {
+                "@type": "Thing",
+                "name": "Rapid eye movement sleep",
+                "sameAs": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep"
+            },
+            "citation": [
+                "https://www.ncbi.nlm.nih.gov/books/NBK526132/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK531454/",
+                "https://www.statpearls.com/ArticleLibrary/viewarticle/29132",
+                "https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep",
+                "https://www.sleepfoundation.org/stages-of-sleep/rem-sleep",
+                "https://doi.org/10.1038/s41539-016-0001-2",
+                "https://doi.org/10.1038/nn.3719",
+                "https://doi.org/10.1111/ejn.13151",
+                "https://www.ncbi.nlm.nih.gov/books/NBK560713/",
+                "https://www.sleepfoundation.org/how-sleep-works/what-happens-when-you-sleep",
+                "https://www.mdpi.com/2079-7737/10/8/707",
+                "https://doi.org/10.1037/a0016570",
+                "https://doi.org/10.1016/j.cub.2011.10.052",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC3065172/",
+                "https://doi.org/10.1126/science.1241224",
+                "https://doi.org/10.1126/sciadv.aav5447",
+                "https://doi.org/10.1001/jamaneurol.2020.2108",
+                "https://doi.org/10.1093/sleep/zsaa291",
+                "https://doi.org/10.1111/jsr.12323"
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://echo11.app/he/shnat-rem.html#faq",
+            "inLanguage": "he",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "מה זה שנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "REM, קיצור של Rapid Eye Movement (תנועות עיניים מהירות), הוא שלב השינה שבו העיניים זזות מתחת לעפעפיים, פעילות המוח נראית קרובה לערות, רוב החלומות החיים קורים ורוב שרירי הגוף רפויים. אצל מבוגרים הוא תופס בערך 20 עד 25 אחוז מהלילה."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "האם חולמים רק בשנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "לא. רוב החלומות החיים, עם עלילה, קורים ב-REM, אבל אפשר לחלום בכל שלב של השינה. בשינה עמוקה חלומות אפשריים, רק בדרך כלל פחות חיים."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "כמה פעמים בלילה יש שנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "פעם אחת בכל מחזור שינה. בלילה יש בדרך כלל ארבעה עד שישה מחזורים של כ-80 עד 110 דקות, כך שלרוב המבוגרים יש ארבע עד שש תקופות REM."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "כמה זמן נמשכת שנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "תקופת ה-REM הראשונה מגיעה כ-60 עד 90 דקות אחרי ההירדמות והיא קצרה, לרוב כ-10 דקות. כל אחת מתארכת, והאחרונה יכולה להימשך עד כשעה. רוב ה-REM נמצא בחצי השני של הלילה."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "למה אי אפשר לזוז בשנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "ב-REM רוב שרירי השלד מאבדים את המתח שלהם, מצב שנקרא אטוניה. העיניים והסרעפת ממשיכות לעבוד. חוקרים חושבים שזה מונע מאיתנו לבצע את החלומות בפועל."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "למה שנת REM חשובה?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "התפקיד המדויק שלה עדיין לא ידוע. הכיוונים החזקים הם זיכרון, כש-REM עוזר לקבע סוגים מסוימים של למידה, ורגש, עם השערה מובילה ש-REM מרכך זיכרונות רגשיים. חוקרים חושבים שהוא תומך גם בהתפתחות המוח, ואולי לכן לתינוקות יש כל כך הרבה ממנו."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "מה קורה כשיש פחות שנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "לילה קצר חותך בעיקר REM, כי רובו מגיע מאוחר. המוח עשוי להשלים חלק ממנו בלילה הבא. בשני מחקרים ארוכי טווח על יותר מ-4,000 מבוגרים, פחות REM היה קשור לשיעור תמותה גבוה יותר, אבל זה קשר ולא הוכחה ש-REM נמוך גורם נזק."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "שעון חכם יודע למדוד שנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "לא באופן אמין. רק בדיקת שינה שמקליטה פעילות מוחית מודדת REM. בבדיקה מ-2021 מול רישומי מעבדה, מכשירים צרכניים היו טובים בהבחנה בין שינה לערות, אבל הקריאות של שלבי השינה לא היו עקביות."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "האם מי שלא חולם באמת לא חולם?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "כנראה שהוא חולם ולא זוכר. במחקר מ-2015 על אנשים עם הפרעה שגורמת להם לבצע את שנת ה-REM, חלק מאלה שאמרו שלא זכרו חלום שנים צולמו מתווכחים, נאבקים ומדברים ב-REM, כאילו הם חולמים."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "יש גלי גמא בשנת REM?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "כן. ב-REM המוח עובר למצב מהיר, עם קצב תטא בהיפוקמפוס וגמא בקליפת המוח. במחקר מעבדה מ-2014, זרם חלש של 40 הרץ שהופעל בזמן REM העלה דיווחים על חלום צלול. זה היה גירוי חשמלי, לא צליל."
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://echo11.app/he/shnat-rem.html#breadcrumbs",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "ECHO.11",
+                    "item": "https://echo11.app/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "שינה",
+                    "item": "https://echo11.app/he/sheina.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "שנת REM",
+                    "item": "https://echo11.app/he/shnat-rem.html"
+                }
+            ]
+        }
+    ]
+}
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <div class="cursor-dot"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/he/teder-10hz.html" class="logo" aria-label="ECHO.11 – לדף הבית בעברית">ECHO.11</a>
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="/he/teder-10hz.html" class="menu-link">10 הרץ · הרגעה</a></li>
+                <li><a href="/he/teder-40hz.html" class="menu-link">40 הרץ · ריכוז</a></li>
+                <li><a href="/he/sheina.html" class="menu-link">שינה · דלתא</a></li>
+                <li><a href="/he/alpha-waves.html" class="menu-link">גלי אלפא</a></li>
+                <li><a href="/he/delta-waves.html" class="menu-link">גלי דלתא</a></li>
+                <li><a href="/he/shnat-rem.html" class="menu-link current">שנת REM</a></li>
+                <li><a href="/frequencies.html" class="menu-link" lang="en">The Sessions (English)</a></li>
+                <li><a href="/about.html" class="menu-link" lang="en">About Echo.11 (English)</a></li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
+                </span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <article class="band-page band-page--editorial">
+            <header class="band-hero">
+                <div class="band-hero-plate">
+                    <picture>
+                        <source srcset="/assets/images/astro-sleep-480.webp 480w, /assets/images/astro-sleep-960.webp 960w" sizes="100vw" type="image/webp">
+                        <img src="/assets/images/astro-sleep-960.webp" alt="אסטרונאוטית ישנה בעיניים עצומות" width="960" height="538" fetchpriority="high">
+                    </picture>
+                </div>
+                <div class="band-hero-overlay"></div>
+                <div class="band-hero-inner">
+                    <div class="essay-eyebrow"><a href="/he/sheina.html">שינה</a><span>REM</span></div>
+                    <h1>מה זה שנת REM?</h1>
+                    <p class="band-answer"><strong>שנת REM (תנועות עיניים מהירות) היא שלב השינה שבו העיניים זזות מתחת לעפעפיים הסגורים, המוח נראה כמעט ער, רוב החלומות החיים קורים ורוב השרירים רפויים.</strong> אצל מבוגרים היא תופסת בערך 20% עד 25% מהלילה, וחוזרת פעם בכל מחזור שינה, ומתארכת לקראת הבוקר.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></p>
+                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; עודכן <time datetime="2026-12-04">4 בדצמבר 2026</time> &middot; <a href="/rem-sleep.html" lang="en" hreflang="en">English</a></p>
+                    <div class="band-spec">
+                        <span>שלב R</span>
+                        <span>20 עד 25 אחוז מהשינה</span>
+                        <span>4 עד 6 פעמים בלילה</span>
+                        <a href="/he/sheina.html">סשן: שינה · 30 דקות&nbsp;&larr;</a>
+                    </div>
+                    <svg class="band-sig" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M0,28 L12,22 L18,34 L30,20 L38,33 L50,24 L56,30 L68,19 L76,35 L88,23 L96,31 L108,21 L116,34 L128,25 L134,29 L146,18 L154,36 L166,22 L174,32 L186,20 L194,33 L206,24 L212,30 L224,19 L232,35 L244,23 L252,31 L264,21 L272,34 L284,25 L290,29 L302,18 L310,36 L322,22 L330,32 L342,20 L350,33 L362,24 L368,30 L380,19 L388,35 L400,23 L408,31 L420,21 L428,34 L440,25 L446,29 L458,18 L466,36 L478,22 L486,32 L498,20 L506,33 L518,24 L524,30 L536,19 L544,35 L556,23 L564,31 L576,21 L584,34 L600,28"/>
+                    </svg>
+                </div>
+            </header>
+            <div class="essay">
+            <div class="essay-inner">
+                <nav class="band-toc" aria-label="בעמוד הזה">
+                    <p class="band-toc-title">בעמוד הזה</p>
+                    <ol>
+                        <li><a href="#rem-60s"><span class="band-toc-n">01</span>בדקה</a></li>
+                        <li><a href="#rem-body"><span class="band-toc-n">02</span>מה קורה בגוף</a></li>
+                        <li><a href="#rem-night"><span class="band-toc-n">03</span>מתי וכמה פעמים</a></li>
+                        <li><a href="#rem-dreams"><span class="band-toc-n">04</span>חולמים רק ב-REM?</a></li>
+                        <li><a href="#rem-nondreamers"><span class="band-toc-n">05</span>"אני לא חולם"</a></li>
+                        <li><a href="#rem-why"><span class="band-toc-n">06</span>למה זה חשוב</a></li>
+                        <li><a href="#rem-myths"><span class="band-toc-n">07</span>הורמונים וניקוי</a></li>
+                        <li><a href="#rem-short"><span class="band-toc-n">08</span>לילה קצר</a></li>
+                        <li><a href="#rem-gamma"><span class="band-toc-n">09</span>גלי גמא</a></li>
+                        <li><a href="#rem-self"><span class="band-toc-n">10</span>למדוד לבד?</a></li>
+                        <li><a href="#rem-vs-deep"><span class="band-toc-n">11</span>REM מול שינה עמוקה</a></li>
+                        <li><a href="#rem-age"><span class="band-toc-n">12</span>לאורך החיים</a></li>
+                        <li><a href="#rem-more"><span class="band-toc-n">13</span>להגדיל REM?</a></li>
+                        <li><a href="#rem-faq"><span class="band-toc-n">14</span>שאלות נפוצות</a></li>
+                    </ol>
+                </nav>
+                <div class="essay-body">
+                <p class="band-note">העמוד הזה נועד להסבר בלבד ואינו ייעוץ רפואי. אם יש תנועות או דיבור בזמן חלומות, קושי לזוז ברגע ההתעוררות, או בעיות שינה שנמשכות שבועות, כדאי לדבר עם רופא.</p>
+
+                <h2 id="rem-60s">שנת REM בדקה</h2>
+                <table class="band-table band-glance">
+                    <tbody>
+                        <tr><th scope="row">מתי מתחילה</th><td>בערך 60 עד 90 דקות אחרי ההירדמות מגיעה תקופת ה-REM הראשונה.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></td></tr>
+                        <tr><th scope="row">כמה פעמים</th><td>4 עד 6 תקופות REM בלילה, אחת בכל מחזור שינה של כ-80 עד 110 דקות.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></td></tr>
+                        <tr><th scope="row">כמה זמן</th><td>הראשונה קצרה, לרוב כ-10 דקות. האחרונה יכולה להימשך עד כשעה.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">איפה בלילה</th><td>רוב שנת ה-REM נמצאת בחצי השני של הלילה. השינה העמוקה שולטת בחצי הראשון.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></td></tr>
+                        <tr><th scope="row">כמה מהלילה</th><td>אצל מבוגרים בערך 20% עד 25%.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="rem-body">מה קורה בגוף בשנת REM</h2>
+                <p>מבחוץ נראה ששוכבים בשקט. מבפנים, REM הוא שלב השינה הכי פעיל. לכן קוראים לו לפעמים "שינה פרדוקסלית": מוח פעיל בגוף שכמעט לא זז.</p>
+                <table class="band-table band-glance">
+                    <tbody>
+                        <tr><th scope="row">עיניים · זזות</th><td>תנועות מהירות וקופצניות מתחת לעפעפיים הסגורים, ומהן השם (Rapid Eye Movement). מרכז בגזע המוח מפעיל אותן.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">שרירים · רפויים</th><td>רוב שרירי השלד מאבדים את המתח שלהם (אטוניה). העיניים והסרעפת ממשיכות לעבוד, כך שנושמים כרגיל.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">מוח · כמעט ער</th><td>הפעילות נראית קרובה לערות, וחילוף החומרים במוח יכול לעלות עד 20%. אזורי זיכרון ורגש פעילים בזמן החלום.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></td></tr>
+                        <tr><th scope="row">לב ונשימה · לא סדירים</th><td>הנשימה נעשית לא סדירה, והדופק ולחץ הדם עולים ומשתנים, בניגוד לקצב היציב של שינה שאינה REM.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></td></tr>
+                        <tr><th scope="row">חום גוף · לא מווסת</th><td>הגוף לא מווסת טוב את החום שלו ב-REM, וזו אחת הסיבות שחדר קר יכול להביא פחות ממנו.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></td></tr>
+                        <tr><th scope="row">חלומות · הכי חיים</th><td>רוב החלומות הצבעוניים, אלה עם עלילה, קורים ב-REM, אבל אפשר לחלום בכל שלב של השינה.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="rem-night">מתי מגיעה שנת REM, וכמה פעמים בלילה</h2>
+                <p>לילה הוא לא צלילה אחת ארוכה. עוברים בלולאה בין שינה קלה, <a href="/he/delta-waves.html">שינה עמוקה (דלתא)</a> ו-REM, שוב ושוב. ה-REM הראשון מגיע כ-60 עד 90 דקות אחרי ההירדמות והוא קצר. כל תקופה מתארכת, והאחרונה יכולה להגיע לכשעה.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                <p class="band-pull">השינה העמוקה פותחת את הלילה, ה-REM סוגר אותו. לילה קצר חותך בעיקר את הסוף, את ה-REM.</p>
+
+                <h2 id="rem-dreams">האם חולמים רק בשנת REM?</h2>
+                <p>לא. רוב החלומות החיים, אלה שמרגישים כמו סרט, קורים ב-REM, ואזורים שקשורים לזיכרון (ההיפוקמפוס) ולרגש (האמיגדלה) פעילים בזמן החלום. אבל זה לא השלב היחיד: אפשר לחלום בכל שלב של השינה. בשינה עמוקה חלומות אפשריים, רק בדרך כלל פחות חיים.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></p>
+                <p>רמז יומיומי: אם התעוררתם באמצע חלום חי, כנראה הייתם רגע קודם ב-REM.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+
+                <h2 id="rem-nondreamers">"אני אף פעם לא חולם": מה המחקר אומר</h2>
+                <p>יש אנשים שבטוחים שהם לא חולמים. הראיות אומרות שרובם חולמים ופשוט לא זוכרים. הזיכרון לחלומות שונה מאוד בין אנשים, אבל החלימה עצמה נראית אוניברסלית.<sup class="band-ref"><a href="#ref-19" aria-label="מקור 19">19</a></sup></p>
+                <p>במחקר מ-2015 נבדקו 289 מטופלים עם הפרעה שגורמת להם "לבצע" את שנת ה-REM במקום לשכב בשקט. שמונה מהם אמרו שלא זכרו חלום כבר לפחות עשר שנים, וארבעה אמרו שמעולם לא. בווידאו מה-REM הם התווכחו, נאבקו ודיברו, סצנות שנראות כמו חלום שמתבצע בפועל, ואז התעוררו בלי לזכור כלום.<sup class="band-ref"><a href="#ref-19" aria-label="מקור 19">19</a></sup> הסתייגות אחת: כל המשתתפים סבלו מהפרעת שינה, אז זו ראיה חזקה, לא מילה אחרונה לכולם.</p>
+
+                <h2 id="rem-why">למה שנת REM חשובה</h2>
+                <p>קודם כול, ביושר: המדע לא סגר מה התפקיד של REM. סקירה של StatPearls כותבת שהמטרה של שינה, ושל REM בפרט, לא מובנת היטב.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup> אלה הכיוונים עם הכי הרבה מאחוריהם:</p>
+                <div class="band-verdict" role="group" aria-label="בקצרה">
+                    <div class="band-verdict-cell"><span class="band-verdict-num">זיכרון</span><span class="band-verdict-line">ב-REM המוח עובר למצב של קצב מהיר שנראה שעוזר לקבע סוגים מסוימים של זיכרון, במיוחד מיומנויות. השינה העמוקה כנראה מטפלת בסוגים אחרים.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">רגש</span><span class="band-verdict-line">במחקר מ-2011, לילה של שינה הקטין את תגובת האזעקה של המוח (האמיגדלה) לתמונות קשות מהיום הקודם, והשינוי הלך יחד עם סמן של שנת REM. השערה מובילה, לא עובדה סגורה.<sup class="band-ref"><a href="#ref-13" aria-label="מקור 13">13</a></sup><sup class="band-ref"><a href="#ref-12" aria-label="מקור 12">12</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">התפתחות</span><span class="band-verdict-line">חוקרים חושבים ש-REM תומך בהתפתחות המוח, ואולי לכן תינוקות מבלים בו חלק כל כך גדול מהשינה.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></span></div>
+                </div>
+
+                <h2 id="rem-myths">הורמונים וניקוי המוח: זה קורה ב-REM?</h2>
+                <p>שתי טענות פופולריות, מול המחקר. בשתיהן התשובה מצביעה בעיקר על השינה העמוקה, לא על REM.</p>
+                <p><strong>הורמון גדילה</strong> מגיע לשיא הגדול שלו זמן קצר אחרי ההירדמות, בשינה העמוקה. בחצי השני של הלילה, העשיר ב-REM, הוא כבר כמעט לא מופרש. <strong>קורטיזול</strong> עולה לקראת הבוקר, בעיקר לפי השעון הביולוגי ולא בגלל שלב שינה מסוים.<sup class="band-ref"><a href="#ref-14" aria-label="מקור 14">14</a></sup></p>
+                <p><strong>ניקוי המוח:</strong> מחקר מ-2013 בעכברים מצא שבשינה המרווחים בין תאי המוח מתרחבים, ונוזל זורם דרכם מהר יותר ומנקה פסולת, כולל בטא-עמילואיד, חלבון שקשור לאלצהיימר, בערך פי שניים מהר יותר מאשר בערות.<sup class="band-ref"><a href="#ref-15" aria-label="מקור 15">15</a></sup> מחקר המשך מ-2019 מצא שהזרימה עלתה יחד עם פעילות דלתא איטית וירדה כשהדופק עלה, מה שמתאים לשינה עמוקה ולא ל-REM.<sup class="band-ref"><a href="#ref-16" aria-label="מקור 16">16</a></sup> כמעט כל המחקר הזה נעשה בעכברים.</p>
+
+                <h2 id="rem-short">מה קורה כשמקצרים את הלילה</h2>
+                <p>מכיוון שרוב ה-REM נמצא בחצי השני של הלילה, שעון מעורר מוקדם חותך יותר REM משינה עמוקה. אחרי לילה קצר, המוח עשוי לפצות עם יותר REM בלילה הבא. חוקרי שינה קוראים לזה "ריבאונד REM".<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup></p>
+                <p>בשני מחקרי מעקב ארוכי טווח על יותר מ-4,000 מבוגרים, שנמשכו 12 עד 21 שנים, כל 5% פחות REM היו קשורים לשיעור תמותה גבוה בכ-13% בקבוצה הגדולה. זה קשר, לא הוכחה: החוקרים כותבים ש-REM נמוך אולי מסמן בריאות פחות טובה ולא גורם לה.<sup class="band-ref"><a href="#ref-17" aria-label="מקור 17">17</a></sup> השערה מובילה קושרת גם הפרעה ב-REM לקשיים במצב הרוח, דרך התפקיד שלו בעיבוד זיכרונות רגשיים.<sup class="band-ref"><a href="#ref-12" aria-label="מקור 12">12</a></sup> אם אתם ישנים קצר באופן קבוע או קמים לא רעננים, שווה להעלות את זה מול רופא.</p>
+
+                <h2 id="rem-gamma">גלי גמא בשנת REM</h2>
+                <p>כן, יש. סקירה אחת מתארת שני מצבים שהמוח עובד בהם: מצב איטי בשינה עמוקה, עם גלי דלתא, ומצב מהיר, בערות פעילה וב-REM, עם קצב תטא בהיפוקמפוס וקצב גמא בשאר קליפת המוח.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup> גמא לא נעלם בשינה. הוא מופיע בשלב שבו חולמים.</p>
+                <p>אבל גמא הוא לא "תת-המודע". אף תחום של גלי מוח אינו תת-מודע. גמא קשור לעיבוד פעיל כמו קשב, תפיסה וזיכרון, והוא מופיע גם בערנות וגם בחלום.<sup class="band-ref"><a href="#ref-11" aria-label="מקור 11">11</a></sup><sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></p>
+                <p>במחקר מעבדה מ-2014, זרם חשמלי חלש בקצב של 40 הרץ שהופעל על החלק הקדמי והצדדי של הראש בזמן REM העלה דיווחים על חלום צלול. 25 הרץ העלה גם, פחות. גירוי דמה לא יצר חלומות צלולים.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup> זה היה גירוי חשמלי במעבדת שינה, לא צליל. לא הוכח שקובץ של 40 הרץ עושה את זה. ובמחקר מ-2016 בחתולים, התיאום בין אזורים רחוקים בקליפת המוח סביב 40 הרץ היה הכי גבוה בערנות וכמעט נעלם ב-REM.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup> <a href="/he/teder-40hz.html">סשן 40 הרץ</a> נועד לריכוז ביום, הוא לא כלי לחלומות.</p>
+
+                <h2 id="rem-self">אפשר לדעת לבד כמה REM היה לי?</h2>
+                <p>לא במדויק. כדי להבדיל בין REM לשלבים אחרים צריך לקרוא פעילות מוחית, ורק בדיקת שינה במעבדה (פוליסומנוגרפיה) מקליטה אותה. שעונים וטבעות מעריכים שלבים לפי תנועה ודופק. בבדיקה מ-2021 של שבעה מכשירים מול מעבדת שינה, הם היו טובים בהבחנה בין שינה לערות, אבל הקריאות של שלבי השינה לא היו עקביות.<sup class="band-ref"><a href="#ref-18" aria-label="מקור 18">18</a></sup> אם מספר ה-REM באפליקציה מדאיג אתכם, איך אתם מרגישים במהלך היום הוא מדד טוב יותר. ואם אתם לא רעננים במשך שבועות, כדאי לדבר עם רופא.</p>
+
+                <h2 id="rem-vs-deep">REM מול שינה עמוקה</h2>
+                <table class="band-table">
+                    <thead>
+                        <tr><th scope="col"></th><th scope="col">REM</th><th scope="col">שינה עמוקה (N3)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">גלי מוח</th><td>מהירים ונמוכים, קרובים לערות<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></td><td>גלי דלתא גדולים ואיטיים<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">שרירים</th><td>רפויים, חוץ מהעיניים והסרעפת<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td><td>רגועים, עדיין יכולים לזוז<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></td></tr>
+                        <tr><th scope="row">נשימה ודופק</th><td>לא סדירים, מהירים יותר<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td><td>האיטיים והיציבים ביותר בלילה<sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></td></tr>
+                        <tr><th scope="row">מתי</th><td>בעיקר בחצי השני של הלילה<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></td><td>בעיקר בחצי הראשון<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></td></tr>
+                        <tr><th scope="row">חלומות</th><td>החלומות החיים ביותר<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></td><td>אפשריים, בדרך כלל פחות חיים<sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></td></tr>
+                    </tbody>
+                </table>
+                <p>רוצים את הצד האיטי של הלילה? <a href="/he/delta-waves.html">מה זה גלי דלתא</a>.</p>
+
+                <h2 id="rem-age">REM לאורך החיים</h2>
+                <p>תינוקות הם אלופי ה-REM. הם נרדמים ישר לשינה פעילה שדומה ל-REM, ולפי ה-Sleep Foundation לתינוק שזה עתה נולד יש כשמונה שעות REM ביממה. בסביבות גיל שלושה חודשים השינה כבר מתחילה בשינה שאינה REM, וה-REM עובר לחלק המאוחר של המחזור. אצל מבוגרים ההערכה הגסה של ה-Sleep Foundation היא כשעתיים REM בלילה, וזה משתנה מלילה ללילה.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+
+                <h2 id="rem-more">אפשר להגדיל את שנת ה-REM?</h2>
+                <p>אין טריק מוכח שמוסיף REM לפי דרישה. מכיוון שה-REM מרוכז בחצי השני של הלילה, הדרך הכי אמינה לא לאבד אותו היא פשוט לישון מספיק, בשעות קבועות. ה-Sleep Foundation מזכיר גם לחץ, ואלכוהול או קנאביס בלילה, כדברים שיכולים לשבש את ה-REM. אם תרופה אולי משפיעה על השינה, שואלים את מי שרשם אותה.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+                <a class="band-listen band-listen--play" id="rem-listen" href="/he/sheina.html">
+                    <span class="band-listen-disc" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                    <span>
+                        <span class="band-listen-label">לעמוד הסשן המלא: שינה, 30 דקות</span>
+                        <span class="band-listen-line">רעש חום וצליל נמוך שעולים ויורדים שש פעמים בדקה ודועכים עד שקט. להירגעות לפני השינה, לא לשינוי שלבי השינה.</span>
+                    </span>
+                </a>
+                <div class="ilisten" data-id="sleep-he" data-src="/assets/audio/sleep-30.m4a" data-min="30" data-name="סשן השינה">
+                    <button type="button" class="ilisten-btn" aria-pressed="false" aria-label="הפעלת סשן השינה בעמוד הזה"><svg class="ilisten-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14l11-7-11-7z"/></svg><svg class="ilisten-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                    <div>
+                        <span class="ilisten-label">להאזנה כאן &middot; שינה &middot; 30 דקות</span>
+                        <span class="ilisten-line">רעש חום וצליל נמוך שדועכים עד שקט. מספיק רמקול, לא צריך אוזניות. הקובץ מתחיל להיטען רק כשלוחצים נגן.</span>
+                        <span class="ilisten-meta"><span class="ilisten-time">30:00</span><span class="ilisten-state" role="status"></span></span>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                </div>
+
+                <h2 id="rem-faq">שאלות נפוצות על שנת REM</h2>
+                <div class="band-faq">
+                    <details open>
+                        <summary><h3>מה זה שנת REM?</h3></summary>
+                        <p>REM, קיצור של Rapid Eye Movement (תנועות עיניים מהירות), הוא שלב השינה שבו העיניים זזות מתחת לעפעפיים, פעילות המוח נראית קרובה לערות, רוב החלומות החיים קורים ורוב שרירי הגוף רפויים. אצל מבוגרים הוא תופס בערך 20 עד 25 אחוז מהלילה.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>האם חולמים רק בשנת REM?</h3></summary>
+                        <p>לא. רוב החלומות החיים, עם עלילה, קורים ב-REM, אבל אפשר לחלום בכל שלב של השינה. בשינה עמוקה חלומות אפשריים, רק בדרך כלל פחות חיים.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>כמה פעמים בלילה יש שנת REM?</h3></summary>
+                        <p>פעם אחת בכל מחזור שינה. בלילה יש בדרך כלל ארבעה עד שישה מחזורים של כ-80 עד 110 דקות, כך שלרוב המבוגרים יש ארבע עד שש תקופות REM.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>כמה זמן נמשכת שנת REM?</h3></summary>
+                        <p>תקופת ה-REM הראשונה מגיעה כ-60 עד 90 דקות אחרי ההירדמות והיא קצרה, לרוב כ-10 דקות. כל אחת מתארכת, והאחרונה יכולה להימשך עד כשעה. רוב ה-REM נמצא בחצי השני של הלילה.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>למה אי אפשר לזוז בשנת REM?</h3></summary>
+                        <p>ב-REM רוב שרירי השלד מאבדים את המתח שלהם, מצב שנקרא אטוניה. העיניים והסרעפת ממשיכות לעבוד. חוקרים חושבים שזה מונע מאיתנו לבצע את החלומות בפועל.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>למה שנת REM חשובה?</h3></summary>
+                        <p>התפקיד המדויק שלה עדיין לא ידוע. הכיוונים החזקים הם זיכרון, כש-REM עוזר לקבע סוגים מסוימים של למידה, ורגש, עם השערה מובילה ש-REM מרכך זיכרונות רגשיים. חוקרים חושבים שהוא תומך גם בהתפתחות המוח, ואולי לכן לתינוקות יש כל כך הרבה ממנו.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup><sup class="band-ref"><a href="#ref-13" aria-label="מקור 13">13</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>מה קורה כשיש פחות שנת REM?</h3></summary>
+                        <p>לילה קצר חותך בעיקר REM, כי רובו מגיע מאוחר. המוח עשוי להשלים חלק ממנו בלילה הבא. בשני מחקרים ארוכי טווח על יותר מ-4,000 מבוגרים, פחות REM היה קשור לשיעור תמותה גבוה יותר, אבל זה קשר ולא הוכחה ש-REM נמוך גורם נזק.<sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup><sup class="band-ref"><a href="#ref-17" aria-label="מקור 17">17</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>שעון חכם יודע למדוד שנת REM?</h3></summary>
+                        <p>לא באופן אמין. רק בדיקת שינה שמקליטה פעילות מוחית מודדת REM. בבדיקה מ-2021 מול רישומי מעבדה, מכשירים צרכניים היו טובים בהבחנה בין שינה לערות, אבל הקריאות של שלבי השינה לא היו עקביות.<sup class="band-ref"><a href="#ref-18" aria-label="מקור 18">18</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>האם מי שלא חולם באמת לא חולם?</h3></summary>
+                        <p>כנראה שהוא חולם ולא זוכר. במחקר מ-2015 על אנשים עם הפרעה שגורמת להם לבצע את שנת ה-REM, חלק מאלה שאמרו שלא זכרו חלום שנים צולמו מתווכחים, נאבקים ומדברים ב-REM, כאילו הם חולמים.<sup class="band-ref"><a href="#ref-19" aria-label="מקור 19">19</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>יש גלי גמא בשנת REM?</h3></summary>
+                        <p>כן. ב-REM המוח עובר למצב מהיר, עם קצב תטא בהיפוקמפוס וגמא בקליפת המוח. במחקר מעבדה מ-2014, זרם חלש של 40 הרץ שהופעל בזמן REM העלה דיווחים על חלום צלול. זה היה גירוי חשמלי, לא צליל.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup><sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup></p>
+                    </details>
+                </div>
+
+                <h2 id="rem-references" class="no-num">מקורות</h2>
+                <p>המקורות מופיעים בשפת הפרסום המקורית, עם קישור לכל אחד.</p>
+                <details class="band-more band-more--refs">
+                    <summary><span class="band-more-label">כל 19 המקורות (באנגלית)</span><span class="band-more-icon" aria-hidden="true"></span></summary>
+                <ol class="band-refs" lang="en" dir="ltr">
+                    <li id="ref-1">Patel AK, Reddy V, Shumway KR, Araujo JF. Physiology, Sleep Stages. StatPearls, NCBI Bookshelf. Last update 26 Jan 2024. <a href="https://www.ncbi.nlm.nih.gov/books/NBK526132/" target="_blank" rel="noopener noreferrer">ncbi.nlm.nih.gov/books/NBK526132</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-2">Feriante J, Araujo JF. Physiology, REM Sleep. StatPearls, NCBI Bookshelf. <a href="https://www.ncbi.nlm.nih.gov/books/NBK531454/" target="_blank" rel="noopener noreferrer">ncbi.nlm.nih.gov/books/NBK531454</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-3">Physiology of Sleep. StatPearls. <a href="https://www.statpearls.com/ArticleLibrary/viewarticle/29132" target="_blank" rel="noopener noreferrer">statpearls.com, Physiology of Sleep</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-4">National Heart, Lung, and Blood Institute. Sleep phases and stages. Last updated 24 Mar 2022. <a href="https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep" target="_blank" rel="noopener noreferrer">nhlbi.nih.gov/health/sleep/stages-of-sleep</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-5">Sleep Foundation. REM sleep. <a href="https://www.sleepfoundation.org/stages-of-sleep/rem-sleep" target="_blank" rel="noopener noreferrer">sleepfoundation.org/stages-of-sleep/rem-sleep</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-6">Headley DB, Par&eacute; D. Common oscillatory mechanisms across multiple memory systems. <em>npj Science of Learning</em>. 2017;2:1. <a href="https://doi.org/10.1038/s41539-016-0001-2" target="_blank" rel="noopener noreferrer">doi.org/10.1038/s41539-016-0001-2</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-7">Voss U, Holzmann R, Hobson A, Paulus W, Koppehele-Gossel J, Klimke A, Nitsche MA. Induction of self awareness in dreams through frontal low current stimulation of gamma activity. <em>Nature Neuroscience</em>. 2014. <a href="https://doi.org/10.1038/nn.3719" target="_blank" rel="noopener noreferrer">doi.org/10.1038/nn.3719</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-8">Torterolo P, Castro-Zaballa S, Cavelli M, Chase MH, Falconi A. Neocortical 40 Hz oscillations during carbachol-induced rapid eye movement sleep and cataplexy. <em>European Journal of Neuroscience</em>. 2016. <a href="https://doi.org/10.1111/ejn.13151" target="_blank" rel="noopener noreferrer">doi.org/10.1111/ejn.13151</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-9">Feriante J, Singh S. REM Rebound Effect. StatPearls, NCBI Bookshelf. <a href="https://www.ncbi.nlm.nih.gov/books/NBK560713/" target="_blank" rel="noopener noreferrer">ncbi.nlm.nih.gov/books/NBK560713</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-10">Sleep Foundation. What happens when you sleep. <a href="https://www.sleepfoundation.org/how-sleep-works/what-happens-when-you-sleep" target="_blank" rel="noopener noreferrer">sleepfoundation.org/how-sleep-works/what-happens-when-you-sleep</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-11">Mutual interactions between brain states and Alzheimer&rsquo;s disease pathology: a focus on gamma and slow oscillations. <em>Biology</em> (MDPI). 2021;10(8):707. <a href="https://www.mdpi.com/2079-7737/10/8/707" target="_blank" rel="noopener noreferrer">mdpi.com/2079-7737/10/8/707</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-12">Walker MP, van der Helm E. Overnight therapy? The role of sleep in emotional brain processing. <em>Psychological Bulletin</em>. 2009;135(5):731&ndash;748. <a href="https://doi.org/10.1037/a0016570" target="_blank" rel="noopener noreferrer">doi.org/10.1037/a0016570</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-13">van der Helm E, Yao J, Dutt S, Rao V, Saletin JM, Walker MP. REM sleep depotentiates amygdala activity to previous emotional experiences. <em>Current Biology</em>. 2011;21(23):2029&ndash;2032. <a href="https://doi.org/10.1016/j.cub.2011.10.052" target="_blank" rel="noopener noreferrer">doi.org/10.1016/j.cub.2011.10.052</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-14">Leproult R, Van Cauter E. Role of sleep and sleep loss in hormonal release and metabolism. <em>Endocrine Development</em>. 2010;17:11&ndash;21. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3065172/" target="_blank" rel="noopener noreferrer">pmc.ncbi.nlm.nih.gov/articles/PMC3065172</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-15">Xie L, Kang H, Xu Q, et al. Sleep drives metabolite clearance from the adult brain. <em>Science</em>. 2013;342(6156):373&ndash;377. <a href="https://doi.org/10.1126/science.1241224" target="_blank" rel="noopener noreferrer">doi.org/10.1126/science.1241224</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-16">Hablitz LM, Vinitsky HS, Sun Q, et al. Increased glymphatic influx is correlated with high EEG delta power and low heart rate in mice under anesthesia. <em>Science Advances</em>. 2019;5(2):eaav5447. <a href="https://doi.org/10.1126/sciadv.aav5447" target="_blank" rel="noopener noreferrer">doi.org/10.1126/sciadv.aav5447</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-17">Leary EB, Watson KT, Ancoli-Israel S, et al. Association of rapid eye movement sleep with mortality in middle-aged and older adults. <em>JAMA Neurology</em>. 2020. <a href="https://doi.org/10.1001/jamaneurol.2020.2108" target="_blank" rel="noopener noreferrer">doi.org/10.1001/jamaneurol.2020.2108</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-18">Chinoy ED, Cuellar JA, Huwa KE, et al. Performance of seven consumer sleep-tracking devices compared with polysomnography. <em>Sleep</em>. 2021;44(5). <a href="https://doi.org/10.1093/sleep/zsaa291" target="_blank" rel="noopener noreferrer">doi.org/10.1093/sleep/zsaa291</a>. Accessed 9 Nov 2026.</li>
+                    <li id="ref-19">Herlin B, Leu-Semenescu S, Chaumereuil C, Arnulf I. Evidence that non-dreamers do dream: a REM sleep behaviour disorder model. <em>Journal of Sleep Research</em>. 2015;24(6):602&ndash;609. <a href="https://doi.org/10.1111/jsr.12323" target="_blank" rel="noopener noreferrer">doi.org/10.1111/jsr.12323</a>. Accessed 9 Nov 2026.</li>
+                </ol>
+                </details>
+
+                <aside class="band-author">
+                    <p class="band-author-kicker">על הכותבת</p>
+                    <p>שירה שריד בנתה את Echo.11, סשני הצליל החינמיים באתר הזה, ומגישה את הפודקאסט CTRL+HUMAN. היא כתבה את <a href="/book.html">The ECHO.11 Book</a>. היא לא חוקרת מוח ולא רופאה. העמוד הזה הוא הסיכום שלה למחקר שפורסם, והוא לא עבר בדיקה של רופא שינה.</p>
+                    <p class="band-author-links">
+                        <a href="/about.html" lang="en">About ECHO.11</a>
+                        <a href="/shira-sarid.html">שירה שריד</a>
+                        <a href="https://www.linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </p>
+                </aside>
+                </div>
+
+                <nav class="band-nav" aria-label="גלי מוח ושינה">
+                    <a href="/he/delta-waves.html">גלי דלתא</a>
+                    <a href="/he/shnat-rem.html" aria-current="page">שנת REM</a>
+                    <a href="/he/alpha-waves.html">גלי אלפא</a>
+                    <a href="/bands/theta.html" lang="en">Theta (EN)</a>
+                    <a href="/bands/beta.html" lang="en">Beta (EN)</a>
+                    <a href="/bands/gamma.html" lang="en">Gamma (EN)</a>
+                </nav>
+
+                <div class="essay-foot">
+                    <a href="/he/teder-10hz.html">תדר 10 הרץ</a>
+                    <a href="/he/teder-40hz.html">תדר 40 הרץ</a>
+                    <a href="/he/sheina.html">צלילים לשינה</a>
+                </div>
+            </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ECHO.11</div>
+            <div class="footer-contact">
+                <p class="footer-h">נשמור על קשר בתוך הרעש</p>
+                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">ערוצים</p>
+                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">עוד בעברית</p>
+                <a href="/he/alpha-waves.html">גלי אלפא</a>
+                <a href="/he/delta-waves.html">גלי דלתא</a>
+                <a href="/he/shnat-rem.html">שנת REM</a>
+                <a href="/he/sheina.html">צלילים לשינה</a>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>© 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
+            <div class="footer-legal-links">
+                <a href="/privacy.html" lang="en">Privacy Policy (English)</a>
+                <a href="/accessibility.html" lang="en">Accessibility (English)</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu  = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Cursor
+        const dot = document.querySelector('.cursor-dot');
+        if (dot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
+                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
+            });
+        }
+    </script>
+    <script src="/assets/js/site-header.js?v=20261204" defer></script>
+    <script src="/assets/js/quiet-mode.js" defer></script>
+    <script src="/assets/js/micro-interactions.js" defer></script>
+    <script src="/assets/js/echo-ripple.js" defer></script>
+    <script src="/assets/js/a11y-widget.js" defer></script>
+    <!-- Inline player: listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
+    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

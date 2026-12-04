@@ -762,3 +762,36 @@ html[data-theme="dark"] .band-eyes-pic img { filter: grayscale(100%) brightness(
 .band-chip.band-move[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #0e1013; }
 .band-move svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .is-moving .band-rhythm-stage .r-dot { fill: var(--text); }
+
+/* ── Inline player ("Play here") ──
+   Same bordered card as .band-listen. The button is plain HTML; the
+   player script (listen-inline.js) is fetched on the first press only,
+   so the block costs no requests and no audio until someone asks. */
+.ilisten {
+    margin-top: 1.2rem; padding: 1.4rem 1.8rem;
+    border: 1px solid var(--border);
+    display: grid; grid-template-columns: 3.4rem 1fr; gap: 1.2rem; align-items: center;
+}
+.ilisten.is-playing { border-color: var(--text); }
+.ilisten-btn {
+    width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    display: grid; place-items: center; background: var(--text); color: var(--bg);
+}
+.ilisten-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.ilisten-btn svg { width: 18px; height: 18px; fill: currentColor; grid-area: 1 / 1; }
+.ilisten-i-play { margin-left: 3px; }
+.ilisten-i-pause, .ilisten.is-playing .ilisten-i-play { display: none; }
+.ilisten.is-playing .ilisten-i-pause { display: block; }
+.ilisten.is-loading .ilisten-btn { opacity: .6; }
+.ilisten-label {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; display: block; margin-bottom: 0.4rem;
+}
+.ilisten-line { display: block; font-size: 0.95rem; font-weight: 300; color: var(--text-secondary); }
+.ilisten-meta { display: block; margin-top: 0.6rem; font-family: var(--mono); font-size: 0.75rem; color: var(--text-light); }
+.ilisten-time { direction: ltr; unicode-bidi: isolate; }
+.ilisten-bar { display: block; height: 2px; margin-top: 0.5rem; background: var(--border); overflow: hidden; }
+.ilisten-bar span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+[dir="rtl"] .ilisten-bar span { transform-origin: right; }
+.ilisten-full { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; }
+@media (max-width: 480px) { .ilisten { padding: 1.2rem; gap: 1rem; } }

@@ -24,13 +24,16 @@
     { href: '/about.html',          label: 'About Echo.11' }
   ];
 
-  /* The Hebrew session pages run the same drawer, in Hebrew. They have
-     no Hebrew hub or essays yet, so the three sessions lead and the rest
-     of the menu points back at the English site. */
+  /* The Hebrew pages run the same drawer, in Hebrew. There is no Hebrew
+     hub or essays yet, so the three sessions and the Hebrew band pages
+     lead and the rest of the menu points back at the English site. */
   var NAV_HE = [
     { href: '/he/teder-10hz.html', label: '10 הרץ · הרגעה' },
     { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
     { href: '/he/sheina.html',    label: 'שינה · דלתא' },
+    { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
+    { href: '/he/delta-waves.html', label: 'גלי דלתא' },
+    { href: '/he/shnat-rem.html',   label: 'שנת REM' },
     { href: '/frequencies.html',   label: 'The Sessions (English)' },
     { href: '/book.html',          label: 'The Book (English)' },
     { href: '/about.html',         label: 'About Echo.11 (English)' }
@@ -62,7 +65,12 @@
     '/he/teder-10hz':    { href: '/frequency.html',     label: 'English', lang: 'en' },
     '/he/teder-40hz':    { href: '/40hz.html',          label: 'English', lang: 'en' },
     '/sleep':            { href: '/he/sheina.html',     label: 'עברית',   lang: 'he' },
-    '/he/sheina':        { href: '/sleep.html',         label: 'English', lang: 'en' }
+    '/he/sheina':        { href: '/sleep.html',         label: 'English', lang: 'en' },
+    // English band pages link their Hebrew twin statically (page foot), so the
+    // header gains no late element there; the Hebrew band pages get the toggle
+    '/he/alpha-waves':   { href: '/bands/alpha.html',   label: 'English', lang: 'en' },
+    '/he/delta-waves':   { href: '/bands/delta.html',   label: 'English', lang: 'en' },
+    '/he/shnat-rem':     { href: '/rem-sleep.html',     label: 'English', lang: 'en' }
   };
 
   var header    = document.querySelector('header');

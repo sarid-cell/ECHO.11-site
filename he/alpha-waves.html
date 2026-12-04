@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="supports-dark">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('js', new Date());
+      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+      var echoInternal = false;
+      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          // production only: Vercel previews and local copies send nothing to GA
+          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+          document.head.appendChild(s);
+        }
+        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+      })();
+    </script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
+    <title>מה זה גלי אלפא? 8-13 הרץ, הסבר פשוט + סשן 10 הרץ חינם</title>
+    <meta name="description" content="גלי אלפא הם קצב מוחי של 8 עד 13 הרץ שמופיע כשעוצמים עיניים במנוחה. מה הם אומרים, מה לא, מה המחקר על צלילים מצא, וסשן 10 הרץ להאזנה כאן.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://echo11.app/he/alpha-waves.html" />
+
+    <!-- Reciprocal hreflang: this page, its English twin, and the default -->
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/alpha-waves.html" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/bands/alpha.html" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/alpha.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="מה זה גלי אלפא? 8-13 הרץ, הסבר פשוט + סשן 10 הרץ חינם">
+    <meta property="og:description" content="גלי אלפא הם קצב מוחי של 8 עד 13 הרץ שמופיע כשעוצמים עיניים במנוחה. מה הם אומרים, מה לא, מה המחקר על צלילים מצא, וסשן 10 הרץ להאזנה כאן.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://echo11.app/he/alpha-waves.html">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://echo11.app/assets/images/10hz-og.jpg">
+    <meta property="article:modified_time" content="2026-12-04">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="מה זה גלי אלפא? 8-13 הרץ, הסבר פשוט + סשן 10 הרץ חינם">
+    <meta name="twitter:description" content="גלי אלפא הם קצב מוחי של 8 עד 13 הרץ שמופיע כשעוצמים עיניים במנוחה. מה הם אומרים, מה לא, מה המחקר על צלילים מצא, וסשן 10 הרץ להאזנה כאן.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/10hz-og.jpg">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --bg: #0e1013;
+    --text: #e9e9e7;
+    --text-secondary: #b3b3b0;
+    --text-light: #8f8f8c;
+    --white: #16181c;
+    --border: #2a2d31;
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css">
+    <link rel="stylesheet" href="/assets/css/essay.css">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261204">
+    <link rel="stylesheet" href="/assets/css/rtl.css">
+    <style>
+        /* Hebrew band pages: flip the few band.css rules that carry a direction */
+        /* play icons are not mirrored in RTL (media controls keep their direction) */
+        [dir="rtl"] .band-table th, [dir="rtl"] .band-table td { text-align: right; }
+        [dir="rtl"] .band-refs { direction: ltr; text-align: left; }
+        [dir="rtl"] .band-refs li { unicode-bidi: isolate; }
+        [dir="rtl"] .band-ref { margin-left: 0; margin-right: 1px; }
+        .he-en { font-size: 0.85em; color: var(--text-light); }
+    </style>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://echo11.app/#shira-sarid",
+            "name": "Shira Sarid",
+            "alternateName": "שירה שריד",
+            "url": "https://echo11.app/shira-sarid.html",
+            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
+            "sameAs": [
+                "https://www.linkedin.com/in/shirasarid",
+                "https://www.youtube.com/@shira_sarid",
+                "https://shirasarid.substack.com/",
+                "https://www.instagram.com/shira.sarid/",
+                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://echo11.app/#website",
+            "name": "ECHO.11",
+            "alternateName": [
+                "Echo.11",
+                "echo11",
+                "Echo 11"
+            ],
+            "url": "https://echo11.app/",
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://echo11.app/he/alpha-waves.html#webpage",
+            "url": "https://echo11.app/he/alpha-waves.html",
+            "name": "מה זה גלי אלפא? 8-13 הרץ, הסבר פשוט + סשן 10 הרץ חינם",
+            "description": "גלי אלפא הם קצב מוחי של 8 עד 13 הרץ שמופיע כשעוצמים עיניים במנוחה. מה הם אומרים, מה לא, מה המחקר על צלילים מצא, וסשן 10 הרץ להאזנה כאן.",
+            "inLanguage": "he",
+            "isPartOf": {
+                "@id": "https://echo11.app/#website"
+            },
+            "breadcrumb": {
+                "@id": "https://echo11.app/he/alpha-waves.html#breadcrumbs"
+            },
+            "mainEntity": {
+                "@id": "https://echo11.app/he/alpha-waves.html#article"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://echo11.app/he/alpha-waves.html#article",
+            "headline": "מה זה גלי אלפא?",
+            "description": "גלי אלפא הם קצב מוחי של 8 עד 13 הרץ שמופיע כשעוצמים עיניים במנוחה. מה הם אומרים, מה לא, מה המחקר על צלילים מצא, וסשן 10 הרץ להאזנה כאן.",
+            "image": "https://echo11.app/assets/images/10hz.png",
+            "inLanguage": "he",
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-04",
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://echo11.app/he/alpha-waves.html#webpage"
+            },
+            "about": {
+                "@type": "Thing",
+                "name": "Alpha wave",
+                "sameAs": "https://en.wikipedia.org/wiki/Alpha_wave"
+            },
+            "citation": [
+                "https://www.ncbi.nlm.nih.gov/books/NBK539805/",
+                "https://doi.org/10.1016/j.clinph.2007.07.028",
+                "https://doi.org/10.1016/j.neuroimage.2014.01.049",
+                "https://doi.org/10.1016/S0167-8760(96)00066-9",
+                "https://doi.org/10.1016/j.brainresrev.2006.06.003",
+                "https://doi.org/10.3389/fnhum.2010.00186",
+                "https://doi.org/10.1007/s00426-018-1066-8",
+                "https://doi.org/10.1371/journal.pone.0286023",
+                "https://doi.org/10.3389/fnhum.2017.00557"
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://echo11.app/he/alpha-waves.html#faq",
+            "inLanguage": "he",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "מה זה גלי אלפא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "גלי אלפא הם קצב חשמלי במוח של בערך 8 עד 13 גלים בשנייה, שנמדד באלקטרודות על הקרקפת (EEG). הם מופיעים בעיקר כשאנחנו ערים, רגועים ובעיניים עצומות, והם הכי חזקים בחלק האחורי של הראש. לכן רופאים קוראים להם הקצב הדומיננטי האחורי של מבוגרים."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "באיזה תדר נמצאים גלי אלפא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "רוב המקורות מגדירים את תחום האלפא כ-8 עד 13 הרץ, והרבה מחקרים משתמשים ב-8 עד 12 הרץ. ברישומים של 51 מבוגרים השיא הממוצע היה כ-10.3 הרץ, והוא השתנה מאדם לאדם ועלה ככל שהמשימה נעשתה קשה יותר."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "למה גלי אלפא נעלמים כשפוקחים עיניים?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "כשהעיניים נפתחות ומערכת הראייה מתחילה לקלוט את העולם, הקצב הגדול והמתואם של אלפא מתפרק לפעילות קטנה ומהירה יותר. לזה קוראים חסימת אלפא, וזה האפקט שהנס ברגר תיאר ב-1929."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "האם גלי אלפא הם סימן לרוגע?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "בערך, ובממוצע. במחקר מ-2007, לאנשים עם פחות עוררות היה יותר אלפא בעיניים עצומות, ואלפא ירד כשהם פקחו עיניים. אבל אלפא הוא לא מד רוגע: הוא עולה גם מעל אזורים במוח שמשימה צריכה להשתיק."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "האם ביטים בינאורליים מגבירים גלי אלפא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "הראיות מעורבות. סקירה שיטתית מ-2023 של 14 מחקרי EEG מצאה חמישה שתמכו ברעיון שגלי המוח הולכים אחרי הביט, שמונה שלא, ואחד מעורב. מחקר מ-2017 שהשמיע ביט של כ-9 הרץ במשך שלוש דקות לא מצא שינוי בעוצמת האלפא."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "איזה סשן של Echo.11 בנוי סביב אלפא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "הסשן החינמי של 10 הרץ, 11 דקות להרגעה. זה ביט בינאורלי לאוזניות סטריאו שמתנגן ישר בדפדפן, ו-10 הרץ יושב באמצע תחום האלפא. אפשר להפעיל אותו כאן בעמוד, או בעמוד הסשן המלא."
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://echo11.app/he/alpha-waves.html#breadcrumbs",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "ECHO.11",
+                    "item": "https://echo11.app/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "The Bands",
+                    "item": "https://echo11.app/bands/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "גלי אלפא",
+                    "item": "https://echo11.app/he/alpha-waves.html"
+                }
+            ]
+        }
+    ]
+}
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <div class="cursor-dot"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/he/teder-10hz.html" class="logo" aria-label="ECHO.11 – לדף הבית בעברית">ECHO.11</a>
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="/he/teder-10hz.html" class="menu-link">10 הרץ · הרגעה</a></li>
+                <li><a href="/he/teder-40hz.html" class="menu-link">40 הרץ · ריכוז</a></li>
+                <li><a href="/he/sheina.html" class="menu-link">שינה · דלתא</a></li>
+                <li><a href="/he/alpha-waves.html" class="menu-link current">גלי אלפא</a></li>
+                <li><a href="/he/delta-waves.html" class="menu-link">גלי דלתא</a></li>
+                <li><a href="/he/shnat-rem.html" class="menu-link">שנת REM</a></li>
+                <li><a href="/frequencies.html" class="menu-link" lang="en">The Sessions (English)</a></li>
+                <li><a href="/about.html" class="menu-link" lang="en">About Echo.11 (English)</a></li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
+                </span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <article class="band-page band-page--editorial">
+            <header class="band-hero">
+                <div class="band-hero-plate">
+                    <picture>
+                        <source srcset="/assets/images/10hz-480.webp 480w, /assets/images/10hz-720.webp 720w, /assets/images/10hz.webp 914w" sizes="100vw" type="image/webp">
+                        <img src="/assets/images/10hz.png" alt="דיוקן אסטרונאוטית בעיניים עצומות, מתוך סשן גלי האלפא של 10 הרץ" width="914" height="896" fetchpriority="high">
+                    </picture>
+                </div>
+                <div class="band-hero-overlay"></div>
+                <div class="band-hero-inner">
+                    <div class="essay-eyebrow"><a href="/he/teder-10hz.html">הרגעה</a><span>גלי אלפא</span></div>
+                    <h1>מה זה גלי אלפא?</h1>
+                    <p class="band-answer"><strong>גלי אלפא הם קצב חשמלי במוח של בערך 8 עד 13 גלים בשנייה (8 עד 13 הרץ).</strong> ב-EEG רואים אותם הכי טוב כשאנחנו ערים, רגועים ובעיניים עצומות. הם חזקים בחלק האחורי של הראש ונחלשים ברגע שפוקחים עיניים. הנס ברגר תיעד אותם ב-1929, ברישום ה-EEG האנושי הראשון שפורסם.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; עודכן <time datetime="2026-12-04">4 בדצמבר 2026</time> &middot; <a href="/bands/alpha.html" lang="en" hreflang="en">English</a></p>
+                    <div class="band-spec">
+                        <span class="ltr">8–13 Hz</span>
+                        <span>רוגע</span>
+                        <a href="/he/teder-10hz.html">סשן: 10 הרץ · 11 דקות&nbsp;&larr;</a>
+                    </div>
+                    <svg class="band-sig" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M0,28 Q12.5,2 25,28 Q37.5,54 50,28 Q62.5,2 75,28 Q87.5,54 100,28 Q112.5,2 125,28 Q137.5,54 150,28 Q162.5,2 175,28 Q187.5,54 200,28 Q212.5,2 225,28 Q237.5,54 250,28 Q262.5,2 275,28 Q287.5,54 300,28 Q312.5,2 325,28 Q337.5,54 350,28 Q362.5,2 375,28 Q387.5,54 400,28 Q412.5,2 425,28 Q437.5,54 450,28 Q462.5,2 475,28 Q487.5,54 500,28 Q512.5,2 525,28 Q537.5,54 550,28 Q562.5,2 575,28 Q587.5,54 600,28"/>
+                    </svg>
+                </div>
+            </header>
+            <div class="essay">
+            <div class="essay-inner">
+                <nav class="band-toc" aria-label="בעמוד הזה">
+                    <p class="band-toc-title">בעמוד הזה</p>
+                    <ol>
+                        <li><a href="#alpha-at-a-glance"><span class="band-toc-n">01</span>במבט אחד</a></li>
+                        <li><a href="#alpha-what"><span class="band-toc-n">02</span>מה זה</a></li>
+                        <li><a href="#alpha-eyes"><span class="band-toc-n">03</span>עיניים עצומות</a></li>
+                        <li><a href="#alpha-two-ideas"><span class="band-toc-n">04</span>מנוחה או שומר סף?</a></li>
+                        <li><a href="#alpha-calm"><span class="band-toc-n">05</span>סימן לרוגע?</a></li>
+                        <li><a href="#alpha-sound"><span class="band-toc-n">06</span>אפשר לשנות עם צליל?</a></li>
+                        <li><a href="#alpha-not"><span class="band-toc-n">07</span>מה זה לא</a></li>
+                        <li><a href="#alpha-listen-title"><span class="band-toc-n">08</span>להאזנה</a></li>
+                        <li><a href="#alpha-vs-other-bands"><span class="band-toc-n">09</span>מול שאר הגלים</a></li>
+                        <li><a href="#alpha-faq"><span class="band-toc-n">10</span>שאלות נפוצות</a></li>
+                    </ol>
+                </nav>
+                <div class="essay-body">
+                <p class="band-note">העמוד הזה נועד להסבר בלבד ואינו ייעוץ רפואי. הסשנים של Echo.11 אינם טיפול בשום מצב רפואי.</p>
+
+                <h2 id="alpha-at-a-glance">גלי אלפא במבט אחד</h2>
+                <table class="band-table band-glance">
+                    <tbody>
+                        <tr><th scope="row">תדר</th><td>בערך 8 עד 13 הרץ, בין תטא לבטא. הרבה מחקרים משתמשים ב-8 עד 12 הרץ.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></td></tr>
+                        <tr><th scope="row">השיא הטיפוסי</th><td>סביב 10 הרץ אצל מבוגרים, ומשתנה מאדם לאדם<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></td></tr>
+                        <tr><th scope="row">מתי הם מתחזקים</th><td>בערות, במנוחה, בעיניים עצומות<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></td></tr>
+                        <tr><th scope="row">מתי הם נחלשים</th><td>כשפוקחים עיניים. לזה קוראים חסימת אלפא<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></td></tr>
+                        <tr><th scope="row">איפה הכי חזק</th><td>בחלק האחורי של הראש, מעל אזורי הראייה<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></td></tr>
+                        <tr><th scope="row">מי תיעד ראשון</th><td>הנס ברגר, 1929, ברישום ה-EEG האנושי הראשון שפורסם<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="alpha-what">מה זה גלי אלפא, בפשטות</h2>
+                <p>המוח עובד בחשמל. כשהרבה תאי עצב פועלים באותו קצב, נוצר גל חשמלי שאפשר למדוד מבחוץ, באלקטרודות על הקרקפת. הבדיקה הזאת נקראת EEG. "הרץ" הוא מספר הגלים בשנייה: 10 הרץ הם עשרה גלים בכל שנייה.</p>
+                <p>אלפא הוא הקצב שהכי קל לראות ב-EEG, ולכן הוא גם המוכר ביותר. אצל מבוגר רגוע בעיניים עצומות, זה הקצב המרכזי באזור האחורי של הראש, ורופאים קוראים לו "הקצב הדומיננטי האחורי".<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup> מתחתיו יש את תטא ואת <a href="/he/delta-waves.html">גלי הדלתא</a> האיטיים של שינה עמוקה. מעליו יש את גלי הבטא המהירים יותר של חשיבה ערנית.</p>
+                <p>10 הרץ הוא מספר עגול ונוח, אבל הוא ממוצע ולא הגדרה קבועה. ברישומים של 51 מבוגרים, השיא הממוצע של אלפא היה בערך 10.3 הרץ. הוא היה שונה בין אנשים, ואצל אותו אדם הוא עלה ככל שמשימת זיכרון נעשתה קשה יותר.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                <p class="band-pull">עוצמים עיניים, אלפא גדל. פוקחים, והוא נעלם. זה קצב המוח שהכי קל לראות.</p>
+
+                <h2 id="alpha-eyes">עיניים עצומות, עיניים פקוחות</h2>
+                <p>הדבר הכי יציב באלפא הוא התגובה שלו לעפעפיים. עוצמים עיניים, ובחלק האחורי של הראש מופיע גל גדול וסדיר. פוקחים, והגל מתפרק לפעילות קטנה ומהירה יותר. זו "חסימת אלפא", ובדיוק את האפקט הזה תיאר הנס ברגר ב-1929.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                <p>במחקר מ-2007 על 28 סטודנטים, אלפא ירד בכל הקרקפת כשהם פקחו עיניים, ובמקביל עלתה מוליכות העור, מדד מקובל לעוררות. בעיניים עצומות, למי שהיה פחות מעורר היה יותר אלפא.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></p>
+
+                <h2 id="alpha-two-ideas">מנוחה או שומר סף? שני רעיונות על אלפא</h2>
+                <p>במשך עשורים הניחו שאלפא הוא הסימן של אזור במוח שפשוט לא עושה כלום, כמו מנוע בסרק. סקירה מ-1996 תיארה אותו בדיוק כך.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+                <p>גישה חדשה יותר אומרת כמעט את ההפך: אלפא הוא עיכוב פעיל. הוא עולה מעל אזורים שהמוח צריך להשתיק כרגע, וכך מכוון את המידע לאזורים שעושים את העבודה.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup><sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup> אם זה נכון, אנשים אמורים לבצע משימה טוב יותר כשיש יותר אלפא באזורים שהמשימה לא צריכה, ומחקרים שנסקרו ב-2010 תומכים בתחזית הזאת.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup></p>
+                <p>לגישת "שומר הסף" יש היום תמיכה חזקה, אבל הוויכוח לא נסגר לגמרי. על דבר אחד שתי הגישות מסכימות: אלפא לבד לא אומר כמה מישהו רגוע.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup></p>
+
+                <h2 id="alpha-calm">האם גלי אלפא אומרים שאני רגוע?</h2>
+                <p><strong>בערך, ובממוצע.</strong> אלפא קשור לעוררות כשמסתכלים על קבוצות של אנשים,<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup> אבל הוא לא מד רוגע. הוא עולה גם מעל אזורים שמשימה צריכה לסנן,<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup> ואפילו המהירות שלו שונה מאדם לאדם.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                <p><strong>ומה עם חרדה?</strong> במטא-אנליזה של גרסיה-ארגיביי, סנטד וריאלס (2019), ההשפעה העקבית ביותר של ביטים בינאורליים הייתה ירידה בחרדה, עם תמונה הרבה פחות עקבית לזיכרון ולקשב.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup> לכן סשן האלפא של Echo.11 בנוי סביב רוגע ולא סביב ריכוז. חשוב לדייק: הממצא הזה הוא על איך המאזינים דיווחו שהם מרגישים, לא על גלי אלפא שנמדדו.</p>
+
+                <h2 id="alpha-sound">אפשר לשנות גלי אלפא עם צלילים?</h2>
+                <p>זו השאלה שמאחורי כל סרטון של "מוזיקת גלי אלפא", אז מגיעה לה תשובה ישירה: לפי המחקר עד היום, לא באופן אמין.</p>
+                <p>סקירה שיטתית מ-2023 אספה 14 מחקרי EEG על ביטים בינאורליים. בחמישה נמצא שגלי המוח הולכים אחרי הביט, בשמונה לא, ואחד יצא מעורב. המחקרים השתמשו בשיטות שונות מאוד, ולכן קשה להשוות ביניהם.<sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup></p>
+                <p>בניסוי נקי יותר הושמעו ביטים בחמישה קצבים, ביניהם ביט בקצב אלפא של כ-9 הרץ, שלוש דקות כל אחד. עוצמת האלפא לא השתנתה, וגם לא הדופק ומוליכות העור.<sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></p>
+                <div class="band-verdict" role="group" aria-label="בקצרה">
+                    <div class="band-verdict-cell"><span class="band-verdict-num">אלפא בעיניים עצומות</span><span class="band-verdict-line">מבוסס. נמדד מאז 1929 וחלק רגיל מבדיקת EEG.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">שומר סף</span><span class="band-verdict-line">ראיות חזקות, עדיין בוויכוח מול רעיון המנוחה הישן.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup><sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">ביטים של אלפא</span><span class="band-verdict-line">מעורב. יותר מחקרים לא מצאו שינוי בגלי המוח מאשר מצאו.<sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup><sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></span></div>
+                </div>
+                <p class="band-pull">אם סשן עוזר לך, אולי חלק מהסיבה הוא פשוט 11 דקות שקטות בעיניים עצומות. בדיוק המצב שבו אלפא מופיע מעצמו.</p>
+
+                <h2 id="alpha-not">מה גלי אלפא לא</h2>
+                <p>אלפא הוא לא ציון של רוגע. הוא קשור לעוררות בממוצע, אצל קבוצות של אנשים,<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup> ואפילו השיא שלו שונה בין אדם לאדם.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup> אם סשן לא עשה לך כלום, זה לא כישלון שלך.</p>
+                <p>וזה גם לא טיפול בהפרעת חרדה. המחקר מתאר שינויים קבוצתיים בדיווח על חרדה, לא השפעה קלינית על אבחנה. אם חרדה מפריעה לך לחיות, המקום לזה הוא איש מקצוע. סשן יכול ללוות את העבודה הזאת, לא להחליף אותה. ואם קשה עכשיו, ער"ן זמינים בכל שעה בטלפון 1201.</p>
+
+                <h2 id="alpha-listen-title">להאזנה: סשן 10 הרץ</h2>
+                <a class="band-listen band-listen--play" id="alpha-listen" href="/he/teder-10hz.html">
+                    <span class="band-listen-disc" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                    <span>
+                        <span class="band-listen-label">לעמוד הסשן המלא: תדר 10 הרץ, 11 דקות</span>
+                        <span class="band-listen-line">אחת-עשרה דקות ב-10 הרץ, באמצע תחום האלפא. עיניים עצומות, אוזניות סטריאו.</span>
+                    </span>
+                </a>
+                <div class="ilisten" data-id="10hz-he" data-hz="10" data-l="200" data-r="210" data-min="11" data-name="סשן 10 הרץ">
+                    <button type="button" class="ilisten-btn" aria-pressed="false" aria-label="הפעלת סשן 10 הרץ בעמוד הזה"><svg class="ilisten-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14l11-7-11-7z"/></svg><svg class="ilisten-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                    <div>
+                        <span class="ilisten-label">להאזנה כאן &middot; <span class="ltr">10 Hz</span> &middot; 11 דקות</span>
+                        <span class="ilisten-line">אותם צלילים כמו בסשן המלא: 200 הרץ באוזן שמאל ו-210 הרץ באוזן ימין. צריך אוזניות סטריאו, בעוצמה נמוכה. שום דבר לא נטען עד שלוחצים נגן.</span>
+                        <span class="ilisten-meta"><span class="ilisten-time">11:00</span><span class="ilisten-state" role="status"></span></span>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                </div>
+                <p>זה ביט בינאורלי: כל אוזן שומעת צליל אחר, ולכן בלי אוזניות סטריאו האפקט לא נוצר. מחפשים משהו לסוף היום? <a href="/he/sheina.html">סשן השינה החינמי</a> הוא 30 דקות של רעש חום וצליל נמוך, ולא צריך בו אוזניות.</p>
+
+                <h2 id="alpha-vs-other-bands">אלפא מול שאר גלי המוח</h2>
+                <table class="band-table">
+                    <thead>
+                        <tr><th scope="col">גל</th><th scope="col">תדר</th><th scope="col">מצב טיפוסי</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><a href="/he/delta-waves.html">דלתא</a></th><td>0.5 עד 4 הרץ</td><td>שינה עמוקה</td></tr>
+                        <tr><th scope="row"><a href="/bands/theta.html" lang="en">Theta</a> <span class="he-en">(תטא, באנגלית)</span></th><td>4 עד 8 הרץ</td><td>נמנום, היסחפות</td></tr>
+                        <tr><th scope="row"><a href="/he/alpha-waves.html" aria-current="page">אלפא</a></th><td>8 עד 13 הרץ</td><td>רוגע ערני</td></tr>
+                        <tr><th scope="row"><a href="/bands/beta.html" lang="en">Beta</a> <span class="he-en">(בטא, באנגלית)</span></th><td>13 עד 30 הרץ</td><td>ערנות</td></tr>
+                        <tr><th scope="row"><a href="/bands/gamma.html" lang="en">Gamma</a> <span class="he-en">(גמא, באנגלית)</span></th><td>30 עד 100 הרץ</td><td>עיבוד מידע</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="alpha-faq">שאלות נפוצות על גלי אלפא</h2>
+                <div class="band-faq">
+                    <details open>
+                        <summary><h3>מה זה גלי אלפא?</h3></summary>
+                        <p>גלי אלפא הם קצב חשמלי במוח של בערך 8 עד 13 גלים בשנייה, שנמדד באלקטרודות על הקרקפת (EEG). הם מופיעים בעיקר כשאנחנו ערים, רגועים ובעיניים עצומות, והם הכי חזקים בחלק האחורי של הראש. לכן רופאים קוראים להם הקצב הדומיננטי האחורי של מבוגרים.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>באיזה תדר נמצאים גלי אלפא?</h3></summary>
+                        <p>רוב המקורות מגדירים את תחום האלפא כ-8 עד 13 הרץ, והרבה מחקרים משתמשים ב-8 עד 12 הרץ. ברישומים של 51 מבוגרים השיא הממוצע היה כ-10.3 הרץ, והוא השתנה מאדם לאדם ועלה ככל שהמשימה נעשתה קשה יותר.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>למה גלי אלפא נעלמים כשפוקחים עיניים?</h3></summary>
+                        <p>כשהעיניים נפתחות ומערכת הראייה מתחילה לקלוט את העולם, הקצב הגדול והמתואם של אלפא מתפרק לפעילות קטנה ומהירה יותר. לזה קוראים חסימת אלפא, וזה האפקט שהנס ברגר תיאר ב-1929.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>האם גלי אלפא הם סימן לרוגע?</h3></summary>
+                        <p>בערך, ובממוצע. במחקר מ-2007, לאנשים עם פחות עוררות היה יותר אלפא בעיניים עצומות, ואלפא ירד כשהם פקחו עיניים. אבל אלפא הוא לא מד רוגע: הוא עולה גם מעל אזורים במוח שמשימה צריכה להשתיק.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>האם ביטים בינאורליים מגבירים גלי אלפא?</h3></summary>
+                        <p>הראיות מעורבות. סקירה שיטתית מ-2023 של 14 מחקרי EEG מצאה חמישה שתמכו ברעיון שגלי המוח הולכים אחרי הביט, שמונה שלא, ואחד מעורב. מחקר מ-2017 שהשמיע ביט של כ-9 הרץ במשך שלוש דקות לא מצא שינוי בעוצמת האלפא.<sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup><sup class="band-ref"><a href="#ref-10" aria-label="מקור 10">10</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>איזה סשן של Echo.11 בנוי סביב אלפא?</h3></summary>
+                        <p>הסשן החינמי של 10 הרץ, 11 דקות להרגעה. זה ביט בינאורלי לאוזניות סטריאו שמתנגן ישר בדפדפן, ו-10 הרץ יושב באמצע תחום האלפא. אפשר להפעיל אותו כאן בעמוד, או בעמוד הסשן המלא.</p>
+                    </details>
+                </div>
+
+                <h2 id="alpha-references" class="no-num">מקורות</h2>
+                <p>המקורות מופיעים בשפת הפרסום המקורית, עם קישור לכל אחד.</p>
+                <details class="band-more band-more--refs">
+                    <summary><span class="band-more-label">כל 10 המקורות (באנגלית)</span><span class="band-more-icon" aria-hidden="true"></span></summary>
+                <ol class="band-refs" lang="en" dir="ltr">
+                    <li id="ref-1">Berger H. &Uuml;ber das Elektrenkephalogramm des Menschen. <em>Archiv f&uuml;r Psychiatrie und Nervenkrankheiten</em>, 1929;87:527&ndash;570.</li>
+                    <li id="ref-2">Nayak CS, Anilkumar AC. Normal EEG Waveforms. StatPearls, NCBI Bookshelf. Last update 3 Aug 2025. <a href="https://www.ncbi.nlm.nih.gov/books/NBK539805/" target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/books/NBK539805/</a></li>
+                    <li id="ref-3">Barry RJ, Clarke AR, Johnstone SJ, Magee CA, Rushby JA. EEG differences between eyes-closed and eyes-open resting conditions. <em>Clinical Neurophysiology</em>, 2007;118(12):2765&ndash;2773. <a href="https://doi.org/10.1016/j.clinph.2007.07.028" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.clinph.2007.07.028</a></li>
+                    <li id="ref-4">Haegens S, Cousijn H, Wallis G, Harrison PJ, Nobre AC. Inter- and intra-individual variability in alpha peak frequency. <em>NeuroImage</em>, 2014;92:46&ndash;55. <a href="https://doi.org/10.1016/j.neuroimage.2014.01.049" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.neuroimage.2014.01.049</a></li>
+                    <li id="ref-5">Pfurtscheller G, Stanc&aacute;k A, Neuper C. Event-related synchronization (ERS) in the alpha band: an electrophysiological correlate of cortical idling. A review. <em>International Journal of Psychophysiology</em>, 1996;24(1&ndash;2):39&ndash;46. <a href="https://doi.org/10.1016/S0167-8760(96)00066-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S0167-8760(96)00066-9</a></li>
+                    <li id="ref-6">Klimesch W, Sauseng P, Hanslmayr S. EEG alpha oscillations: the inhibition-timing hypothesis. <em>Brain Research Reviews</em>, 2007;53(1):63&ndash;88. <a href="https://doi.org/10.1016/j.brainresrev.2006.06.003" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.brainresrev.2006.06.003</a></li>
+                    <li id="ref-7">Jensen O, Mazaheri A. Shaping functional architecture by oscillatory alpha activity: gating by inhibition. <em>Frontiers in Human Neuroscience</em>, 2010;4:186. <a href="https://doi.org/10.3389/fnhum.2010.00186" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fnhum.2010.00186</a></li>
+                    <li id="ref-8">Garcia-Argibay M, Santed MA, Reales JM. Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis. <em>Psychological Research</em>, 2019. <a href="https://doi.org/10.1007/s00426-018-1066-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s00426-018-1066-8</a></li>
+                    <li id="ref-9">Ingendoh RM, Posny ES, Heine A. Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity. <em>PLOS ONE</em>, 2023;18(5):e0286023. <a href="https://doi.org/10.1371/journal.pone.0286023" target="_blank" rel="noopener noreferrer">https://doi.org/10.1371/journal.pone.0286023</a></li>
+                    <li id="ref-10">L&oacute;pez-Caballero F, Escera C. Binaural beat: a failure to enhance EEG power and emotional arousal. <em>Frontiers in Human Neuroscience</em>, 2017;11:557. <a href="https://doi.org/10.3389/fnhum.2017.00557" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fnhum.2017.00557</a></li>
+                </ol>
+                </details>
+
+                <aside class="band-author">
+                    <p class="band-author-kicker">על הכותבת</p>
+                    <p>שירה שריד בנתה את Echo.11, סשני הצליל החינמיים באתר הזה, ומגישה את הפודקאסט CTRL+HUMAN. היא כתבה את <a href="/book.html">The ECHO.11 Book</a>. היא לא חוקרת מוח ולא רופאה. העמוד הזה הוא הסיכום שלה למחקר שפורסם, ולא עבר בדיקה של רופא או חוקר.</p>
+                    <p class="band-author-links">
+                        <a href="/about.html" lang="en">About ECHO.11</a>
+                        <a href="/shira-sarid.html">שירה שריד</a>
+                        <a href="https://www.linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </p>
+                </aside>
+                </div>
+
+                <nav class="band-nav" aria-label="גלי מוח ושינה">
+                    <a href="/he/delta-waves.html">גלי דלתא</a>
+                    <a href="/he/shnat-rem.html">שנת REM</a>
+                    <a href="/he/alpha-waves.html" aria-current="page">גלי אלפא</a>
+                    <a href="/bands/theta.html" lang="en">Theta (EN)</a>
+                    <a href="/bands/beta.html" lang="en">Beta (EN)</a>
+                    <a href="/bands/gamma.html" lang="en">Gamma (EN)</a>
+                </nav>
+
+                <div class="essay-foot">
+                    <a href="/he/teder-10hz.html">תדר 10 הרץ</a>
+                    <a href="/he/teder-40hz.html">תדר 40 הרץ</a>
+                    <a href="/he/sheina.html">צלילים לשינה</a>
+                </div>
+            </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ECHO.11</div>
+            <div class="footer-contact">
+                <p class="footer-h">נשמור על קשר בתוך הרעש</p>
+                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">ערוצים</p>
+                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">עוד בעברית</p>
+                <a href="/he/alpha-waves.html">גלי אלפא</a>
+                <a href="/he/delta-waves.html">גלי דלתא</a>
+                <a href="/he/shnat-rem.html">שנת REM</a>
+                <a href="/he/sheina.html">צלילים לשינה</a>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>© 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
+            <div class="footer-legal-links">
+                <a href="/privacy.html" lang="en">Privacy Policy (English)</a>
+                <a href="/accessibility.html" lang="en">Accessibility (English)</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu  = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Cursor
+        const dot = document.querySelector('.cursor-dot');
+        if (dot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
+                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
+            });
+        }
+    </script>
+    <script src="/assets/js/site-header.js?v=20261204" defer></script>
+    <script src="/assets/js/quiet-mode.js" defer></script>
+    <script src="/assets/js/micro-interactions.js" defer></script>
+    <script src="/assets/js/echo-ripple.js" defer></script>
+    <script src="/assets/js/a11y-widget.js" defer></script>
+    <!-- Inline player: listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
+    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
