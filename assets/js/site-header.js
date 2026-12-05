@@ -31,8 +31,11 @@
     { href: '/he/teder-10hz.html', label: '10 הרץ · הרגעה' },
     { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
     { href: '/he/sheina.html',    label: 'שינה · דלתא' },
-    { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
     { href: '/he/delta-waves.html', label: 'גלי דלתא' },
+    { href: '/he/theta-waves.html', label: 'גלי תטא' },
+    { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
+    { href: '/he/beta-waves.html',  label: 'גלי בטא' },
+    { href: '/he/gamma-waves.html', label: 'גלי גמא' },
     { href: '/he/shnat-rem.html',   label: 'שנת REM' },
     { href: '/frequencies.html',   label: 'The Sessions (English)' },
     { href: '/book.html',          label: 'The Book (English)' },
@@ -70,7 +73,10 @@
     // header gains no late element there; the Hebrew band pages get the toggle
     '/he/alpha-waves':   { href: '/bands/alpha.html',   label: 'English', lang: 'en' },
     '/he/delta-waves':   { href: '/bands/delta.html',   label: 'English', lang: 'en' },
-    '/he/shnat-rem':     { href: '/rem-sleep.html',     label: 'English', lang: 'en' }
+    '/he/shnat-rem':     { href: '/rem-sleep.html',     label: 'English', lang: 'en' },
+    '/he/theta-waves':   { href: '/bands/theta.html',   label: 'English', lang: 'en' },
+    '/he/beta-waves':    { href: '/bands/beta.html',    label: 'English', lang: 'en' },
+    '/he/gamma-waves':   { href: '/bands/gamma.html',   label: 'English', lang: 'en' }
   };
 
   var header    = document.querySelector('header');

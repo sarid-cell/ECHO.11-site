@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="supports-dark">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('js', new Date());
+      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+      var echoInternal = false;
+      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          // production only: Vercel previews and local copies send nothing to GA
+          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+          document.head.appendChild(s);
+        }
+        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+      })();
+    </script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
+    <title>מה זה גלי תטא? 4-8 הרץ, הסבר פשוט + סשן הירדמות חינם</title>
+    <meta name="description" content="גלי תטא הם קצב המוח של 4 עד 8 הרץ, בין דלתא לאלפא. מתי הם מופיעים, למה מקשרים אותם לזיכרון ולשינה, מה לא הוכח, וסשן הירדמות חינמי.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://echo11.app/he/theta-waves.html" />
+
+    <!-- Reciprocal hreflang: this page, its English twin, and the default -->
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/theta-waves.html" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/bands/theta.html" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/theta.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="מה זה גלי תטא? 4-8 הרץ, הסבר פשוט + סשן הירדמות חינם">
+    <meta property="og:description" content="גלי תטא הם קצב המוח של 4 עד 8 הרץ, בין דלתא לאלפא. מתי הם מופיעים, למה מקשרים אותם לזיכרון ולשינה, מה לא הוכח, וסשן הירדמות חינמי.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://echo11.app/he/theta-waves.html">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://echo11.app/assets/images/ghost-machine.png">
+    <meta property="article:modified_time" content="2026-12-05">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="מה זה גלי תטא? 4-8 הרץ, הסבר פשוט + סשן הירדמות חינם">
+    <meta name="twitter:description" content="גלי תטא הם קצב המוח של 4 עד 8 הרץ, בין דלתא לאלפא. מתי הם מופיעים, למה מקשרים אותם לזיכרון ולשינה, מה לא הוכח, וסשן הירדמות חינמי.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/ghost-machine.png">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --bg: #0e1013;
+    --text: #e9e9e7;
+    --text-secondary: #b3b3b0;
+    --text-light: #8f8f8c;
+    --white: #16181c;
+    --border: #2a2d31;
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css">
+    <link rel="stylesheet" href="/assets/css/essay.css">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261124">
+    <link rel="stylesheet" href="/assets/css/rtl.css">
+    <style>
+        /* Hebrew band pages: flip the few band.css rules that carry a direction */
+        /* play icons are not mirrored in RTL (media controls keep their direction) */
+        [dir="rtl"] .band-table th, [dir="rtl"] .band-table td { text-align: right; }
+        [dir="rtl"] .band-refs { direction: ltr; text-align: left; }
+        [dir="rtl"] .band-refs li { unicode-bidi: isolate; }
+        [dir="rtl"] .band-ref { margin-left: 0; margin-right: 1px; }
+        .he-en { font-size: 0.85em; color: var(--text-light); }
+    </style>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://echo11.app/#shira-sarid",
+            "name": "Shira Sarid",
+            "alternateName": "שירה שריד",
+            "url": "https://echo11.app/shira-sarid.html",
+            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
+            "sameAs": [
+                "https://www.linkedin.com/in/shirasarid",
+                "https://www.youtube.com/@shira_sarid",
+                "https://shirasarid.substack.com/",
+                "https://www.instagram.com/shira.sarid/",
+                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://echo11.app/#website",
+            "name": "ECHO.11",
+            "alternateName": [
+                "Echo.11",
+                "echo11",
+                "Echo 11"
+            ],
+            "url": "https://echo11.app/",
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://echo11.app/he/theta-waves.html#webpage",
+            "url": "https://echo11.app/he/theta-waves.html",
+            "name": "מה זה גלי תטא? 4-8 הרץ, הסבר פשוט + סשן הירדמות חינם",
+            "description": "גלי תטא הם קצב המוח של 4 עד 8 הרץ, בין דלתא לאלפא. מתי הם מופיעים, למה מקשרים אותם לזיכרון ולשינה, מה לא הוכח, וסשן הירדמות חינמי.",
+            "inLanguage": "he",
+            "isPartOf": {
+                "@id": "https://echo11.app/#website"
+            },
+            "breadcrumb": {
+                "@id": "https://echo11.app/he/theta-waves.html#breadcrumbs"
+            },
+            "mainEntity": {
+                "@id": "https://echo11.app/he/theta-waves.html#article"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://echo11.app/he/theta-waves.html#article",
+            "headline": "מה זה גלי תטא?",
+            "description": "גלי תטא הם קצב המוח של 4 עד 8 הרץ, בין דלתא לאלפא. מתי הם מופיעים, למה מקשרים אותם לזיכרון ולשינה, מה לא הוכח, וסשן הירדמות חינמי.",
+            "image": "https://echo11.app/assets/images/astro-eyes-closed.png",
+            "inLanguage": "he",
+            "datePublished": "2026-12-05",
+            "dateModified": "2026-12-05",
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://echo11.app/he/theta-waves.html#webpage"
+            },
+            "about": {
+                "@type": "Thing",
+                "name": "Theta wave",
+                "sameAs": "https://en.wikipedia.org/wiki/Theta_wave"
+            },
+            "citation": [
+                "https://doi.org/10.1007/s00426-018-1066-8",
+                "https://doi.org/10.1371/journal.pone.0286023",
+                "https://www.ncbi.nlm.nih.gov/books/NBK539805/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK526132/",
+                "https://doi.org/10.1046/j.1460-9568.2002.01975.x",
+                "https://doi.org/10.1007/s10548-014-0361-y",
+                "https://doi.org/10.1016/S0896-6273(02)00586-X",
+                "https://doi.org/10.1038/nrn.2016.21",
+                "https://doi.org/10.1038/s41539-016-0001-2"
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://echo11.app/he/theta-waves.html#faq",
+            "inLanguage": "he",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "מה זה גלי תטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "גלי תטא הם קצב חשמלי במוח של בערך 4 עד 8 גלים בשנייה (4 עד 8 הרץ), בין דלתא לאלפא. אצל מבוגרים הם מופיעים בעיקר בנמנום ובשינה קלה, וגם בחלק הקדמי של הראש בזמן עבודה מחשבתית מאומצת."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "באיזה תדר נמצאים גלי תטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "רוב המקורות מגדירים תטא כ-4 עד 8 הרץ, ויש שמשתמשים ב-4 עד 7 הרץ. כלומר הגבול עם אלפא זז קצת בין ספרי לימוד ומעבדות."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "מתי מופיעים גלי תטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "אצל מבוגרים, תטא מופיע כשהערנות דועכת, במעבר לשינה ובשינה קלה (שלבים N1 ו-N2). הוא עולה גם מעל אזורים קדמיים במשימות מחשבתיות קשות. רוב מה שידוע על תטא בהיפוקמפוס מגיע ממחקרים בבעלי חיים עם אלקטרודות בתוך המוח."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "גלי תטא עוזרים ללמידה?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "תטא קשור לעבודת זיכרון, אבל זה לא אומר שהוא גורם ללמוד טוב יותר. תטא קדמי עולה כשמחזיקים יותר פריטים בראש, ותטא בהיפוקמפוס קשור לזיכרון במחקרים בבעלי חיים. לא הוכח שהאזנה לצליל בקצב תטא עוזרת ללמידה."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "מה ההבדל בין תטא לדלתא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "תטא (4 עד 8 הרץ) הוא הקצב של ההירדמות והשינה הקלה. דלתא (0.5 עד 4 הרץ) איטי יותר, והוא הסימן של שינה עמוקה, שלב N3."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "יש ל-Echo.11 סשן תטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "לא בתדר של תטא. הכי קרוב הוא סשן השינה החינמי, 30 דקות של רעש חום להאזנה בזמן ההירדמות, שזה בדיוק הזמן שבו תטא מופיע בדרך כלל."
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://echo11.app/he/theta-waves.html#breadcrumbs",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "ECHO.11",
+                    "item": "https://echo11.app/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "The Bands",
+                    "item": "https://echo11.app/bands/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "גלי תטא",
+                    "item": "https://echo11.app/he/theta-waves.html"
+                }
+            ]
+        }
+    ]
+}
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <div class="cursor-dot"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/he/teder-10hz.html" class="logo" aria-label="ECHO.11 – לדף הבית בעברית">ECHO.11</a>
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="/he/teder-10hz.html" class="menu-link">10 הרץ · הרגעה</a></li>
+                <li><a href="/he/teder-40hz.html" class="menu-link">40 הרץ · ריכוז</a></li>
+                <li><a href="/he/sheina.html" class="menu-link">שינה · דלתא</a></li>
+                <li><a href="/he/delta-waves.html" class="menu-link">גלי דלתא</a></li>
+                <li><a href="/he/theta-waves.html" class="menu-link current">גלי תטא</a></li>
+                <li><a href="/he/alpha-waves.html" class="menu-link">גלי אלפא</a></li>
+                <li><a href="/he/beta-waves.html" class="menu-link">גלי בטא</a></li>
+                <li><a href="/he/gamma-waves.html" class="menu-link">גלי גמא</a></li>
+                <li><a href="/he/shnat-rem.html" class="menu-link">שנת REM</a></li>
+                <li><a href="/frequencies.html" class="menu-link" lang="en">The Sessions (English)</a></li>
+                <li><a href="/about.html" class="menu-link" lang="en">About Echo.11 (English)</a></li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
+                </span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <article class="band-page band-page--editorial">
+            <header class="band-hero">
+                <div class="band-hero-plate">
+                    <picture>
+                        <source srcset="/assets/images/astro-eyes-closed-480.webp 480w, /assets/images/astro-eyes-closed-960.webp 960w, /assets/images/astro-eyes-closed.webp 1456w" sizes="100vw" type="image/webp">
+                        <img src="/assets/images/astro-eyes-closed.png" alt="דיוקן אסטרונאוטית בעיניים עצומות" width="1456" height="816" fetchpriority="high">
+                    </picture>
+                </div>
+                <div class="band-hero-overlay"></div>
+                <div class="band-hero-inner">
+                    <div class="essay-eyebrow"><a href="/he/sheina.html">שינה</a><span>גלי תטא</span></div>
+                    <h1>מה זה גלי תטא?</h1>
+                    <p class="band-answer"><strong>גלי תטא הם קצב חשמלי במוח של בערך 4 עד 8 גלים בשנייה (4 עד 8 הרץ), בין דלתא לאלפא.</strong> אצל מבוגרים רואים אותם הכי ברור ב-EEG בזמן נמנום ושינה קלה, כשנרדמים. הם עולים גם מעל החלק הקדמי של הראש בעבודה מחשבתית קשה, כמו החזקת מספרים בזיכרון.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; עודכן <time datetime="2026-12-05">5 בדצמבר 2026</time> &middot; <a href="/bands/theta.html" lang="en" hreflang="en">English</a></p>
+                    <div class="band-spec">
+                        <span class="ltr">4–8 Hz</span>
+                        <span>היסחפות</span>
+                        <a href="/he/sheina.html">סשן הירדמות · 30 דקות&nbsp;&larr;</a>
+                    </div>
+                    <svg class="band-sig" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M0,28 Q18.75,-4 37.5,28 Q56.25,60 75,28 Q93.75,-4 112.5,28 Q131.25,60 150,28 Q168.75,-4 187.5,28 Q206.25,60 225,28 Q243.75,-4 262.5,28 Q281.25,60 300,28 Q318.75,-4 337.5,28 Q356.25,60 375,28 Q393.75,-4 412.5,28 Q431.25,60 450,28 Q468.75,-4 487.5,28 Q506.25,60 525,28 Q543.75,-4 562.5,28 Q581.25,60 600,28"/>
+                    </svg>
+                </div>
+            </header>
+            <div class="essay">
+            <div class="essay-inner">
+                <nav class="band-toc" aria-label="בעמוד הזה">
+                    <p class="band-toc-title">בעמוד הזה</p>
+                    <ol>
+                        <li><a href="#theta-at-a-glance"><span class="band-toc-n">01</span>במבט אחד</a></li>
+                        <li><a href="#theta-what"><span class="band-toc-n">02</span>מה זה</a></li>
+                        <li><a href="#theta-faces"><span class="band-toc-n">03</span>שלוש פנים</a></li>
+                        <li><a href="#theta-linked"><span class="band-toc-n">04</span>למה מקשרים</a></li>
+                        <li><a href="#theta-sleep"><span class="band-toc-n">05</span>תטא בשינה</a></li>
+                        <li><a href="#theta-not"><span class="band-toc-n">06</span>מה זה לא</a></li>
+                        <li><a href="#theta-reports"><span class="band-toc-n">07</span>מה מאזינים מספרים</a></li>
+                        <li><a href="#theta-listen-title"><span class="band-toc-n">08</span>להאזנה</a></li>
+                        <li><a href="#theta-vs-other-bands"><span class="band-toc-n">09</span>מול שאר הגלים</a></li>
+                        <li><a href="#theta-faq"><span class="band-toc-n">10</span>שאלות נפוצות</a></li>
+                    </ol>
+                </nav>
+                <div class="essay-body">
+                <p class="band-note">העמוד הזה נועד להסבר בלבד ואינו ייעוץ רפואי. הסשנים של Echo.11 אינם טיפול בשום מצב רפואי.</p>
+
+                <h2 id="theta-at-a-glance">גלי תטא במבט אחד</h2>
+                <table class="band-table band-glance">
+                    <tbody>
+                        <tr><th scope="row">תדר</th><td>בערך 4 עד 8 הרץ, בין דלתא לאלפא. יש ספרי לימוד שעוצרים ב-7 הרץ<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></td></tr>
+                        <tr><th scope="row">מתי הם מופיעים</th><td>בנמנום ובשלבים הראשונים של השינה, N1 ו-N2<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></td></tr>
+                        <tr><th scope="row">קשורים גם ל</th><td>עומס על הזיכרון העובד, מעל קו האמצע הקדמי של הראש<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></td></tr>
+                        <tr><th scope="row">תטא בהיפוקמפוס</th><td>נמדד בזמן חקירה של הסביבה ובשנת REM, בעיקר בבעלי חיים. זו לא אותה מדידה כמו תטא מהקרקפת<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup></td></tr>
+                        <tr><th scope="row">סשן של Echo.11</th><td>עדיין אין</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="theta-what">מה זה גלי תטא, בפשטות</h2>
+                <p>המוח עובד בחשמל. כשהרבה תאי עצב פועלים באותו קצב, נוצר גל שאפשר למדוד מבחוץ, באלקטרודות על הקרקפת. הבדיקה הזאת נקראת EEG, ו"הרץ" הוא מספר הגלים בשנייה.</p>
+                <p>תטא הוא הקצב של בערך 4 עד 8 גלים בשנייה. אצל מבוגרים רואים אותו בנמנום, ברגעים שלפני ההירדמות ובחלק ממצבי המדיטציה. מודדים אותו גם בהיפוקמפוס, מבנה עמוק במוח שקשור לזיכרון, בזמן תנועה ולמידה. אבל תטא מההיפוקמפוס ותטא מהקרקפת הם לא אותה מדידה, ואסור להחליף ביניהם.</p>
+                <p>מתחתיו יש את <a href="/he/delta-waves.html">גלי הדלתא</a> האיטיים של שינה עמוקה, ומעליו את <a href="/he/alpha-waves.html">גלי האלפא</a> של מנוחה ערה.</p>
+
+                <h2 id="theta-faces">שלושת הפנים של תטא</h2>
+                <p>אותו תחום של 4 עד 8 הרץ מופיע במצבים שונים מאוד. המקום שבו מודדים אותו משנה את המשמעות.</p>
+                <ul>
+                    <li><strong>נרדמים.</strong> בחלק הקדמי והמרכזי של הראש, ומתפשט אחורה כשהאלפא נחלש. מופיע בנמנום ובשלבי השינה הקלים, N1 ו-N2. המשמעות: יוצאים מהערות. זה המקום הכי נפוץ לראות תטא אצל מבוגר.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></li>
+                    <li><strong>חושבים קשה.</strong> בנקודה מעל קו האמצע הקדמי של הראש, כשמחזיקים כמה דברים בראש בבת אחת. במחקר אחד הוא עלה עם כל פריט נוסף שהיה צריך לזכור. ההשפעה אמיתית אבל משתנה: במחקר אחר היא לא הופיעה אצל יותר מ-20 אחוז מהאנשים.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></li>
+                    <li><strong>עמוק בפנים.</strong> בהיפוקמפוס, שבדיקת EEG מהקרקפת לא מגיעה אליו. אצל בעלי חיים הוא מופיע בזמן חקירה של הסביבה ובשנת REM, ומשמש כמו שעון תזמון לזיכרון ולניווט. רוב הידע הזה מגיע ממחקרים במכרסמים.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup><sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup><sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup></li>
+                </ul>
+
+                <h2 id="theta-linked">למה מקשרים את גלי תטא?</h2>
+                <p>תטא מעל קו האמצע הקדמי קשור לקשב מתמשך ולעומס על הזיכרון העובד. זה ההפך מהקשר לנמנום, ומראה שהתחום הזה לא מתאים למצב נפשי אחד. במחקר מ-2002, התטא הקדמי עלה צעד אחר צעד ככל שאנשים החזיקו יותר ספרות בזיכרון.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup> מחקר מאוחר יותר מצא שההשפעה שונה מאוד בין אנשים.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></p>
+                <p>על תטא בהיפוקמפוס יש ספרות ארוכה מניסויים בניווט ובזיכרון אצל מכרסמים.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup><sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup> סקירה קלאסית מתארת את תטא כמצב ה"מחובר" של ההיפוקמפוס.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup> להסיק מזה משהו על מה שאדם שומע באוזניות זו הנחה, לא ממצא.</p>
+                <p>במטא-אנליזה של גרסיה-ארגיביי, סנטד וריאלס (2019), ההשפעה העקבית ביותר של ביטים בינאורליים הייתה על חרדה, עם תמונה הרבה פחות עקבית לזיכרון ולקשב.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup> הזהירות הזאת נכונה לתטא כמו לכל תחום אחר. גם סקירה שיטתית מ-2023 לא מצאה שגלי המוח הולכים אחרי הביט באופן אמין.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                <div class="band-verdict" role="group" aria-label="בקצרה">
+                    <div class="band-verdict-cell"><span class="band-verdict-num">נמנום</span><span class="band-verdict-line">מבוסס: תטא הוא סימן מקובל להירדמות.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">עומס זיכרון</span><span class="band-verdict-line">אמיתי בממוצע, אבל משתנה מאוד בין אנשים.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">ביטים של תטא</span><span class="band-verdict-line">מעורב. הסקירות לא מראות השפעה אמינה על זיכרון או ריכוז.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></span></div>
+                </div>
+
+                <h2 id="theta-sleep">גלי תטא בשינה</h2>
+                <p>תטא מופיע פעמיים בלילה. פעם ראשונה בכניסה: כשנרדמים, תטא תופס את מקומו של קצב האלפא הרגוע ומסמן את שלב N1, השינה הקלה ביותר.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup> ופעם שנייה בשנת REM, השלב שבו חולמים, כשההיפוקמפוס עובד בקצב תטא ושאר קליפת המוח מראה גמא מהיר.<sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup></p>
+                <p class="band-pull">תטא הוא הקצב של קצוות השינה: הרגע שבו משחררים, והשעות שבהן חולמים.</p>
+                <p>את כל הלילה, שלב אחרי שלב, אפשר לראות ב<a href="/he/delta-waves.html">עמוד על גלי דלתא</a>. ועל השלב שבו חולמים: <a href="/he/shnat-rem.html">מה זה שנת REM</a>.</p>
+
+                <h2 id="theta-not">מה גלי תטא לא</h2>
+                <p>תטא הוא לא קיצור דרך למדיטציה, והוא לא מתג של יצירתיות. אותו תחום מופיע גם כשמישהו נרדם וגם כשמישהו מתרכז מאוד, וזו סיבה טובה לא לסמוך על אף תיאור שמצמיד לו תחושה אחת.</p>
+                <p>הוא גם לא הוכחה למשהו מיסטי. תטא הוא תחום תדרים במדידה של מתח חשמלי. מה הוא אומר תלוי לגמרי באיפה מדדו אותו, מתי, ואצל מי.</p>
+
+                <h2 id="theta-reports">מה מאזינים מספרים</h2>
+                <p>התגובה שונה מאדם לאדם, ויש מי שלא מרגיש כלום. מה שמאזינים מספרים הכי הרבה: היסחפות, אסוציאציות חופשיות, ישנוניות ותחושה שהזמן עובר מוזר. אלה דיווחים אישיים, לא תוצאות של מחקר.</p>
+
+                <h2 id="theta-listen-title">להאזנה</h2>
+                <div class="band-none">
+                    <span class="band-none-band">תטא &middot; <span class="ltr">4–8 Hz</span></span>
+                    <p class="band-none-line">עדיין אין סשן תטא של Echo.11.</p>
+                    <div class="band-none-links">
+                        <a href="/he/teder-10hz.html">10 הרץ &middot; הרגעה</a>
+                        <a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a>
+                        <a href="/he/sheina.html">דלתא &middot; שינה</a>
+                    </div>
+                </div>
+                <a class="band-listen band-listen--play" id="theta-listen" href="/he/sheina.html">
+                    <span class="band-listen-disc" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                    <span>
+                        <span class="band-listen-label">להאזנה: סשן השינה, 30 דקות</span>
+                        <span class="band-listen-line">תטא הוא הקצב של ההירדמות. הסשן הזה, רעש חום שדועך עד שקט, נבנה בדיוק לחלק הזה של הלילה. זה לא ביט של תטא.</span>
+                    </span>
+                </a>
+
+                <h2 id="theta-vs-other-bands">תטא מול שאר גלי המוח</h2>
+                <table class="band-table">
+                    <thead>
+                        <tr><th scope="col">גל</th><th scope="col">תדר</th><th scope="col">מצב טיפוסי</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><a href="/he/delta-waves.html">דלתא</a></th><td>0.5 עד 4 הרץ</td><td>שינה עמוקה</td></tr>
+                        <tr><th scope="row"><a href="/he/theta-waves.html" aria-current="page">תטא</a></th><td>4 עד 8 הרץ</td><td>נמנום, היסחפות</td></tr>
+                        <tr><th scope="row"><a href="/he/alpha-waves.html">אלפא</a></th><td>8 עד 13 הרץ</td><td>רוגע ערני</td></tr>
+                        <tr><th scope="row"><a href="/he/beta-waves.html">בטא</a></th><td>13 עד 30 הרץ</td><td>ערנות</td></tr>
+                        <tr><th scope="row"><a href="/he/gamma-waves.html">גמא</a></th><td>30 עד 100 הרץ</td><td>עיבוד מידע</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="theta-faq">שאלות נפוצות על גלי תטא</h2>
+                <div class="band-faq">
+                    <details open>
+                        <summary><h3>מה זה גלי תטא?</h3></summary>
+                        <p>גלי תטא הם קצב חשמלי במוח של בערך 4 עד 8 גלים בשנייה (4 עד 8 הרץ), בין דלתא לאלפא. אצל מבוגרים הם מופיעים בעיקר בנמנום ובשינה קלה, וגם בחלק הקדמי של הראש בזמן עבודה מחשבתית מאומצת.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>באיזה תדר נמצאים גלי תטא?</h3></summary>
+                        <p>רוב המקורות מגדירים תטא כ-4 עד 8 הרץ, ויש שמשתמשים ב-4 עד 7 הרץ. כלומר הגבול עם אלפא זז קצת בין ספרי לימוד ומעבדות.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>מתי מופיעים גלי תטא?</h3></summary>
+                        <p>אצל מבוגרים, תטא מופיע כשהערנות דועכת, במעבר לשינה ובשינה קלה (שלבים N1 ו-N2). הוא עולה גם מעל אזורים קדמיים במשימות מחשבתיות קשות. רוב מה שידוע על תטא בהיפוקמפוס מגיע ממחקרים בבעלי חיים עם אלקטרודות בתוך המוח.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>גלי תטא עוזרים ללמידה?</h3></summary>
+                        <p>תטא קשור לעבודת זיכרון, אבל זה לא אומר שהוא גורם ללמוד טוב יותר. תטא קדמי עולה כשמחזיקים יותר פריטים בראש, ותטא בהיפוקמפוס קשור לזיכרון במחקרים בבעלי חיים. לא הוכח שהאזנה לצליל בקצב תטא עוזרת ללמידה.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup><sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup><sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>מה ההבדל בין תטא לדלתא?</h3></summary>
+                        <p>תטא (4 עד 8 הרץ) הוא הקצב של ההירדמות והשינה הקלה. דלתא (0.5 עד 4 הרץ) איטי יותר, והוא הסימן של שינה עמוקה, שלב N3.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>יש ל-Echo.11 סשן תטא?</h3></summary>
+                        <p>לא בתדר של תטא. הכי קרוב הוא סשן השינה החינמי, 30 דקות של רעש חום להאזנה בזמן ההירדמות, שזה בדיוק הזמן שבו תטא מופיע בדרך כלל.</p>
+                    </details>
+                </div>
+
+                <h2 id="theta-references" class="no-num">מקורות</h2>
+                <p>המקורות מופיעים בשפת הפרסום המקורית, עם קישור לכל אחד.</p>
+                <details class="band-more band-more--refs">
+                    <summary><span class="band-more-label">כל 9 המקורות (באנגלית)</span><span class="band-more-icon" aria-hidden="true"></span></summary>
+                <ol class="band-refs" lang="en" dir="ltr">
+                    <li id="ref-1">Garcia-Argibay M, Santed MA, Reales JM. Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis. <em>Psychological Research</em>, 2019. <a href="https://doi.org/10.1007/s00426-018-1066-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s00426-018-1066-8</a></li>
+                    <li id="ref-2">Ingendoh RM, Posny ES, Heine A. Binaural beats to entrain the brain? A systematic review. <em>PLOS ONE</em>, 2023. <a href="https://doi.org/10.1371/journal.pone.0286023" target="_blank" rel="noopener noreferrer">https://doi.org/10.1371/journal.pone.0286023</a></li>
+                    <li id="ref-3">Nayak CS, Anilkumar AC. Normal EEG Waveforms. StatPearls, NCBI Bookshelf. Last update 3 Aug 2025. <a href="https://www.ncbi.nlm.nih.gov/books/NBK539805/" target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/books/NBK539805/</a></li>
+                    <li id="ref-4">Patel AK, Reddy V, Shumway KR, Araujo JF. Physiology, Sleep Stages. StatPearls, NCBI Bookshelf. Last update 26 Jan 2024. <a href="https://www.ncbi.nlm.nih.gov/books/NBK526132/" target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/books/NBK526132/</a></li>
+                    <li id="ref-5">Jensen O, Tesche CD. Frontal theta activity in humans increases with memory load in a working memory task. <em>European Journal of Neuroscience</em>, 2002;15(8):1395&ndash;1399. <a href="https://doi.org/10.1046/j.1460-9568.2002.01975.x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1046/j.1460-9568.2002.01975.x</a></li>
+                    <li id="ref-6">Maurer U, Brem S, Liechti M, Maurizio S, Michels L, Brandeis D. Frontal midline theta reflects individual task performance in a working memory task. <em>Brain Topography</em>, 2015. <a href="https://doi.org/10.1007/s10548-014-0361-y" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10548-014-0361-y</a></li>
+                    <li id="ref-7">Buzs&aacute;ki G. Theta oscillations in the hippocampus. <em>Neuron</em>, 2002;33(3):325&ndash;340. <a href="https://doi.org/10.1016/S0896-6273(02)00586-X" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S0896-6273(02)00586-X</a></li>
+                    <li id="ref-8">Colgin LL. Rhythms of the hippocampal network. <em>Nature Reviews Neuroscience</em>, 2016. <a href="https://doi.org/10.1038/nrn.2016.21" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/nrn.2016.21</a></li>
+                    <li id="ref-9">Headley DB, Par&eacute; D. Common oscillatory mechanisms across multiple memory systems. <em>npj Science of Learning</em>, 2017. <a href="https://doi.org/10.1038/s41539-016-0001-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41539-016-0001-2</a></li>
+                </ol>
+                </details>
+
+                <aside class="band-author">
+                    <p class="band-author-kicker">על הכותבת</p>
+                    <p>שירה שריד בנתה את Echo.11, סשני הצליל החינמיים באתר הזה, ומגישה את הפודקאסט CTRL+HUMAN. היא כתבה את <a href="/book.html">The ECHO.11 Book</a>. היא לא חוקרת מוח ולא רופאה. העמוד הזה הוא הסיכום שלה למחקר שפורסם, ולא עבר בדיקה של רופא או חוקר.</p>
+                    <p class="band-author-links">
+                        <a href="/about.html" lang="en">About ECHO.11</a>
+                        <a href="/shira-sarid.html">שירה שריד</a>
+                        <a href="https://www.linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </p>
+                </aside>
+                </div>
+
+                <nav class="band-nav" aria-label="גלי מוח ושינה">
+                    <a href="/he/delta-waves.html">גלי דלתא</a>
+                    <a href="/he/theta-waves.html" aria-current="page">גלי תטא</a>
+                    <a href="/he/alpha-waves.html">גלי אלפא</a>
+                    <a href="/he/beta-waves.html">גלי בטא</a>
+                    <a href="/he/gamma-waves.html">גלי גמא</a>
+                    <a href="/he/shnat-rem.html">שנת REM</a>
+                </nav>
+
+                <div class="essay-foot">
+                    <a href="/he/teder-10hz.html">תדר 10 הרץ</a>
+                    <a href="/he/teder-40hz.html">תדר 40 הרץ</a>
+                    <a href="/he/sheina.html">צלילים לשינה</a>
+                </div>
+            </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ECHO.11</div>
+            <div class="footer-contact">
+                <p class="footer-h">נשמור על קשר בתוך הרעש</p>
+                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">ערוצים</p>
+                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">עוד בעברית</p>
+                <a href="/he/alpha-waves.html">גלי אלפא</a>
+                <a href="/he/delta-waves.html">גלי דלתא</a>
+                <a href="/he/shnat-rem.html">שנת REM</a>
+                <a href="/he/sheina.html">צלילים לשינה</a>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>© 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
+            <div class="footer-legal-links">
+                <a href="/privacy.html" lang="en">Privacy Policy (English)</a>
+                <a href="/accessibility.html" lang="en">Accessibility (English)</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu  = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Cursor
+        const dot = document.querySelector('.cursor-dot');
+        if (dot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
+                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
+            });
+        }
+    </script>
+    <script src="/assets/js/site-header.js?v=20261205" defer></script>
+    <script src="/assets/js/quiet-mode.js" defer></script>
+    <script src="/assets/js/micro-interactions.js" defer></script>
+    <script src="/assets/js/echo-ripple.js" defer></script>
+    <script src="/assets/js/a11y-widget.js" defer></script>
+    <!-- Inline player: its CSS loads after the page (the block is below the fold); listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
+    <script>addEventListener('load',function(){var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/css/listen-inline.css?v=20261204';document.head.appendChild(l);});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
