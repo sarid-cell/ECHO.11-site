@@ -15,13 +15,7 @@
         { href: '/frequency.html', label: '10 Hz · Calm' },
         { href: '/40hz.html',      label: '40 Hz · Focus' },
         { href: '/sleep.html',     label: 'Sleep' } ] },
-    { href: '/bands/', label: 'The Science', children: [
-        { href: '/bands/delta.html', label: 'Delta' },
-        { href: '/bands/theta.html', label: 'Theta' },
-        { href: '/bands/alpha.html', label: 'Alpha' },
-        { href: '/bands/beta.html',  label: 'Beta' },
-        { href: '/bands/gamma.html', label: 'Gamma' },
-        { href: '/rem-sleep.html',   label: 'REM' } ] },
+    { href: '/bands/', label: 'The Science' },
     { href: '/book.html',  label: 'The Book' },
     { href: '/about.html', label: 'About' }
   ];
@@ -95,29 +89,56 @@
       }).join('');
       var minor = isHebrew
         ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'),
-           '<a href="' + APP + '" target="_blank" rel="noopener">האפליקציה&nbsp;&#8599;</a>',
            '<button type="button" class="pm-quiet">מצב שקט</button>']
-        : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : []).concat([link('/index.html#insights', 'Field Notes'),
-           link('/index.html#vision', 'The Vision'),
-           '<a href="' + APP + '" target="_blank" rel="noopener">The App&nbsp;&#8599;</a>',
-           '<button type="button" class="pm-quiet">Quiet mode</button>']);
-      var card =
-        '<a class="pm-card" href="/book.html"' + (isHebrew ? ' lang="en"' : '') + '>' +
-          '<span class="pm-card-img"><img alt="" width="88" height="106" decoding="async" data-src="/assets/images/book-cover.webp"></span>' +
-          '<span class="pm-card-text">' +
-            '<span class="pm-card-k">' + (isHebrew ? '<span lang="he" dir="rtl">הספר · באנגלית</span>' : 'The Book') + '</span>' +
-            '<strong>Behind the Scenes, Volume One</strong>' +
-            '<span class="pm-card-k">$38&nbsp;&middot; ' + (isHebrew ? '<span lang="he" dir="rtl">לפרטים</span>' : 'See inside') + '&nbsp;&#8599;</span>' +
-          '</span>' +
-        '</a>';
-      nav.innerHTML = '<ul class="pm-list">' + big + '</ul>' +
-        '<div class="pm-minor">' + minor.join('') + '</div>' + card;
+        : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : [])
+            .concat(['<button type="button" class="pm-quiet">Quiet mode</button>']);
+      // two products, side by side: the book and the free app
+      var cards =
+        '<div class="pm-cards">' +
+          '<a class="pm-card" href="/book.html"' + (isHebrew ? ' lang="en"' : '') + '>' +
+            '<span class="pm-card-img"><img alt="" width="88" height="88" decoding="async" data-src="/assets/images/menu-book.webp"></span>' +
+            '<span class="pm-card-text">' +
+              '<strong>Behind the Scenes</strong>' +
+              '<span class="pm-card-k">' + (isHebrew ? '<span lang="he" dir="rtl">הספר</span>' : 'The book') + ' · $38</span>' +
+            '</span>' +
+          '</a>' +
+          '<a class="pm-card" href="' + APP + '" target="_blank" rel="noopener">' +
+            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr">.11</span>' +
+            '<span class="pm-card-text">' +
+              '<strong>' + (isHebrew ? 'האפליקציה&nbsp;&#8599;' : 'The App&nbsp;&#8599;') + '</strong>' +
+              '<span class="pm-card-k">' + (isHebrew ? '22 תדרים · חינם' : '22 frequencies · Free') + '</span>' +
+            '</span>' +
+          '</a>' +
+        '</div>';
+      var clock = '<p class="pm-clock" aria-hidden="true"><b></b>' + (isHebrew ? 'השעה אצלך' : 'Your time') + '</p>';
+      nav.innerHTML = clock + '<ul class="pm-list">' + big + '</ul>' +
+        '<div class="pm-minor">' + minor.join('') + '</div>' + cards;
       sideMenu.setAttribute('aria-label', isHebrew ? 'תפריט' : 'Menu');
-      // the cover only downloads the first time the menu opens
-      hamburger.addEventListener('click', function () {
-        var img = nav.querySelector('img[data-src]');
-        if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
-      });
+      // on open: fetch the thumbnail (first time only), set the clock, move
+      // focus into the panel; on close: focus goes back to the menu button
+      var clockEl = nav.querySelector('.pm-clock b'), tick = null;
+      function setClock() {
+        var d = new Date();
+        clockEl.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      }
+      var wasOpen = false, byPointer = false;
+      // keyboard users land on the first link; a tap or click moves nothing
+      hamburger.addEventListener('pointerdown', function () { byPointer = true; });
+      hamburger.addEventListener('keydown', function () { byPointer = false; });
+      new MutationObserver(function () {
+        var open = sideMenu.classList.contains('active');
+        if (open === wasOpen) return;
+        wasOpen = open;
+        if (open) {
+          var img = nav.querySelector('img[data-src]');
+          if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+          setClock(); tick = setInterval(setClock, 15000);
+          if (!byPointer) setTimeout(function () { var f = nav.querySelector('.pm-big[href]'); if (f) f.focus({ preventScroll: true }); }, 60);
+        } else {
+          clearInterval(tick);
+          if (sideMenu.contains(document.activeElement) || document.activeElement === document.body) hamburger.focus({ preventScroll: true });
+        }
+      }).observe(sideMenu, { attributes: true, attributeFilter: ['class'] });
       nav.addEventListener('click', function (e) {
         if (e.target.closest('.pm-quiet')) {
           var q = document.querySelector('.quiet-toggle');
@@ -126,7 +147,9 @@
         }
         // page scripts bound their close-toggle to the original anchors;
         // delegate clicks on the rebuilt ones through the hamburger instead
-        if (e.target.closest('a') && sideMenu.classList.contains('active')) hamburger.click();
+        var a = e.target.closest('a');
+        if (a && typeof gtag === 'function') gtag('event', 'menu_click', { link_text: a.textContent.trim(), link_url: a.href, page: location.pathname });
+        if (a && sideMenu.classList.contains('active')) hamburger.click();
       });
     }
   }
@@ -235,7 +258,7 @@
     '  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem;',
     '  width: 100%; max-width: 560px; margin: 0 auto; padding: 6px; min-height: 56px; box-sizing: border-box;',
     '  border-radius: 999px; border: 1px solid rgba(26,26,26,0.08);',
-    '  background: rgba(250,250,250,0.66);',
+    '  background: rgba(250,250,250,0.82);',
     '  -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);',
     '  box-shadow: 0 10px 34px rgba(16,18,22,0.10), inset 0 1px 0 rgba(255,255,255,0.6); }',
     'html.pill-nav header .logo { justify-self: center; font-size: 1rem; letter-spacing: 0.04em; padding: 0 0.5rem; }',
@@ -272,12 +295,15 @@
     '@media (max-width: 380px) { html.pill-nav .pill-cta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }',
     '  html.pill-nav .pill-cta { padding: 0 4px; border-color: transparent; } }',
     // ══ The panel under the capsule ══
+    // type: one size for the four links (21px Outfit 400), one for every
+    // small label (12px Plex Mono 500). Surfaces are opaque enough that the
+    // grey text keeps 7:1 even over the darkest hero image.
     'html.pill-nav .side-menu {',
     '  position: fixed; top: 80px; left: 50%; right: auto; bottom: auto;',
-    '  width: min(560px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 96px);',
-    '  padding: 2rem 1.25rem 1.25rem; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;',
-    '  display: block; border-radius: 28px; z-index: 1001;',
-    '  background: rgba(250,250,250,0.78); border: 1px solid rgba(26,26,26,0.08);',
+    '  width: min(440px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 96px);',
+    '  padding: 1.5rem 1rem 1rem; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;',
+    '  display: block; border-radius: 24px; z-index: 1001;',
+    '  background: rgba(250,250,250,0.92); border: 1px solid rgba(26,26,26,0.08);',
     '  -webkit-backdrop-filter: saturate(160%) blur(22px); backdrop-filter: saturate(160%) blur(22px);',
     '  box-shadow: 0 24px 60px rgba(16,18,22,0.16);',
     '  opacity: 0; visibility: hidden; transform: translate(-50%, -8px) scale(0.985); transform-origin: top center;',
@@ -285,50 +311,81 @@
     'html.pill-nav .side-menu.active { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: 0s; left: 50%; right: auto; }',
     'html.pill-nav .menu-overlay { background: rgba(14,16,19,0.22); z-index: 998; }',
     'html.pill-nav .side-menu nav { display: block; text-align: center; }',
-    'html.pill-nav .side-menu .pm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }',
-    'html.pill-nav .side-menu .pm-big { display: inline-block; font-size: clamp(1.6rem, 5vw, 2rem); font-weight: 300; line-height: 1.2;',
-    '  letter-spacing: -0.01em; color: var(--text, #1a1a1a); text-decoration: none; padding: 0.15rem 0.5rem; transform: none; }',
+    "html.pill-nav .side-menu .pm-clock { margin: 0 0 1rem; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem;",
+    '  font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #474747; }',
+    'html.pill-nav .side-menu .pm-clock b { display: block; font-size: 1rem; letter-spacing: 0.04em; color: #1a1a1a; font-weight: 500; margin-bottom: 0.1rem; }',
+    'html[lang="he"].pill-nav .side-menu .pm-clock { font-family: inherit; font-size: 0.85rem; letter-spacing: 0; }',
+    'html[lang="he"].pill-nav .side-menu .pm-clock b { font-family: \'IBM Plex Mono\', ui-monospace, monospace; }',
+    'html.pill-nav .side-menu .pm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.1rem; }',
+    'html.pill-nav .side-menu .pm-big { display: inline-flex; align-items: center; min-height: 44px; font-family: inherit;',
+    '  font-size: 1.3125rem; font-weight: 400; line-height: 1.25; letter-spacing: 0;',
+    '  color: #1a1a1a; text-decoration: none; padding: 0 0.5rem; transform: none; }',
+    'html[lang="he"].pill-nav .side-menu .pm-big { font-size: 1.375rem; }',
     'html.pill-nav .side-menu a.pm-big:hover, html.pill-nav .side-menu a.pm-big[aria-current] { opacity: 1; transform: none; text-decoration: underline;',
     '  text-decoration-thickness: 1px; text-underline-offset: 6px; }',
     'html.pill-nav .side-menu .pm-group { cursor: default; }',
-    'html.pill-nav .side-menu .pm-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; margin: 0.1rem 0 0.6rem; }',
+    'html.pill-nav .side-menu .pm-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.1rem; margin: -0.35rem 0 0.35rem; }',
     'html.pill-nav .side-menu .pm-sub a, html.pill-nav .side-menu .pm-minor a, html.pill-nav .side-menu .pm-minor button {',
-    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em;",
-    '  text-transform: uppercase; color: #595959; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center;',
+    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;",
+    '  text-transform: uppercase; color: #474747; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;',
     '  background: none; border: 0; padding: 0; cursor: pointer; transform: none; }',
     'html.pill-nav .side-menu .pm-sub a:hover, html.pill-nav .side-menu .pm-sub a[aria-current],',
     'html.pill-nav .side-menu .pm-minor a:hover, html.pill-nav .side-menu .pm-minor button:hover { color: #1a1a1a; opacity: 1; transform: none; text-decoration: underline; text-underline-offset: 4px; }',
-    'html.pill-nav .side-menu .pm-minor { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem;',
-    '  margin: 1.1rem 0 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(26,26,26,0.1); }',
+    'html.pill-nav .side-menu .pm-minor { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem;',
+    '  margin: 0.75rem 0 0.75rem; padding-top: 0.5rem; border-top: 1px solid rgba(26,26,26,0.1); }',
     'html[lang="he"].pill-nav .side-menu .pm-sub a, html[lang="he"].pill-nav .side-menu .pm-minor button,',
-    'html[lang="he"].pill-nav .side-menu .pm-minor a:not([lang="en"]) { font-family: inherit; font-size: 0.92rem; letter-spacing: 0; text-transform: none; }',
-    'html.pill-nav .side-menu .pm-minor a[lang="he"] { font-family: inherit; font-size: 0.9rem; letter-spacing: 0; }',
-    // the book card
-    'html.pill-nav .side-menu .pm-card { display: flex; align-items: center; gap: 1rem; text-align: start; text-decoration: none;',
-    '  color: var(--text, #1a1a1a); padding: 0.75rem; border-radius: 20px; background: rgba(26,26,26,0.045);',
+    'html[lang="he"].pill-nav .side-menu .pm-minor a:not([lang="en"]), html.pill-nav .side-menu .pm-minor a[lang="he"] {',
+    '  font-family: inherit; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; }',
+    // two product cards: thumbnail, a small label, one line
+    'html.pill-nav .side-menu .pm-cards { display: grid; grid-template-columns: 1fr; gap: 0.4rem; }',
+    'html.pill-nav .side-menu .pm-card { display: flex; align-items: center; gap: 0.75rem; text-align: start; text-decoration: none;',
+    '  color: #1a1a1a; padding: 0.5rem 0.9rem 0.5rem 0.5rem; min-height: 60px; border-radius: 16px; background: rgba(26,26,26,0.05);',
     '  border: 1px solid rgba(26,26,26,0.06); transition: background-color .25s ease; transform: none; }',
-    'html.pill-nav .side-menu .pm-card:hover { background: rgba(26,26,26,0.08); opacity: 1; transform: none; }',
-    'html.pill-nav .side-menu .pm-card-img { flex: none; width: 64px; height: 77px; border-radius: 6px; overflow: hidden; background: #d9d9d9;',
-    '  box-shadow: 0 6px 16px rgba(0,0,0,0.18); }',
+    'html.pill-nav .side-menu .pm-card:hover { background: rgba(26,26,26,0.09); opacity: 1; transform: none; }',
+    'html.pill-nav .side-menu .pm-card:focus-visible, html.pill-nav .side-menu a:focus-visible, html.pill-nav .side-menu button:focus-visible {',
+    '  outline: 2px solid #1a1a1a; outline-offset: 2px; border-radius: 8px; }',
+    'html.pill-nav .side-menu .pm-card-img { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: #d9d9d9; }',
     'html.pill-nav .side-menu .pm-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }',
-    'html.pill-nav .side-menu .pm-card-text { display: flex; flex-direction: column; gap: 0.2rem; }',
-    'html.pill-nav .side-menu .pm-card strong { font-size: 1.05rem; font-weight: 500; line-height: 1.3; }',
-    "html.pill-nav .side-menu .pm-card-k { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.66rem;",
-    '  letter-spacing: 0.14em; text-transform: uppercase; color: #595959; }',
-    'html[lang="he"].pill-nav .side-menu .pm-card-k [lang="he"] { font-family: var(--he-font, inherit); letter-spacing: 0; font-size: 0.85rem; text-transform: none; }',
+    "html.pill-nav .side-menu .pm-app-icon { background: #1a1a1a; color: #fafafa; display: flex; align-items: center; justify-content: center;",
+    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.875rem; font-weight: 600; }",
+    'html.pill-nav .side-menu .pm-card-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }',
+    'html.pill-nav .side-menu .pm-card strong { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; white-space: nowrap; }',
+    "html.pill-nav .side-menu .pm-card-k { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500;",
+    '  letter-spacing: 0.08em; text-transform: uppercase; color: #474747; }',
+    'html[lang="he"].pill-nav .side-menu .pm-card-k, html.pill-nav .side-menu .pm-card-k [lang="he"] { font-family: inherit; letter-spacing: 0; font-size: 0.8125rem; text-transform: none; }',
+    'html[lang="he"].pill-nav .side-menu .pm-card strong { font-family: inherit; }',
+    
+    // a calm entrance: items fade up one after another
+    '@keyframes pm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }',
+    'html.pill-nav .side-menu.active .pm-clock, html.pill-nav .side-menu.active .pm-list > li,',
+    'html.pill-nav .side-menu.active .pm-minor, html.pill-nav .side-menu.active .pm-cards { animation: pm-in .45s cubic-bezier(.2,.7,.2,1) both; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(1) { animation-delay: .04s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(2) { animation-delay: .08s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(3) { animation-delay: .12s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(4) { animation-delay: .16s; }',
+    'html.pill-nav .side-menu.active .pm-minor { animation-delay: .2s; }',
+    'html.pill-nav .side-menu.active .pm-cards { animation-delay: .24s; }',
+    // a mouse click on the menu button shows no ring; the keyboard still does
+    'html.pill-nav header .hamburger:focus:not(:focus-visible) { outline: none; box-shadow: none; }',
     // ══ Quiet mode: dark glass ══
-    'html[data-theme="dark"].pill-nav header .header-inner { background: rgba(18,20,24,0.58); border-color: rgba(255,255,255,0.10);',
+    'html[data-theme="dark"].pill-nav header .header-inner { background: rgba(18,20,24,0.78); border-color: rgba(255,255,255,0.10);',
     '  box-shadow: 0 10px 34px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06); }',
     'html[data-theme="dark"].pill-nav header .hamburger, html[data-theme="dark"].pill-nav .pill-cta { border-color: rgba(255,255,255,0.18); }',
     'html[data-theme="dark"].pill-nav header .hamburger span { background: #fff; }',
     'html[data-theme="dark"].pill-nav .pill-cta { color: #fff; }',
     'html[data-theme="dark"].pill-nav .pill-cta i { background: #fff; color: #0e1013; }',
-    'html[data-theme="dark"].pill-nav .side-menu { background: rgba(18,20,24,0.80); border-color: rgba(255,255,255,0.10); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }',
-    'html[data-theme="dark"].pill-nav .side-menu .pm-big, html[data-theme="dark"].pill-nav .side-menu .pm-card { color: #fff; }',
+    'html[data-theme="dark"].pill-nav .side-menu { background: rgba(18,20,24,0.92); border-color: rgba(255,255,255,0.10); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-big, html[data-theme="dark"].pill-nav .side-menu .pm-card,',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-clock b { color: #fff; }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-sub a, html[data-theme="dark"].pill-nav .side-menu .pm-minor a,',
-    'html[data-theme="dark"].pill-nav .side-menu .pm-minor button, html[data-theme="dark"].pill-nav .side-menu .pm-card-k { color: rgba(255,255,255,0.66); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor button, html[data-theme="dark"].pill-nav .side-menu .pm-card-k,',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-clock { color: rgba(255,255,255,0.74); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-sub a:hover, html[data-theme="dark"].pill-nav .side-menu .pm-minor a:hover,',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor button:hover { color: #fff; }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-minor { border-top-color: rgba(255,255,255,0.12); }',
-    'html[data-theme="dark"].pill-nav .side-menu .pm-card { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-app-icon { background: #fafafa; color: #0e1013; }',
+    'html[data-theme="dark"].pill-nav .side-menu a:focus-visible, html[data-theme="dark"].pill-nav .side-menu button:focus-visible { outline-color: #fff; }',
     // no blur support or a request for less transparency: solid surfaces
     '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {',
     '  html.pill-nav header .header-inner, html.pill-nav .side-menu { background: var(--bg, #fafafa); }',
@@ -336,7 +393,8 @@
     '@media (prefers-reduced-transparency: reduce) {',
     '  html.pill-nav header .header-inner, html.pill-nav .side-menu { background: var(--bg, #fafafa); -webkit-backdrop-filter: none; backdrop-filter: none; }',
     '}',
-    '@media (prefers-reduced-motion: reduce) { html.pill-nav .side-menu { transition: opacity .15s ease, visibility 0s linear .15s; } }',
+    '@media (prefers-reduced-motion: reduce) { html.pill-nav .side-menu { transition: opacity .15s ease, visibility 0s linear .15s; }',
+    '  html.pill-nav .side-menu.active * { animation: none !important; } }',
     'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }'
   ].join('\n');
   var style = document.createElement('style');
