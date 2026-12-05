@@ -390,7 +390,20 @@ footer .footer-inner .footer-h { font-weight: 600; }
             --text-light: #666666;
             --white: #fff;
             --border: #e0e0e0;
+            /* Brand accent. --aqua is for fills and glows; text and
+               borders use --accent-ink: --aqua-deep in the light theme,
+               --aqua in the dark one. --aqua-deep is #1F6F75 taken 28%
+               deeper (same hue): #1F6F75 measured only ~3.3:1 on the
+               grey-white hero photo; this clears 4.5:1 there and is
+               8.9:1 on --bg. */
+            --aqua: #85CED1;
+            --aqua-pale: #CFF5FE;
+            --aqua-deep: #165054;
+            --accent-ink: var(--aqua-deep);
         }
+        html[data-theme="dark"] { --accent-ink: var(--aqua); }
+        /* High-contrast mode keeps every hero line in plain --text */
+        body.a11y-high-contrast { --accent-ink: var(--text); }
 
         * {
             margin: 0;
@@ -1105,10 +1118,17 @@ footer .footer-inner .footer-h { font-weight: 600; }
             font-weight: 500;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--text-secondary);
+            color: var(--accent-ink);
             line-height: 1.5;
             max-width: none;
             margin-bottom: 1.25rem;
+        }
+        /* Phone/tablet dark hero: the eyebrow sits where the night scrim
+           is thinnest, and --aqua measured ~4.1:1 there; the pale tint
+           of the same accent clears 4.5:1. Desktop keeps --aqua. */
+        @media (max-width: 1023px) {
+            html[data-theme="dark"] .hero .hero-eyebrow { color: var(--aqua-pale); }
+            body.a11y-high-contrast .hero .hero-eyebrow { color: var(--text); }
         }
         .hero .hero-sub { max-width: 520px; }
         .hero-rows {
@@ -1128,22 +1148,91 @@ footer .footer-inner .footer-h { font-weight: 600; }
             color: var(--text);
             text-decoration: none;
         }
+        /* Play icon: a small version of the session pages' glass porthole
+           (assets/css/session.css .play-btn): dark lens, aqua rim, glowing
+           glyph and a dashed HUD ring, in --aqua instead of the session
+           cyan. The lens is dark in both themes, so its edge reads on the
+           light plate too (the rim sits on the lens, not on the page). */
         .hero-row-icon {
+            position: relative;
             flex-shrink: 0;
-            width: 40px; height: 40px;
+            width: 44px; height: 44px;
             box-sizing: border-box;
             border-radius: 50%;
-            border: 1px solid var(--text);
-            color: var(--text);
+            border: 1.5px solid var(--aqua);
+            background:
+                radial-gradient(circle at 32% 26%, rgba(255,255,255,0.16), rgba(255,255,255,0) 45%),
+                radial-gradient(circle at 50% 42%, #232a2f, #05070a 78%);
+            color: var(--aqua);
+            box-shadow:
+                0 0 0 1px rgba(133,206,209,0.15),
+                0 4px 16px rgba(0,0,0,0.18),
+                0 0 12px rgba(133,206,209,0.22),
+                inset 0 1.5px 1.5px rgba(255,255,255,0.2),
+                inset 0 -3px 6px rgba(0,0,0,0.55);
             display: flex; align-items: center; justify-content: center;
-            transition: background .25s ease, color .25s ease;
         }
-        .hero-row-icon svg { margin-left: 2px; }
-        .hero-row-icon.is-filled,
-        .hero-row:hover .hero-row-icon,
-        .hero-row:focus-visible .hero-row-icon {
-            background: var(--text);
-            color: var(--bg);
+        .hero-row-icon svg {
+            position: relative; z-index: 1;
+            margin-left: 2px;
+            filter: drop-shadow(0 0 3px rgba(133,206,209,0.55));
+        }
+        /* dashed HUD ring: shown on the suggested first row and on
+           hover / focus / playing; it turns only while engaged */
+        .hero-row-icon::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1px dashed rgba(133,206,209,0.45);
+            opacity: 0;
+            transition: opacity .4s ease;
+            pointer-events: none;
+        }
+        html:not([data-theme="dark"]) .hero-row-icon::before {
+            border-color: rgba(22,80,84,0.5); /* --aqua-deep, reads on the light plate */
+        }
+        .hero-row-icon.is-filled::before,
+        .hero-row:hover .hero-row-icon::before,
+        .hero-row:focus-visible .hero-row-icon::before,
+        .hero-row-icon.is-playing::before,
+        .hero-row.is-playing .hero-row-icon::before {
+            opacity: 1;
+        }
+        /* Glow lives on a pseudo-element so hover and the playing pulse
+           only animate opacity (compositor-only, no repaint per frame). */
+        .hero-row-icon::after {
+            content: "";
+            position: absolute;
+            inset: -1.5px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px var(--aqua), 0 0 24px rgba(133,206,209,.45);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+        .hero-row:hover .hero-row-icon::after,
+        .hero-row:focus-visible .hero-row-icon::after,
+        .hero-row-icon.is-playing::after,
+        .hero-row.is-playing .hero-row-icon::after {
+            opacity: 1;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-row:hover .hero-row-icon::before,
+            .hero-row:focus-visible .hero-row-icon::before,
+            .hero-row-icon.is-playing::before,
+            .hero-row.is-playing .hero-row-icon::before {
+                animation: hero-hud-spin 14s linear infinite;
+            }
+            .hero-row-icon.is-playing::after,
+            .hero-row.is-playing .hero-row-icon::after {
+                animation: hero-icon-breathe 5s ease-in-out infinite;
+            }
+        }
+        @keyframes hero-hud-spin { to { transform: rotate(360deg); } }
+        @keyframes hero-icon-breathe {
+            0%, 100% { opacity: .35; }
+            50%      { opacity: 1; }
         }
         .hero-row-text {
             flex: 1;
@@ -1197,7 +1286,8 @@ footer .footer-inner .footer-h { font-weight: 600; }
             .hero .hero-sub { font-size: 1rem; line-height: 1.6; }
             .hero-rows { margin-top: 1.4rem; }
             .hero-row { gap: 1rem; min-height: 56px; padding: 0.45rem 0; }
-            .hero-row-icon { width: 36px; height: 36px; }
+            .hero-row-icon { width: 40px; height: 40px; }
+            .hero-row-icon::before { inset: -4px; }
             .hero-row-text { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
             .hero-row-label { font-size: 1.25rem; }
             .hero-row-meta { font-size: 0.66rem; }
@@ -1205,7 +1295,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             .hero-cue { margin-top: 1rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .hero-row-icon { transition: none; }
+            .hero-row-icon::before, .hero-row-icon::after { transition: none; }
         }
 
         /* Header inline links — desktop only; the drawer stays as is */
