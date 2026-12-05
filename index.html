@@ -1672,8 +1672,8 @@ footer .footer-inner .footer-h { font-weight: 600; }
             color: var(--text-secondary); max-width: 34rem; margin-bottom: 2.2rem;
         }
         .bands-he { margin: 1.8rem 0 0; }
-        .bands-he a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
-        .bands-he a:hover, .bands-he a:focus-visible { text-decoration-color: currentColor; }
+        .bands-line a, .bands-he a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+        .bands-line a:hover, .bands-line a:focus-visible, .bands-he a:hover, .bands-he a:focus-visible { text-decoration-color: currentColor; }
         .bands-row {
             display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
             background: var(--border); border: 1px solid var(--border);
@@ -2246,7 +2246,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
         <section class="bands" id="bands">
             <div class="bands-inner">
                 <h2 class="section-label reveal">The Bands</h2>
-                <p class="bands-line reveal">Five frequency bands, what the research says about each, and what it does not.</p>
+                <p class="bands-line reveal">Five frequency bands, what the research says about each, and what it does not. Plus <a href="/rem-sleep.html">REM sleep</a>, the dreaming stage.</p>
                 <div class="bands-row reveal">
                     <a class="band-card" href="/bands/delta.html">
                         <span class="band-name">Delta waves</span>
@@ -2625,7 +2625,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
     </script>
     <!-- YouTube facade: below the fold, so load its script after the page, off the LCP path -->
     <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
-    <script src="assets/js/site-header.js?v=20261124" defer></script>
+    <script src="assets/js/site-header.js?v=20261206" defer></script>
     <script src="assets/js/quiet-mode.js" defer></script>
     <script src="assets/js/micro-interactions.js" defer></script>
     <script src="assets/js/echo-ripple.js" defer></script>
