@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="supports-dark">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('js', new Date());
+      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+      var echoInternal = false;
+      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          // production only: Vercel previews and local copies send nothing to GA
+          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+          document.head.appendChild(s);
+        }
+        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+      })();
+    </script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
+    <title>מה זה גלי גמא? 30-100 הרץ, הסבר פשוט + סשן 40 הרץ חינם</title>
+    <meta name="description" content="גלי גמא הם קצב המוח המהיר ביותר, 30 עד 100 הרץ. מה ידוע עליהם, מה זה פרץ גמא, מה באמת נמצא על 40 הרץ, וסשן 40 הרץ להאזנה כאן.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://echo11.app/he/gamma-waves.html" />
+
+    <!-- Reciprocal hreflang: this page, its English twin, and the default -->
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/gamma-waves.html" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/bands/gamma.html" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/gamma.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="מה זה גלי גמא? 30-100 הרץ, הסבר פשוט + סשן 40 הרץ חינם">
+    <meta property="og:description" content="גלי גמא הם קצב המוח המהיר ביותר, 30 עד 100 הרץ. מה ידוע עליהם, מה זה פרץ גמא, מה באמת נמצא על 40 הרץ, וסשן 40 הרץ להאזנה כאן.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://echo11.app/he/gamma-waves.html">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://echo11.app/assets/images/ghost-machine.png">
+    <meta property="article:modified_time" content="2026-12-05">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="מה זה גלי גמא? 30-100 הרץ, הסבר פשוט + סשן 40 הרץ חינם">
+    <meta name="twitter:description" content="גלי גמא הם קצב המוח המהיר ביותר, 30 עד 100 הרץ. מה ידוע עליהם, מה זה פרץ גמא, מה באמת נמצא על 40 הרץ, וסשן 40 הרץ להאזנה כאן.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/ghost-machine.png">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --bg: #0e1013;
+    --text: #e9e9e7;
+    --text-secondary: #b3b3b0;
+    --text-light: #8f8f8c;
+    --white: #16181c;
+    --border: #2a2d31;
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css">
+    <link rel="stylesheet" href="/assets/css/essay.css">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261124">
+    <link rel="stylesheet" href="/assets/css/rtl.css">
+    <style>
+        /* Hebrew band pages: flip the few band.css rules that carry a direction */
+        /* play icons are not mirrored in RTL (media controls keep their direction) */
+        [dir="rtl"] .band-table th, [dir="rtl"] .band-table td { text-align: right; }
+        [dir="rtl"] .band-refs { direction: ltr; text-align: left; }
+        [dir="rtl"] .band-refs li { unicode-bidi: isolate; }
+        [dir="rtl"] .band-ref { margin-left: 0; margin-right: 1px; }
+        .he-en { font-size: 0.85em; color: var(--text-light); }
+    </style>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://echo11.app/#shira-sarid",
+            "name": "Shira Sarid",
+            "alternateName": "שירה שריד",
+            "url": "https://echo11.app/shira-sarid.html",
+            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
+            "sameAs": [
+                "https://www.linkedin.com/in/shirasarid",
+                "https://www.youtube.com/@shira_sarid",
+                "https://shirasarid.substack.com/",
+                "https://www.instagram.com/shira.sarid/",
+                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://echo11.app/#website",
+            "name": "ECHO.11",
+            "alternateName": [
+                "Echo.11",
+                "echo11",
+                "Echo 11"
+            ],
+            "url": "https://echo11.app/",
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://echo11.app/he/gamma-waves.html#webpage",
+            "url": "https://echo11.app/he/gamma-waves.html",
+            "name": "מה זה גלי גמא? 30-100 הרץ, הסבר פשוט + סשן 40 הרץ חינם",
+            "description": "גלי גמא הם קצב המוח המהיר ביותר, 30 עד 100 הרץ. מה ידוע עליהם, מה זה פרץ גמא, מה באמת נמצא על 40 הרץ, וסשן 40 הרץ להאזנה כאן.",
+            "inLanguage": "he",
+            "isPartOf": {
+                "@id": "https://echo11.app/#website"
+            },
+            "breadcrumb": {
+                "@id": "https://echo11.app/he/gamma-waves.html#breadcrumbs"
+            },
+            "mainEntity": {
+                "@id": "https://echo11.app/he/gamma-waves.html#article"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://echo11.app/he/gamma-waves.html#article",
+            "headline": "מה זה גלי גמא?",
+            "description": "גלי גמא הם קצב המוח המהיר ביותר, 30 עד 100 הרץ. מה ידוע עליהם, מה זה פרץ גמא, מה באמת נמצא על 40 הרץ, וסשן 40 הרץ להאזנה כאן.",
+            "image": "https://echo11.app/assets/images/astro-eyes-open.png",
+            "inLanguage": "he",
+            "datePublished": "2026-12-05",
+            "dateModified": "2026-12-05",
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://echo11.app/he/gamma-waves.html#webpage"
+            },
+            "about": {
+                "@type": "Thing",
+                "name": "Gamma wave",
+                "sameAs": "https://en.wikipedia.org/wiki/Gamma_wave"
+            },
+            "citation": [
+                "https://doi.org/10.1146/annurev.ne.18.030195.003011",
+                "https://doi.org/10.1038/nature20587",
+                "https://doi.org/10.1007/s00426-015-0727-0",
+                "https://doi.org/10.3389/fnhum.2013.00786",
+                "https://doi.org/10.1371/journal.pone.0286023",
+                "https://doi.org/10.1038/s41539-016-0001-2",
+                "https://doi.org/10.1038/nn.3719",
+                "https://doi.org/10.1073/pnas.2216268120"
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://echo11.app/he/gamma-waves.html#faq",
+            "inLanguage": "he",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "מה זה גלי גמא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "גלי גמא הם הקצב החשמלי המהיר ביותר שמודדים בדרך כלל במוח, בערך 30 עד 100 גלים בשנייה (30 עד 100 הרץ). הם קטנים מאוד וקשה למדוד אותם נקי, כי שרירי הלסת והעיניים מייצרים אות באותו תחום."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "מה גלי גמא עושים?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "רעיון משפיע אחד אומר שגמא עוזר למוח לחבר פרטים נפרדים, כמו הצבע והצורה של חפץ, לתפיסה אחת. זו השערה ולא הסבר סגור. גמא נחקר גם בהקשר של קשב וזיכרון."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "האם 40 הרץ עוזר לאלצהיימר?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "זה לא הוכח בבני אדם. המחקר המפורסם מ-2016 השתמש באור שמהבהב ב-40 הרץ אצל עכברים במודל של אלצהיימר, ומצא פחות עמילואיד במוח. ניסויים בבני אדם עדיין נמשכים, וסשן שמע של 40 הרץ הוא לא טיפול."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "מה זה פרץ גמא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "פרץ פתאומי של פעילות גמא שתועד במוח סביב רגע המוות, קודם בחולדות ואחר כך בבני אדם. מחקר מ-2023 ב-PNAS תיאר אותו אצל שניים מתוך ארבעה מטופלים אחרי הפסקת התמיכה בחייהם. המקרים מעטים, ומה הפרץ אומר לא ידוע."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "יש גלי גמא בזמן שינה?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "כן, בשנת REM. ב-REM המוח עובר למצב מהיר, עם קצב תטא בהיפוקמפוס וגמא בקליפת המוח, בדומה לערות פעילה. שינה עמוקה היא המצב האיטי, עם גלי דלתא."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "איזה סשן של Echo.11 בנוי סביב גמא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "הסשן החינמי של 40 הרץ, 11 דקות לריכוז. זה ביט בינאורלי לאוזניות סטריאו שמתנגן ישר בדפדפן, ל-11 דקות או בלופ. אפשר להפעיל אותו כאן בעמוד, או בעמוד הסשן המלא."
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://echo11.app/he/gamma-waves.html#breadcrumbs",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "ECHO.11",
+                    "item": "https://echo11.app/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "The Bands",
+                    "item": "https://echo11.app/bands/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "גלי גמא",
+                    "item": "https://echo11.app/he/gamma-waves.html"
+                }
+            ]
+        }
+    ]
+}
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <div class="cursor-dot"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/he/teder-10hz.html" class="logo" aria-label="ECHO.11 – לדף הבית בעברית">ECHO.11</a>
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="/he/teder-10hz.html" class="menu-link">10 הרץ · הרגעה</a></li>
+                <li><a href="/he/teder-40hz.html" class="menu-link">40 הרץ · ריכוז</a></li>
+                <li><a href="/he/sheina.html" class="menu-link">שינה · דלתא</a></li>
+                <li><a href="/he/delta-waves.html" class="menu-link">גלי דלתא</a></li>
+                <li><a href="/he/theta-waves.html" class="menu-link">גלי תטא</a></li>
+                <li><a href="/he/alpha-waves.html" class="menu-link">גלי אלפא</a></li>
+                <li><a href="/he/beta-waves.html" class="menu-link">גלי בטא</a></li>
+                <li><a href="/he/gamma-waves.html" class="menu-link current">גלי גמא</a></li>
+                <li><a href="/he/shnat-rem.html" class="menu-link">שנת REM</a></li>
+                <li><a href="/frequencies.html" class="menu-link" lang="en">The Sessions (English)</a></li>
+                <li><a href="/about.html" class="menu-link" lang="en">About Echo.11 (English)</a></li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
+                </span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <article class="band-page band-page--editorial">
+            <header class="band-hero">
+                <div class="band-hero-plate">
+                    <picture>
+                        <source srcset="/assets/images/astro-eyes-open-480.webp 480w, /assets/images/astro-eyes-open-960.webp 960w, /assets/images/astro-eyes-open.webp 1456w" sizes="100vw" type="image/webp">
+                        <img src="/assets/images/astro-eyes-open.png" alt="דיוקן אסטרונאוטית בעיניים פקוחות, מביטה קדימה" width="1456" height="816" fetchpriority="high">
+                    </picture>
+                </div>
+                <div class="band-hero-overlay"></div>
+                <div class="band-hero-inner">
+                    <div class="essay-eyebrow"><a href="/he/teder-40hz.html">ריכוז</a><span>גלי גמא</span></div>
+                    <h1>מה זה גלי גמא?</h1>
+                    <p class="band-answer"><strong>גלי גמא הם קצב חשמלי במוח של בערך 30 עד 100 גלים בשנייה (30 עד 100 הרץ), המהיר ביותר שמודדים בדרך כלל.</strong> ב-EEG הם קטנים מאוד, ושרירי הלסת והעיניים מייצרים אות באותו תחום, ולכן קשה למדוד אותם נקי. חוקרים בודקים את הקשר שלהם לתפיסה, לקשב ולזיכרון, ו-40 הרץ הוא הקצב שהכי הרבה ניסויים משתמשים בו.</p>
+                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; עודכן <time datetime="2026-12-05">5 בדצמבר 2026</time> &middot; <a href="/bands/gamma.html" lang="en" hreflang="en">English</a></p>
+                    <div class="band-spec">
+                        <span class="ltr">30–100 Hz</span>
+                        <span>ריכוז</span>
+                        <a href="/he/teder-40hz.html">סשן: 40 הרץ · 11 דקות&nbsp;&larr;</a>
+                    </div>
+                    <svg class="band-sig" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M0,28 Q3.75,18 7.5,28 Q11.25,38 15,28 Q18.75,18 22.5,28 Q26.25,38 30,28 Q33.75,18 37.5,28 Q41.25,38 45,28 Q48.75,18 52.5,28 Q56.25,38 60,28 Q63.75,18 67.5,28 Q71.25,38 75,28 Q78.75,18 82.5,28 Q86.25,38 90,28 Q93.75,18 97.5,28 Q101.25,38 105,28 Q108.75,18 112.5,28 Q116.25,38 120,28 Q123.75,18 127.5,28 Q131.25,38 135,28 Q138.75,18 142.5,28 Q146.25,38 150,28 Q153.75,18 157.5,28 Q161.25,38 165,28 Q168.75,18 172.5,28 Q176.25,38 180,28 Q183.75,18 187.5,28 Q191.25,38 195,28 Q198.75,18 202.5,28 Q206.25,38 210,28 Q213.75,18 217.5,28 Q221.25,38 225,28 Q228.75,18 232.5,28 Q236.25,38 240,28 Q243.75,18 247.5,28 Q251.25,38 255,28 Q258.75,18 262.5,28 Q266.25,38 270,28 Q273.75,18 277.5,28 Q281.25,38 285,28 Q288.75,18 292.5,28 Q296.25,38 300,28 Q303.75,18 307.5,28 Q311.25,38 315,28 Q318.75,18 322.5,28 Q326.25,38 330,28 Q333.75,18 337.5,28 Q341.25,38 345,28 Q348.75,18 352.5,28 Q356.25,38 360,28 Q363.75,18 367.5,28 Q371.25,38 375,28 Q378.75,18 382.5,28 Q386.25,38 390,28 Q393.75,18 397.5,28 Q401.25,38 405,28 Q408.75,18 412.5,28 Q416.25,38 420,28 Q423.75,18 427.5,28 Q431.25,38 435,28 Q438.75,18 442.5,28 Q446.25,38 450,28 Q453.75,18 457.5,28 Q461.25,38 465,28 Q468.75,18 472.5,28 Q476.25,38 480,28 Q483.75,18 487.5,28 Q491.25,38 495,28 Q498.75,18 502.5,28 Q506.25,38 510,28 Q513.75,18 517.5,28 Q521.25,38 525,28 Q528.75,18 532.5,28 Q536.25,38 540,28 Q543.75,18 547.5,28 Q551.25,38 555,28 Q558.75,18 562.5,28 Q566.25,38 570,28 Q573.75,18 577.5,28 Q581.25,38 585,28 Q588.75,18 592.5,28 Q596.25,38 600,28"/>
+                    </svg>
+                </div>
+            </header>
+            <div class="essay">
+            <div class="essay-inner">
+                <nav class="band-toc" aria-label="בעמוד הזה">
+                    <p class="band-toc-title">בעמוד הזה</p>
+                    <ol>
+                        <li><a href="#gamma-at-a-glance"><span class="band-toc-n">01</span>במבט אחד</a></li>
+                        <li><a href="#gamma-what"><span class="band-toc-n">02</span>מה זה</a></li>
+                        <li><a href="#gamma-linked"><span class="band-toc-n">03</span>למה מקשרים</a></li>
+                        <li><a href="#gamma-sleep"><span class="band-toc-n">04</span>שינה וחלומות</a></li>
+                        <li><a href="#gamma-surge"><span class="band-toc-n">05</span>פרץ גמא</a></li>
+                        <li><a href="#gamma-not"><span class="band-toc-n">06</span>מה זה לא</a></li>
+                        <li><a href="#gamma-reports"><span class="band-toc-n">07</span>מה מאזינים מספרים</a></li>
+                        <li><a href="#gamma-listen-title"><span class="band-toc-n">08</span>להאזנה</a></li>
+                        <li><a href="#gamma-vs-other-bands"><span class="band-toc-n">09</span>מול שאר הגלים</a></li>
+                        <li><a href="#gamma-faq"><span class="band-toc-n">10</span>שאלות נפוצות</a></li>
+                    </ol>
+                </nav>
+                <div class="essay-body">
+                <p class="band-note">העמוד הזה נועד להסבר בלבד ואינו ייעוץ רפואי. הסשנים של Echo.11 אינם טיפול בשום מצב רפואי.</p>
+
+                <h2 id="gamma-at-a-glance">גלי גמא במבט אחד</h2>
+                <table class="band-table band-glance">
+                    <tbody>
+                        <tr><th scope="row">תדר</th><td>בערך 30 עד 100 הרץ, התחום המהיר ביותר שנמדד בדרך כלל ב-EEG</td></tr>
+                        <tr><th scope="row">גודל</th><td>קטן מאוד, וקשה למדוד אותו נקי מהקרקפת</td></tr>
+                        <tr><th scope="row">הבעיה במדידה</th><td>שרירי הלסת והעיניים מייצרים אות באותו תחום תדרים</td></tr>
+                        <tr><th scope="row">הרעיון המוכר</th><td>חיבור של פרטים נפרדים לתפיסה אחת. השערה, לא הסבר סגור<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">המחקר המפורסם על 40 הרץ</th><td>אור מהבהב אצל עכברים במודל של אלצהיימר. ניסויים בבני אדם עדיין נמשכים<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="gamma-what">מה זה גלי גמא, בפשטות</h2>
+                <p>המוח עובד בחשמל. כשהרבה תאי עצב פועלים באותו קצב, נוצר גל שאפשר למדוד מבחוץ, באלקטרודות על הקרקפת. הבדיקה הזאת נקראת EEG, ו"הרץ" הוא מספר הגלים בשנייה.</p>
+                <p>גמא הוא הקצב המהיר ביותר שמודדים בדרך כלל: בערך 30 עד 100 גלים בשנייה. ב-40 הרץ עוברים ארבעים גלים בכל שנייה. מתחתיו יש את <a href="/he/beta-waves.html">גלי הבטא</a> של ערנות רגילה, ומתחת להם את <a href="/he/alpha-waves.html">גלי האלפא</a> של מנוחה.</p>
+                <p>הגלים האלה קטנים מאוד, ויש להם בעיה מוכרת: שרירי הלסת והעיניים מייצרים אות חשמלי באותו תחום. לכן קשה למדוד גמא נקי מהקרקפת, וזו סיבה טובה לקרוא כל ממצא על גמא בזהירות.</p>
+                <p class="band-pull">גמא הוא הקצב המהיר ביותר שמודדים, וגם הקשה ביותר למדוד נקי.</p>
+
+                <h2 id="gamma-linked">למה מקשרים את גלי גמא?</h2>
+                <p><strong>תפיסה.</strong> הרעיון המוכר ביותר הוא שגמא עוזר למוח לחבר פרטים נפרדים, כמו הצבע והצורה של חפץ, לתמונה אחת. סינגר וגריי סקרו את הרעיון הזה ב-1995.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup> זו השערה משפיעה, לא הסבר שהוכח.</p>
+                <p><strong>40 הרץ ואלצהיימר.</strong> אצל עכברים במודל של אלצהיימר, אור שמהבהב בקצב של 40 הרץ הגביר פעילות גמא והפחית את כמות העמילואיד במוח (יאקרינו ועמיתים, Nature, 2016).<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup> זה היה אור מהבהב, במעבדה, בעכברים. ניסויים בבני אדם עדיין נמשכים, והמחקר הזה לא אומר כלום על קובץ שמע באוזניות.</p>
+                <p><strong>קשב.</strong> כאן התמונה מעורבת. מחקר מ-2017 דיווח על השפעה של ביטים בינאורליים על מיקוד הקשב,<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup> ומחקר מ-2013 מצא שהתגובה תלויה במצב של המאזין לפני ההאזנה.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup> סקירה שיטתית מ-2023 מצאה שגם השאלה הבסיסית, אם גלי המוח בכלל הולכים אחרי הביט, עדיין לא סגורה.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></p>
+                <div class="band-verdict" role="group" aria-label="בקצרה">
+                    <div class="band-verdict-cell"><span class="band-verdict-num">חיבור פרטים</span><span class="band-verdict-line">רעיון משפיע, לא הסבר סגור.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">עכברים</span><span class="band-verdict-line">מחקר 40 הרץ המפורסם השתמש באור מהבהב בעכברים, לא בצליל.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">מעורב</span><span class="band-verdict-line">המחקרים על ביטים וקשב מצביעים לכיוונים שונים.<sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></span></div>
+                </div>
+
+                <h2 id="gamma-sleep">גלי גמא בשינה ובחלומות</h2>
+                <p>נוהגים לשייך את גמא ל"ער ומרוכז", אבל הוא מופיע גם בלילה. סקירה אחת מתארת שני מצבים שהמוח עובד בהם: מצב איטי בשינה עמוקה, עם <a href="/he/delta-waves.html">גלי דלתא</a>, ומצב מהיר בערות פעילה ובשנת REM, עם קצב <a href="/he/theta-waves.html">תטא</a> בהיפוקמפוס וגמא בשאר קליפת המוח.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></p>
+                <p>במחקר במעבדת שינה מ-2014, זרם חשמלי חלש של 40 הרץ שהופעל על החלק הקדמי והצדדי של הראש בזמן REM העלה את הדיווחים על חלום צלול, חלום שבו יודעים שחולמים. זה היה גירוי חשמלי, לא צליל, ואף אחד לא הראה שקובץ של 40 הרץ עושה את אותו הדבר.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup></p>
+                <p class="band-pull">אין גל מוח שהוא "תת-המודע". גמא קשור לעיבוד פעיל, והוא הכי עסוק כשאנחנו ערניים וכשאנחנו חולמים.</p>
+                <p>עוד על השלב שבו חולמים: <a href="/he/shnat-rem.html">מה זה שנת REM</a>.</p>
+
+                <h2 id="gamma-surge">מה זה "פרץ גמא"?</h2>
+                <p>הביטוי מגיע ממחקרים שתיעדו פרץ פתאומי של פעילות גמא במוח סביב רגע המוות, קודם בחולדות ואחר כך בבני אדם. מחקר מ-2023 בכתב העת PNAS תיאר את זה אצל שניים מתוך ארבעה מטופלים, אחרי שהופסקה התמיכה בחייהם. מדובר במעט מאוד מקרים, ומה הפרץ הזה אומר עדיין לא ידוע.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup></p>
+
+                <h2 id="gamma-not">מה גלי גמא לא</h2>
+                <p>גמא הוא לא כפתור שמדליקים כדי לחשוב טוב יותר, וסשן שמע של 40 הרץ הוא לא המחקר מ-MIT. המחקר ההוא משלב אור וצליל, נעשה בהקשר קליני, ועוסק במחלה אצל חיות מעבדה. כאן מדובר בצליל של 11 דקות לאדם שמנסה להתחיל משימה.</p>
+                <p>זה גם לא טיפול באלצהיימר, ושום דבר באתר הזה לא אמור להשתמע כך. אם יש חשש לזיכרון, אצלך או אצל מישהו קרוב, המקום לבדוק את זה הוא אצל רופא.</p>
+
+                <h2 id="gamma-reports">מה מאזינים מספרים</h2>
+                <p>התגובה שונה מאדם לאדם, ויש מי שלא מרגיש כלום. מה שמאזינים מספרים הכי הרבה: נכנסים למשימה מהר יותר, פחות הסחות דעת, ערנות יציבה ותחושה של רצף. אלה דיווחים אישיים, לא תוצאות של מחקר.</p>
+
+                <h2 id="gamma-listen-title">להאזנה: סשן 40 הרץ</h2>
+                <a class="band-listen band-listen--play" id="gamma-listen" href="/he/teder-40hz.html">
+                    <span class="band-listen-disc" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                    <span>
+                        <span class="band-listen-label">לעמוד הסשן המלא: תדר 40 הרץ, 11 דקות</span>
+                        <span class="band-listen-line">אחת-עשרה דקות ב-40 הרץ, בחלק הנמוך של תחום הגמא. עיניים פקוחות, אפשר בלופ, אוזניות סטריאו.</span>
+                    </span>
+                </a>
+                <div class="ilisten" data-id="40hz-he" data-hz="40" data-l="200" data-r="240" data-min="11" data-name="סשן 40 הרץ">
+                    <button type="button" class="ilisten-btn" aria-pressed="false" aria-label="הפעלת סשן 40 הרץ בעמוד הזה"><svg class="ilisten-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14l11-7-11-7z"/></svg><svg class="ilisten-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                    <div>
+                        <span class="ilisten-label">להאזנה כאן &middot; <span class="ltr">40 Hz</span> &middot; 11 דקות</span>
+                        <span class="ilisten-line">אותם צלילים כמו בסשן המלא: 200 הרץ באוזן שמאל ו-240 הרץ באוזן ימין. צריך אוזניות סטריאו, בעוצמה נמוכה. שום דבר לא נטען עד שלוחצים נגן.</span>
+                        <span class="ilisten-meta"><span class="ilisten-time">11:00</span><span class="ilisten-state" role="status"></span></span>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                </div>
+                <p>זה ביט בינאורלי: כל אוזן שומעת צליל אחר, ולכן בלי אוזניות סטריאו האפקט לא נוצר. סיימת לעבוד להיום? <a href="/he/sheina.html">סשן השינה החינמי</a> הוא 30 דקות של רעש חום וצליל נמוך, ולא צריך בו אוזניות.</p>
+
+                <h2 id="gamma-vs-other-bands">גמא מול שאר גלי המוח</h2>
+                <table class="band-table">
+                    <thead>
+                        <tr><th scope="col">גל</th><th scope="col">תדר</th><th scope="col">מצב טיפוסי</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><a href="/he/delta-waves.html">דלתא</a></th><td>0.5 עד 4 הרץ</td><td>שינה עמוקה</td></tr>
+                        <tr><th scope="row"><a href="/he/theta-waves.html">תטא</a></th><td>4 עד 8 הרץ</td><td>נמנום, היסחפות</td></tr>
+                        <tr><th scope="row"><a href="/he/alpha-waves.html">אלפא</a></th><td>8 עד 13 הרץ</td><td>רוגע ערני</td></tr>
+                        <tr><th scope="row"><a href="/he/beta-waves.html">בטא</a></th><td>13 עד 30 הרץ</td><td>ערנות</td></tr>
+                        <tr><th scope="row"><a href="/he/gamma-waves.html" aria-current="page">גמא</a></th><td>30 עד 100 הרץ</td><td>עיבוד מידע</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="gamma-faq">שאלות נפוצות על גלי גמא</h2>
+                <div class="band-faq">
+                    <details open>
+                        <summary><h3>מה זה גלי גמא?</h3></summary>
+                        <p>גלי גמא הם הקצב החשמלי המהיר ביותר שמודדים בדרך כלל במוח, בערך 30 עד 100 גלים בשנייה (30 עד 100 הרץ). הם קטנים מאוד וקשה למדוד אותם נקי, כי שרירי הלסת והעיניים מייצרים אות באותו תחום.</p>
+                    </details>
+                    <details>
+                        <summary><h3>מה גלי גמא עושים?</h3></summary>
+                        <p>רעיון משפיע אחד אומר שגמא עוזר למוח לחבר פרטים נפרדים, כמו הצבע והצורה של חפץ, לתפיסה אחת. זו השערה ולא הסבר סגור. גמא נחקר גם בהקשר של קשב וזיכרון.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>האם 40 הרץ עוזר לאלצהיימר?</h3></summary>
+                        <p>זה לא הוכח בבני אדם. המחקר המפורסם מ-2016 השתמש באור שמהבהב ב-40 הרץ אצל עכברים במודל של אלצהיימר, ומצא פחות עמילואיד במוח. ניסויים בבני אדם עדיין נמשכים, וסשן שמע של 40 הרץ הוא לא טיפול.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>מה זה פרץ גמא?</h3></summary>
+                        <p>פרץ פתאומי של פעילות גמא שתועד במוח סביב רגע המוות, קודם בחולדות ואחר כך בבני אדם. מחקר מ-2023 ב-PNAS תיאר אותו אצל שניים מתוך ארבעה מטופלים אחרי הפסקת התמיכה בחייהם. המקרים מעטים, ומה הפרץ אומר לא ידוע.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>יש גלי גמא בזמן שינה?</h3></summary>
+                        <p>כן, בשנת REM. ב-REM המוח עובר למצב מהיר, עם קצב תטא בהיפוקמפוס וגמא בקליפת המוח, בדומה לערות פעילה. שינה עמוקה היא המצב האיטי, עם גלי דלתא.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>איזה סשן של Echo.11 בנוי סביב גמא?</h3></summary>
+                        <p>הסשן החינמי של 40 הרץ, 11 דקות לריכוז. זה ביט בינאורלי לאוזניות סטריאו שמתנגן ישר בדפדפן, ל-11 דקות או בלופ. אפשר להפעיל אותו כאן בעמוד, או בעמוד הסשן המלא.</p>
+                    </details>
+                </div>
+
+                <h2 id="gamma-references" class="no-num">מקורות</h2>
+                <p>המקורות מופיעים בשפת הפרסום המקורית, עם קישור לכל אחד.</p>
+                <details class="band-more band-more--refs">
+                    <summary><span class="band-more-label">כל 8 המקורות (באנגלית)</span><span class="band-more-icon" aria-hidden="true"></span></summary>
+                <ol class="band-refs" lang="en" dir="ltr">
+                    <li id="ref-1">Singer W, Gray CM. Visual feature integration and the temporal correlation hypothesis. <em>Annual Review of Neuroscience</em>, 1995. <a href="https://doi.org/10.1146/annurev.ne.18.030195.003011" target="_blank" rel="noopener noreferrer">https://doi.org/10.1146/annurev.ne.18.030195.003011</a></li>
+                    <li id="ref-2">Iaccarino HF, Singer AC, et al. Gamma frequency entrainment attenuates amyloid load and modifies microglia. <em>Nature</em>, 2016. <a href="https://doi.org/10.1038/nature20587" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/nature20587</a></li>
+                    <li id="ref-3">Colzato LS, Barone H, Sellaro R, Hommel B. More attentional focusing through binaural beats: evidence from the global&ndash;local task. <em>Psychological Research</em>, 2017. <a href="https://doi.org/10.1007/s00426-015-0727-0" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s00426-015-0727-0</a></li>
+                    <li id="ref-4">Reedijk SA, Bolders A, Hommel B. The impact of binaural beats on creativity. <em>Frontiers in Human Neuroscience</em>, 2013. <a href="https://doi.org/10.3389/fnhum.2013.00786" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fnhum.2013.00786</a></li>
+                    <li id="ref-5">Ingendoh RM, Posny ES, Heine A. Binaural beats to entrain the brain? A systematic review. <em>PLOS ONE</em>, 2023. <a href="https://doi.org/10.1371/journal.pone.0286023" target="_blank" rel="noopener noreferrer">https://doi.org/10.1371/journal.pone.0286023</a></li>
+                    <li id="ref-6">Headley DB, Par&eacute; D. Common oscillatory mechanisms across multiple memory systems. <em>npj Science of Learning</em>, 2017. <a href="https://doi.org/10.1038/s41539-016-0001-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41539-016-0001-2</a></li>
+                    <li id="ref-7">Voss U, Holzmann R, Hobson A, Paulus W, Koppehele-Gossel J, Klimke A, Nitsche MA. Induction of self awareness in dreams through frontal low current stimulation of gamma activity. <em>Nature Neuroscience</em>, 2014. <a href="https://doi.org/10.1038/nn.3719" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/nn.3719</a></li>
+                    <li id="ref-8">Xu G, Mihaylova T, Li D, Tian F, Farrehi PM, Parent JM, Mashour GA, Wang MM, Borjigin J. Surge of neurophysiological coupling and connectivity of gamma oscillations in the dying human brain. <em>PNAS</em>, 2023. <a href="https://doi.org/10.1073/pnas.2216268120" target="_blank" rel="noopener noreferrer">https://doi.org/10.1073/pnas.2216268120</a></li>
+                </ol>
+                </details>
+
+                <aside class="band-author">
+                    <p class="band-author-kicker">על הכותבת</p>
+                    <p>שירה שריד בנתה את Echo.11, סשני הצליל החינמיים באתר הזה, ומגישה את הפודקאסט CTRL+HUMAN. היא כתבה את <a href="/book.html">The ECHO.11 Book</a>. היא לא חוקרת מוח ולא רופאה. העמוד הזה הוא הסיכום שלה למחקר שפורסם, ולא עבר בדיקה של רופא או חוקר.</p>
+                    <p class="band-author-links">
+                        <a href="/about.html" lang="en">About ECHO.11</a>
+                        <a href="/shira-sarid.html">שירה שריד</a>
+                        <a href="https://www.linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </p>
+                </aside>
+                </div>
+
+                <nav class="band-nav" aria-label="גלי מוח ושינה">
+                    <a href="/he/delta-waves.html">גלי דלתא</a>
+                    <a href="/he/theta-waves.html">גלי תטא</a>
+                    <a href="/he/alpha-waves.html">גלי אלפא</a>
+                    <a href="/he/beta-waves.html">גלי בטא</a>
+                    <a href="/he/gamma-waves.html" aria-current="page">גלי גמא</a>
+                    <a href="/he/shnat-rem.html">שנת REM</a>
+                </nav>
+
+                <div class="essay-foot">
+                    <a href="/he/teder-10hz.html">תדר 10 הרץ</a>
+                    <a href="/he/teder-40hz.html">תדר 40 הרץ</a>
+                    <a href="/he/sheina.html">צלילים לשינה</a>
+                </div>
+            </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ECHO.11</div>
+            <div class="footer-contact">
+                <p class="footer-h">נשמור על קשר בתוך הרעש</p>
+                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">ערוצים</p>
+                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">עוד בעברית</p>
+                <a href="/he/alpha-waves.html">גלי אלפא</a>
+                <a href="/he/delta-waves.html">גלי דלתא</a>
+                <a href="/he/shnat-rem.html">שנת REM</a>
+                <a href="/he/sheina.html">צלילים לשינה</a>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>© 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
+            <div class="footer-legal-links">
+                <a href="/privacy.html" lang="en">Privacy Policy (English)</a>
+                <a href="/accessibility.html" lang="en">Accessibility (English)</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu  = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Cursor
+        const dot = document.querySelector('.cursor-dot');
+        if (dot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
+                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
+            });
+        }
+    </script>
+    <script src="/assets/js/site-header.js?v=20261205" defer></script>
+    <script src="/assets/js/quiet-mode.js" defer></script>
+    <script src="/assets/js/micro-interactions.js" defer></script>
+    <script src="/assets/js/echo-ripple.js" defer></script>
+    <script src="/assets/js/a11y-widget.js" defer></script>
+    <!-- Inline player: its CSS loads after the page (the block is below the fold); listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
+    <script>addEventListener('load',function(){var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/css/listen-inline.css?v=20261204';document.head.appendChild(l);});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

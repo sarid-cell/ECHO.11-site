@@ -22,7 +22,7 @@
       "permanent": true
     },
     {
-      "source": "/he/:page(sheina|teder-10hz|teder-40hz|alpha-waves|delta-waves|shnat-rem)",
+      "source": "/he/:page(sheina|teder-10hz|teder-40hz|alpha-waves|delta-waves|shnat-rem|theta-waves|beta-waves|gamma-waves)",
       "destination": "/he/:page.html",
       "permanent": true
     },

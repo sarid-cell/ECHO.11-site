@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="supports-dark">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('js', new Date());
+      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+      var echoInternal = false;
+      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          // production only: Vercel previews and local copies send nothing to GA
+          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+          document.head.appendChild(s);
+        }
+        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+      })();
+    </script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
+    <title>מה זה גלי בטא? 13-30 הרץ, הסבר פשוט + סשן ריכוז חינם</title>
+    <meta name="description" content="גלי בטא הם קצב המוח של 13 עד 30 הרץ, הקצב של להיות ער. למה הם לא כפתור של ריכוז, מה המחקר מצא על חרדה ועל צלילים, וסשן ריכוז להאזנה.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://echo11.app/he/beta-waves.html" />
+
+    <!-- Reciprocal hreflang: this page, its English twin, and the default -->
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/beta-waves.html" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/bands/beta.html" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/beta.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="מה זה גלי בטא? 13-30 הרץ, הסבר פשוט + סשן ריכוז חינם">
+    <meta property="og:description" content="גלי בטא הם קצב המוח של 13 עד 30 הרץ, הקצב של להיות ער. למה הם לא כפתור של ריכוז, מה המחקר מצא על חרדה ועל צלילים, וסשן ריכוז להאזנה.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://echo11.app/he/beta-waves.html">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://echo11.app/assets/images/luna.png">
+    <meta property="article:modified_time" content="2026-12-05">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="מה זה גלי בטא? 13-30 הרץ, הסבר פשוט + סשן ריכוז חינם">
+    <meta name="twitter:description" content="גלי בטא הם קצב המוח של 13 עד 30 הרץ, הקצב של להיות ער. למה הם לא כפתור של ריכוז, מה המחקר מצא על חרדה ועל צלילים, וסשן ריכוז להאזנה.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/luna.png">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --bg: #0e1013;
+    --text: #e9e9e7;
+    --text-secondary: #b3b3b0;
+    --text-light: #8f8f8c;
+    --white: #16181c;
+    --border: #2a2d31;
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css">
+    <link rel="stylesheet" href="/assets/css/essay.css">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261124">
+    <link rel="stylesheet" href="/assets/css/rtl.css">
+    <style>
+        /* Hebrew band pages: flip the few band.css rules that carry a direction */
+        /* play icons are not mirrored in RTL (media controls keep their direction) */
+        [dir="rtl"] .band-table th, [dir="rtl"] .band-table td { text-align: right; }
+        [dir="rtl"] .band-refs { direction: ltr; text-align: left; }
+        [dir="rtl"] .band-refs li { unicode-bidi: isolate; }
+        [dir="rtl"] .band-ref { margin-left: 0; margin-right: 1px; }
+        .he-en { font-size: 0.85em; color: var(--text-light); }
+    </style>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://echo11.app/#shira-sarid",
+            "name": "Shira Sarid",
+            "alternateName": "שירה שריד",
+            "url": "https://echo11.app/shira-sarid.html",
+            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
+            "sameAs": [
+                "https://www.linkedin.com/in/shirasarid",
+                "https://www.youtube.com/@shira_sarid",
+                "https://shirasarid.substack.com/",
+                "https://www.instagram.com/shira.sarid/",
+                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://echo11.app/#website",
+            "name": "ECHO.11",
+            "alternateName": [
+                "Echo.11",
+                "echo11",
+                "Echo 11"
+            ],
+            "url": "https://echo11.app/",
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://echo11.app/he/beta-waves.html#webpage",
+            "url": "https://echo11.app/he/beta-waves.html",
+            "name": "מה זה גלי בטא? 13-30 הרץ, הסבר פשוט + סשן ריכוז חינם",
+            "description": "גלי בטא הם קצב המוח של 13 עד 30 הרץ, הקצב של להיות ער. למה הם לא כפתור של ריכוז, מה המחקר מצא על חרדה ועל צלילים, וסשן ריכוז להאזנה.",
+            "inLanguage": "he",
+            "isPartOf": {
+                "@id": "https://echo11.app/#website"
+            },
+            "breadcrumb": {
+                "@id": "https://echo11.app/he/beta-waves.html#breadcrumbs"
+            },
+            "mainEntity": {
+                "@id": "https://echo11.app/he/beta-waves.html#article"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://echo11.app/he/beta-waves.html#article",
+            "headline": "מה זה גלי בטא?",
+            "description": "גלי בטא הם קצב המוח של 13 עד 30 הרץ, הקצב של להיות ער. למה הם לא כפתור של ריכוז, מה המחקר מצא על חרדה ועל צלילים, וסשן ריכוז להאזנה.",
+            "image": "https://echo11.app/assets/images/luna.png",
+            "inLanguage": "he",
+            "datePublished": "2026-12-05",
+            "dateModified": "2026-12-05",
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://echo11.app/he/beta-waves.html#webpage"
+            },
+            "about": {
+                "@type": "Thing",
+                "name": "Beta wave",
+                "sameAs": "https://en.wikipedia.org/wiki/Beta_wave"
+            },
+            "citation": [
+                "https://www.ncbi.nlm.nih.gov/books/NBK539805/",
+                "https://doi.org/10.1016/S1388-2457(99)00141-8",
+                "https://doi.org/10.1016/j.expneurol.2012.09.014",
+                "https://doi.org/10.3389/fnsys.2021.655886",
+                "https://doi.org/10.1016/j.conb.2010.02.015",
+                "https://doi.org/10.3389/fnhum.2018.00521",
+                "https://doi.org/10.1371/journal.pone.0286023",
+                "https://doi.org/10.3389/fnhum.2017.00557",
+                "https://doi.org/10.1007/s00426-022-01706-7"
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://echo11.app/he/beta-waves.html#faq",
+            "inLanguage": "he",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "מה זה גלי בטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "גלי בטא הם קצב חשמלי במוח של בערך 13 עד 30 גלים בשנייה (13 עד 30 הרץ). זה הקצב הנפוץ ביותר ב-EEG של מבוגר ער, והוא הכי חזק בחלק הקדמי והמרכזי של הראש."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "מה ההבדל בין גלי אלפא לגלי בטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "אלפא (8 עד 13 הרץ) הוא הקצב של מנוחה בעיניים עצומות, והוא הכי חזק בחלק האחורי של הראש. בטא (13 עד 30 הרץ) מהיר יותר, קטן יותר ופחות סדיר, הכי חזק בחלק הקדמי והמרכזי, והוא הקצב הנפוץ ביותר בערות רגילה."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "למה גלי בטא יורדים כשזזים?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "מעל אזורי התנועה במוח, עוצמת הבטא יורדת רגע לפני תנועה ובזמן התנועה, ואחרי שהיא נגמרת היא קופצת לרגע מעל הרמה ההתחלתית. הירידה מופיעה גם כשרק מדמיינים תנועה או צופים בה."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "האם חרדה היא עודף של גלי בטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "זה לא כל כך פשוט. סקירה מ-2019 של 184 מחקרי EEG מצאה שהשינויים בתחומי התדר קטנים וחופפים בין מצבים נפשיים שונים. ותרופות מרגיעות כמו בנזודיאזפינים דווקא מעלות את הבטא."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "ביטים בינאורליים של בטא משפרים ריכוז?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "אין ראיות ברורות לזה. מחקר מ-2017 השמיע ביט של כ-18 הרץ ולא מצא שינוי בעוצמת הבטא, ומטא-אנליזה מ-2023 על זיכרון וקשב מצאה תוצאות סותרות דווקא לביטים של בטא."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "יש ל-Echo.11 סשן בטא?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "לא, וזה בכוונה. הסשנים באתר הם 10 הרץ בתחום האלפא, 40 הרץ בתחום הגמא, וסשן להירדמות. אלה סשנים להאזנה, לא אימון של גלי מוח."
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://echo11.app/he/beta-waves.html#breadcrumbs",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "ECHO.11",
+                    "item": "https://echo11.app/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "The Bands",
+                    "item": "https://echo11.app/bands/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "גלי בטא",
+                    "item": "https://echo11.app/he/beta-waves.html"
+                }
+            ]
+        }
+    ]
+}
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <div class="cursor-dot"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/he/teder-10hz.html" class="logo" aria-label="ECHO.11 – לדף הבית בעברית">ECHO.11</a>
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="/he/teder-10hz.html" class="menu-link">10 הרץ · הרגעה</a></li>
+                <li><a href="/he/teder-40hz.html" class="menu-link">40 הרץ · ריכוז</a></li>
+                <li><a href="/he/sheina.html" class="menu-link">שינה · דלתא</a></li>
+                <li><a href="/he/delta-waves.html" class="menu-link">גלי דלתא</a></li>
+                <li><a href="/he/theta-waves.html" class="menu-link">גלי תטא</a></li>
+                <li><a href="/he/alpha-waves.html" class="menu-link">גלי אלפא</a></li>
+                <li><a href="/he/beta-waves.html" class="menu-link current">גלי בטא</a></li>
+                <li><a href="/he/gamma-waves.html" class="menu-link">גלי גמא</a></li>
+                <li><a href="/he/shnat-rem.html" class="menu-link">שנת REM</a></li>
+                <li><a href="/frequencies.html" class="menu-link" lang="en">The Sessions (English)</a></li>
+                <li><a href="/about.html" class="menu-link" lang="en">About Echo.11 (English)</a></li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
+                </span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <article class="band-page band-page--editorial">
+            <header class="band-hero">
+                <div class="band-hero-plate">
+                    <picture>
+                        <source srcset="/assets/images/luna-480.webp 480w, /assets/images/luna-960.webp 960w, /assets/images/luna.webp 1536w" sizes="100vw" type="image/webp">
+                        <img src="/assets/images/luna.png" alt="אסטרונאוטית בקסדה שקופה, מביטה למרחק" width="1536" height="768" fetchpriority="high">
+                    </picture>
+                </div>
+                <div class="band-hero-overlay"></div>
+                <div class="band-hero-inner">
+                    <div class="essay-eyebrow"><a href="/he/teder-40hz.html">ריכוז</a><span>גלי בטא</span></div>
+                    <h1>מה זה גלי בטא?</h1>
+                    <p class="band-answer"><strong>גלי בטא הם קצב חשמלי במוח של בערך 13 עד 30 גלים בשנייה (13 עד 30 הרץ), והקצב הנפוץ ביותר ב-EEG של מבוגר ער.</strong> הם קטנים, מהירים ודי לא סדירים, והכי ברורים בחלק הקדמי והמרכזי של הראש. מעל אזורי התנועה במוח, בטא יורד כשזזים וקופץ שוב כשעוצרים.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup><sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup></p>
+                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; עודכן <time datetime="2026-12-05">5 בדצמבר 2026</time> &middot; <a href="/bands/beta.html" lang="en" hreflang="en">English</a></p>
+                    <div class="band-spec">
+                        <span class="ltr">13–30 Hz</span>
+                        <span>ערנות</span>
+                        <span>אין סשן, בכוונה</span>
+                    </div>
+                    <svg class="band-sig" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M0,28 Q6.25,12 12.5,28 Q18.75,44 25,28 Q31.25,12 37.5,28 Q43.75,44 50,28 Q56.25,12 62.5,28 Q68.75,44 75,28 Q81.25,12 87.5,28 Q93.75,44 100,28 Q106.25,12 112.5,28 Q118.75,44 125,28 Q131.25,12 137.5,28 Q143.75,44 150,28 Q156.25,12 162.5,28 Q168.75,44 175,28 Q181.25,12 187.5,28 Q193.75,44 200,28 Q206.25,12 212.5,28 Q218.75,44 225,28 Q231.25,12 237.5,28 Q243.75,44 250,28 Q256.25,12 262.5,28 Q268.75,44 275,28 Q281.25,12 287.5,28 Q293.75,44 300,28 Q306.25,12 312.5,28 Q318.75,44 325,28 Q331.25,12 337.5,28 Q343.75,44 350,28 Q356.25,12 362.5,28 Q368.75,44 375,28 Q381.25,12 387.5,28 Q393.75,44 400,28 Q406.25,12 412.5,28 Q418.75,44 425,28 Q431.25,12 437.5,28 Q443.75,44 450,28 Q456.25,12 462.5,28 Q468.75,44 475,28 Q481.25,12 487.5,28 Q493.75,44 500,28 Q506.25,12 512.5,28 Q518.75,44 525,28 Q531.25,12 537.5,28 Q543.75,44 550,28 Q556.25,12 562.5,28 Q568.75,44 575,28 Q581.25,12 587.5,28 Q593.75,44 600,28"/>
+                    </svg>
+                </div>
+            </header>
+            <div class="essay">
+            <div class="essay-inner">
+                <nav class="band-toc" aria-label="בעמוד הזה">
+                    <p class="band-toc-title">בעמוד הזה</p>
+                    <ol>
+                        <li><a href="#beta-at-a-glance"><span class="band-toc-n">01</span>במבט אחד</a></li>
+                        <li><a href="#beta-what"><span class="band-toc-n">02</span>מה זה</a></li>
+                        <li><a href="#beta-move"><span class="band-toc-n">03</span>יורד כשזזים</a></li>
+                        <li><a href="#beta-faces"><span class="band-toc-n">04</span>שלושה סוגים</a></li>
+                        <li><a href="#beta-status-quo"><span class="band-toc-n">05</span>בשביל מה?</a></li>
+                        <li><a href="#beta-anxiety"><span class="band-toc-n">06</span>בטא וחרדה</a></li>
+                        <li><a href="#beta-sound"><span class="band-toc-n">07</span>אפשר להגביר עם צליל?</a></li>
+                        <li><a href="#beta-not"><span class="band-toc-n">08</span>מה זה לא</a></li>
+                        <li><a href="#beta-listen-title"><span class="band-toc-n">09</span>להאזנה</a></li>
+                        <li><a href="#beta-vs-other-bands"><span class="band-toc-n">10</span>מול שאר הגלים</a></li>
+                        <li><a href="#beta-faq"><span class="band-toc-n">11</span>שאלות נפוצות</a></li>
+                    </ol>
+                </nav>
+                <div class="essay-body">
+                <p class="band-note">העמוד הזה נועד להסבר בלבד ואינו ייעוץ רפואי. הסשנים של Echo.11 אינם טיפול בשום מצב רפואי.</p>
+
+                <h2 id="beta-at-a-glance">גלי בטא במבט אחד</h2>
+                <table class="band-table band-glance">
+                    <tbody>
+                        <tr><th scope="row">תדר</th><td>בערך 13 עד 30 הרץ, בין אלפא לגמא<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">מתי הם שולטים</th><td>בחיי היום-יום, כשאנחנו ערים. הקצב הנפוץ ביותר ב-EEG של מבוגר<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">איפה הכי חזק</th><td>בחלק הקדמי והמרכזי של הראש<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">גודל טיפוסי</th><td>בערך 10 עד 20 מיקרו-וולט, קטן יותר מאלפא<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></td></tr>
+                        <tr><th scope="row">הדפוס הכי מוכר</th><td>יורד בזמן תנועה, וקופץ שוב כשהיא נגמרת<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></td></tr>
+                        <tr><th scope="row">סשן של Echo.11</th><td>אין, ובכוונה</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="beta-what">מה זה גלי בטא, בפשטות</h2>
+                <p>המוח עובד בחשמל. כשהרבה תאי עצב פועלים באותו קצב, נוצר גל שאפשר למדוד מבחוץ, באלקטרודות על הקרקפת. הבדיקה הזאת נקראת EEG, ו"הרץ" הוא מספר הגלים בשנייה.</p>
+                <p>בטא הוא הקצב של בערך 13 עד 30 גלים בשנייה. זה מה שהמוח של מבוגר ער מייצר רוב הזמן, כך שהמוח שלך מייצר אותו ממש עכשיו, בזמן הקריאה.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup> חוקרים מחלקים אותו לפעמים לבטא נמוך ובטא גבוה, שאולי עושים דברים שונים, אבל כל מעבדה מותחת את הגבול במקום קצת אחר.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                <p>מתחתיו יש את <a href="/he/alpha-waves.html">גלי האלפא</a> הרגועים יותר, ומעליו את <a href="/he/gamma-waves.html">גלי הגמא</a> המהירים.</p>
+                <p class="band-pull">בטא הוא לא מצב שמגיעים אליו. זה פשוט הקצב של להיות ער.</p>
+
+                <h2 id="beta-move">בטא יורד כשזזים</h2>
+                <p>הכי קל להבין בטא דרך הידיים. מעל אזורי התנועה במוח, הוא יורד בזמן שמתכננים ומבצעים תנועה, ואחרי שהתנועה נגמרת הוא קופץ לרגע מעל הרמה שבה התחיל. מחקרים בבני אדם ובקופים מסכימים על הדפוס הזה.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></p>
+                <p>הירידה מופיעה גם כשרק מדמיינים תנועה, או כשמסתכלים על מישהו אחר זז. כלומר היא קשורה לתכנון של המוח, לא רק לשרירים.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+
+                <h2 id="beta-faces">שלושה סוגים של בטא</h2>
+                <p>"יותר בטא" אומר דברים שונים מאוד, לפי איפה ומתי מדדו אותו:</p>
+                <ul>
+                    <li><strong>ראש עסוק.</strong> בחלק הקדמי והמרכזי של הראש, בערות רגילה, בעיניים פקוחות. המשמעות: ערות רגילה. זה רוב הסיפור.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></li>
+                    <li><strong>גוף בתנועה.</strong> מעל אזורי התנועה. יורד לפני ובזמן תנועה וקופץ אחריה, וגם כשמדמיינים או צופים בתנועה. המשמעות: מערכת התנועה מחליפה הילוך.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></li>
+                    <li><strong>תרופות.</strong> רוב התרופות המרגיעות, כמו ברביטורטים ובנזודיאזפינים, מגדילות את כמות הבטא ואת הגודל שלו. המשמעות: יותר בטא הוא לא יותר ריכוז. תרופת הרגעה יכולה להעלות אותו.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></li>
+                </ul>
+
+                <h2 id="beta-status-quo">בשביל מה בטא? לשמור על המצב הקיים</h2>
+                <p>רעיון משפיע אחד, של אנדראס אנגל ופסקל פריס מ-2010, אומר שבטא מסמן "להישאר במצב הנוכחי". הוא חזק יותר כשהמוח מתכוון להמשיך באותה תנוחה או באותה מחשבה, וחלש יותר כשצפוי שינוי.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup> זה מתאים לדפוס התנועה: בטא יורד בדיוק כשעומדים לשנות את מה שהגוף עושה.</p>
+                <p>הם גם הציעו שבטא חזק מדי, כמו בחלק מהפרעות התנועה, עלול "לתקוע" את המוח במצב הנוכחי ולהקשות על התנהגות גמישה.<sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup> זו השערה, לא תשובה סגורה: סקירה מ-2021 מונה הרבה הצעות מתחרות למה שבטא עושה.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                <div class="band-verdict" role="group" aria-label="בקצרה">
+                    <div class="band-verdict-cell"><span class="band-verdict-num">ירידה וקפיצה</span><span class="band-verdict-line">מבוסס. אחד הממצאים העקביים ביותר על בטא.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">שמירה על המצב</span><span class="band-verdict-line">השערה משפיעה, עדיין בוויכוח.<sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup><sup class="band-ref"><a href="#ref-5" aria-label="מקור 5">5</a></sup></span></div>
+                    <div class="band-verdict-cell"><span class="band-verdict-num">ביטים של בטא</span><span class="band-verdict-line">אין ראיות ברורות שהם מעלים בטא או משפרים ריכוז.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup><sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup></span></div>
+                </div>
+
+                <h2 id="beta-anxiety">חרדה זה "יותר מדי בטא"?</h2>
+                <p>הרבה כותבים שחרדה היא מצב של "בטא גבוה". המחקר הרבה פחות מסודר. סקירה מ-2019 של 184 מחקרי EEG במנוחה, על עשרה מצבים נפשיים ובהם חרדה, מצאה שהשינויים בתחומי התדר חופפים מאוד בין המצבים, בדרך כלל קטנים, וקשורים רק בצורה חלשה לחומרת הסימפטומים.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup></p>
+                <p>ועוד נקודה: תרופות מרגיעות כמו בנזודיאזפינים מעלות את הבטא ב-EEG.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup> כך שיותר בטא לא יכול פשוט להעיד על מוח חרד יותר. אם חרדה מפריעה לך לחיות, המקום לזה הוא איש מקצוע. ואם קשה עכשיו, ער"ן זמינים בכל שעה בטלפון 1201.</p>
+
+                <h2 id="beta-sound">אפשר להגביר בטא עם צלילים?</h2>
+                <p>בטא הוא התחום שהכי הרבה נמכר בתור "מוזיקה לריכוז" או "לפרודוקטיביות". הראיות לא תומכות בזה.</p>
+                <p>במחקר מ-2017 הושמע ביט בקצב בטא, בערך 18 הרץ, במשך שלוש דקות. עוצמת הבטא ב-EEG לא השתנתה, וגם לא הדופק ומוליכות העור.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup> סקירה שיטתית מ-2023 של 14 מחקרי EEG מצאה שגלי המוח הלכו אחרי הביט רק בחמישה מהם.<sup class="band-ref"><a href="#ref-7" aria-label="מקור 7">7</a></sup> מטא-אנליזה מ-2023 על זיכרון וקשב כן מצאה השפעה בינונית של ביטים בינאורליים באופן כללי, אבל תוצאות סותרות דווקא לביטים של בטא.<sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup></p>
+                <p class="band-pull">ערות היא לא משהו שצליל צריך לתת לך. היא כבר אצלך.</p>
+
+                <h2 id="beta-not">מה גלי בטא לא</h2>
+                <p>בטא הוא לא כפתור של ריכוז, ויותר ממנו זה לא יותר טוב. זה קצב הרקע של להיות ער. למכור אותו כמצב שצריך להגיע אליו זה כמו למכור למישהו את הדופק שלו.</p>
+                <p>ל-Echo.11 אין סשן בטא, וזה בכוונה. לבנות סשן כזה היה אומר לטעון להשפעה שהראיות לא תומכות בה.</p>
+
+                <h2 id="beta-listen-title">להאזנה</h2>
+                <div class="band-none">
+                    <span class="band-none-band">בטא &middot; <span class="ltr">13–30 Hz</span></span>
+                    <p class="band-none-line">אין סשן בטא של Echo.11, ובכוונה.</p>
+                    <div class="band-none-links">
+                        <a href="/he/teder-10hz.html">10 הרץ &middot; הרגעה</a>
+                        <a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a>
+                        <a href="/he/sheina.html">דלתא &middot; שינה</a>
+                    </div>
+                </div>
+                <a class="band-listen band-listen--play" id="beta-listen" href="/he/teder-40hz.html">
+                    <span class="band-listen-disc" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                    <span>
+                        <span class="band-listen-label">מחפשים ריכוז? 40 הרץ, 11 דקות</span>
+                        <span class="band-listen-line">סשן הריכוז של Echo.11 עובד ב-40 הרץ, בתחום הגמא ולא הבטא. אוזניות סטריאו.</span>
+                    </span>
+                </a>
+                <div class="ilisten" data-id="40hz-he" data-hz="40" data-l="200" data-r="240" data-min="11" data-name="סשן 40 הרץ">
+                    <button type="button" class="ilisten-btn" aria-pressed="false" aria-label="הפעלת סשן 40 הרץ בעמוד הזה"><svg class="ilisten-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14l11-7-11-7z"/></svg><svg class="ilisten-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                    <div>
+                        <span class="ilisten-label">להאזנה כאן &middot; <span class="ltr">40 Hz</span> &middot; 11 דקות</span>
+                        <span class="ilisten-line">אותם צלילים כמו בסשן המלא: 200 הרץ באוזן שמאל ו-240 הרץ באוזן ימין. צריך אוזניות סטריאו, בעוצמה נמוכה. שום דבר לא נטען עד שלוחצים נגן.</span>
+                        <span class="ilisten-meta"><span class="ilisten-time">11:00</span><span class="ilisten-state" role="status"></span></span>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                </div>
+                <p>מסיימים את היום? <a href="/he/sheina.html">סשן השינה החינמי</a> הוא 30 דקות של רעש חום וצליל נמוך, ולא צריך בו אוזניות.</p>
+
+                <h2 id="beta-vs-other-bands">בטא מול שאר גלי המוח</h2>
+                <table class="band-table">
+                    <thead>
+                        <tr><th scope="col">גל</th><th scope="col">תדר</th><th scope="col">מצב טיפוסי</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><a href="/he/delta-waves.html">דלתא</a></th><td>0.5 עד 4 הרץ</td><td>שינה עמוקה</td></tr>
+                        <tr><th scope="row"><a href="/he/theta-waves.html">תטא</a></th><td>4 עד 8 הרץ</td><td>נמנום, היסחפות</td></tr>
+                        <tr><th scope="row"><a href="/he/alpha-waves.html">אלפא</a></th><td>8 עד 13 הרץ</td><td>רוגע ערני</td></tr>
+                        <tr><th scope="row"><a href="/he/beta-waves.html" aria-current="page">בטא</a></th><td>13 עד 30 הרץ</td><td>ערנות</td></tr>
+                        <tr><th scope="row"><a href="/he/gamma-waves.html">גמא</a></th><td>30 עד 100 הרץ</td><td>עיבוד מידע</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="beta-faq">שאלות נפוצות על גלי בטא</h2>
+                <div class="band-faq">
+                    <details open>
+                        <summary><h3>מה זה גלי בטא?</h3></summary>
+                        <p>גלי בטא הם קצב חשמלי במוח של בערך 13 עד 30 גלים בשנייה (13 עד 30 הרץ). זה הקצב הנפוץ ביותר ב-EEG של מבוגר ער, והוא הכי חזק בחלק הקדמי והמרכזי של הראש.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>מה ההבדל בין גלי אלפא לגלי בטא?</h3></summary>
+                        <p>אלפא (8 עד 13 הרץ) הוא הקצב של מנוחה בעיניים עצומות, והוא הכי חזק בחלק האחורי של הראש. בטא (13 עד 30 הרץ) מהיר יותר, קטן יותר ופחות סדיר, הכי חזק בחלק הקדמי והמרכזי, והוא הקצב הנפוץ ביותר בערות רגילה.<sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>למה גלי בטא יורדים כשזזים?</h3></summary>
+                        <p>מעל אזורי התנועה במוח, עוצמת הבטא יורדת רגע לפני תנועה ובזמן התנועה, ואחרי שהיא נגמרת היא קופצת לרגע מעל הרמה ההתחלתית. הירידה מופיעה גם כשרק מדמיינים תנועה או צופים בה.<sup class="band-ref"><a href="#ref-2" aria-label="מקור 2">2</a></sup><sup class="band-ref"><a href="#ref-3" aria-label="מקור 3">3</a></sup><sup class="band-ref"><a href="#ref-4" aria-label="מקור 4">4</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>האם חרדה היא עודף של גלי בטא?</h3></summary>
+                        <p>זה לא כל כך פשוט. סקירה מ-2019 של 184 מחקרי EEG מצאה שהשינויים בתחומי התדר קטנים וחופפים בין מצבים נפשיים שונים. ותרופות מרגיעות כמו בנזודיאזפינים דווקא מעלות את הבטא.<sup class="band-ref"><a href="#ref-6" aria-label="מקור 6">6</a></sup><sup class="band-ref"><a href="#ref-1" aria-label="מקור 1">1</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>ביטים בינאורליים של בטא משפרים ריכוז?</h3></summary>
+                        <p>אין ראיות ברורות לזה. מחקר מ-2017 השמיע ביט של כ-18 הרץ ולא מצא שינוי בעוצמת הבטא, ומטא-אנליזה מ-2023 על זיכרון וקשב מצאה תוצאות סותרות דווקא לביטים של בטא.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup><sup class="band-ref"><a href="#ref-9" aria-label="מקור 9">9</a></sup></p>
+                    </details>
+                    <details>
+                        <summary><h3>יש ל-Echo.11 סשן בטא?</h3></summary>
+                        <p>לא, וזה בכוונה. הסשנים באתר הם 10 הרץ בתחום האלפא, 40 הרץ בתחום הגמא, וסשן להירדמות. אלה סשנים להאזנה, לא אימון של גלי מוח.</p>
+                    </details>
+                </div>
+
+                <h2 id="beta-references" class="no-num">מקורות</h2>
+                <p>המקורות מופיעים בשפת הפרסום המקורית, עם קישור לכל אחד.</p>
+                <details class="band-more band-more--refs">
+                    <summary><span class="band-more-label">כל 9 המקורות (באנגלית)</span><span class="band-more-icon" aria-hidden="true"></span></summary>
+                <ol class="band-refs" lang="en" dir="ltr">
+                    <li id="ref-1">Nayak CS, Anilkumar AC. Normal EEG Waveforms. StatPearls, NCBI Bookshelf. Last update 3 Aug 2025. <a href="https://www.ncbi.nlm.nih.gov/books/NBK539805/" target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/books/NBK539805/</a></li>
+                    <li id="ref-2">Pfurtscheller G, Lopes da Silva FH. Event-related EEG/MEG synchronization and desynchronization: basic principles. <em>Clinical Neurophysiology</em>, 1999;110(11):1842&ndash;1857. <a href="https://doi.org/10.1016/S1388-2457(99)00141-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S1388-2457(99)00141-8</a></li>
+                    <li id="ref-3">Kilavik BE, Zaepffel M, Brovelli A, MacKay WA, Riehle A. The ups and downs of beta oscillations in sensorimotor cortex. <em>Experimental Neurology</em>, 2013;245:15&ndash;26. <a href="https://doi.org/10.1016/j.expneurol.2012.09.014" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.expneurol.2012.09.014</a></li>
+                    <li id="ref-4">Barone J, Rossiter HE. Understanding the role of sensorimotor beta oscillations. <em>Frontiers in Systems Neuroscience</em>, 2021;15:655886. <a href="https://doi.org/10.3389/fnsys.2021.655886" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fnsys.2021.655886</a></li>
+                    <li id="ref-5">Engel AK, Fries P. Beta-band oscillations: signalling the status quo? <em>Current Opinion in Neurobiology</em>, 2010;20(2):156&ndash;165. <a href="https://doi.org/10.1016/j.conb.2010.02.015" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.conb.2010.02.015</a></li>
+                    <li id="ref-6">Newson JJ, Thiagarajan TC. EEG frequency bands in psychiatric disorders: a review of resting state studies. <em>Frontiers in Human Neuroscience</em>, 2019;12:521. <a href="https://doi.org/10.3389/fnhum.2018.00521" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fnhum.2018.00521</a></li>
+                    <li id="ref-7">Ingendoh RM, Posny ES, Heine A. Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity. <em>PLOS ONE</em>, 2023;18(5):e0286023. <a href="https://doi.org/10.1371/journal.pone.0286023" target="_blank" rel="noopener noreferrer">https://doi.org/10.1371/journal.pone.0286023</a></li>
+                    <li id="ref-8">L&oacute;pez-Caballero F, Escera C. Binaural beat: a failure to enhance EEG power and emotional arousal. <em>Frontiers in Human Neuroscience</em>, 2017;11:557. <a href="https://doi.org/10.3389/fnhum.2017.00557" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fnhum.2017.00557</a></li>
+                    <li id="ref-9">Basu S, Banerjee B. Potential of binaural beats intervention for improving memory and attention: insights from meta-analysis and systematic review. <em>Psychological Research</em>, 2023;87(4):951&ndash;963. <a href="https://doi.org/10.1007/s00426-022-01706-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s00426-022-01706-7</a></li>
+                </ol>
+                </details>
+
+                <aside class="band-author">
+                    <p class="band-author-kicker">על הכותבת</p>
+                    <p>שירה שריד בנתה את Echo.11, סשני הצליל החינמיים באתר הזה, ומגישה את הפודקאסט CTRL+HUMAN. היא כתבה את <a href="/book.html">The ECHO.11 Book</a>. היא לא חוקרת מוח ולא רופאה. העמוד הזה הוא הסיכום שלה למחקר שפורסם, ולא עבר בדיקה של רופא או חוקר.</p>
+                    <p class="band-author-links">
+                        <a href="/about.html" lang="en">About ECHO.11</a>
+                        <a href="/shira-sarid.html">שירה שריד</a>
+                        <a href="https://www.linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    </p>
+                </aside>
+                </div>
+
+                <nav class="band-nav" aria-label="גלי מוח ושינה">
+                    <a href="/he/delta-waves.html">גלי דלתא</a>
+                    <a href="/he/theta-waves.html">גלי תטא</a>
+                    <a href="/he/alpha-waves.html">גלי אלפא</a>
+                    <a href="/he/beta-waves.html" aria-current="page">גלי בטא</a>
+                    <a href="/he/gamma-waves.html">גלי גמא</a>
+                    <a href="/he/shnat-rem.html">שנת REM</a>
+                </nav>
+
+                <div class="essay-foot">
+                    <a href="/he/teder-10hz.html">תדר 10 הרץ</a>
+                    <a href="/he/teder-40hz.html">תדר 40 הרץ</a>
+                    <a href="/he/sheina.html">צלילים לשינה</a>
+                </div>
+            </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ECHO.11</div>
+            <div class="footer-contact">
+                <p class="footer-h">נשמור על קשר בתוך הרעש</p>
+                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">ערוצים</p>
+                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">עוד בעברית</p>
+                <a href="/he/alpha-waves.html">גלי אלפא</a>
+                <a href="/he/delta-waves.html">גלי דלתא</a>
+                <a href="/he/shnat-rem.html">שנת REM</a>
+                <a href="/he/sheina.html">צלילים לשינה</a>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>© 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
+            <div class="footer-legal-links">
+                <a href="/privacy.html" lang="en">Privacy Policy (English)</a>
+                <a href="/accessibility.html" lang="en">Accessibility (English)</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu  = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Cursor
+        const dot = document.querySelector('.cursor-dot');
+        if (dot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
+                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
+            });
+        }
+    </script>
+    <script src="/assets/js/site-header.js?v=20261205" defer></script>
+    <script src="/assets/js/quiet-mode.js" defer></script>
+    <script src="/assets/js/micro-interactions.js" defer></script>
+    <script src="/assets/js/echo-ripple.js" defer></script>
+    <script src="/assets/js/a11y-widget.js" defer></script>
+    <!-- Inline player: its CSS loads after the page (the block is below the fold); listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
+    <script>addEventListener('load',function(){var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/css/listen-inline.css?v=20261204';document.head.appendChild(l);});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
