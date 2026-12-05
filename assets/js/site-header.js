@@ -13,33 +13,42 @@
      mono sub-list, so a visitor reaches a session without the hub hop.
      hrefs are root-absolute so the same array works from /he/ too. */
   var NAV = [
-    { href: '/frequencies.html',    label: 'The Sessions', children: [
+    { href: '/frequencies.html',    label: 'Sessions', children: [
         { href: '/frequency.html',  label: '10 Hz · Calm',  he: '/he/teder-10hz.html' },
         { href: '/40hz.html',       label: '40 Hz · Focus', he: '/he/teder-40hz.html' },
         { href: '/sleep.html',      label: 'Delta · Sleep', he: '/he/sheina.html' }
       ] },
+    { href: '/bands/index.html',    label: 'The Science', children: [
+        { href: '/bands/delta.html', label: 'Delta · Deep sleep' },
+        { href: '/bands/theta.html', label: 'Theta · Drift' },
+        { href: '/bands/alpha.html', label: 'Alpha · Calm' },
+        { href: '/bands/beta.html',  label: 'Beta · Alert' },
+        { href: '/bands/gamma.html', label: 'Gamma · Focus' },
+        { href: '/rem-sleep.html',   label: 'REM sleep' }
+      ] },
     { href: '/book.html',           label: 'The Book' },
-    { href: '/index.html#insights', label: 'Field Notes' },
-    { href: '/index.html#vision',   label: 'The Vision' },
-    { href: '/about.html',          label: 'About Echo.11' }
+    { href: '/about.html',          label: 'About' }
   ];
 
-  /* The Hebrew pages run the same drawer, in Hebrew. There is no Hebrew
-     hub or essays yet, so the three sessions and the Hebrew band pages
-     lead and the rest of the menu points back at the English site. */
+  /* The Hebrew pages run the same four groups, in Hebrew. The Hebrew home
+     (/he/) holds the group overviews; the book and about pages are English
+     only, and say so. */
   var NAV_HE = [
-    { href: '/he/teder-10hz.html', label: '10 הרץ · הרגעה' },
-    { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
-    { href: '/he/sheina.html',    label: 'שינה · דלתא' },
-    { href: '/he/delta-waves.html', label: 'גלי דלתא' },
-    { href: '/he/theta-waves.html', label: 'גלי תטא' },
-    { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
-    { href: '/he/beta-waves.html',  label: 'גלי בטא' },
-    { href: '/he/gamma-waves.html', label: 'גלי גמא' },
-    { href: '/he/shnat-rem.html',   label: 'שנת REM' },
-    { href: '/frequencies.html',   label: 'The Sessions (English)' },
-    { href: '/book.html',          label: 'The Book (English)' },
-    { href: '/about.html',         label: 'About Echo.11 (English)' }
+    { href: '/he/#sessions', label: 'סשנים', children: [
+        { href: '/he/teder-10hz.html', label: '10 הרץ · הרגעה' },
+        { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
+        { href: '/he/sheina.html',     label: 'שינה · 30 דקות' }
+      ] },
+    { href: '/he/#science', label: 'גלי מוח ושינה', children: [
+        { href: '/he/delta-waves.html', label: 'גלי דלתא' },
+        { href: '/he/theta-waves.html', label: 'גלי תטא' },
+        { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
+        { href: '/he/beta-waves.html',  label: 'גלי בטא' },
+        { href: '/he/gamma-waves.html', label: 'גלי גמא' },
+        { href: '/he/shnat-rem.html',   label: 'שנת REM' }
+      ] },
+    { href: '/book.html',  label: 'הספר', note: 'באנגלית' },
+    { href: '/about.html', label: 'אודות', note: 'באנגלית' }
   ];
 
   /* App link pinned under the links — the free open beta lives at echo11.space */
@@ -76,7 +85,11 @@
     '/he/shnat-rem':     { href: '/rem-sleep.html',     label: 'English', lang: 'en' },
     '/he/theta-waves':   { href: '/bands/theta.html',   label: 'English', lang: 'en' },
     '/he/beta-waves':    { href: '/bands/beta.html',    label: 'English', lang: 'en' },
-    '/he/gamma-waves':   { href: '/bands/gamma.html',   label: 'English', lang: 'en' }
+    '/he/gamma-waves':   { href: '/bands/gamma.html',   label: 'English', lang: 'en' },
+    '':                  { href: '/he/',                label: 'עברית',   lang: 'he' },
+    '/index':            { href: '/he/',                label: 'עברית',   lang: 'he' },
+    '/he':               { href: '/',                   label: 'English', lang: 'en' },
+    '/he/index':         { href: '/',                   label: 'English', lang: 'en' }
   };
 
   var header    = document.querySelector('header');
@@ -94,7 +107,8 @@
       var teaser = isHebrew ? APP_TEASER_HE : APP_TEASER;
       nav.innerHTML = '<ul class="menu-list">' + items.map(function (item) {
         var link = '<a href="' + item.href + '" class="menu-link' +
-                   (isHere(item.href) ? ' current' : '') + '">' + item.label + '</a>';
+                   (isHere(item.href) ? ' current' : '') + '"' + (item.note ? ' hreflang="en"' : '') + '>' + item.label +
+                   (item.note ? ' <span class="menu-note">' + item.note + '</span>' : '') + '</a>';
         var sub = '';
         if (item.children) {
           sub = '<ul class="menu-sublist">' + item.children.map(function (child) {
@@ -176,8 +190,11 @@
     '.side-menu nav .menu-list { display: flex; flex-direction: column; gap: 2rem; }',
     '.side-menu nav .menu-list > li { display: flex; flex-direction: column; }',
     '.side-menu nav .menu-sublist > li { display: flex; flex-direction: column; }',
-    '.side-menu nav .menu-sublist { margin-top: 1.1rem; padding-left: 1.1rem;',
-    '  border-left: 1px solid rgba(26,26,26,0.12); display: flex; flex-direction: column; gap: 0.3rem; }',
+    '.side-menu nav .menu-sublist { margin-top: 1.1rem; padding-inline-start: 1.1rem;',
+    '  border-inline-start: 1px solid rgba(26,26,26,0.12); display: flex; flex-direction: column; gap: 0.3rem; }',
+    // Hebrew sub-links: no mono caps, a readable Hebrew size
+    'html[lang="he"] .side-menu nav .menu-sublink { font-family: inherit; font-size: 0.95rem; letter-spacing: 0; text-transform: none; min-height: 40px; padding: 0.2rem 0; }',
+    '.side-menu nav .menu-note { font-size: 0.5em; opacity: 0.6; letter-spacing: 0; vertical-align: middle; }',
     '.side-menu nav .menu-sublink {',
     "  font-family: 'IBM Plex Mono', ui-monospace, monospace;",
     '  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;',
@@ -187,7 +204,7 @@
     '.side-menu nav .menu-sublink:hover,',
     '.side-menu nav .menu-sublink:focus-visible { color: #1a1a1a; }',
     '.side-menu nav .menu-sublink.current { color: #1a1a1a; font-weight: 500; }',
-    'html[data-theme="dark"] .side-menu nav .menu-sublist { border-left-color: rgba(255,255,255,0.16); }',
+    'html[data-theme="dark"] .side-menu nav .menu-sublist { border-inline-start-color: rgba(255,255,255,0.16); }',
     'html[data-theme="dark"] .side-menu nav .menu-sublink { color: rgba(255,255,255,0.62); }',
     'html[data-theme="dark"] .side-menu nav .menu-sublink:hover,',
     'html[data-theme="dark"] .side-menu nav .menu-sublink:focus-visible,',

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="supports-dark">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('js', new Date());
+      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+      var echoInternal = false;
+      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          // production only: Vercel previews and local copies send nothing to GA
+          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+          document.head.appendChild(s);
+        }
+        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+      })();
+    </script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
+    <title>ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה</title>
+    <meta name="description" content="סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://echo11.app/he/" />
+
+    <!-- Reciprocal hreflang: the Hebrew home and the English home -->
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה">
+    <meta property="og:description" content="סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://echo11.app/he/">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://echo11.app/assets/images/ghost-machine.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה">
+    <meta name="twitter:description" content="סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/ghost-machine.png">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+        .he-groups { display: grid; gap: 0.75rem; margin: 1.25rem 0 2.5rem; padding: 0; list-style: none; }
+        @media (min-width: 700px) { .he-groups { grid-template-columns: 1fr 1fr; } }
+        .he-groups a { display: block; padding: 1rem 1.1rem; border: 1px solid rgba(26,26,26,0.12); border-radius: 10px; text-decoration: none; color: inherit; min-height: 44px; }
+        .he-groups a:hover, .he-groups a:focus-visible { border-color: currentColor; }
+        .he-groups strong { display: block; font-size: 1.05rem; }
+        .he-groups span { display: block; font-size: 0.92rem; color: var(--text-light); margin-top: 0.2rem; }
+        .he-groups .ltr { display: inline; direction: ltr; unicode-bidi: isolate; }
+        html[data-theme="dark"] .he-groups a { border-color: rgba(255,255,255,0.16); }
+    </style>
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --bg: #0e1013;
+    --text: #e9e9e7;
+    --text-secondary: #b3b3b0;
+    --text-light: #8f8f8c;
+    --white: #16181c;
+    --border: #2a2d31;
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css">
+    <link rel="stylesheet" href="/assets/css/essay.css">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261124">
+    <link rel="stylesheet" href="/assets/css/rtl.css">
+    <style>
+        /* Hebrew band pages: flip the few band.css rules that carry a direction */
+        /* play icons are not mirrored in RTL (media controls keep their direction) */
+        [dir="rtl"] .band-table th, [dir="rtl"] .band-table td { text-align: right; }
+        [dir="rtl"] .band-refs { direction: ltr; text-align: left; }
+        [dir="rtl"] .band-refs li { unicode-bidi: isolate; }
+        [dir="rtl"] .band-ref { margin-left: 0; margin-right: 1px; }
+        .he-en { font-size: 0.85em; color: var(--text-light); }
+    </style>
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://echo11.app/#shira-sarid",
+            "name": "Shira Sarid",
+            "alternateName": "שירה שריד",
+            "url": "https://echo11.app/shira-sarid.html",
+            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
+            "sameAs": [
+                "https://www.linkedin.com/in/shirasarid",
+                "https://www.youtube.com/@shira_sarid",
+                "https://shirasarid.substack.com/",
+                "https://www.instagram.com/shira.sarid/",
+                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://echo11.app/#website",
+            "name": "ECHO.11",
+            "alternateName": [
+                "Echo.11",
+                "echo11",
+                "Echo 11"
+            ],
+            "url": "https://echo11.app/",
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            }
+        },
+        {
+            "@type": "CollectionPage",
+            "@id": "https://echo11.app/he/#webpage",
+            "url": "https://echo11.app/he/",
+            "name": "ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה",
+            "description": "סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.",
+            "inLanguage": "he",
+            "isPartOf": {
+                "@id": "https://echo11.app/#website"
+            },
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "hasPart": [
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/teder-10hz.html",
+                    "name": "תדר 10 הרץ · הרגעה"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/teder-40hz.html",
+                    "name": "תדר 40 הרץ · ריכוז"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/sheina.html",
+                    "name": "שינה · 30 דקות"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/delta-waves.html",
+                    "name": "גלי דלתא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/theta-waves.html",
+                    "name": "גלי תטא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/alpha-waves.html",
+                    "name": "גלי אלפא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/beta-waves.html",
+                    "name": "גלי בטא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/gamma-waves.html",
+                    "name": "גלי גמא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/shnat-rem.html",
+                    "name": "שנת REM"
+                }
+            ]
+        }
+    ]
+}
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <div class="cursor-dot"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/he/" class="logo" aria-label="ECHO.11 – לדף הבית בעברית">ECHO.11</a>
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="/he/#sessions" class="menu-link">סשנים</a></li>
+                <li><a href="/he/#science" class="menu-link">גלי מוח ושינה</a></li>
+                <li><a href="/book.html" class="menu-link" hreflang="en">הספר (באנגלית)</a></li>
+                <li><a href="/about.html" class="menu-link" hreflang="en">אודות (באנגלית)</a></li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
+                </span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <article class="band-page band-page--editorial">
+            <header class="band-hero">
+                <div class="band-hero-plate">
+                    <picture>
+                        <source srcset="/assets/images/astro-480.webp 480w, /assets/images/astro-960.webp 960w, /assets/images/astro.webp 1456w" sizes="100vw" type="image/webp">
+                        <img src="/assets/images/astro.png" alt="דיוקן קרוב של אסטרונאוטית בעיניים עצומות, במנוחה" width="1456" height="816" fetchpriority="high">
+                    </picture>
+                </div>
+                <div class="band-hero-overlay"></div>
+                <div class="band-hero-inner">
+                    <div class="essay-eyebrow"><span>ECHO.11 בעברית</span></div>
+                    <h1>צליל להרגעה, לריכוז ולשינה</h1>
+                    <p class="band-answer"><strong>Echo.11 הוא אוסף של סשנים קוליים חינמיים, בדפדפן ובלי הרשמה.</strong> לצדם יש הסברים פשוטים על גלי המוח ועל השינה: מה המחקר מצא, ומה הוא עדיין לא מצא.</p>
+                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; <a href="/" lang="en" hreflang="en">English</a></p>
+                </div>
+            </header>
+            <div class="essay">
+            <div class="essay-inner">
+                <div class="essay-body">
+                <h2 id="sessions">סשנים</h2>
+                <p>שלושה סשנים, כל אחד למצב אחר. בוחרים, לוחצים ומקשיבים.</p>
+                <ul class="he-groups">
+                    <li><a href="/he/teder-10hz.html"><strong>תדר 10 הרץ · הרגעה</strong><span>11 דקות, לרגעים שבהם המחשבות לא נעצרות. עם אוזניות.</span></a></li>
+                    <li><a href="/he/teder-40hz.html"><strong>תדר 40 הרץ · ריכוז</strong><span>11 דקות, למשימה שלא מצליחים להתחיל. עם אוזניות.</span></a></li>
+                    <li><a href="/he/sheina.html"><strong>שינה · 30 דקות</strong><span>רעש חום רך שנגמר בשקט מעצמו. לרמקול ליד המיטה.</span></a></li>
+                </ul>
+
+                <h2 id="science">גלי מוח ושינה</h2>
+                <p>מה כל קצב במוח אומר, מה מקשרים אליו ומה לא הוכח. כל עמוד מפנה למקורות מחקר.</p>
+                <ul class="he-groups">
+                    <li><a href="/he/delta-waves.html"><strong>גלי דלתא</strong><span><span class="ltr">0.5–4 Hz</span> · שינה עמוקה</span></a></li>
+                    <li><a href="/he/theta-waves.html"><strong>גלי תטא</strong><span><span class="ltr">4–8 Hz</span> · היסחפות ונמנום</span></a></li>
+                    <li><a href="/he/alpha-waves.html"><strong>גלי אלפא</strong><span><span class="ltr">8–13 Hz</span> · רוגע בעיניים עצומות</span></a></li>
+                    <li><a href="/he/beta-waves.html"><strong>גלי בטא</strong><span><span class="ltr">13–30 Hz</span> · ערנות רגילה</span></a></li>
+                    <li><a href="/he/gamma-waves.html"><strong>גלי גמא</strong><span><span class="ltr">30–100 Hz</span> · הקצב המהיר ביותר</span></a></li>
+                    <li><a href="/he/shnat-rem.html"><strong>שנת REM</strong><span>שלב החלומות</span></a></li>
+                </ul>
+
+                <h2 id="more">עוד</h2>
+                <ul class="he-groups">
+                    <li><a href="/book.html" hreflang="en"><strong>הספר</strong><span>ECHO.11 Behind the Scenes. העמוד באנגלית.</span></a></li>
+                    <li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=he-home" target="_blank" rel="noopener"><strong>האפליקציה</strong><span>22 תדרים, בטא חינמית ופתוחה לכולם.</span></a></li>
+                    <li><a href="/about.html" hreflang="en"><strong>אודות Echo.11</strong><span>למה הפרויקט קיים ואיך הסשנים נבנו. העמוד באנגלית.</span></a></li>
+                </ul>
+
+                <p class="band-note">הסשנים וההסברים באתר נועדו להאזנה ולהסבר בלבד ואינם ייעוץ רפואי או טיפול בשום מצב רפואי.</p>
+                </div>
+            </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ECHO.11</div>
+            <div class="footer-contact">
+                <p class="footer-h">נשמור על קשר בתוך הרעש</p>
+                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">ערוצים</p>
+                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-h">גלי מוח ושינה</p>
+                <a href="/he/delta-waves.html">גלי דלתא</a>
+                <a href="/he/theta-waves.html">גלי תטא</a>
+                <a href="/he/alpha-waves.html">גלי אלפא</a>
+                <a href="/he/beta-waves.html">גלי בטא</a>
+                <a href="/he/gamma-waves.html">גלי גמא</a>
+                <a href="/he/shnat-rem.html">שנת REM</a>
+                <a href="/he/">כל העמודים בעברית</a>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>© 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
+            <div class="footer-legal-links">
+                <a href="/privacy.html" lang="en">Privacy Policy (English)</a>
+                <a href="/accessibility.html" lang="en">Accessibility (English)</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu  = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Cursor
+        const dot = document.querySelector('.cursor-dot');
+        if (dot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
+                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
+            });
+        }
+    </script>
+    <script src="/assets/js/site-header.js?v=20261206" defer></script>
+    <script src="/assets/js/quiet-mode.js" defer></script>
+    <script src="/assets/js/micro-interactions.js" defer></script>
+    <script src="/assets/js/echo-ripple.js" defer></script>
+    <script src="/assets/js/a11y-widget.js" defer></script>
+    <!-- Inline player: its CSS loads after the page (the block is below the fold); listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
+    <script>addEventListener('load',function(){var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/css/listen-inline.css?v=20261204';document.head.appendChild(l);});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
