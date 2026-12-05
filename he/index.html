@@ -1,42 +1,48 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="supports-dark">
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
-      gtag('js', new Date());
-      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
-      var echoInternal = false;
-      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
-      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
-      (function () {
-        var loaded = false;
-        function loadGtag() {
-          if (loaded) return;
-          // production only: Vercel previews and local copies send nothing to GA
-          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
-          loaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
-          document.head.appendChild(s);
-        }
-        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
-          window.addEventListener(ev, loadGtag, { once: true, passive: true });
-        });
-        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
-      })();
-    </script>
-    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+  gtag('js', new Date());
+
+  // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+  var echoInternal = false;
+  try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+  gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+
+  // Load the actual gtag.js library off the critical rendering path:
+  // on first interaction, or after a short idle delay, whichever is first.
+  // dataLayer.push already queues consent/js/config above, so nothing is lost.
+  (function () {
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      // production only: Vercel previews and local copies send nothing to GA
+      if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+      document.head.appendChild(s);
+    }
+    ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+      window.addEventListener(ev, loadGtag, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+  })();
+</script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC).
+         Stored choice -> night hours (20:00-07:00) -> system preference. -->
     <script>
     (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
@@ -44,14 +50,14 @@
     <title>ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה</title>
     <meta name="description" content="סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.">
     <meta name="author" content="Shira Sarid">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="keywords" content="binaural beats, 10hz frequency, calm technology, consumer psychology, generative AI, human resilience, sound frequencies, digital strategy, marketing psychology">
+    <meta name="robots" content="index, follow">
+    <meta name="p:domain_verify" content="594ebcdfe77c6d09a6e48410de8560d0"/>
     <link rel="canonical" href="https://echo11.app/he/" />
-
-    <!-- Reciprocal hreflang: the Hebrew home and the English home -->
-    <link rel="alternate" hreflang="he" href="https://echo11.app/he/" />
     <link rel="alternate" hreflang="en" href="https://echo11.app/" />
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/" />
     <link rel="alternate" hreflang="x-default" href="https://echo11.app/" />
-
+    
     <!-- Open Graph -->
     <meta property="og:title" content="ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה">
     <meta property="og:description" content="סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.">
@@ -59,13 +65,116 @@
     <meta property="og:url" content="https://echo11.app/he/">
     <meta property="og:site_name" content="ECHO.11">
     <meta property="og:locale" content="he_IL">
-    <meta property="og:image" content="https://echo11.app/assets/images/ghost-machine.png">
+    <meta property="og:image" content="https://echo11.app/assets/images/hero.png">
+    <meta property="og:image:width" content="1536">
+    <meta property="og:image:height" content="768">
 
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה">
     <meta name="twitter:description" content="סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.">
-    <meta name="twitter:image" content="https://echo11.app/assets/images/ghost-machine.png">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/hero.png">
 
+    <!-- Structured Data for LLMs and Search Engines -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://echo11.app/#shira-sarid",
+            "name": "Shira Sarid",
+            "alternateName": "שירה שריד",
+            "url": "https://echo11.app/shira-sarid.html",
+            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
+            "sameAs": [
+                "https://www.linkedin.com/in/shirasarid",
+                "https://www.youtube.com/@shira_sarid",
+                "https://shirasarid.substack.com/",
+                "https://www.instagram.com/shira.sarid/",
+                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://echo11.app/#website",
+            "name": "ECHO.11",
+            "alternateName": [
+                "Echo.11",
+                "echo11",
+                "Echo 11"
+            ],
+            "url": "https://echo11.app/",
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            }
+        },
+        {
+            "@type": "CollectionPage",
+            "@id": "https://echo11.app/he/#webpage",
+            "url": "https://echo11.app/he/",
+            "name": "ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה",
+            "description": "סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.",
+            "inLanguage": "he",
+            "isPartOf": {
+                "@id": "https://echo11.app/#website"
+            },
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "hasPart": [
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/teder-10hz.html",
+                    "name": "תדר 10 הרץ · הרגעה"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/teder-40hz.html",
+                    "name": "תדר 40 הרץ · ריכוז"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/sheina.html",
+                    "name": "שינה · 30 דקות"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/delta-waves.html",
+                    "name": "גלי דלתא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/theta-waves.html",
+                    "name": "גלי תטא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/alpha-waves.html",
+                    "name": "גלי אלפא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/beta-waves.html",
+                    "name": "גלי בטא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/gamma-waves.html",
+                    "name": "גלי גמא"
+                },
+                {
+                    "@type": "WebPage",
+                    "url": "https://echo11.app/he/shnat-rem.html",
+                    "name": "שנת REM"
+                }
+            ]
+        }
+    ]
+}
+</script>
+    
+    <!-- Fonts -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
     <style data-inline="fonts.css">
@@ -133,15 +242,8 @@
   src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-        .he-groups { display: grid; gap: 0.75rem; margin: 1.25rem 0 2.5rem; padding: 0; list-style: none; }
-        @media (min-width: 700px) { .he-groups { grid-template-columns: 1fr 1fr; } }
-        .he-groups a { display: block; padding: 1rem 1.1rem; border: 1px solid rgba(26,26,26,0.12); border-radius: 10px; text-decoration: none; color: inherit; min-height: 44px; }
-        .he-groups a:hover, .he-groups a:focus-visible { border-color: currentColor; }
-        .he-groups strong { display: block; font-size: 1.05rem; }
-        .he-groups span { display: block; font-size: 0.92rem; color: var(--text-light); margin-top: 0.2rem; }
-        .he-groups .ltr { display: inline; direction: ltr; unicode-bidi: isolate; }
-        html[data-theme="dark"] .he-groups a { border-color: rgba(255,255,255,0.16); }
-    </style>
+</style>
+
     <style data-inline="view-transitions.css">
 @view-transition {
   navigation: auto;
@@ -275,135 +377,1658 @@ footer .footer-inner .footer-h { font-weight: 600; }
 }
 </style>
     <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/assets/css/yt-facade.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/yt-facade.css"></noscript>
     <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
-    <link rel="stylesheet" href="/assets/css/session.css">
-    <link rel="stylesheet" href="/assets/css/essay.css">
-    <link rel="stylesheet" href="/assets/css/band.css?v=20261124">
-    <link rel="stylesheet" href="/assets/css/rtl.css">
     <style>
-        /* Hebrew band pages: flip the few band.css rules that carry a direction */
-        /* play icons are not mirrored in RTL (media controls keep their direction) */
-        [dir="rtl"] .band-table th, [dir="rtl"] .band-table td { text-align: right; }
-        [dir="rtl"] .band-refs { direction: ltr; text-align: left; }
-        [dir="rtl"] .band-refs li { unicode-bidi: isolate; }
-        [dir="rtl"] .band-ref { margin-left: 0; margin-right: 1px; }
-        .he-en { font-size: 0.85em; color: var(--text-light); }
-    </style>
-
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "Person",
-            "@id": "https://echo11.app/#shira-sarid",
-            "name": "Shira Sarid",
-            "alternateName": "שירה שריד",
-            "url": "https://echo11.app/shira-sarid.html",
-            "description": "Creator of ECHO.11, free sound sessions for calm, focus and sleep. Host of the CTRL+HUMAN podcast and author of The ECHO.11 Book. Not a clinician. This page is a summary of published research.",
-            "sameAs": [
-                "https://www.linkedin.com/in/shirasarid",
-                "https://www.youtube.com/@shira_sarid",
-                "https://shirasarid.substack.com/",
-                "https://www.instagram.com/shira.sarid/",
-                "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
-            ]
-        },
-        {
-            "@type": "WebSite",
-            "@id": "https://echo11.app/#website",
-            "name": "ECHO.11",
-            "alternateName": [
-                "Echo.11",
-                "echo11",
-                "Echo 11"
-            ],
-            "url": "https://echo11.app/",
-            "publisher": {
-                "@id": "https://echo11.app/#shira-sarid"
-            }
-        },
-        {
-            "@type": "CollectionPage",
-            "@id": "https://echo11.app/he/#webpage",
-            "url": "https://echo11.app/he/",
-            "name": "ECHO.11 בעברית: סשני צליל חינמיים להרגעה, ריכוז ושינה",
-            "description": "סשנים חינמיים של צליל להרגעה, לריכוז ולשינה, והסברים פשוטים על גלי המוח: מה המחקר מצא ומה הוא לא מצא. מאת שירה שריד.",
-            "inLanguage": "he",
-            "isPartOf": {
-                "@id": "https://echo11.app/#website"
-            },
-            "author": {
-                "@id": "https://echo11.app/#shira-sarid"
-            },
-            "hasPart": [
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/teder-10hz.html",
-                    "name": "תדר 10 הרץ · הרגעה"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/teder-40hz.html",
-                    "name": "תדר 40 הרץ · ריכוז"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/sheina.html",
-                    "name": "שינה · 30 דקות"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/delta-waves.html",
-                    "name": "גלי דלתא"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/theta-waves.html",
-                    "name": "גלי תטא"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/alpha-waves.html",
-                    "name": "גלי אלפא"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/beta-waves.html",
-                    "name": "גלי בטא"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/gamma-waves.html",
-                    "name": "גלי גמא"
-                },
-                {
-                    "@type": "WebPage",
-                    "url": "https://echo11.app/he/shnat-rem.html",
-                    "name": "שנת REM"
-                }
-            ]
+        :root {
+            --bg: #fafafa;
+            --text: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-light: #666666;
+            --white: #fff;
+            --border: #e0e0e0;
         }
-    ]
-}
-</script>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --section-y: 6rem;
+            --section-x: 2.5rem;
+        }
+        @media (max-width: 768px) {
+            :root { --section-y: 4rem; --section-x: 1.5rem; }
+        }
+
+        html {
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+        /* Anchor targets clear the fixed bar; scroll-padding-top comes
+           from site-header.js, which owns the bar's height. */
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-weight: 300;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor Dot */
+        .cursor-dot {
+            width: 20px;
+            height: 20px;
+            background: rgba(100, 100, 100, 0.6);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot.hover {
+            width: 35px;
+            height: 35px;
+            background: rgba(80, 80, 80, 0.5);
+        }
+
+        /* Restore cursor on interactive elements for accessibility */
+        a, button, input, textarea, select {
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+            .cursor-dot {
+                display: none;
+            }
+        }
+
+        /* Accessibility Widget */
+        .a11y-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9998;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .a11y-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--text);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .a11y-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .a11y-toggle svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .a11y-menu {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            min-width: 220px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .a11y-menu.active {
+            display: block;
+        }
+
+        .a11y-menu .a11y-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .a11y-btn {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            margin-bottom: 0.4rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.2s;
+        }
+
+        .a11y-btn:hover {
+            background: var(--text);
+            color: var(--white);
+            border-color: var(--text);
+        }
+
+        .a11y-btn.active {
+            background: var(--text);
+            color: var(--white);
+            border-color: var(--text);
+        }
+
+        .a11y-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .a11y-reset {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .a11y-reset button {
+            width: 100%;
+            padding: 0.5rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+
+        .a11y-reset button:hover {
+            color: var(--text);
+        }
+
+        /* Accessibility Modes */
+        body.a11y-large-text {
+            font-size: 22px !important;
+        }
+
+        body.a11y-large-text h1 {
+            font-size: 3.5rem !important;
+        }
+
+        body.a11y-high-contrast {
+            --bg: #000 !important;
+            --text: #fff !important;
+            --text-secondary: #fff !important;
+            --text-light: #ccc !important;
+            --white: #000 !important;
+            --border: #fff !important;
+        }
+
+        body.a11y-high-contrast .a11y-toggle {
+            background: #fff;
+            color: #000;
+        }
+
+        body.a11y-high-contrast .a11y-menu {
+            background: #000;
+            border-color: #fff;
+        }
+
+        body.a11y-high-contrast .a11y-btn {
+            background: #000;
+            border-color: #fff;
+            color: #fff;
+        }
+
+        body.a11y-grayscale {
+            filter: grayscale(100%);
+        }
+
+        body.a11y-highlight-links a {
+            background: yellow !important;
+            color: #000 !important;
+            padding: 2px 4px;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px; /* fully off-screen: the link is ~55px tall */
+            left: 0;
+            background: var(--text);
+            color: var(--white);
+            padding: 12px 20px;
+            z-index: 9999;
+            transition: top 0.3s;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Logo */
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            /* site-header.js owns the surface: transparent over the hero,
+               the opaque page ground past it. No blur — the scrolled bar
+               is fully opaque, so it would composite for nothing. */
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .clock {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            width: 26px;
+            height: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger:focus {
+            outline: 2px solid var(--text);
+            outline-offset: 4px;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 1.5px;
+            background: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Side Menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            background: var(--bg);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0s linear .4s;
+            visibility: hidden;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+        }
+
+        .side-menu.active {
+            right: 0;
+            visibility: visible;
+            transition-delay: 0s;
+        }
+
+        .side-menu nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .side-menu a {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text);
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .side-menu a:hover {
+            opacity: 0.6;
+            transform: translateX(10px);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* App link (free open beta) in side menu */
+        .menu-app {
+            margin-top: 0.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .menu-app-title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #0284c7;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .menu-app-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #0369a1;
+            background: #e0f4fa;
+            border: 1px solid #7dd3fc;
+            border-radius: 999px;
+            padding: 0.25em 0.8em;
+            white-space: nowrap;
+        }
+        .menu-app-desc {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--text-light);
+        }
+        body.a11y-high-contrast .menu-app-title { color: var(--text) !important; }
+        body.a11y-high-contrast .menu-app-badge {
+            color: var(--text) !important;
+            background: var(--bg) !important;
+            border-color: var(--text) !important;
+        }
+        body.a11y-high-contrast .menu-app-desc { color: var(--text) !important; }
+        html[data-theme="dark"] .menu-app-title { color: #2dd4f0; }
+        html[data-theme="dark"] .menu-app-badge {
+            color: #7ce4f5;
+            background: rgba(45, 212, 240, 0.12);
+            border-color: rgba(45, 212, 240, 0.4);
+        }
+
+        /* Hero - Full width background with text overlay */
+        .hero {
+            min-height: 88vh;           /* fallback for browsers without svh */
+            min-height: 88svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+            will-change: transform;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, 
+                rgba(250,250,250,1) 0%, 
+                rgba(250,250,250,0.95) 30%,
+                rgba(250,250,250,0.7) 60%, 
+                rgba(250,250,250,0) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 0 2.5rem 5rem;
+            max-width: 1200px;
+            will-change: transform, opacity;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        /* Kinetic headline — each line rises out of its own mask on load,
+           then the whole headline "breathes" its variable-font weight,
+           barely perceptibly (Outfit is loaded as a variable font). */
+        .hero-line {
+            display: block;
+            overflow: hidden;
+        }
+        .hero-line-inner {
+            display: block;
+            animation: hero-line-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+                       hero-breathe 8s ease-in-out 2s infinite alternate;
+        }
+        .hero-line:nth-child(2) .hero-line-inner { animation-delay: 0.32s, 2s; }
+        /* from-only keyframes: each animation ends at the element's natural
+           state, so no filled value lingers to block hover transitions */
+        @keyframes hero-line-up {
+            from { transform: translateY(110%); }
+        }
+        @keyframes hero-breathe {
+            from { font-variation-settings: 'wght' 400; }
+            to   { font-variation-settings: 'wght' 340; }
+        }
+
+        /* subtitle and door cards follow the headline, staggered */
+        .hero-eyebrow, .hero-sub, .hero-row, .hero-note, .hero-door {
+            animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+        .hero-sub { animation-delay: 0.55s; }
+        .hero-rows .hero-row:nth-child(1) { animation-delay: 0.7s; }
+        .hero-rows .hero-row:nth-child(2) { animation-delay: 0.8s; }
+        .hero-rows .hero-row:nth-child(3) { animation-delay: 0.9s; }
+        .hero-note { animation-delay: 1s; }
+        .hero-doors .hero-door:nth-child(1) { animation-delay: 0.75s; }
+        .hero-doors .hero-door:nth-child(2) { animation-delay: 0.9s; }
+        @keyframes hero-rise {
+            from { opacity: 0; transform: translateY(24px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-line-inner, .hero-eyebrow, .hero-sub, .hero-row, .hero-note, .hero-door { animation: none; }
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* What ECHO.11 is — the long summary, moved out of the hero
+           into its own quiet band directly under it */
+        .hero-summary-section {
+            padding-top: clamp(3rem, 6vw, 5rem);
+            padding-bottom: clamp(3rem, 6vw, 5rem);
+        }
+        .hero-summary {
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* Scroll cue — the only thing telling a first-time visitor
+           the page continues. Opacity only; no motion to disable. */
+        .hero-cue {
+            display: inline-block; margin-top: 2.2rem;
+            font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--text-secondary); text-decoration: none;
+            /* 0.75 over the hero plate dropped the effective contrast under
+               4.5:1; 0.85 on the darker token clears it and still reads as
+               a quiet cue. */
+            opacity: 0.85; transition: opacity 1.2s ease, color .3s ease;
+        }
+        .hero-cue:hover, .hero-cue:focus-visible { opacity: 1; color: var(--text); }
+
+        /* One visible focus ring for every control in the hero and the
+           bands row. 2px of --text at 3px offset reads on the light plate;
+           the dark theme flips --text to near-white, so it reads there too. */
+        .hero-cue:focus-visible,
+        .hero-content a:focus-visible,
+        .band-card:focus-visible,
+        .more-articles-btn:focus-visible {
+            outline: 2px solid var(--text);
+            outline-offset: 3px;
+        }
+
+        .hero-doors {
+            display: flex;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-top: 2.5rem;
+            max-width: 700px;
+        }
+
+        .hero-door {
+            flex: 1;
+            background: rgba(250,250,250,0.92);
+            padding: 1.5rem 1.8rem;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: background 0.3s ease,
+                        border-color 0.3s ease,
+                        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-door:hover,
+        .hero-door:focus-visible {
+            background: var(--white);
+            border-color: var(--border);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(26,26,26,0.08);
+        }
+
+        .hero-door-arrow {
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hero-door:hover .hero-door-arrow,
+        .hero-door:focus-visible .hero-door-arrow {
+            transform: translateX(6px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-door, .hero-door-arrow { transition: none; }
+            .hero-door:hover, .hero-door:focus-visible { transform: none; }
+        }
+
+        .hero-door-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-door-label {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--text);
+            display: block;
+        }
+
+        .hero-door-hint {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        .hero-door-arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-door:hover .hero-door-arrow {
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 640px) {
+            .hero-doors {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 90vh;
+                min-height: 90svh;
+            }
+            
+            .hero-content {
+                padding: 0 1.5rem 3rem;
+            }
+            
+            .hero-overlay {
+                height: 70%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 85vh;
+                min-height: 85svh;
+            }
+            
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 2.5rem);
+            }
+        }
+
+        /* ── Hero, listening first ──
+           Eyebrow, headline, sub, then three session rows: hairline
+           borders, a round play icon, label in Outfit, meta in Plex Mono. */
+        /* the hero-content carries its own padding; the generic section
+           padding only pushed the copy up over the figure */
+        .hero { padding: 0; max-width: none; }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+        }
+        .hero .hero-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            max-width: none;
+            margin-bottom: 1.25rem;
+        }
+        .hero .hero-sub { max-width: 520px; }
+        .hero-rows {
+            display: flex;
+            flex-direction: column;
+            max-width: 560px;
+            margin-top: 2rem;
+            border-top: 1px solid var(--text);
+        }
+        .hero-row {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            min-height: 64px;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--text);
+            color: var(--text);
+            text-decoration: none;
+        }
+        .hero-row-icon {
+            flex-shrink: 0;
+            width: 40px; height: 40px;
+            box-sizing: border-box;
+            border-radius: 50%;
+            border: 1px solid var(--text);
+            color: var(--text);
+            display: flex; align-items: center; justify-content: center;
+            transition: background .25s ease, color .25s ease;
+        }
+        .hero-row-icon svg { margin-left: 2px; }
+        .hero-row-icon.is-filled,
+        .hero-row:hover .hero-row-icon,
+        .hero-row:focus-visible .hero-row-icon {
+            background: var(--text);
+            color: var(--bg);
+        }
+        .hero-row-text {
+            flex: 1;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            min-width: 0;
+        }
+        .hero-row-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        .hero-row-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        .hero-row:hover .hero-row-meta,
+        .hero-row:focus-visible .hero-row-meta { color: var(--text); }
+        .hero .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 1.1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1.4;
+            color: var(--text-secondary);
+            max-width: none;
+        }
+        .hero-note svg { flex-shrink: 0; }
+        .hero-cue {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+        }
+        @media (max-width: 640px) {
+            .hero .hero-eyebrow { font-size: 0.66rem; letter-spacing: 0.1em; margin-bottom: 0.9rem; }
+            .hero h1 { margin-bottom: 1rem; }
+            .hero .hero-sub { font-size: 1rem; line-height: 1.6; }
+            .hero-rows { margin-top: 1.4rem; }
+            .hero-row { gap: 1rem; min-height: 56px; padding: 0.45rem 0; }
+            .hero-row-icon { width: 36px; height: 36px; }
+            .hero-row-text { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+            .hero-row-label { font-size: 1.25rem; }
+            .hero-row-meta { font-size: 0.66rem; }
+            .hero .hero-note { font-size: 0.66rem; margin-top: 0.9rem; }
+            .hero-cue { margin-top: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-row-icon { transition: none; }
+        }
+
+        /* Header inline links — desktop only; the drawer stays as is */
+        .header-nav { display: none; }
+
+        @media (min-width: 1024px) {
+            /* the logo lines up with the hero column at every width */
+            .header-inner {
+                max-width: none;
+                padding-left: 6rem;
+                padding-right: 3rem;
+            }
+            .header-nav {
+                display: flex;
+                align-items: center;
+                gap: 2.25rem;
+                margin-left: auto;
+                margin-right: 1.75rem;
+            }
+            .header-nav a {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.75rem;
+                font-weight: 500;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--text);
+                text-decoration: none;
+                text-underline-offset: 5px;
+            }
+            .header-nav a:hover { text-decoration: underline; }
+            .header-nav a:focus-visible {
+                outline: 2px solid var(--text);
+                outline-offset: 3px;
+            }
+            /* the header sits above the drawer; with the drawer open the
+               inline links would run over its contents */
+            .header-nav { transition: opacity .25s ease, visibility 0s linear 0s; }
+            body.menu-open .header-nav {
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .2s ease, visibility 0s linear .2s;
+            }
+
+            /* Desktop hero: text in a left column on the clean plate, the
+               figure in the right third. hero-wide.jpg is drawn at the hero's
+               height and pinned left, so the figure's left edge lands at
+               ~0.95 x hero height from the viewport's left edge whatever the
+               width. Every size below is therefore derived from the hero's
+               height (svh), not just the viewport width. The hero fills the
+               viewport; if content ever forces it taller the figure moves
+               further right, never into the text. */
+            .hero {
+                --hero-h: 100vh;
+                --hero-h: 100svh;
+                min-height: 100vh;
+                min-height: 100svh;
+                justify-content: stretch;
+                padding: 0;
+                max-width: none;
+            }
+            .hero-background img {
+                object-fit: cover;
+                object-position: left center;
+            }
+            /* the white bottom-up scrim washes the figure out here */
+            .hero-overlay { display: none; }
+
+            .hero-content {
+                flex: 1;
+                max-width: none;
+                /* left padding ~6rem; top clears the fixed header */
+                padding: calc(var(--header-h, 78px) + 1rem) 3rem 1.5rem 6rem;
+                /* column ends ~8% of the hero height before the figure */
+                --col: min(calc(0.87 * var(--hero-h) - 6rem),
+                           max(600px, min(calc(0.55 * var(--hero-h)), 780px)));
+            }
+            .hero-main {
+                margin: auto 0;
+                width: var(--col);
+                display: flex;
+                flex-direction: column;
+            }
+            .hero .hero-eyebrow { margin-bottom: clamp(0.9rem, 2.6svh, 1.6rem); }
+            .hero h1 {
+                /* 60px at 820px tall, bounded so "Free binaural beats"
+                   (~9.4em wide) always fits the column */
+                font-size: min(calc(0.073 * var(--hero-h)), calc(var(--col) / 9.4), 5.5rem);
+                line-height: 1.08;
+                margin-bottom: clamp(0.9rem, 2.6svh, 1.75rem);
+                white-space: nowrap;
+            }
+            .hero .hero-sub {
+                font-size: clamp(1rem, 2.3svh, 1.3rem);
+                line-height: 1.6;
+                max-width: min(520px, 100%);
+            }
+            .hero-rows {
+                width: 100%;
+                max-width: none;
+                margin-top: clamp(1.25rem, 3.4svh, 2.5rem);
+            }
+            .hero-row {
+                min-height: max(48px, min(8.3svh, 84px));
+                padding: 0;
+            }
+            .hero-row-label { font-size: clamp(1.25rem, 2.9svh, 1.75rem); }
+            .hero .hero-note { margin-top: clamp(0.8rem, 2svh, 1.4rem); }
+            .hero-cue { margin-top: 1rem; }
+        }
+        /* short desktop windows: the column narrows with the height, so
+           the meta drops under the label rather than squeezing it */
+        @media (min-width: 1024px) and (max-height: 700px) {
+            .hero-row-text { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+            .hero-row-label { white-space: nowrap; }
+            .hero-row-meta { font-size: 0.68rem; }
+        }
+
+        /* Quiet Mode on desktop: the plate is bright, so dim it harder and
+           lay a soft night scrim over the text column only (left to right,
+           gone before the figure). Below 1024px the existing scrim stays. */
+        @media (min-width: 1024px) {
+            html[data-theme="dark"] .hero-background img {
+                filter: grayscale(20%) brightness(0.42) contrast(1.05);
+            }
+            html[data-theme="dark"] .hero-overlay {
+                display: block;
+                top: 0;
+                height: auto;
+                right: auto;
+                width: calc(0.95 * var(--hero-h));
+                background: linear-gradient(to right,
+                    rgba(14,16,19,0.82) 0%,
+                    rgba(14,16,19,0.72) 55%,
+                    rgba(14,16,19,0.35) 80%,
+                    rgba(14,16,19,0) 100%);
+            }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Content already on screen at first paint has nothing to reveal:
+           it arrives at full opacity with no transition. That also stops
+           contrast tooling from sampling a half-faded colour. */
+        .reveal.instant, .reveal-lines.instant .reveal-line {
+            transition: none;
+        }
+
+        .reveal-lines .reveal-line {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal-lines.visible .reveal-line:nth-child(1) { transition-delay: 0s; }
+        .reveal-lines.visible .reveal-line:nth-child(2) { transition-delay: 0.08s; }
+        .reveal-lines.visible .reveal-line:nth-child(3) { transition-delay: 0.16s; }
+        .reveal-lines.visible .reveal-line:nth-child(4) { transition-delay: 0.24s; }
+        .reveal-lines.visible .reveal-line:nth-child(5) { transition-delay: 0.32s; }
+
+        .reveal-lines.visible .reveal-line {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sections */
+        /* Section rhythm comes from two custom properties, so every
+           section keeps the same vertical beat at every width. */
+        section {
+            padding: var(--section-y) var(--section-x);
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        /* Vision */
+        .sessions-home {
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .sessions-home .section-label { max-width: 1100px; margin: 0 auto 2.5rem; }
+        .sessions-home-grid {
+            max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1px; background: var(--border); border: 1px solid var(--border);
+        }
+        .home-session-card {
+            display: block; background: var(--bg);
+            padding: 2.4rem 2.2rem; text-decoration: none; color: var(--text);
+            transition: background .3s ease;
+        }
+        .home-session-card:hover { background: var(--white); }
+        .home-session-cell { background: var(--bg); display: flex; flex-direction: column; }
+        .home-session-cell .home-session-card { flex: 1; padding-bottom: 1.2rem; }
+        .home-session-he {
+            align-self: flex-start; margin: 0 2.2rem 1.8rem; padding: 0.3rem 0;
+            font-size: 0.85rem; color: var(--text-light); text-decoration: none;
+        }
+        .home-session-he:hover, .home-session-he:focus-visible { color: var(--text); text-decoration: underline; }
+        .home-session-band {
+            display: block; font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--text-light); margin-bottom: 1rem;
+        }
+        .home-session-hz {
+            display: block; font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 600;
+            line-height: 1.1; margin-bottom: 0.7rem;
+        }
+        .home-session-use {
+            font-size: 0.95rem; color: var(--text-secondary);
+            font-weight: 300; line-height: 1.7; margin-bottom: 1.3rem;
+        }
+        .sessions-home-yt {
+            max-width: 1100px; margin: 1.4rem auto 0;
+            font-size: 0.9rem; color: var(--text-secondary); font-weight: 300; line-height: 1.7;
+        }
+        .sessions-home-yt a { color: var(--text); }
+        .home-yt { max-width: 1100px; margin: 2.5rem auto 0; }
+        .home-yt-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 1rem; }
+        .home-yt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .home-yt-item { margin: 0; }
+        .home-yt-item .yt-facade, .home-yt-item .yt-frame { margin-top: 0; }
+        .home-yt-item figcaption { margin-top: 0.6rem; font-size: 0.88rem; color: var(--text-secondary); font-weight: 300; }
+        .home-yt .sessions-home-yt { margin-top: 1rem; }
+        @media (max-width: 768px) { .home-yt-grid { grid-template-columns: 1fr; } }
+        .home-session-play {
+            font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            border-bottom: 1px solid var(--text); padding-bottom: 2px;
+            display: inline-block;
+        }
+
+        .vision {
+            border-top: 1px solid var(--border);
+        }
+
+        .vision-content {
+            max-width: 950px;
+        }
+
+        .vision-content p {
+            font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .vision-content strong {
+            font-weight: 500;
+        }
+
+        .vision-image {
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-top: 5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vision-image img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        /* The awakening — eyes-closed is the base layer; the eyes-open
+           shot fades in over it, driven by scroll position, so the
+           astronaut wakes up as the reader moves through the vision.
+           Default is fully open (the pre-existing static image), then
+           scroll-driven animation or the JS fallback takes over. */
+        .awaken-open {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Scroll progress is computed in JS (rAF-throttled, opacity only).
+           CSS scroll-driven view() timelines can't work here: both
+           .vision-image (overflow: hidden) and body (overflow-x: hidden)
+           are scroll containers that never actually scroll, so a view
+           timeline resolves against them and never progresses. */
+        @media (prefers-reduced-motion: reduce) {
+            .awaken-open {
+                opacity: 1 !important;
+            }
+        }
+
+        /* Pillars */
+        /* .pillars is gone: the three columns now sit inside .vision */
+        .vision .pillars-grid { margin: 3.5rem 0 1rem; }
+
+        /* Substack subscribe: lazy iframe, loads only when scrolled near */
+        .subscribe { border-top: 1px solid var(--border); }
+        .subscribe-inner { max-width: 480px; margin: 0 auto; text-align: center; }
+        .subscribe-inner p { color: var(--text-secondary); margin: 0 0 1.5rem; line-height: 1.7; }
+        .subscribe-frame {
+            display: block; width: 100%; max-width: 480px; height: 320px;
+            margin: 0 auto; border: 0; background: transparent;
+        }
+
+        .pillars-grid {
+            display: grid;
+            /* min() lets the track fall below 300px once the container is
+               narrower than that — a bare minmax(300px, 1fr) keeps the floor
+               and pushes the column past the right edge on 320px screens. */
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 3rem;
+        }
+
+        .pillar h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .pillar p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* Insights */
+        /* No top border: the white ground already separates it from the
+           sessions block above. */
+        .insights {
+            background: var(--white);
+            max-width: 100%;
+        }
+
+        .insights-inner {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .insights-header {
+            margin-bottom: 4rem;
+        }
+
+        .insights-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        .insights-header p {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            font-weight: 300;
+            margin-top: 0.5rem;
+        }
+
+        .insights-header p + p {
+            font-size: 1rem;
+            max-width: 46rem;
+            line-height: 1.9;
+            margin-top: 1.2rem;
+        }
+
+        /* At most two columns: the featured card spans the row above them */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(max(400px, calc((100% - 4rem) / 2)), 1fr));
+            gap: 4rem;
+        }
+
+        .article-card.featured {
+            grid-column: 1 / -1;
+        }
+
+        /* Covers come from Substack automatically; most have their subject
+           in the upper half, so the wide featured crop leans up. */
+        .article-card.featured .article-image img {
+            object-position: center 30%;
+        }
+
+        .article-badge {
+            align-self: flex-start;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            padding: 0.25em 0.9em;
+            margin-bottom: 1rem;
+        }
+
+        .more-articles {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .more-articles p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .more-articles-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--text);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            border: 2px solid var(--text);
+        }
+
+        .more-articles-btn:hover {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .more-articles-btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .more-articles-btn:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Latest Article from Substack (RSS) */
+        /* The bands index — hairline cards, no imagery, so the row reads
+           as a directory rather than competing with the session cards. */
+        /* No top border either: it sits on --bg under the white Insights. */
+        .bands {
+            background: var(--bg);
+        }
+        .bands-inner { max-width: 1100px; margin: 0 auto; }
+        .bands-line {
+            font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+            color: var(--text-secondary); max-width: 34rem; margin-bottom: 2.2rem;
+        }
+        .bands-he { margin: 1.8rem 0 0; }
+        .bands-line a, .bands-he a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+        .bands-line a:hover, .bands-line a:focus-visible, .bands-he a:hover, .bands-he a:focus-visible { text-decoration-color: currentColor; }
+        .bands-row {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+            background: var(--border); border: 1px solid var(--border);
+        }
+        .band-card {
+            display: flex; flex-direction: column; gap: 0.5rem;
+            padding: 1.6rem 1.2rem; min-height: 132px;
+            background: var(--bg); color: var(--text); text-decoration: none;
+            transition: background .25s ease;
+        }
+        .band-card:hover { background: var(--white); }
+        .band-name {
+            font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--text);
+        }
+        .band-hz {
+            font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+            letter-spacing: 0.08em; color: var(--text-light);
+        }
+        .band-state {
+            font-size: 0.95rem; font-weight: 300; color: var(--text-secondary);
+            margin-top: auto;
+        }
+        @media (max-width: 768px) {
+            .bands-row { grid-template-columns: repeat(2, 1fr); }
+            .band-card { min-height: 116px; }
+            /* five cards in a 2-column grid leave a hole; gamma takes the row */
+            .band-card:last-child { grid-column: 1 / -1; }
+        }
+
+        .article-card {
+            display: flex;
+            flex-direction: row;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .article-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        @media (max-width: 900px) {
+            .article-card,
+            .article-card.reverse {
+                flex-direction: column;
+            }
+        }
+
+        .article-image {
+            flex: 1;
+            min-width: 280px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image img {
+            transform: scale(1.03);
+        }
+
+        .article-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .article-content h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 1.2rem;
+        }
+
+        .article-content .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .read-more {
+            font-size: 1rem;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 400;
+            transition: gap 0.2s;
+        }
+
+        .read-more:hover {
+            gap: 1rem;
+        }
+
+        .read-more::after {
+            content: '→';
+            font-size: 1.2rem;
+        }
+
+        /* Astro Banner */
+        .astro-banner {
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .astro-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(100%);
+        }
+
+        /* Footer */
+        .footer-banner {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .footer-banner img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            display: block;
+            filter: grayscale(100%);
+            object-fit: contain;
+        }
+
+        footer {
+            padding: 4rem 2.5rem;
+            background: var(--bg);
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .footer-brand {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-contact h2,
+        .footer-column h2 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-contact a,
+        .footer-column a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .footer-contact a:hover,
+        .footer-column a:hover {
+            opacity: 0.6;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-column span {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .footer-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-legal {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-legal p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal-links a {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.2s;
+        }
+
+        .footer-legal-links a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 600px) {
+            .footer-legal {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            html {
+                font-size: 16px;
+            }
+
+            .header-inner {
+                padding: 1rem 1.5rem;
+            }
+
+            .hero-content {
+                padding: 0 1.5rem 3rem;
+            }
+
+            .pillars-grid {
+                gap: 2rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .side-menu {
+                width: 100%;
+                right: -100%;
+            }
+
+            .vision-image img {
+                height: 350px;
+            }
+
+            .article-image img {
+                height: 300px;
+            }
+
+            .footer-banner img {
+                height: 120px;
+            }
+
+            footer {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--text);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce), print {
+            .reveal,
+            .reveal-lines .reveal-line {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+    <noscript><style>.reveal, .reveal-lines .reveal-line { opacity: 1; transform: none; }</style></noscript>
+    <style>
+        /* Hebrew home: mirror the direction-bound bits of the English layout */
+        html[dir="rtl"] .hero-row-icon svg { margin-left: 0; margin-right: 2px; transform: scaleX(-1); }
+        html[dir="rtl"] .hero-row-icon.is-filled svg, html[dir="rtl"] .hero-row-icon svg { transform: none; }
+        html[dir="rtl"] .home-session-en { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-light); text-decoration: none; padding: 0 1.5rem 1rem; }
+        html[dir="rtl"] .home-session-en:hover, html[dir="rtl"] .home-session-en:focus-visible { color: var(--text); text-decoration: underline; }
+        .he-note { font-size: 0.85rem; color: var(--text-light); }
+        /* six cards, not five: three across on desktop, pairs on phones, no full-width last card */
+        #science .bands-row, #more .bands-row { grid-template-columns: repeat(3, 1fr); }
+        #science .band-card:last-child { grid-column: auto; }
+        @media (max-width: 768px) { #science .bands-row, #more .bands-row { grid-template-columns: repeat(2, 1fr); } }
+        /* frequency ranges read left to right, aligned with the Hebrew */
+        html[dir="rtl"] .band-hz[dir="ltr"] { text-align: right; }
+    </style>
 </head>
 <body>
-    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <!-- Custom Cursor -->
     <div class="cursor-dot"></div>
 
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+
+    <!-- Header -->
     <header>
         <div class="header-inner">
             <a href="/he/" class="logo" aria-label="ECHO.11 – לדף הבית בעברית">ECHO.11</a>
+
+            <nav class="header-nav" aria-label="ראשי">
+                <a href="/he/#sessions">סשנים</a>
+                <a href="/he/#science">גלי מוח ושינה</a>
+                <a href="/book.html" hreflang="en">הספר</a>
+                <a href="/about.html" hreflang="en">אודות</a>
+            </nav>
+
             <div class="header-right">
                 <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
-                    <span></span><span></span><span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
             </div>
         </div>
     </header>
 
     <div class="menu-overlay" id="menuOverlay"></div>
+
     <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
         <nav>
             <ul class="menu-list">
@@ -422,93 +2047,442 @@ footer .footer-inner .footer-h { font-weight: 600; }
     </aside>
 
     <main id="main-content">
-        <article class="band-page band-page--editorial">
-            <header class="band-hero">
-                <div class="band-hero-plate">
-                    <picture>
-                        <source srcset="/assets/images/astro-480.webp 480w, /assets/images/astro-960.webp 960w, /assets/images/astro.webp 1456w" sizes="100vw" type="image/webp">
-                        <img src="/assets/images/astro.png" alt="דיוקן קרוב של אסטרונאוטית בעיניים עצומות, במנוחה" width="1456" height="816" fetchpriority="high">
-                    </picture>
+        <!-- Hero -->
+        <section class="hero" id="home" data-hero="light">
+            <div class="hero-background">
+                <picture>
+                    <source media="(min-width: 1024px)" srcset="/assets/images/hero-wide.webp" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="/assets/images/hero-wide.jpg" type="image/jpeg">
+                    <source srcset="/assets/images/hero.webp" type="image/webp">
+                    <img src="/assets/images/hero.png" alt="דמות עתידנית בבגדים לבנים זורמים" fetchpriority="high" width="1536" height="768">
+                </picture>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-main">
+                    <p class="hero-eyebrow">חינם &middot; בלי הרשמה &middot; בדפדפן</p>
+                    <h1 class="hero-headline">
+                        <span class="hero-line"><span class="hero-line-inner">צליל להרגעה,</span></span>
+                        <span class="hero-line"><span class="hero-line-inner">לריכוז ולשינה.</span></span>
+                    </h1>
+                    <p class="hero-sub">סשנים קוליים שנוצרים בזמן שמקשיבים. 10 הרץ לרגעים שבהם המחשבות לא נעצרות, 40 הרץ למשימה אחת ברורה, ודלתא לפני השינה.</p>
+                    <nav class="hero-rows" aria-label="להתחיל סשן">
+                        <a class="hero-row" href="/he/teder-10hz.html">
+                            <span class="hero-row-icon is-filled"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></span>
+                            <span class="hero-row-text">
+                                <span class="hero-row-label">10 הרץ &middot; הרגעה</span>
+                                <span class="hero-row-meta">אלפא &middot; 11 דקות</span>
+                            </span>
+                        </a>
+                        <a class="hero-row" href="/he/teder-40hz.html">
+                            <span class="hero-row-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></span>
+                            <span class="hero-row-text">
+                                <span class="hero-row-label">40 הרץ &middot; ריכוז</span>
+                                <span class="hero-row-meta">גמא &middot; 11 דקות או בלולאה</span>
+                            </span>
+                        </a>
+                        <a class="hero-row" href="/he/sheina.html">
+                            <span class="hero-row-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></span>
+                            <span class="hero-row-text">
+                                <span class="hero-row-label">שינה &middot; דלתא</span>
+                                <span class="hero-row-meta">30 דקות &middot; בלי אוזניות</span>
+                            </span>
+                        </a>
+                    </nav>
+                    <p class="hero-note">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/></svg>
+                        <span>עם אוזניות ל־10 ול־40 הרץ</span>
+                    </p>
                 </div>
-                <div class="band-hero-overlay"></div>
-                <div class="band-hero-inner">
-                    <div class="essay-eyebrow"><span>ECHO.11 בעברית</span></div>
-                    <h1>צליל להרגעה, לריכוז ולשינה</h1>
-                    <p class="band-answer"><strong>Echo.11 הוא אוסף של סשנים קוליים חינמיים, בדפדפן ובלי הרשמה.</strong> לצדם יש הסברים פשוטים על גלי המוח ועל השינה: מה המחקר מצא, ומה הוא עדיין לא מצא.</p>
-                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; <a href="/" lang="en" hreflang="en">English</a></p>
+                <a href="#sessions" class="hero-cue">לסשנים &darr;</a>
+            </div>
+        </section>
+
+        <!-- What ECHO.11 is — moved out of the hero, unchanged -->
+        <section class="hero-summary-section" aria-label="מה זה Echo.11">
+            <p class="hero-summary reveal">Echo.11 הוא שני דברים במקום אחד: סשנים קוליים חינמיים, והסברים פשוטים על גלי המוח ועל השינה, כולל מה שהמחקר עדיין לא מצא. שניהם יוצאים מאותה שאלה: מה עוזר לנפש להישאר יציבה כשהרעש לא נעצר.</p>
+        </section>
+
+
+        <!-- The Sessions -->
+        <section class="sessions-home" id="sessions">
+            <h2 class="section-label reveal">סשנים</h2>
+            <div class="sessions-home-grid">
+                <div class="home-session-cell reveal">
+                    <a class="home-session-card" href="/he/teder-10hz.html">
+                        <span class="home-session-band">גל אלפא · 11 דקות · חינם</span>
+                        <span class="home-session-hz">10 הרץ · הרגעה</span>
+                        <p class="home-session-use">לרגעים שבהם המחשבות לא נעצרות.</p>
+                        <span class="home-session-play">להאזנה &larr;</span>
+                    </a>
+                    <a class="home-session-en" href="/frequency.html" lang="en" dir="ltr" hreflang="en">English</a>
                 </div>
-            </header>
-            <div class="essay">
-            <div class="essay-inner">
-                <div class="essay-body">
-                <h2 id="sessions">סשנים</h2>
-                <p>שלושה סשנים, כל אחד למצב אחר. בוחרים, לוחצים ומקשיבים.</p>
-                <ul class="he-groups">
-                    <li><a href="/he/teder-10hz.html"><strong>תדר 10 הרץ · הרגעה</strong><span>11 דקות, לרגעים שבהם המחשבות לא נעצרות. עם אוזניות.</span></a></li>
-                    <li><a href="/he/teder-40hz.html"><strong>תדר 40 הרץ · ריכוז</strong><span>11 דקות, למשימה שלא מצליחים להתחיל. עם אוזניות.</span></a></li>
-                    <li><a href="/he/sheina.html"><strong>שינה · 30 דקות</strong><span>רעש חום רך שנגמר בשקט מעצמו. לרמקול ליד המיטה.</span></a></li>
-                </ul>
-
-                <h2 id="science">גלי מוח ושינה</h2>
-                <p>מה כל קצב במוח אומר, מה מקשרים אליו ומה לא הוכח. כל עמוד מפנה למקורות מחקר.</p>
-                <ul class="he-groups">
-                    <li><a href="/he/delta-waves.html"><strong>גלי דלתא</strong><span><span class="ltr">0.5–4 Hz</span> · שינה עמוקה</span></a></li>
-                    <li><a href="/he/theta-waves.html"><strong>גלי תטא</strong><span><span class="ltr">4–8 Hz</span> · היסחפות ונמנום</span></a></li>
-                    <li><a href="/he/alpha-waves.html"><strong>גלי אלפא</strong><span><span class="ltr">8–13 Hz</span> · רוגע בעיניים עצומות</span></a></li>
-                    <li><a href="/he/beta-waves.html"><strong>גלי בטא</strong><span><span class="ltr">13–30 Hz</span> · ערנות רגילה</span></a></li>
-                    <li><a href="/he/gamma-waves.html"><strong>גלי גמא</strong><span><span class="ltr">30–100 Hz</span> · הקצב המהיר ביותר</span></a></li>
-                    <li><a href="/he/shnat-rem.html"><strong>שנת REM</strong><span>שלב החלומות</span></a></li>
-                </ul>
-
-                <h2 id="more">עוד</h2>
-                <ul class="he-groups">
-                    <li><a href="/book.html" hreflang="en"><strong>הספר</strong><span>ECHO.11 Behind the Scenes. העמוד באנגלית.</span></a></li>
-                    <li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=he-home" target="_blank" rel="noopener"><strong>האפליקציה</strong><span>22 תדרים, בטא חינמית ופתוחה לכולם.</span></a></li>
-                    <li><a href="/about.html" hreflang="en"><strong>אודות Echo.11</strong><span>למה הפרויקט קיים ואיך הסשנים נבנו. העמוד באנגלית.</span></a></li>
-                </ul>
-
-                <p class="band-note">הסשנים וההסברים באתר נועדו להאזנה ולהסבר בלבד ואינם ייעוץ רפואי או טיפול בשום מצב רפואי.</p>
+                <div class="home-session-cell reveal">
+                    <a class="home-session-card" href="/he/teder-40hz.html">
+                        <span class="home-session-band">גל גמא · 11 דקות או בלולאה · חינם</span>
+                        <span class="home-session-hz">40 הרץ · ריכוז</span>
+                        <p class="home-session-use">למשימה שקשה להתחיל: לוחצים על play ומתחילים.</p>
+                        <span class="home-session-play">להאזנה &larr;</span>
+                    </a>
+                    <a class="home-session-en" href="/40hz.html" lang="en" dir="ltr" hreflang="en">English</a>
+                </div>
+                <div class="home-session-cell reveal">
+                    <a class="home-session-card" href="/he/sheina.html">
+                        <span class="home-session-band">בלי אוזניות · 30 דקות · חינם</span>
+                        <span class="home-session-hz">שינה · דלתא</span>
+                        <p class="home-session-use">לפני השינה: רמקול ליד המיטה, ואז שקט.</p>
+                        <span class="home-session-play">להאזנה &larr;</span>
+                    </a>
+                    <a class="home-session-en" href="/sleep.html" lang="en" dir="ltr" hreflang="en">English</a>
                 </div>
             </div>
+            <div class="home-yt reveal" id="youtube">
+                <p class="home-yt-label">גרסאות ארוכות ביוטיוב</p>
+                <div class="home-yt-grid">
+                    <figure class="home-yt-item">
+                        <button type="button" class="yt-facade" data-yt="ta6u4jEJdp8"
+                            aria-label="להפעלת הסרטון ביוטיוב">
+                            <picture>
+                                <source type="image/webp" srcset="https://i.ytimg.com/vi_webp/ta6u4jEJdp8/maxresdefault.webp">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/ta6u4jEJdp8/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
+                            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                        </button>
+                        <figcaption>שינה · 10 שעות של רעש חום</figcaption>
+                    </figure>
+                    <figure class="home-yt-item">
+                        <button type="button" class="yt-facade" data-yt="1Q91omkK7Io"
+                            aria-label="להפעלת הסרטון ביוטיוב">
+                            <picture>
+                                <source type="image/webp" srcset="https://i.ytimg.com/vi_webp/1Q91omkK7Io/maxresdefault.webp">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/1Q91omkK7Io/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
+                            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                        </button>
+                        <figcaption>ריכוז · שעתיים ב־40 הרץ</figcaption>
+                    </figure>
+                    <figure class="home-yt-item">
+                        <button type="button" class="yt-facade" data-yt="52V1dwB3ldU"
+                            aria-label="להפעלת הסרטון ביוטיוב">
+                            <picture>
+                                <source type="image/webp" srcset="https://i.ytimg.com/vi_webp/52V1dwB3ldU/maxresdefault.webp">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/52V1dwB3ldU/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
+                            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                        </button>
+                        <figcaption>רוגע · שעה של מוזיקה ב־432 הרץ</figcaption>
+                    </figure>
+                </div>
+                <p class="sessions-home-yt">ממשיכות להתנגן גם כשהמסך כבוי, באפליקציית יוטיוב. · <a href="https://www.youtube.com/@shira_sarid?sub_confirmation=1" target="_blank" rel="noopener noreferrer" data-yt-out="home-subscribe">להרשמה לערוץ</a></p>
             </div>
-        </article>
+        </section>
+
+        <!-- The bands — an index row, not a nav. Cards are hairline only:
+             no images, so the row stays quiet next to the session cards. -->
+        <section class="bands" id="science">
+            <div class="bands-inner">
+                <h2 class="section-label reveal">גלי מוח ושינה</h2>
+                <p class="bands-line reveal">חמישה קצבים של המוח, מה המחקר אומר על כל אחד ומה הוא לא אומר. ובנוסף שנת REM, שלב החלומות.</p>
+                <div class="bands-row reveal">
+                    <a class="band-card" href="/he/delta-waves.html">
+                        <span class="band-name">גלי דלתא</span>
+                        <span class="band-hz" dir="ltr">0.5&ndash;4 Hz</span>
+                        <span class="band-state">שינה עמוקה</span>
+                    </a>
+                    <a class="band-card" href="/he/theta-waves.html">
+                        <span class="band-name">גלי תטא</span>
+                        <span class="band-hz" dir="ltr">4&ndash;8 Hz</span>
+                        <span class="band-state">היסחפות</span>
+                    </a>
+                    <a class="band-card" href="/he/alpha-waves.html">
+                        <span class="band-name">גלי אלפא</span>
+                        <span class="band-hz" dir="ltr">8&ndash;13 Hz</span>
+                        <span class="band-state">רוגע</span>
+                    </a>
+                    <a class="band-card" href="/he/beta-waves.html">
+                        <span class="band-name">גלי בטא</span>
+                        <span class="band-hz" dir="ltr">13&ndash;30 Hz</span>
+                        <span class="band-state">ערנות</span>
+                    </a>
+                    <a class="band-card" href="/he/gamma-waves.html">
+                        <span class="band-name">גלי גמא</span>
+                        <span class="band-hz" dir="ltr">30&ndash;100 Hz</span>
+                        <span class="band-state">ריכוז</span>
+                    </a>
+                    <a class="band-card" href="/he/shnat-rem.html">
+                        <span class="band-name">שנת REM</span>
+                        <span class="band-hz">שלב R</span>
+                        <span class="band-state">חלומות</span>
+                    </a>
+                </div>
+                <p class="bands-line bands-he reveal he-note">כל עמוד מפנה למקורות מחקר. ההסברים והסשנים נועדו להאזנה ולהסבר בלבד, ואינם ייעוץ רפואי או טיפול.</p>
+            </div>
+        </section>
+
+        <section class="bands" id="more">
+            <div class="bands-inner">
+                <h2 class="section-label reveal">עוד</h2>
+                <div class="bands-row reveal">
+                    <a class="band-card" href="/book.html" hreflang="en">
+                        <span class="band-name">הספר</span>
+                        <span class="band-hz">באנגלית</span>
+                        <span class="band-state">ECHO.11 Behind the Scenes</span>
+                    </a>
+                    <a class="band-card" href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=he-home" target="_blank" rel="noopener">
+                        <span class="band-name">האפליקציה</span>
+                        <span class="band-hz">בטא חינמית</span>
+                        <span class="band-state">22 תדרים</span>
+                    </a>
+                    <a class="band-card" href="/about.html" hreflang="en">
+                        <span class="band-name">אודות</span>
+                        <span class="band-hz">באנגלית</span>
+                        <span class="band-state">למה Echo.11 קיים</span>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Footer -->
+    <div class="footer-banner">
+        <picture><source srcset="/assets/images/astro-eyes-closed.webp" type="image/webp"><img src="/assets/images/astro-eyes-closed.png" alt="קסדת אסטרונאוט מקרוב" loading="lazy" width="1456" height="816"></picture>
+    </div>
 
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">ECHO.11</div>
+            
             <div class="footer-contact">
                 <p class="footer-h">נשמור על קשר בתוך הרעש</p>
                 <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
             </div>
-            <div class="footer-col">
+            
+            <div class="footer-column">
                 <p class="footer-h">ערוצים</p>
                 <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
                 <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
                 <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
             </div>
-            <div class="footer-col">
-                <p class="footer-h">עוד בעברית</p>
-                <a href="/he/">כל העמודים בעברית</a>
-                <a href="/he/delta-waves.html">גלי דלתא</a>
-                <a href="/he/theta-waves.html">גלי תטא</a>
-                <a href="/he/alpha-waves.html">גלי אלפא</a>
-                <a href="/he/beta-waves.html">גלי בטא</a>
-                <a href="/he/gamma-waves.html">גלי גמא</a>
-                <a href="/he/shnat-rem.html">שנת REM</a>
-                <a href="/he/sheina.html">צלילים לשינה</a>
+            
+            <div class="footer-column">
+                <p class="footer-h">באתר</p>
+                <a href="/he/#sessions">סשנים</a>
+                <a href="/he/#science">גלי מוח ושינה</a>
+                <a href="/about.html" hreflang="en">אודות (באנגלית)</a>
+                <a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a>
+                <a href="/" hreflang="en">English</a>
+            </div>
+            
+            <div class="footer-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                </svg>
             </div>
         </div>
+        
         <div class="footer-legal">
-            <p>© 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
+            <p>© 2026 ECHO.11 מאת שירה שריד. כל הזכויות שמורות.</p>
             <div class="footer-legal-links">
-                <a href="/privacy.html" lang="en">Privacy Policy (English)</a>
-                <a href="/accessibility.html" lang="en">Accessibility (English)</a>
+                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN, ארכיון הפודקאסט</a>
+                <a href="/privacy.html" hreflang="en">מדיניות פרטיות (באנגלית)</a>
+                <a href="/accessibility.html" hreflang="en">הצהרת נגישות (באנגלית)</a>
             </div>
         </div>
     </footer>
+
+    <!-- Accessibility Widget -->
+    <div class="a11y-widget">
+        <button class="a11y-toggle" id="a11yToggle" aria-label="פתיחת תפריט הנגישות" title="נגישות">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zM12 12c-3 0-5.5 1.5-6 4h12c-.5-2.5-3-4-6-4zM4.5 16.5h15" />
+            </svg>
+        </button>
+        <div class="a11y-menu" id="a11yMenu" role="menu" aria-label="אפשרויות נגישות">
+            <p class="a11y-title">נגישות</p>
+            <button class="a11y-btn" data-mode="a11y-large-text" role="menuitem">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+                טקסט גדול
+            </button>
+            <button class="a11y-btn" data-mode="a11y-high-contrast" role="menuitem">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                ניגודיות גבוהה
+            </button>
+            <button class="a11y-btn" data-mode="a11y-grayscale" role="menuitem">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+                </svg>
+                גווני אפור
+            </button>
+            <button class="a11y-btn" data-mode="a11y-highlight-links" role="menuitem">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                </svg>
+                הדגשת קישורים
+            </button>
+            <div class="a11y-reset">
+                <button id="a11yReset">איפוס</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+            document.body.classList.toggle('menu-open', !isOpen);
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (sideMenu.classList.contains('active')) toggleMenu();
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Reveal
+        const revealElements = document.querySelectorAll('.reveal, .reveal-lines');
+        // Very old browsers without IntersectionObserver: show everything
+        if (!('IntersectionObserver' in window)) revealElements.forEach(el => el.classList.add('instant', 'visible'));
+        else {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Anything in the first viewport is shown at once, without the fade
+        revealElements.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight) {
+                el.classList.add('instant', 'visible');
+            }
+        });
+
+        window.addEventListener('load', () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) el.classList.add('instant', 'visible');
+            });
+        });
+        }
+
+        // No timed fallback: text below the fold appears only as the reader scrolls to it.
+        // (The text is in the HTML either way, so search engines still read all of it.)
+
+        // Custom Cursor Dot
+        const cursorDot = document.querySelector('.cursor-dot');
+        
+        if (cursorDot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+            });
+
+            // Add hover effect on links and buttons
+            const interactiveElements = document.querySelectorAll('a, button');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursorDot.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursorDot.classList.remove('hover'));
+            });
+        }
+
+        // Hero Parallax Effect
+        const heroContent = document.querySelector('.hero-content');
+        const heroBackground = document.querySelector('.hero-background');
+        const hero = document.querySelector('.hero');
+
+        if (heroContent && heroBackground && hero) {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const heroHeight = hero.offsetHeight;
+                
+                if (scrolled < heroHeight) {
+                    // Background moves slower (parallax effect)
+                    heroBackground.style.transform = `translateY(${scrolled * 0.4}px)`;
+                    
+                    // Text moves up as user scrolls
+                    heroContent.style.transform = `translateY(${-scrolled * 0.3}px)`;
+                    heroContent.style.opacity = 1 - (scrolled / heroHeight) * 0.8;
+                }
+            });
+        }
+
+        // Custom Accessibility Widget
+        const a11yToggle = document.getElementById('a11yToggle');
+        const a11yMenu = document.getElementById('a11yMenu');
+        const a11yBtns = document.querySelectorAll('.a11y-btn');
+        const a11yReset = document.getElementById('a11yReset');
+
+        // Load saved preferences
+        const savedA11y = JSON.parse(localStorage.getItem('a11y') || '{}');
+        Object.keys(savedA11y).forEach(mode => {
+            if (savedA11y[mode]) document.body.classList.add(mode);
+        });
+        updateButtonStates();
+
+        a11yToggle.addEventListener('click', () => {
+            a11yMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.a11y-widget')) {
+                a11yMenu.classList.remove('active');
+            }
+        });
+
+        a11yBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mode = btn.dataset.mode;
+                document.body.classList.toggle(mode);
+                btn.classList.toggle('active');
+                
+                // Save preference
+                const current = JSON.parse(localStorage.getItem('a11y') || '{}');
+                current[mode] = document.body.classList.contains(mode);
+                localStorage.setItem('a11y', JSON.stringify(current));
+            });
+        });
+
+        a11yReset.addEventListener('click', () => {
+            a11yBtns.forEach(btn => {
+                document.body.classList.remove(btn.dataset.mode);
+                btn.classList.remove('active');
+            });
+            localStorage.removeItem('a11y');
+        });
+
+        function updateButtonStates() {
+            a11yBtns.forEach(btn => {
+                if (document.body.classList.contains(btn.dataset.mode)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+    </script>
 
     <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
         <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
@@ -538,45 +2512,40 @@ footer .footer-inner .footer-h { font-weight: 600; }
                 banner.style.display = 'none';
             });
         })();
-    </script>
-    <script>
-        // Menu
-        const hamburger = document.getElementById('hamburger');
-        const sideMenu  = document.getElementById('sideMenu');
-        const menuOverlay = document.getElementById('menuOverlay');
-        function toggleMenu() {
-            const isOpen = sideMenu.classList.contains('active');
-            hamburger.classList.toggle('active');
-            sideMenu.classList.toggle('active');
-            menuOverlay.classList.toggle('active');
-            hamburger.setAttribute('aria-expanded', !isOpen);
-            sideMenu.setAttribute('aria-hidden', isOpen);
-            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
-            document.body.style.overflow = isOpen ? '' : 'hidden';
-        }
-        hamburger.addEventListener('click', toggleMenu);
-        menuOverlay.addEventListener('click', toggleMenu);
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
-        });
 
-        // Cursor
-        const dot = document.querySelector('.cursor-dot');
-        if (dot && window.innerWidth > 768) {
-            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
-            document.querySelectorAll('a,button').forEach(el => {
-                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
-                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
-            });
-        }
+        // Awakening cross-fade — scroll-linked, all browsers.
+        // (CSS view() timelines can't track here; see the CSS comment.)
+        (function () {
+            const open = document.querySelector('.awaken-open');
+            if (!open) return;
+            const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            function update() {
+                if (rm.matches) { open.style.opacity = ''; return; }
+                const r = open.parentElement.getBoundingClientRect();
+                const vh = window.innerHeight;
+                // 0 as the image enters from below → 1 when its top nears mid-viewport
+                const progress = (vh - r.top) / (vh * 0.55);
+                open.style.opacity = Math.min(1, Math.max(0, progress));
+            }
+
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(() => { update(); ticking = false; });
+                }
+            }, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            update();
+        })();
     </script>
+    <!-- YouTube facade: below the fold, so load its script after the page, off the LCP path -->
+    <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
     <script src="/assets/js/site-header.js?v=20261207" defer></script>
     <script src="/assets/js/quiet-mode.js" defer></script>
     <script src="/assets/js/micro-interactions.js" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
-    <script src="/assets/js/a11y-widget.js" defer></script>
-    <!-- Inline player: its CSS loads after the page (the block is below the fold); listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
-    <script>addEventListener('load',function(){var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/css/listen-inline.css?v=20261204';document.head.appendChild(l);});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
     <script defer src="/_vercel/insights/script.js"></script>
 </body>

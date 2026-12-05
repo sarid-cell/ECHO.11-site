@@ -13,7 +13,7 @@
      mono sub-list, so a visitor reaches a session without the hub hop.
      hrefs are root-absolute so the same array works from /he/ too. */
   var NAV = [
-    { href: '/frequencies.html',    label: 'Sessions', children: [
+    { href: '/frequencies.html',    label: 'The Sessions', children: [
         { href: '/frequency.html',  label: '10 Hz · Calm',  he: '/he/teder-10hz.html' },
         { href: '/40hz.html',       label: '40 Hz · Focus', he: '/he/teder-40hz.html' },
         { href: '/sleep.html',      label: 'Delta · Sleep', he: '/he/sheina.html' }
@@ -27,7 +27,9 @@
         { href: '/rem-sleep.html',   label: 'REM sleep' }
       ] },
     { href: '/book.html',           label: 'The Book' },
-    { href: '/about.html',          label: 'About' }
+    { href: '/index.html#insights', label: 'Field Notes' },
+    { href: '/index.html#vision',   label: 'The Vision' },
+    { href: '/about.html',          label: 'About Echo.11' }
   ];
 
   /* The Hebrew pages run the same four groups, in Hebrew. The Hebrew home
