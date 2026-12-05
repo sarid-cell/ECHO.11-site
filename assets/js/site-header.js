@@ -1,26 +1,12 @@
 /* ECHO.11 — shared header behavior
    Loaded on every page (single source of truth):
-   1. Navigation: a glass capsule + centred panel (edit TOP / PANEL below)
+   1. Navigation: a glass capsule (menu · logo · Listen) + centred panel (edit PANEL below)
    2. Glassmorphism surface
    3. The bar stays fixed and visible while scrolling, in both directions
    Progressive enhancement over the static header markup in each page —
    with JS disabled the header simply stays fixed and fully functional. */
 (function () {
   'use strict';
-
-  /* Desktop top bar: the four links the homepage already shows, now on every
-     page. The Hebrew bar leads with the three Hebrew sessions. */
-  var TOP = [
-    { href: '/frequencies.html', label: 'Sessions' },
-    { href: '/bands/',           label: 'The Science' },
-    { href: '/book.html',        label: 'The Book' },
-    { href: '/about.html',       label: 'About' }
-  ];
-  var TOP_HE = [
-    { href: '/he/teder-10hz.html', label: 'הרגעה' },
-    { href: '/he/teder-40hz.html', label: 'ריכוז' },
-    { href: '/he/sheina.html',     label: 'שינה' }
-  ];
 
   /* The panel under the capsule: four big links, each section's pages in a
      small row beneath it. */
@@ -111,10 +97,10 @@
         ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'),
            '<a href="' + APP + '" target="_blank" rel="noopener">האפליקציה&nbsp;&#8599;</a>',
            '<button type="button" class="pm-quiet">מצב שקט</button>']
-        : [link('/index.html#insights', 'Field Notes'),
+        : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : []).concat([link('/index.html#insights', 'Field Notes'),
            link('/index.html#vision', 'The Vision'),
            '<a href="' + APP + '" target="_blank" rel="noopener">The App&nbsp;&#8599;</a>',
-           '<button type="button" class="pm-quiet">Quiet mode</button>'];
+           '<button type="button" class="pm-quiet">Quiet mode</button>']);
       var card =
         '<a class="pm-card" href="/book.html"' + (isHebrew ? ' lang="en"' : '') + '>' +
           '<span class="pm-card-img"><img alt="" width="88" height="106" decoding="async" data-src="/assets/images/book-cover.webp"></span>' +
@@ -155,38 +141,6 @@
     cta.href = isHebrew ? '/he/teder-10hz.html' : '/frequencies.html';
     cta.innerHTML = '<span>' + (isHebrew ? 'להאזנה' : 'Listen') + '</span><i aria-hidden="true">&#8599;</i>';
     right.appendChild(cta);
-  }
-
-  /* ── 1a. Desktop top bar (hidden under 1024px; the drawer stays) ── */
-  if (!header.querySelector('.header-nav')) {
-    var logo = header.querySelector('.logo');
-    if (logo) {
-      var isHe = document.documentElement.lang === 'he';
-      var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-      var top = document.createElement('nav');
-      top.className = 'header-nav';
-      top.setAttribute('aria-label', isHe ? 'ראשי' : 'Main');
-      top.innerHTML = (isHe ? TOP_HE : TOP).map(function (t) {
-        var tp = t.href.replace(/\.html$/, '');
-        var cur = path === tp || (tp === '/bands/' && (path.indexOf('/bands/') === 0 || path === '/rem-sleep')) ||
-                  (tp === '/frequencies' && /^\/(frequency|40hz|sleep)$/.test(path));
-        return '<a href="' + t.href + '"' + (cur ? ' aria-current="page"' : '') + '>' + t.label + '</a>';
-      }).join('');
-      logo.parentNode.insertBefore(top, logo.nextSibling);
-    }
-  }
-
-  /* ── 1b. Language toggle, at the far end of the bar (before the menu) ── */
-  var headerRight = header.querySelector('.header-right');
-  if (twin && headerRight) {
-    var langLink = document.createElement('a');
-    langLink.className = 'lang-toggle';
-    langLink.href = twin.href;
-    langLink.hreflang = twin.lang;
-    langLink.lang = twin.lang;
-    if (twin.lang === 'he') langLink.dir = 'rtl';
-    langLink.textContent = twin.label;
-    headerRight.insertBefore(langLink, headerRight.querySelector('.pill-cta'));
   }
 
   /* ── 2. Header surface + hide-on-scroll styles ──
@@ -269,30 +223,6 @@
     // the app teaser is a link now: keep the teaser look, add a focus cue
     'a.menu-app { text-decoration: none; }',
     'a.menu-app:hover .menu-app-title, a.menu-app:focus-visible .menu-app-title { text-decoration: underline; text-underline-offset: 4px; }',
-    // desktop top bar on the pages that get it from this script
-    '.header-nav { display: none; }',
-    '@media (min-width: 1024px) {',
-    '  .header-nav { display: flex; align-items: center; gap: 2.25rem; margin-inline-start: auto; margin-inline-end: 1.75rem; }',
-    '  .header-nav a { display: inline-flex; align-items: center; min-height: 44px;',
-    "    font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500;",
-    '    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text, #1a1a1a);',
-    '    text-decoration: none; text-underline-offset: 5px; }',
-    '  .header-nav a:hover, .header-nav a[aria-current="page"] { text-decoration: underline; }',
-    '  .header-nav a:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 3px; }',
-    '  html[lang="he"] .header-nav a { font-family: inherit; font-size: 0.95rem; letter-spacing: 0.02em; }',
-    '  html[data-theme="dark"] .header-nav a { color: #fff; }',
-    '  .header-nav { transition: opacity .25s ease, visibility 0s linear 0s; }',
-    '  body:has(.side-menu.active) .header-nav { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }',
-    '}',
-    // header language toggle
-    '.header-right .lang-toggle {',
-    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em;",
-    '  color: var(--text, #1a1a1a); text-decoration: none; display: inline-flex; align-items: center;',
-    '  min-height: 44px; min-width: 44px; justify-content: center; padding: 0 0.5rem; opacity: 0.75;',
-    '  transition: opacity .2s ease;',
-    '}',
-    '.header-right .lang-toggle:hover, .header-right .lang-toggle:focus-visible { opacity: 1; text-decoration: underline; }',
-    'html[data-theme="dark"] .header-right .lang-toggle { color: #fff; }',
     // ══ The glass capsule ══
     // the bar itself goes transparent and lets clicks through; only the
     // capsule inside it is a surface
@@ -310,7 +240,9 @@
     '  box-shadow: 0 10px 34px rgba(16,18,22,0.10), inset 0 1px 0 rgba(255,255,255,0.6); }',
     'html.pill-nav header .logo { justify-self: center; font-size: 1rem; letter-spacing: 0.04em; padding: 0 0.5rem; }',
     'html.pill-nav header .header-right { justify-self: end; gap: 0.35rem; }',
-    'html.pill-nav header .clock, html.pill-nav header .back-link { display: none; }',
+    // the capsule holds three things: menu, logo, Listen. Everything else is in the panel
+    'html.pill-nav header .clock, html.pill-nav header .back-link, html.pill-nav header .quiet-toggle,',
+    'html.pill-nav header .header-nav, html.pill-nav header .lang-toggle { display: none !important; }',
     // round hamburger, two lines
     'html.pill-nav header .hamburger { justify-self: start; width: 44px; height: 44px; border-radius: 50%;',
     '  border: 1px solid rgba(26,26,26,0.14); background: transparent; display: flex; flex-direction: column;',
@@ -332,19 +264,8 @@
     'html.pill-nav .pill-cta:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
     'html[lang="he"].pill-nav .pill-cta { font-family: inherit; font-size: 0.9rem; letter-spacing: 0; padding: 0 1rem 0 4px; }',
     'html[dir="rtl"].pill-nav .pill-cta i { transform: scaleX(-1); }',
-    'html.pill-nav .header-right .lang-toggle { min-width: 40px; padding: 0 0.4rem; }',
-    // desktop: the four links ride inside the capsule
-    '@media (min-width: 1024px) {',
-    '  html.pill-nav header .header-inner { display: flex; width: auto; max-width: none; width: fit-content; gap: 0.25rem; }',
-    '  html.pill-nav header .logo { padding: 0 1.1rem 0 0.75rem; }',
-    '  html.pill-nav .header-nav { margin: 0 0.75rem 0 0; gap: 1.6rem; padding-inline-start: 1.25rem;',
-    '    border-inline-start: 1px solid rgba(26,26,26,0.12); }',
-    '  html.pill-nav .header-nav a { font-size: 0.7rem; min-height: 44px; }',
-    '  html.pill-nav body:has(.side-menu.active) .header-nav { opacity: 1; visibility: visible; }',
-    '}',
-    // phones: the quiet toggle lives in the panel; the capsule keeps three things
+    // phones: a slightly tighter capsule
     '@media (max-width: 600px) {',
-    '  html.pill-nav header .quiet-toggle { display: none; }',
     '  html.pill-nav header .logo { font-size: 0.92rem; padding: 0 0.25rem; }',
     '  html.pill-nav .pill-cta { padding-inline-start: 0.8rem; gap: 0.45rem; }',
     '}',
@@ -381,6 +302,7 @@
     '  margin: 1.1rem 0 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(26,26,26,0.1); }',
     'html[lang="he"].pill-nav .side-menu .pm-sub a, html[lang="he"].pill-nav .side-menu .pm-minor button,',
     'html[lang="he"].pill-nav .side-menu .pm-minor a:not([lang="en"]) { font-family: inherit; font-size: 0.92rem; letter-spacing: 0; text-transform: none; }',
+    'html.pill-nav .side-menu .pm-minor a[lang="he"] { font-family: inherit; font-size: 0.9rem; letter-spacing: 0; }',
     // the book card
     'html.pill-nav .side-menu .pm-card { display: flex; align-items: center; gap: 1rem; text-align: start; text-decoration: none;',
     '  color: var(--text, #1a1a1a); padding: 0.75rem; border-radius: 20px; background: rgba(26,26,26,0.045);',
@@ -401,7 +323,6 @@
     'html[data-theme="dark"].pill-nav header .hamburger span { background: #fff; }',
     'html[data-theme="dark"].pill-nav .pill-cta { color: #fff; }',
     'html[data-theme="dark"].pill-nav .pill-cta i { background: #fff; color: #0e1013; }',
-    'html[data-theme="dark"].pill-nav .header-nav { border-inline-start-color: rgba(255,255,255,0.14); }',
     'html[data-theme="dark"].pill-nav .side-menu { background: rgba(18,20,24,0.80); border-color: rgba(255,255,255,0.10); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-big, html[data-theme="dark"].pill-nav .side-menu .pm-card { color: #fff; }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-sub a, html[data-theme="dark"].pill-nav .side-menu .pm-minor a,',
