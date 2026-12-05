@@ -362,8 +362,32 @@ footer .footer-inner .footer-h { font-weight: 600; }
             .session-card:hover .session-card-media img { transform: none; }
         }
 
-        /* ── Which one? ── */
-        .which { margin-top: 4.5rem; }
+        /* ── More than three: the app and the YouTube channel ── */
+        .hub-more { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+        .hub-more-btn { display: flex; align-items: center; gap: 1rem; min-height: 76px; padding: 0.9rem 1.4rem 0.9rem 0.9rem;
+            border-radius: 20px; border: 1px solid var(--border); color: var(--text); text-decoration: none;
+            transition: background-color .25s ease, border-color .25s ease; }
+        .hub-more-btn:hover { border-color: var(--text); }
+        .hub-more-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+        .hub-more-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            background: var(--text); color: var(--bg); font-family: var(--mono); font-weight: 600; font-size: 0.95rem; }
+        .hub-more-text { display: flex; flex-direction: column; gap: 0.2rem; }
+        .hub-more-text strong { font-size: 1.05rem; font-weight: 500; }
+        .hub-more-text small { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary, #474747); }
+        .hub-more-btn--app { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .hub-more-btn--app:hover { opacity: 0.92; }
+        .hub-more-btn--app .hub-more-icon { background: var(--bg); color: var(--text); }
+        .hub-more-btn--app small { color: inherit; opacity: 0.8; }
+
+        /* ── Which one? (folded) ── */
+        .which { margin-top: 3rem; }
+        .which > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; }
+        .which > summary::-webkit-details-marker { display: none; }
+        .which > summary::after { content: '+'; font-family: var(--mono); font-size: 1rem; color: var(--text-light); }
+        .which[open] > summary::after { content: '\2212'; }
+        .which > summary .which-title { margin: 0; }
+        .which > summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+        .which[open] .which-table { margin-top: 1rem; }
         .which-title {
             font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.25em;
             text-transform: uppercase; color: var(--text-light); font-weight: 400;
@@ -388,11 +412,11 @@ footer .footer-inner .footer-h { font-weight: 600; }
 
         .hub-start { margin-top: 2.6rem; font-family: var(--mono); font-size: 0.7rem;
             letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); line-height: 1.9; }
-        .hub-yt { margin-top: 3rem; }
         .hub-note { margin-top: 3rem; font-size: 0.85rem; color: var(--text-light); font-weight: 300; max-width: 40rem; line-height: 1.85; }
 
         @media (max-width: 768px) {
             .hub { padding: 8rem 1.5rem 4rem; }
+            .hub-more { grid-template-columns: 1fr; }
             .session-cards { grid-template-columns: 1fr; gap: 1.2rem; }
             .session-card { min-height: 420px; }
             .session-card-body { padding: 2rem 1.6rem 1.8rem; }
@@ -610,8 +634,19 @@ footer .footer-inner .footer-h { font-weight: 600; }
                     </a>
                 </div>
 
-                <section class="which">
-                    <h2 class="which-title">Which one?</h2>
+                <div class="hub-more">
+                    <a class="hub-more-btn hub-more-btn--app" href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=sessions_hub" target="_blank" rel="noopener">
+                        <span class="hub-more-icon" aria-hidden="true">.11</span>
+                        <span class="hub-more-text"><strong>The free app</strong><small>22 frequencies&nbsp;&#8599;</small></span>
+                    </a>
+                    <a class="hub-more-btn" href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener">
+                        <span class="hub-more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                        <span class="hub-more-text"><strong>YouTube</strong><small>Full sessions&nbsp;&#8599;</small></span>
+                    </a>
+                </div>
+
+                <details class="which">
+                    <summary><h2 class="which-title">Not sure which one?</h2></summary>
                     <table class="which-table">
                         <thead>
                             <tr><th scope="col">What you are feeling</th><th scope="col">The session</th></tr>
@@ -625,15 +660,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
                         </tbody>
                     </table>
                     <p class="hub-start">New here? Start with 10 Hz. Most people feel the reset before they feel the focus.</p>
-                </section>
-
-                <div class="yt-links yt-links--row hub-yt">
-                    <span class="yt-links-label">Longer versions on YouTube</span>
-                    <a href="https://youtu.be/ta6u4jEJdp8" target="_blank" rel="noopener">Brown Noise for Sleep, 10 hours</a>
-                    <a href="https://youtu.be/1Q91omkK7Io" target="_blank" rel="noopener">Deep Focus 40Hz, 2 hours</a>
-                    <a href="https://youtu.be/3X2KuIPQjnc" target="_blank" rel="noopener">Brown Noise + Pomodoro 50/10, 3 hours</a>
-                    <a href="https://youtu.be/52V1dwB3ldU" target="_blank" rel="noopener">Calm Music, 432 Hz, 1 hour</a>
-                </div>
+                </details>
 
                 <p class="hub-note">10 Hz and 40 Hz are binaural beats and need stereo headphones. Sleep is not. It plays on a speaker, so nothing has to stay in your ears overnight. These sessions are self-care tools, not medical treatments. Each page explains what the research does and does not show, and carries a full disclaimer. The slow rhythm deep sleep is named for is explained on the <a href="bands/delta.html">delta waves</a> page.</p>
             </div>

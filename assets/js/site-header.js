@@ -92,21 +92,29 @@
            '<button type="button" class="pm-quiet">מצב שקט</button>']
         : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : [])
             .concat(['<button type="button" class="pm-quiet">Quiet mode</button>']);
-      // two products, side by side: the book and the free app
+      // the free app leads (dark, full width); YouTube and the book share a row
+      var YT = 'https://www.youtube.com/@shira_sarid';
       var cards =
         '<div class="pm-cards">' +
+          '<a class="pm-card pm-card--feature" href="' + APP + '" target="_blank" rel="noopener">' +
+            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr">.11</span>' +
+            '<span class="pm-card-text">' +
+              '<strong>' + (isHebrew ? 'האפליקציה החינמית&nbsp;&#8599;' : 'The free app&nbsp;&#8599;') + '</strong>' +
+              '<span class="pm-card-k">' + (isHebrew ? '22 תדרים · בלי הרשמה' : '22 frequencies · No signup') + '</span>' +
+            '</span>' +
+          '</a>' +
+          '<a class="pm-card" href="' + YT + '" target="_blank" rel="noopener">' +
+            '<span class="pm-card-img pm-yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
+            '<span class="pm-card-text">' +
+              '<strong>YouTube&nbsp;&#8599;</strong>' +
+              '<span class="pm-card-k">' + (isHebrew ? 'סשנים' : 'Full sessions') + '</span>' +
+            '</span>' +
+          '</a>' +
           '<a class="pm-card" href="/book.html"' + (isHebrew ? ' lang="en"' : '') + '>' +
             '<span class="pm-card-img"><img alt="" width="88" height="88" decoding="async" data-src="/assets/images/menu-book.webp"></span>' +
             '<span class="pm-card-text">' +
-              '<strong>Behind the Scenes</strong>' +
-              '<span class="pm-card-k">' + (isHebrew ? '<span lang="he" dir="rtl">הספר</span>' : 'The book') + ' · $38</span>' +
-            '</span>' +
-          '</a>' +
-          '<a class="pm-card" href="' + APP + '" target="_blank" rel="noopener">' +
-            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr">.11</span>' +
-            '<span class="pm-card-text">' +
-              '<strong>' + (isHebrew ? 'האפליקציה&nbsp;&#8599;' : 'The App&nbsp;&#8599;') + '</strong>' +
-              '<span class="pm-card-k">' + (isHebrew ? '22 תדרים · חינם' : '22 frequencies · Free') + '</span>' +
+              '<strong>' + (isHebrew ? '<span lang="he" dir="rtl">הספר</span>' : 'The Book') + '</strong>' +
+              '<span class="pm-card-k">$38</span>' +
             '</span>' +
           '</a>' +
         '</div>';
@@ -337,7 +345,7 @@
     'html[lang="he"].pill-nav .side-menu .pm-minor a:not([lang="en"]), html.pill-nav .side-menu .pm-minor a[lang="he"] {',
     '  font-family: inherit; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; }',
     // two product cards: thumbnail, a small label, one line
-    'html.pill-nav .side-menu .pm-cards { display: grid; grid-template-columns: 1fr; gap: 0.4rem; }',
+    'html.pill-nav .side-menu .pm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }',
     'html.pill-nav .side-menu .pm-card { display: flex; align-items: center; gap: 0.75rem; text-align: start; text-decoration: none;',
     '  color: #1a1a1a; padding: 0.5rem 0.9rem 0.5rem 0.5rem; min-height: 60px; border-radius: 16px; background: rgba(26,26,26,0.05);',
     '  border: 1px solid rgba(26,26,26,0.06); transition: background-color .25s ease; transform: none; }',
@@ -350,7 +358,7 @@
     "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.875rem; font-weight: 600; }",
     'html.pill-nav .side-menu .pm-card-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }',
     'html.pill-nav .side-menu .pm-card strong { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; white-space: nowrap; }',
-    "html.pill-nav .side-menu .pm-card-k { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500;",
+    "html.pill-nav .side-menu .pm-card-k { white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500;",
     '  letter-spacing: 0.08em; text-transform: uppercase; color: #474747; }',
     'html[lang="he"].pill-nav .side-menu .pm-card-k, html.pill-nav .side-menu .pm-card-k [lang="he"] { font-family: inherit; letter-spacing: 0; font-size: 0.8125rem; text-transform: none; }',
     'html[lang="he"].pill-nav .side-menu .pm-card strong { font-family: inherit; }',
@@ -384,8 +392,17 @@
     'html[data-theme="dark"].pill-nav .side-menu .pm-minor button:hover { color: #fff; }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-minor { border-top-color: rgba(255,255,255,0.12); }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-card { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08); }',
-    'html[data-theme="dark"].pill-nav .side-menu .pm-app-icon { background: #fafafa; color: #0e1013; }',
     'html[data-theme="dark"].pill-nav .side-menu a:focus-visible, html[data-theme="dark"].pill-nav .side-menu button:focus-visible { outline-color: #fff; }',
+    // the featured app card and the YouTube mark (after the generic card rules)
+    'html.pill-nav .side-menu .pm-card--feature { grid-column: 1 / -1; background: #1a1a1a; border-color: #1a1a1a; color: #fafafa; }',
+    'html.pill-nav .side-menu .pm-card--feature:hover { background: #2a2a2a; }',
+    'html.pill-nav .side-menu .pm-card--feature .pm-card-k { color: rgba(250,250,250,0.78); }',
+    'html.pill-nav .side-menu .pm-card--feature .pm-app-icon { background: #fafafa; color: #1a1a1a; }',
+    'html.pill-nav .side-menu .pm-yt-icon { background: #1a1a1a; color: #fafafa; display: flex; align-items: center; justify-content: center; border-radius: 50%; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature { background: #fafafa; border-color: #fafafa; color: #0e1013; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-card-k { color: rgba(14,16,19,0.72); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-app-icon { background: #0e1013; color: #fafafa; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-yt-icon { background: #fafafa; color: #0e1013; }',
     // no blur support or a request for less transparency: solid surfaces
     '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {',
     '  html.pill-nav header .header-inner, html.pill-nav .side-menu { background: var(--bg, #fafafa); }',
