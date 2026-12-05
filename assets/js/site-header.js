@@ -32,22 +32,24 @@
     { href: '/about.html',          label: 'About Echo.11' }
   ];
 
-  /* The Hebrew pages run the same drawer, in Hebrew. There is no Hebrew
-     hub or essays yet, so the three sessions and the Hebrew band pages
-     lead and the rest of the menu points back at the English site. */
+  /* The Hebrew pages run the same drawer, all in Hebrew (Google: one
+     language per page, navigation included). Two groups, then a single
+     way back to the English site. Group headings without href are labels. */
   var NAV_HE = [
-    { href: '/he/teder-10hz.html', label: '10 הרץ · הרגעה' },
-    { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
-    { href: '/he/sheina.html',    label: 'שינה · דלתא' },
-    { href: '/he/delta-waves.html', label: 'גלי דלתא' },
-    { href: '/he/theta-waves.html', label: 'גלי תטא' },
-    { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
-    { href: '/he/beta-waves.html',  label: 'גלי בטא' },
-    { href: '/he/gamma-waves.html', label: 'גלי גמא' },
-    { href: '/he/shnat-rem.html',   label: 'שנת REM' },
-    { href: '/frequencies.html',   label: 'The Sessions (English)' },
-    { href: '/book.html',          label: 'The Book (English)' },
-    { href: '/about.html',         label: 'About Echo.11 (English)' }
+    { label: 'סשנים', children: [
+        { href: '/he/teder-10hz.html', label: '10 הרץ · הרגעה' },
+        { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
+        { href: '/he/sheina.html',     label: 'שינה · 30 דקות' }
+      ] },
+    { label: 'גלי מוח ושינה', children: [
+        { href: '/he/delta-waves.html', label: 'גלי דלתא' },
+        { href: '/he/theta-waves.html', label: 'גלי תטא' },
+        { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
+        { href: '/he/beta-waves.html',  label: 'גלי בטא' },
+        { href: '/he/gamma-waves.html', label: 'גלי גמא' },
+        { href: '/he/shnat-rem.html',   label: 'שנת REM' }
+      ] },
+    { href: '/', label: 'English', lang: 'en' }
   ];
 
   /* App link pinned under the links — the free open beta lives at echo11.space */
@@ -77,14 +79,19 @@
     '/he/teder-40hz':    { href: '/40hz.html',          label: 'English', lang: 'en' },
     '/sleep':            { href: '/he/sheina.html',     label: 'עברית',   lang: 'he' },
     '/he/sheina':        { href: '/sleep.html',         label: 'English', lang: 'en' },
-    // English band pages link their Hebrew twin statically (page foot), so the
-    // header gains no late element there; the Hebrew band pages get the toggle
+    // every page with a twin shows the toggle in the same place, top of the bar
     '/he/alpha-waves':   { href: '/bands/alpha.html',   label: 'English', lang: 'en' },
     '/he/delta-waves':   { href: '/bands/delta.html',   label: 'English', lang: 'en' },
     '/he/shnat-rem':     { href: '/rem-sleep.html',     label: 'English', lang: 'en' },
     '/he/theta-waves':   { href: '/bands/theta.html',   label: 'English', lang: 'en' },
     '/he/beta-waves':    { href: '/bands/beta.html',    label: 'English', lang: 'en' },
-    '/he/gamma-waves':   { href: '/bands/gamma.html',   label: 'English', lang: 'en' }
+    '/he/gamma-waves':   { href: '/bands/gamma.html',   label: 'English', lang: 'en' },
+    '/bands/alpha':      { href: '/he/alpha-waves.html', label: 'עברית',  lang: 'he' },
+    '/bands/delta':      { href: '/he/delta-waves.html', label: 'עברית',  lang: 'he' },
+    '/bands/theta':      { href: '/he/theta-waves.html', label: 'עברית',  lang: 'he' },
+    '/bands/beta':       { href: '/he/beta-waves.html',  label: 'עברית',  lang: 'he' },
+    '/bands/gamma':      { href: '/he/gamma-waves.html', label: 'עברית',  lang: 'he' },
+    '/rem-sleep':        { href: '/he/shnat-rem.html',   label: 'עברית',  lang: 'he' }
   };
 
   var header    = document.querySelector('header');
@@ -101,8 +108,12 @@
       var items = isHebrew ? NAV_HE : NAV;
       var teaser = isHebrew ? APP_TEASER_HE : APP_TEASER;
       nav.innerHTML = '<ul class="menu-list">' + items.map(function (item) {
-        var link = '<a href="' + item.href + '" class="menu-link' +
-                   (isHere(item.href) ? ' current' : '') + '">' + item.label + '</a>';
+        var link = !item.href
+          ? '<span class="menu-link menu-group">' + item.label + '</span>'
+          : '<a href="' + item.href + '" class="menu-link' +
+                   (isHere(item.href) ? ' current' : '') + '"' +
+                   (item.lang ? ' lang="' + item.lang + '" hreflang="' + item.lang + '"' : '') +
+                   '>' + item.label + '</a>';
         var sub = '';
         if (item.children) {
           sub = '<ul class="menu-sublist">' + item.children.map(function (child) {
@@ -184,8 +195,11 @@
     '.side-menu nav .menu-list { display: flex; flex-direction: column; gap: 2rem; }',
     '.side-menu nav .menu-list > li { display: flex; flex-direction: column; }',
     '.side-menu nav .menu-sublist > li { display: flex; flex-direction: column; }',
-    '.side-menu nav .menu-sublist { margin-top: 1.1rem; padding-left: 1.1rem;',
-    '  border-left: 1px solid rgba(26,26,26,0.12); display: flex; flex-direction: column; gap: 0.3rem; }',
+    '.side-menu nav .menu-sublist { margin-top: 1.1rem; padding-inline-start: 1.1rem;',
+    '  border-inline-start: 1px solid rgba(26,26,26,0.12); display: flex; flex-direction: column; gap: 0.3rem; }',
+    '.side-menu nav .menu-group { cursor: default; }',
+    'html[dir="rtl"] .side-menu nav .menu-link { text-align: right; }',
+    'html[lang="he"] .side-menu nav .menu-sublink { font-family: inherit; font-size: 0.95rem; letter-spacing: 0; text-transform: none; min-height: 40px; padding: 0.2rem 0; }',
     '.side-menu nav .menu-sublink {',
     "  font-family: 'IBM Plex Mono', ui-monospace, monospace;",
     '  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;',
@@ -195,7 +209,7 @@
     '.side-menu nav .menu-sublink:hover,',
     '.side-menu nav .menu-sublink:focus-visible { color: #1a1a1a; }',
     '.side-menu nav .menu-sublink.current { color: #1a1a1a; font-weight: 500; }',
-    'html[data-theme="dark"] .side-menu nav .menu-sublist { border-left-color: rgba(255,255,255,0.16); }',
+    'html[data-theme="dark"] .side-menu nav .menu-sublist { border-inline-start-color: rgba(255,255,255,0.16); }',
     'html[data-theme="dark"] .side-menu nav .menu-sublink { color: rgba(255,255,255,0.62); }',
     'html[data-theme="dark"] .side-menu nav .menu-sublink:hover,',
     'html[data-theme="dark"] .side-menu nav .menu-sublink:focus-visible,',
