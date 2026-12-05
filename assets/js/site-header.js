@@ -18,6 +18,14 @@
         { href: '/40hz.html',       label: '40 Hz · Focus', he: '/he/teder-40hz.html' },
         { href: '/sleep.html',      label: 'Delta · Sleep', he: '/he/sheina.html' }
       ] },
+    { href: '/bands/index.html',    label: 'The Science', children: [
+        { href: '/bands/delta.html', label: 'Delta · Deep sleep' },
+        { href: '/bands/theta.html', label: 'Theta · Drift' },
+        { href: '/bands/alpha.html', label: 'Alpha · Calm' },
+        { href: '/bands/beta.html',  label: 'Beta · Alert' },
+        { href: '/bands/gamma.html', label: 'Gamma · Focus' },
+        { href: '/rem-sleep.html',   label: 'REM sleep' }
+      ] },
     { href: '/book.html',           label: 'The Book' },
     { href: '/index.html#insights', label: 'Field Notes' },
     { href: '/index.html#vision',   label: 'The Vision' },
