@@ -13,7 +13,7 @@
      mono sub-list, so a visitor reaches a session without the hub hop.
      hrefs are root-absolute so the same array works from /he/ too. */
   var NAV = [
-    { href: '/frequencies.html',    label: 'The Sessions', children: [
+    { href: '/frequencies.html',    label: 'Sessions', children: [
         { href: '/frequency.html',  label: '10 Hz · Calm',  he: '/he/teder-10hz.html' },
         { href: '/40hz.html',       label: '40 Hz · Focus', he: '/he/teder-40hz.html' },
         { href: '/sleep.html',      label: 'Delta · Sleep', he: '/he/sheina.html' }
@@ -29,7 +29,7 @@
     { href: '/book.html',           label: 'The Book' },
     { href: '/index.html#insights', label: 'Field Notes' },
     { href: '/index.html#vision',   label: 'The Vision' },
-    { href: '/about.html',          label: 'About Echo.11' }
+    { href: '/about.html',          label: 'About' }
   ];
 
   /* The Hebrew pages run the same drawer, all in Hebrew (Google: one
@@ -50,6 +50,20 @@
         { href: '/he/shnat-rem.html',   label: 'שנת REM' }
       ] },
     { href: '/', label: 'English', lang: 'en' }
+  ];
+
+  /* Desktop top bar: the four links the homepage already shows, now on every
+     page. The Hebrew bar leads with the three Hebrew sessions. */
+  var TOP = [
+    { href: '/frequencies.html', label: 'Sessions' },
+    { href: '/bands/',           label: 'The Science' },
+    { href: '/book.html',        label: 'The Book' },
+    { href: '/about.html',       label: 'About' }
+  ];
+  var TOP_HE = [
+    { href: '/he/teder-10hz.html', label: 'הרגעה' },
+    { href: '/he/teder-40hz.html', label: 'ריכוז' },
+    { href: '/he/sheina.html',     label: 'שינה' }
   ];
 
   /* App link pinned under the links — the free open beta lives at echo11.space */
@@ -129,6 +143,25 @@
       nav.addEventListener('click', function (e) {
         if (e.target.closest('a') && sideMenu.classList.contains('active')) hamburger.click();
       });
+    }
+  }
+
+  /* ── 1a. Desktop top bar (hidden under 1024px; the drawer stays) ── */
+  if (!header.querySelector('.header-nav')) {
+    var logo = header.querySelector('.logo');
+    if (logo) {
+      var isHe = document.documentElement.lang === 'he';
+      var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+      var top = document.createElement('nav');
+      top.className = 'header-nav';
+      top.setAttribute('aria-label', isHe ? 'ראשי' : 'Main');
+      top.innerHTML = (isHe ? TOP_HE : TOP).map(function (t) {
+        var tp = t.href.replace(/\.html$/, '');
+        var cur = path === tp || (tp === '/bands/' && (path.indexOf('/bands/') === 0 || path === '/rem-sleep')) ||
+                  (tp === '/frequencies' && /^\/(frequency|40hz|sleep)$/.test(path));
+        return '<a href="' + t.href + '"' + (cur ? ' aria-current="page"' : '') + '>' + t.label + '</a>';
+      }).join('');
+      logo.parentNode.insertBefore(top, logo.nextSibling);
     }
   }
 
@@ -226,6 +259,21 @@
     // the app teaser is a link now: keep the teaser look, add a focus cue
     'a.menu-app { text-decoration: none; }',
     'a.menu-app:hover .menu-app-title, a.menu-app:focus-visible .menu-app-title { text-decoration: underline; text-underline-offset: 4px; }',
+    // desktop top bar on the pages that get it from this script
+    '.header-nav { display: none; }',
+    '@media (min-width: 1024px) {',
+    '  .header-nav { display: flex; align-items: center; gap: 2.25rem; margin-inline-start: auto; margin-inline-end: 1.75rem; }',
+    '  .header-nav a { display: inline-flex; align-items: center; min-height: 44px;',
+    "    font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500;",
+    '    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text, #1a1a1a);',
+    '    text-decoration: none; text-underline-offset: 5px; }',
+    '  .header-nav a:hover, .header-nav a[aria-current="page"] { text-decoration: underline; }',
+    '  .header-nav a:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 3px; }',
+    '  html[lang="he"] .header-nav a { font-family: inherit; font-size: 0.95rem; letter-spacing: 0.02em; }',
+    '  html[data-theme="dark"] .header-nav a { color: #fff; }',
+    '  .header-nav { transition: opacity .25s ease, visibility 0s linear 0s; }',
+    '  body:has(.side-menu.active) .header-nav { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }',
+    '}',
     // header language toggle
     '.header-right .lang-toggle {',
     "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em;",
