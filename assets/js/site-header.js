@@ -1,6 +1,6 @@
 /* ECHO.11 — shared header behavior
    Loaded on every page (single source of truth):
-   1. Journey-ordered navigation (edit NAV below to change all pages at once)
+   1. Navigation: a glass capsule (menu · logo · Listen) + centred panel (edit PANEL below)
    2. Glassmorphism surface
    3. The bar stays fixed and visible while scrolling, in both directions
    Progressive enhancement over the static header markup in each page —
@@ -8,80 +8,29 @@
 (function () {
   'use strict';
 
-  /* ── 1. Navigation — the conversion journey, in order ──
-     Items may carry `children`: direct links rendered as an indented
-     mono sub-list, so a visitor reaches a session without the hub hop.
-     hrefs are root-absolute so the same array works from /he/ too. */
-  var NAV = [
-    { href: '/frequencies.html',    label: 'Sessions', children: [
-        { href: '/frequency.html',  label: '10 Hz · Calm',  he: '/he/teder-10hz.html' },
-        { href: '/40hz.html',       label: '40 Hz · Focus', he: '/he/teder-40hz.html' },
-        { href: '/sleep.html',      label: 'Delta · Sleep', he: '/he/sheina.html' }
-      ] },
-    { href: '/bands/index.html',    label: 'The Science', children: [
-        { href: '/bands/delta.html', label: 'Delta · Deep sleep' },
-        { href: '/bands/theta.html', label: 'Theta · Drift' },
-        { href: '/bands/alpha.html', label: 'Alpha · Calm' },
-        { href: '/bands/beta.html',  label: 'Beta · Alert' },
-        { href: '/bands/gamma.html', label: 'Gamma · Focus' },
-        { href: '/rem-sleep.html',   label: 'REM sleep' }
-      ] },
-    { href: '/book.html',           label: 'The Book' },
-    { href: '/index.html#insights', label: 'Field Notes' },
-    { href: '/index.html#vision',   label: 'The Vision' },
-    { href: '/about.html',          label: 'About' }
+  /* The panel under the capsule: four big links, each section's pages in a
+     small row beneath it. */
+  var PANEL = [
+    { href: '/frequencies.html', label: 'Sessions', children: [
+        { href: '/frequency.html', label: '10 Hz · Calm' },
+        { href: '/40hz.html',      label: '40 Hz · Focus' },
+        { href: '/sleep.html',     label: 'Sleep' } ] },
+    { href: '/bands/', label: 'The Science' },
+    { href: '/book.html',  label: 'The Book' },
+    { href: '/about.html', label: 'About' }
   ];
-
-  /* The Hebrew pages run the same drawer, all in Hebrew (Google: one
-     language per page, navigation included). Two groups, then a single
-     way back to the English site. Group headings without href are labels. */
-  var NAV_HE = [
-    { label: 'סשנים', children: [
-        { href: '/he/teder-10hz.html', label: '10 הרץ · הרגעה' },
-        { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
-        { href: '/he/sheina.html',     label: 'שינה · 30 דקות' }
-      ] },
-    { label: 'גלי מוח ושינה', children: [
-        { href: '/he/delta-waves.html', label: 'גלי דלתא' },
-        { href: '/he/theta-waves.html', label: 'גלי תטא' },
-        { href: '/he/alpha-waves.html', label: 'גלי אלפא' },
-        { href: '/he/beta-waves.html',  label: 'גלי בטא' },
-        { href: '/he/gamma-waves.html', label: 'גלי גמא' },
-        { href: '/he/shnat-rem.html',   label: 'שנת REM' }
-      ] },
-    { href: '/', label: 'English', lang: 'en' }
-  ];
-
-  /* Desktop top bar: the four links the homepage already shows, now on every
-     page. The Hebrew bar leads with the three Hebrew sessions. */
-  var TOP = [
-    { href: '/frequencies.html', label: 'Sessions' },
-    { href: '/bands/',           label: 'The Science' },
-    { href: '/book.html',        label: 'The Book' },
-    { href: '/about.html',       label: 'About' }
-  ];
-  var TOP_HE = [
+  var PANEL_HE = [
     { href: '/he/teder-10hz.html', label: 'הרגעה' },
     { href: '/he/teder-40hz.html', label: 'ריכוז' },
-    { href: '/he/sheina.html',     label: 'שינה' }
+    { href: '/he/sheina.html',     label: 'שינה' },
+    { label: 'גלי מוח ושינה', children: [
+        { href: '/he/delta-waves.html', label: 'דלתא' },
+        { href: '/he/theta-waves.html', label: 'תטא' },
+        { href: '/he/alpha-waves.html', label: 'אלפא' },
+        { href: '/he/beta-waves.html',  label: 'בטא' },
+        { href: '/he/gamma-waves.html', label: 'גמא' },
+        { href: '/he/shnat-rem.html',   label: 'REM' } ] }
   ];
-
-  /* App link pinned under the links — the free open beta lives at echo11.space */
-  var APP_TEASER =
-    '<a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">' +
-      '<span class="menu-app-title">The App ' +
-        '<span class="menu-app-badge">Free beta</span>' +
-      '</span>' +
-      '<span class="menu-app-desc">22 frequencies, open to everyone.</span>' +
-    '</a>';
-
-  var APP_TEASER_HE =
-    '<a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">' +
-      '<span class="menu-app-title">האפליקציה ' +
-        '<span class="menu-app-badge">בטא חינמית</span>' +
-      '</span>' +
-      '<span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>' +
-    '</a>';
 
   /* Language twins — the header toggle only appears on pages that
      have one, so there is never a dead link. Keys are paths without
@@ -113,70 +62,116 @@
   var hamburger = document.getElementById('hamburger');
   if (!header) return;
 
+  /* ── 1. The menu: a glass capsule at the top, a panel that opens under it ──
+     The page scripts still own open/close (.active, inert, Escape, overlay);
+     this only rebuilds what is inside the panel and moves the hamburger to
+     the start of the capsule. */
+  var isHebrew = document.documentElement.lang === 'he';
+  document.documentElement.classList.add('pill-nav');
+  var here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+  function norm(h) { return h.split('#')[0].replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1'); }
+  function cur(h) { return norm(h) === here ? ' aria-current="page"' : ''; }
+  function link(h, label, cls, extra) {
+    return '<a href="' + h + '"' + (cls ? ' class="' + cls + '"' : '') + cur(h) + (extra || '') + '>' + label + '</a>';
+  }
+  var twin = TWINS[location.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
+  var APP = 'https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu';
+
   if (sideMenu && hamburger) {
     var nav = sideMenu.querySelector('nav');
     if (nav) {
-      var here = location.pathname.replace(/\/$/, '/index.html');
-      function isHere(href) { return href.split('#')[0] === here; }
-      var isHebrew = document.documentElement.lang === 'he';
-      var items = isHebrew ? NAV_HE : NAV;
-      var teaser = isHebrew ? APP_TEASER_HE : APP_TEASER;
-      nav.innerHTML = '<ul class="menu-list">' + items.map(function (item) {
-        var link = !item.href
-          ? '<span class="menu-link menu-group">' + item.label + '</span>'
-          : '<a href="' + item.href + '" class="menu-link' +
-                   (isHere(item.href) ? ' current' : '') + '"' +
-                   (item.lang ? ' lang="' + item.lang + '" hreflang="' + item.lang + '"' : '') +
-                   '>' + item.label + '</a>';
-        var sub = '';
-        if (item.children) {
-          sub = '<ul class="menu-sublist">' + item.children.map(function (child) {
-            var he = child.he ? '<a href="' + child.he + '" class="menu-sublink-he" lang="he" dir="rtl" hreflang="he">בעברית ←</a>' : '';
-            return '<li><a href="' + child.href + '" class="menu-sublink' +
-                   (isHere(child.href) ? ' current' : '') + '">' + child.label + '</a>' + he + '</li>';
-          }).join('') + '</ul>';
+      var big = (isHebrew ? PANEL_HE : PANEL).map(function (item) {
+        var head = item.href ? link(item.href, item.label, 'pm-big') : '<span class="pm-big pm-group">' + item.label + '</span>';
+        var sub = item.children ? '<div class="pm-sub">' + item.children.map(function (c) {
+          return link(c.href, c.label);
+        }).join('') + '</div>' : '';
+        return '<li>' + head + sub + '</li>';
+      }).join('');
+      var minor = isHebrew
+        ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'),
+           '<button type="button" class="pm-quiet">מצב שקט</button>']
+        : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : [])
+            .concat(['<button type="button" class="pm-quiet">Quiet mode</button>']);
+      // the free app leads (dark, full width); YouTube and the book share a row
+      var YT = 'https://www.youtube.com/@shira_sarid';
+      var cards =
+        '<div class="pm-cards">' +
+          '<a class="pm-card pm-card--feature" href="' + APP + '" target="_blank" rel="noopener">' +
+            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr">.11</span>' +
+            '<span class="pm-card-text">' +
+              '<strong>' + (isHebrew ? 'האפליקציה החינמית&nbsp;&#8599;' : 'The free app&nbsp;&#8599;') + '</strong>' +
+              '<span class="pm-card-k">' + (isHebrew ? '22 תדרים · בלי הרשמה' : '22 frequencies · No signup') + '</span>' +
+            '</span>' +
+          '</a>' +
+          '<a class="pm-card" href="' + YT + '" target="_blank" rel="noopener">' +
+            '<span class="pm-card-img pm-yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
+            '<span class="pm-card-text">' +
+              '<strong>YouTube&nbsp;&#8599;</strong>' +
+              '<span class="pm-card-k">' + (isHebrew ? 'סשנים' : 'Full sessions') + '</span>' +
+            '</span>' +
+          '</a>' +
+          '<a class="pm-card" href="/book.html"' + (isHebrew ? ' lang="en"' : '') + '>' +
+            '<span class="pm-card-img"><img alt="" width="88" height="88" decoding="async" data-src="/assets/images/menu-book.webp"></span>' +
+            '<span class="pm-card-text">' +
+              '<strong>' + (isHebrew ? '<span lang="he" dir="rtl">הספר</span>' : 'The Book') + '</strong>' +
+              '<span class="pm-card-k">$38</span>' +
+            '</span>' +
+          '</a>' +
+        '</div>';
+      var clock = '<p class="pm-clock" aria-hidden="true"><b></b>' + (isHebrew ? 'השעה אצלך' : 'Your time') + '</p>';
+      nav.innerHTML = clock + '<ul class="pm-list">' + big + '</ul>' +
+        '<div class="pm-minor">' + minor.join('') + '</div>' + cards;
+      sideMenu.setAttribute('aria-label', isHebrew ? 'תפריט' : 'Menu');
+      // on open: fetch the thumbnail (first time only), set the clock, move
+      // focus into the panel; on close: focus goes back to the menu button
+      var clockEl = nav.querySelector('.pm-clock b'), tick = null;
+      function setClock() {
+        var d = new Date();
+        clockEl.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      }
+      var wasOpen = false, byPointer = false;
+      // keyboard users land on the first link; a tap or click moves nothing
+      hamburger.addEventListener('pointerdown', function () { byPointer = true; });
+      hamburger.addEventListener('keydown', function () { byPointer = false; });
+      new MutationObserver(function () {
+        var open = sideMenu.classList.contains('active');
+        if (open === wasOpen) return;
+        wasOpen = open;
+        if (open) {
+          var img = nav.querySelector('img[data-src]');
+          if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+          setClock(); tick = setInterval(setClock, 15000);
+          if (!byPointer) setTimeout(function () { var f = nav.querySelector('.pm-big[href]'); if (f) f.focus({ preventScroll: true }); }, 60);
+        } else {
+          clearInterval(tick);
+          if (sideMenu.contains(document.activeElement) || document.activeElement === document.body) hamburger.focus({ preventScroll: true });
         }
-        return '<li>' + link + sub + '</li>';
-      }).join('') + '</ul>' + teaser;
-      // page scripts bound their close-toggle to the original anchors;
-      // delegate clicks on the rebuilt ones through the hamburger instead
+      }).observe(sideMenu, { attributes: true, attributeFilter: ['class'] });
       nav.addEventListener('click', function (e) {
-        if (e.target.closest('a') && sideMenu.classList.contains('active')) hamburger.click();
+        if (e.target.closest('.pm-quiet')) {
+          var q = document.querySelector('.quiet-toggle');
+          if (q) q.click();
+          return;
+        }
+        // page scripts bound their close-toggle to the original anchors;
+        // delegate clicks on the rebuilt ones through the hamburger instead
+        var a = e.target.closest('a');
+        if (a && typeof gtag === 'function') gtag('event', 'menu_click', { link_text: a.textContent.trim(), link_url: a.href, page: location.pathname });
+        if (a && sideMenu.classList.contains('active')) hamburger.click();
       });
     }
   }
 
-  /* ── 1a. Desktop top bar (hidden under 1024px; the drawer stays) ── */
-  if (!header.querySelector('.header-nav')) {
-    var logo = header.querySelector('.logo');
-    if (logo) {
-      var isHe = document.documentElement.lang === 'he';
-      var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-      var top = document.createElement('nav');
-      top.className = 'header-nav';
-      top.setAttribute('aria-label', isHe ? 'ראשי' : 'Main');
-      top.innerHTML = (isHe ? TOP_HE : TOP).map(function (t) {
-        var tp = t.href.replace(/\.html$/, '');
-        var cur = path === tp || (tp === '/bands/' && (path.indexOf('/bands/') === 0 || path === '/rem-sleep')) ||
-                  (tp === '/frequencies' && /^\/(frequency|40hz|sleep)$/.test(path));
-        return '<a href="' + t.href + '"' + (cur ? ' aria-current="page"' : '') + '>' + t.label + '</a>';
-      }).join('');
-      logo.parentNode.insertBefore(top, logo.nextSibling);
-    }
-  }
-
-  /* ── 1b. Language toggle, at the far end of the bar (before the menu) ── */
-  var twin = TWINS[location.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
-  var headerRight = header.querySelector('.header-right');
-  if (twin && headerRight) {
-    var langLink = document.createElement('a');
-    langLink.className = 'lang-toggle';
-    langLink.href = twin.href;
-    langLink.hreflang = twin.lang;
-    langLink.lang = twin.lang;
-    if (twin.lang === 'he') langLink.dir = 'rtl';
-    langLink.textContent = twin.label;
-    headerRight.insertBefore(langLink, hamburger && hamburger.parentNode === headerRight ? hamburger : null);
+  /* the capsule: hamburger first, logo, (desktop links), then the actions */
+  var inner = header.querySelector('.header-inner');
+  var right = header.querySelector('.header-right');
+  if (inner && hamburger && hamburger.parentNode !== inner) inner.insertBefore(hamburger, inner.firstChild);
+  if (right) {
+    var cta = document.createElement('a');
+    cta.className = 'pill-cta';
+    cta.href = isHebrew ? '/he/teder-10hz.html' : '/frequencies.html';
+    cta.innerHTML = '<span>' + (isHebrew ? 'להאזנה' : 'Listen') + '</span><i aria-hidden="true">&#8599;</i>';
+    right.appendChild(cta);
   }
 
   /* ── 2. Header surface + hide-on-scroll styles ──
@@ -259,30 +254,165 @@
     // the app teaser is a link now: keep the teaser look, add a focus cue
     'a.menu-app { text-decoration: none; }',
     'a.menu-app:hover .menu-app-title, a.menu-app:focus-visible .menu-app-title { text-decoration: underline; text-underline-offset: 4px; }',
-    // desktop top bar on the pages that get it from this script
-    '.header-nav { display: none; }',
-    '@media (min-width: 1024px) {',
-    '  .header-nav { display: flex; align-items: center; gap: 2.25rem; margin-inline-start: auto; margin-inline-end: 1.75rem; }',
-    '  .header-nav a { display: inline-flex; align-items: center; min-height: 44px;',
-    "    font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500;",
-    '    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text, #1a1a1a);',
-    '    text-decoration: none; text-underline-offset: 5px; }',
-    '  .header-nav a:hover, .header-nav a[aria-current="page"] { text-decoration: underline; }',
-    '  .header-nav a:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 3px; }',
-    '  html[lang="he"] .header-nav a { font-family: inherit; font-size: 0.95rem; letter-spacing: 0.02em; }',
-    '  html[data-theme="dark"] .header-nav a { color: #fff; }',
-    '  .header-nav { transition: opacity .25s ease, visibility 0s linear 0s; }',
-    '  body:has(.side-menu.active) .header-nav { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }',
+    // ══ The glass capsule ══
+    // the bar itself goes transparent and lets clicks through; only the
+    // capsule inside it is a surface
+    'html.pill-nav header { background: transparent !important; border: 0 !important;',
+    '  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;',
+    '  box-shadow: none !important; padding: 12px 12px 0; pointer-events: none; }',
+    'html.pill-nav { --header-h: 76px; }',
+    'html.pill-nav header .header-inner {',
+    '  pointer-events: auto; position: relative;',
+    '  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem;',
+    '  width: 100%; max-width: 560px; margin: 0 auto; padding: 6px; min-height: 56px; box-sizing: border-box;',
+    '  border-radius: 999px; border: 1px solid rgba(26,26,26,0.08);',
+    '  background: rgba(250,250,250,0.82);',
+    '  -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);',
+    '  box-shadow: 0 10px 34px rgba(16,18,22,0.10), inset 0 1px 0 rgba(255,255,255,0.6); }',
+    'html.pill-nav header .logo { justify-self: center; font-size: 1rem; letter-spacing: 0.04em; padding: 0 0.5rem; }',
+    'html.pill-nav header .header-right { justify-self: end; gap: 0.35rem; }',
+    // the capsule holds three things: menu, logo, Listen. Everything else is in the panel
+    'html.pill-nav header .clock, html.pill-nav header .back-link, html.pill-nav header .quiet-toggle,',
+    'html.pill-nav header .header-nav, html.pill-nav header .lang-toggle { display: none !important; }',
+    // round hamburger, two lines
+    'html.pill-nav header .hamburger { justify-self: start; width: 44px; height: 44px; border-radius: 50%;',
+    '  border: 1px solid rgba(26,26,26,0.14); background: transparent; display: flex; flex-direction: column;',
+    '  align-items: center; justify-content: center; gap: 6px; padding: 0; }',
+    'html.pill-nav header .hamburger span { width: 16px; height: 1.5px; margin: 0; transform: none; opacity: 1; transition: transform .3s ease; }',
+    'html.pill-nav header .hamburger span:nth-child(3) { display: none; }',
+    'html.pill-nav header .hamburger.active span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }',
+    'html.pill-nav header .hamburger.active span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); opacity: 1; }',
+    'html.pill-nav header .hamburger:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    // the call to action: label + round arrow
+    'html.pill-nav .pill-cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px;',
+    '  padding: 0 4px 0 1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14);',
+    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500;",
+    '  letter-spacing: 0.12em; text-transform: uppercase; color: var(--text, #1a1a1a); text-decoration: none;',
+    '  transition: background-color .25s ease; }',
+    'html.pill-nav .pill-cta i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; display: inline-flex;',
+    '  align-items: center; justify-content: center; background: #1a1a1a; color: #fff; font-size: 0.95rem; line-height: 1; }',
+    'html.pill-nav .pill-cta:hover { background: rgba(26,26,26,0.05); }',
+    'html.pill-nav .pill-cta:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    'html[lang="he"].pill-nav .pill-cta { font-family: inherit; font-size: 0.9rem; letter-spacing: 0; padding: 0 1rem 0 4px; }',
+    'html[dir="rtl"].pill-nav .pill-cta i { transform: scaleX(-1); }',
+    // phones: a slightly tighter capsule
+    '@media (max-width: 600px) {',
+    '  html.pill-nav header .logo { font-size: 0.92rem; padding: 0 0.25rem; }',
+    '  html.pill-nav .pill-cta { padding-inline-start: 0.8rem; gap: 0.45rem; }',
     '}',
-    // header language toggle
-    '.header-right .lang-toggle {',
-    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em;",
-    '  color: var(--text, #1a1a1a); text-decoration: none; display: inline-flex; align-items: center;',
-    '  min-height: 44px; min-width: 44px; justify-content: center; padding: 0 0.5rem; opacity: 0.75;',
-    '  transition: opacity .2s ease;',
+    '@media (max-width: 380px) { html.pill-nav .pill-cta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }',
+    '  html.pill-nav .pill-cta { padding: 0 4px; border-color: transparent; } }',
+    // ══ The panel under the capsule ══
+    // type: one size for the four links (21px Outfit 400), one for every
+    // small label (12px Plex Mono 500). Surfaces are opaque enough that the
+    // grey text keeps 7:1 even over the darkest hero image.
+    'html.pill-nav .side-menu {',
+    '  position: fixed; top: 80px; left: 50%; right: auto; bottom: auto;',
+    '  width: min(440px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 96px);',
+    '  padding: 1.5rem 1rem 1rem; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;',
+    '  display: block; border-radius: 24px; z-index: 1001;',
+    '  background: rgba(250,250,250,0.92); border: 1px solid rgba(26,26,26,0.08);',
+    '  -webkit-backdrop-filter: saturate(160%) blur(22px); backdrop-filter: saturate(160%) blur(22px);',
+    '  box-shadow: 0 24px 60px rgba(16,18,22,0.16);',
+    '  opacity: 0; visibility: hidden; transform: translate(-50%, -8px) scale(0.985); transform-origin: top center;',
+    '  transition: opacity .28s ease, transform .32s cubic-bezier(.2,.7,.2,1), visibility 0s linear .32s; }',
+    'html.pill-nav .side-menu.active { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: 0s; left: 50%; right: auto; }',
+    'html.pill-nav .menu-overlay { background: rgba(14,16,19,0.22); z-index: 998; }',
+    'html.pill-nav .side-menu nav { display: block; text-align: center; }',
+    "html.pill-nav .side-menu .pm-clock { margin: 0 0 1rem; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem;",
+    '  font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #474747; }',
+    'html.pill-nav .side-menu .pm-clock b { display: block; font-size: 1rem; letter-spacing: 0.04em; color: #1a1a1a; font-weight: 500; margin-bottom: 0.1rem; }',
+    'html[lang="he"].pill-nav .side-menu .pm-clock { font-family: inherit; font-size: 0.85rem; letter-spacing: 0; }',
+    'html[lang="he"].pill-nav .side-menu .pm-clock b { font-family: \'IBM Plex Mono\', ui-monospace, monospace; }',
+    'html.pill-nav .side-menu .pm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.1rem; }',
+    'html.pill-nav .side-menu .pm-big { display: inline-flex; align-items: center; min-height: 44px; font-family: inherit;',
+    '  font-size: 1.3125rem; font-weight: 400; line-height: 1.25; letter-spacing: 0;',
+    '  color: #1a1a1a; text-decoration: none; padding: 0 0.5rem; transform: none; }',
+    'html[lang="he"].pill-nav .side-menu .pm-big { font-size: 1.375rem; }',
+    'html.pill-nav .side-menu a.pm-big:hover, html.pill-nav .side-menu a.pm-big[aria-current] { opacity: 1; transform: none; text-decoration: underline;',
+    '  text-decoration-thickness: 1px; text-underline-offset: 6px; }',
+    'html.pill-nav .side-menu .pm-group { cursor: default; }',
+    'html.pill-nav .side-menu .pm-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.1rem; margin: -0.35rem 0 0.35rem; }',
+    'html.pill-nav .side-menu .pm-sub a, html.pill-nav .side-menu .pm-minor a, html.pill-nav .side-menu .pm-minor button {',
+    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;",
+    '  text-transform: uppercase; color: #474747; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;',
+    '  background: none; border: 0; padding: 0; cursor: pointer; transform: none; }',
+    'html.pill-nav .side-menu .pm-sub a:hover, html.pill-nav .side-menu .pm-sub a[aria-current],',
+    'html.pill-nav .side-menu .pm-minor a:hover, html.pill-nav .side-menu .pm-minor button:hover { color: #1a1a1a; opacity: 1; transform: none; text-decoration: underline; text-underline-offset: 4px; }',
+    'html.pill-nav .side-menu .pm-minor { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem;',
+    '  margin: 0.75rem 0 0.75rem; padding-top: 0.5rem; border-top: 1px solid rgba(26,26,26,0.1); }',
+    'html[lang="he"].pill-nav .side-menu .pm-sub a, html[lang="he"].pill-nav .side-menu .pm-minor button,',
+    'html[lang="he"].pill-nav .side-menu .pm-minor a:not([lang="en"]), html.pill-nav .side-menu .pm-minor a[lang="he"] {',
+    '  font-family: inherit; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; }',
+    // two product cards: thumbnail, a small label, one line
+    'html.pill-nav .side-menu .pm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }',
+    'html.pill-nav .side-menu .pm-card { display: flex; align-items: center; gap: 0.75rem; text-align: start; text-decoration: none;',
+    '  color: #1a1a1a; padding: 0.5rem 0.9rem 0.5rem 0.5rem; min-height: 60px; border-radius: 16px; background: rgba(26,26,26,0.05);',
+    '  border: 1px solid rgba(26,26,26,0.06); transition: background-color .25s ease; transform: none; }',
+    'html.pill-nav .side-menu .pm-card:hover { background: rgba(26,26,26,0.09); opacity: 1; transform: none; }',
+    'html.pill-nav .side-menu .pm-card:focus-visible, html.pill-nav .side-menu a:focus-visible, html.pill-nav .side-menu button:focus-visible {',
+    '  outline: 2px solid #1a1a1a; outline-offset: 2px; border-radius: 8px; }',
+    'html.pill-nav .side-menu .pm-card-img { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: #d9d9d9; }',
+    'html.pill-nav .side-menu .pm-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }',
+    "html.pill-nav .side-menu .pm-app-icon { background: #1a1a1a; color: #fafafa; display: flex; align-items: center; justify-content: center;",
+    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.875rem; font-weight: 600; }",
+    'html.pill-nav .side-menu .pm-card-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }',
+    'html.pill-nav .side-menu .pm-card strong { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; white-space: nowrap; }',
+    "html.pill-nav .side-menu .pm-card-k { white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500;",
+    '  letter-spacing: 0.08em; text-transform: uppercase; color: #474747; }',
+    'html[lang="he"].pill-nav .side-menu .pm-card-k, html.pill-nav .side-menu .pm-card-k [lang="he"] { font-family: inherit; letter-spacing: 0; font-size: 0.8125rem; text-transform: none; }',
+    'html[lang="he"].pill-nav .side-menu .pm-card strong { font-family: inherit; }',
+    
+    // a calm entrance: items fade up one after another
+    '@keyframes pm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }',
+    'html.pill-nav .side-menu.active .pm-clock, html.pill-nav .side-menu.active .pm-list > li,',
+    'html.pill-nav .side-menu.active .pm-minor, html.pill-nav .side-menu.active .pm-cards { animation: pm-in .45s cubic-bezier(.2,.7,.2,1) both; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(1) { animation-delay: .04s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(2) { animation-delay: .08s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(3) { animation-delay: .12s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(4) { animation-delay: .16s; }',
+    'html.pill-nav .side-menu.active .pm-minor { animation-delay: .2s; }',
+    'html.pill-nav .side-menu.active .pm-cards { animation-delay: .24s; }',
+    // a mouse click on the menu button shows no ring; the keyboard still does
+    'html.pill-nav header .hamburger:focus:not(:focus-visible) { outline: none; box-shadow: none; }',
+    // ══ Quiet mode: dark glass ══
+    'html[data-theme="dark"].pill-nav header .header-inner { background: rgba(18,20,24,0.78); border-color: rgba(255,255,255,0.10);',
+    '  box-shadow: 0 10px 34px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06); }',
+    'html[data-theme="dark"].pill-nav header .hamburger, html[data-theme="dark"].pill-nav .pill-cta { border-color: rgba(255,255,255,0.18); }',
+    'html[data-theme="dark"].pill-nav header .hamburger span { background: #fff; }',
+    'html[data-theme="dark"].pill-nav .pill-cta { color: #fff; }',
+    'html[data-theme="dark"].pill-nav .pill-cta i { background: #fff; color: #0e1013; }',
+    'html[data-theme="dark"].pill-nav .side-menu { background: rgba(18,20,24,0.92); border-color: rgba(255,255,255,0.10); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-big, html[data-theme="dark"].pill-nav .side-menu .pm-card,',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-clock b { color: #fff; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-sub a, html[data-theme="dark"].pill-nav .side-menu .pm-minor a,',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor button, html[data-theme="dark"].pill-nav .side-menu .pm-card-k,',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-clock { color: rgba(255,255,255,0.74); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-sub a:hover, html[data-theme="dark"].pill-nav .side-menu .pm-minor a:hover,',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor button:hover { color: #fff; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor { border-top-color: rgba(255,255,255,0.12); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08); }',
+    'html[data-theme="dark"].pill-nav .side-menu a:focus-visible, html[data-theme="dark"].pill-nav .side-menu button:focus-visible { outline-color: #fff; }',
+    // the featured app card and the YouTube mark (after the generic card rules)
+    'html.pill-nav .side-menu .pm-card--feature { grid-column: 1 / -1; background: #1a1a1a; border-color: #1a1a1a; color: #fafafa; }',
+    'html.pill-nav .side-menu .pm-card--feature:hover { background: #2a2a2a; }',
+    'html.pill-nav .side-menu .pm-card--feature .pm-card-k { color: rgba(250,250,250,0.78); }',
+    'html.pill-nav .side-menu .pm-card--feature .pm-app-icon { background: #fafafa; color: #1a1a1a; }',
+    'html.pill-nav .side-menu .pm-yt-icon { background: #1a1a1a; color: #fafafa; display: flex; align-items: center; justify-content: center; border-radius: 50%; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature { background: #fafafa; border-color: #fafafa; color: #0e1013; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-card-k { color: rgba(14,16,19,0.72); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-app-icon { background: #0e1013; color: #fafafa; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-yt-icon { background: #fafafa; color: #0e1013; }',
+    // no blur support or a request for less transparency: solid surfaces
+    '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {',
+    '  html.pill-nav header .header-inner, html.pill-nav .side-menu { background: var(--bg, #fafafa); }',
     '}',
-    '.header-right .lang-toggle:hover, .header-right .lang-toggle:focus-visible { opacity: 1; text-decoration: underline; }',
-    'html[data-theme="dark"] .header-right .lang-toggle { color: #fff; }'
+    '@media (prefers-reduced-transparency: reduce) {',
+    '  html.pill-nav header .header-inner, html.pill-nav .side-menu { background: var(--bg, #fafafa); -webkit-backdrop-filter: none; backdrop-filter: none; }',
+    '}',
+    '@media (prefers-reduced-motion: reduce) { html.pill-nav .side-menu { transition: opacity .15s ease, visibility 0s linear .15s; }',
+    '  html.pill-nav .side-menu.active * { animation: none !important; } }',
+    'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
