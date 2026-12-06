@@ -3,17 +3,10 @@
 /* ECHO.11 — Quiet Mode (dark theme)
    data-theme on <html> is the single source of truth, resolved before
    first paint by the inline bootstrap script in each page's <head>:
-   stored choice → night hours (20:00–07:00) → system preference.
-   The palette mirrors the frequency page's "2am palette" so the whole
-   site rests on the same night surface. */
+   stored choice (light / dark / system) → system preference.
+   The colour values for both themes live in tokens.css. */
 
 html[data-theme="dark"] {
-    --bg: #0e1013;
-    --text: #e9e9e7;
-    --text-secondary: #b3b3b0;
-    --text-light: #8f8f8c;
-    --white: #16181c;
-    --border: #2a2d31;
     --accent-dim: rgba(45,212,240,0.18);
     color-scheme: dark;
 }

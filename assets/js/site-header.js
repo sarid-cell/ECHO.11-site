@@ -1,8 +1,8 @@
 /* ECHO.11 — shared header behavior
    Loaded on every page (single source of truth):
-   1. Navigation: a glass capsule (menu · logo · Listen) + centred panel (edit PANEL below)
+   1. Navigation: a glass capsule (menu · accessibility · logo · Listen) + centred panel (edit PANEL below)
    2. Glassmorphism surface
-   3. The bar stays fixed and visible while scrolling, in both directions
+   3. The capsule steps aside while reading down and returns on any scroll up
    Progressive enhancement over the static header markup in each page —
    with JS disabled the header simply stays fixed and fully functional. */
 (function () {
@@ -87,17 +87,23 @@
         }).join('') + '</div>' : '';
         return '<li>' + head + sub + '</li>';
       }).join('');
+      // theme: Light · Dark · System (System is the default; see quiet-mode.js)
+      var T = isHebrew ? ['ערכת צבע', 'בהיר', 'כהה', 'מערכת'] : ['Theme', 'Light', 'Dark', 'System'];
+      var themeCtl = '<div class="pm-theme" role="group" aria-label="' + T[0] + '">' +
+        ['light', 'dark', 'system'].map(function (m, i) {
+          return '<button type="button" data-theme-set="' + m + '" aria-pressed="false">' + T[i + 1] + '</button>';
+        }).join('') + '</div>';
+      var a11yBtn = '<button type="button" class="pm-a11y">' + (isHebrew ? 'נגישות' : 'Accessibility') + '</button>';
       var minor = isHebrew
-        ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'),
-           '<button type="button" class="pm-quiet">מצב שקט</button>']
+        ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'), a11yBtn, themeCtl]
         : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : [])
-            .concat(['<button type="button" class="pm-quiet">Quiet mode</button>']);
+            .concat([a11yBtn, themeCtl]);
       // the free app leads (dark, full width); YouTube and the book share a row
       var YT = 'https://www.youtube.com/@shira_sarid';
       var cards =
         '<div class="pm-cards">' +
           '<a class="pm-card pm-card--feature" href="' + APP + '" target="_blank" rel="noopener">' +
-            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr">.11</span>' +
+            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr"><svg viewBox="0 -16 550 726" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="65" cy="638" r="65"/><rect x="250" y="0" width="80" height="694" rx="40"/><rect x="470" y="0" width="80" height="694" rx="40"/></svg></span>' +
             '<span class="pm-card-text">' +
               '<strong>' + (isHebrew ? 'האפליקציה החינמית&nbsp;&#8599;' : 'The free app&nbsp;&#8599;') + '</strong>' +
               '<span class="pm-card-k">' + (isHebrew ? '22 תדרים · בלי הרשמה' : '22 frequencies · No signup') + '</span>' +
@@ -122,6 +128,14 @@
       nav.innerHTML = clock + '<ul class="pm-list">' + big + '</ul>' +
         '<div class="pm-minor">' + minor.join('') + '</div>' + cards;
       sideMenu.setAttribute('aria-label', isHebrew ? 'תפריט' : 'Menu');
+      if (window.EchoTheme) window.EchoTheme.sync();
+      else {
+        var stored = null; try { stored = localStorage.getItem('echo11_theme'); } catch (e) {}
+        var cur = stored === 'light' || stored === 'dark' ? stored : 'system';
+        Array.prototype.forEach.call(nav.querySelectorAll('[data-theme-set]'), function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === cur ? 'true' : 'false');
+        });
+      }
       // on open: fetch the thumbnail (first time only), set the clock, move
       // focus into the panel; on close: focus goes back to the menu button
       var clockEl = nav.querySelector('.pm-clock b'), tick = null;
@@ -148,9 +162,10 @@
         }
       }).observe(sideMenu, { attributes: true, attributeFilter: ['class'] });
       nav.addEventListener('click', function (e) {
-        if (e.target.closest('.pm-quiet')) {
-          var q = document.querySelector('.quiet-toggle');
-          if (q) q.click();
+        if (e.target.closest('[data-theme-set]')) return; // quiet-mode.js handles it
+        if (e.target.closest('.pm-a11y')) {
+          if (sideMenu.classList.contains('active')) hamburger.click();
+          setTimeout(openA11y, 80);
           return;
         }
         // page scripts bound their close-toggle to the original anchors;
@@ -283,6 +298,24 @@
     'html.pill-nav header .hamburger.active span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }',
     'html.pill-nav header .hamburger.active span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); opacity: 1; }',
     'html.pill-nav header .hamburger:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    // the accessibility button sits in the capsule, beside the menu: never over the page
+    'html.pill-nav header .header-inner { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }',
+    'html.pill-nav header .cap-l { justify-self: start; display: flex; align-items: center; gap: 6px; }',
+    'html.pill-nav header .a11y-widget.a11y-widget { position: relative; inset: auto; z-index: auto; opacity: 1; visibility: visible; }',
+    'html.pill-nav header .a11y-toggle.a11y-toggle { width: 44px; height: 44px; border-radius: 50%; padding: 0;',
+    '  border: 1px solid rgba(26,26,26,0.14); background: transparent; color: var(--text, #1a1a1a); box-shadow: none; transform: none; }',
+    'html.pill-nav header .a11y-toggle.a11y-toggle:hover { transform: none; box-shadow: none; background: rgba(26,26,26,0.05); }',
+    'html.pill-nav header .a11y-toggle svg { width: 20px; height: 20px; }',
+    'html.pill-nav header .a11y-toggle:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    'html.pill-nav header .a11y-menu.a11y-menu { bottom: auto; top: calc(100% + 14px); left: -6px; right: auto; text-align: start; max-height: calc(100vh - 110px); overflow-y: auto; }',
+    'html[dir="rtl"].pill-nav header .a11y-menu.a11y-menu { left: auto; right: -6px; }',
+    'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle { border-color: rgba(255,255,255,0.18); }',
+    'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle:hover { background: rgba(255,255,255,0.08); }',
+    'body.a11y-high-contrast header .a11y-toggle.a11y-toggle { background: #fff; color: #000; }',
+    // tucking away: transform only, so nothing on the page moves
+    'html.pill-nav header { transition: transform .4s cubic-bezier(.2,.7,.2,1); }',
+    'html.pill-nav.cap-tuck header { transform: translateY(calc(-100% - 20px)); }',
+    '@media (prefers-reduced-motion: reduce) { html.pill-nav header { transition: none; } }',
     // the call to action: label + round arrow
     'html.pill-nav .pill-cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px;',
     '  padding: 0 4px 0 1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14);',
@@ -412,7 +445,25 @@
     '}',
     '@media (prefers-reduced-motion: reduce) { html.pill-nav .side-menu { transition: opacity .15s ease, visibility 0s linear .15s; }',
     '  html.pill-nav .side-menu.active * { animation: none !important; } }',
-    'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }'
+    'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }',
+    // theme control: one quiet segmented row (Light · Dark · System)
+    'html.pill-nav .side-menu .pm-minor .pm-theme { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin: 6px 0; border-radius: 999px;',
+    '  border: 1px solid rgba(14,16,19,0.14); }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button { min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 0.6875rem; color: #41474C; }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button:hover { text-decoration: none; color: #0E1013; }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button[aria-pressed="true"] { background: #0E1013; color: #F7F7F7; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme { border-color: rgba(255,255,255,0.18); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme button { color: #CDD2D5; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme button[aria-pressed="true"] { background: #F7F7F7; color: #0E1013; }',
+    'html[lang="he"].pill-nav .side-menu .pm-minor .pm-theme button { font-size: 0.875rem; }',
+    'html.pill-nav .side-menu .pm-minor { align-items: center; }',
+    // the app card carries the brand mark (dot + two slim bars)
+    'html.pill-nav .side-menu .pm-app-icon svg { height: 20px; width: auto; display: block; }',
+    // small phones: cards never run off the panel edge
+    'html.pill-nav .side-menu .pm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }',
+    'html.pill-nav .side-menu .pm-card { min-width: 0; }',
+    '@media (max-width: 420px) { html.pill-nav .side-menu .pm-card strong, html.pill-nav .side-menu .pm-card-k { white-space: normal; }',
+    '  html.pill-nav .side-menu .pm-card { padding-inline-end: 0.6rem; gap: 0.6rem; } }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
@@ -443,7 +494,45 @@
     heroObs.observe(hero);
   }
 
-  /* ── 4. No hide-on-scroll: the menu stays in view as the reader scrolls down. ── */
+  /* ── 4. The capsule steps aside while the reader scrolls down, so it never
+     covers values, headings or controls, and returns on any scroll up.
+     It stays put near the top, while the menu or the accessibility panel is
+     open, while focus is inside it, and just after a jump to a section.
+     One passive listener, at most one check per frame; transform only. ── */
+  (function () {
+    var root = document.documentElement;
+    var last = window.scrollY, run = 0, ticking = false, hold = 0;
+    var show = function () { run = 0; root.classList.remove('cap-tuck'); };
+    // keyboard focus in the capsule keeps it; a mouse click that leaves focus on a button does not
+    var focusVisibleIn = function (el) {
+      var a = document.activeElement;
+      if (!a || !el.contains(a)) return false;
+      try { return a.matches(':focus-visible'); } catch (e) { return true; }
+    };
+    var keep = function () {
+      return window.scrollY < 160 || Date.now() < hold ||
+        focusVisibleIn(header) ||
+        (sideMenu && sideMenu.classList.contains('active')) ||
+        document.querySelector('.a11y-menu.active');
+    };
+    var tick = function () {
+      ticking = false;
+      var y = window.scrollY, d = y - last; last = y;
+      if (keep()) return show();
+      if (d > 0) { run += d; if (run > 32) root.classList.add('cap-tuck'); }
+      else if (d < 0) show();
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+    }, { passive: true });
+    header.addEventListener('focusin', function () { if (focusVisibleIn(header)) show(); });
+    var jump = function () { hold = Date.now() + 900; show(); };
+    window.addEventListener('hashchange', jump);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a[href^="#"], a[href*=".html#"]')) jump();
+    }, true);
+    window.EchoCapsule = { show: function () { hold = Date.now() + 900; show(); } };
+  })();
 
   /* ── 5. Where listeners go next: one event for every way off the site that
      matters (the app beta, Instagram, YouTube, Substack), with where on the
@@ -465,4 +554,53 @@
       : a.closest('footer') ? 'footer' : 'page';
     gtag('event', 'outbound_click', { destination: dest, placement: place, link_url: a.href, page: location.pathname });
   }, true);
+
+  /* ── 6. Accessibility settings, reachable from anywhere: the button in the
+     capsule (beside the menu), the menu entry and the footer button all open
+     the same panel. The widget is moved into the capsule from wherever the
+     page put it (inline, or injected by a11y-widget.js), so it never sits
+     over the page. With no JS it simply stays where the page put it. ── */
+  function dockA11y() {
+    var w = document.querySelector('.a11y-widget');
+    var t = document.getElementById('a11yToggle');
+    var m = document.getElementById('a11yMenu');
+    var inner = header.querySelector('.header-inner');
+    if (!w || !t || !hamburger || !inner || w.closest('header')) return;
+    var cap = document.createElement('div');
+    cap.className = 'cap-l';
+    hamburger.parentNode.insertBefore(cap, hamburger);
+    cap.appendChild(hamburger);
+    cap.appendChild(w);
+    t.setAttribute('aria-label', isHebrew ? 'הגדרות נגישות' : 'Accessibility options');
+    if (m) {
+      t.setAttribute('aria-controls', 'a11yMenu');
+      var sync = function () { t.setAttribute('aria-expanded', m.classList.contains('active') ? 'true' : 'false'); };
+      sync();
+      new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['class'] });
+      w.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && m.classList.contains('active')) { m.classList.remove('active'); t.focus(); }
+      });
+    }
+  }
+  function openA11y() {
+    var t = document.getElementById('a11yToggle');
+    var m = document.getElementById('a11yMenu');
+    if (!t) return;
+    if (window.EchoCapsule) window.EchoCapsule.show();
+    if (!m || !m.classList.contains('active')) t.click();
+    var first = m && m.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function wireFooter() {
+    var fb = document.querySelector('.sf-a11y');
+    if (!fb || !document.getElementById('a11yToggle')) return;
+    fb.hidden = false;
+    fb.addEventListener('click', function (e) { e.stopPropagation(); openA11y(); });
+  }
+  dockA11y();
+  // a11y-widget.js runs after this file and adds its widget then: dock it once the page is parsed
+  if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', dockA11y);
+  window.addEventListener('load', dockA11y);
+  if (document.readyState === 'complete') wireFooter();
+  else window.addEventListener('load', wireFooter);
 })();
