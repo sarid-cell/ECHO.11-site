@@ -539,6 +539,7 @@ html[data-theme="dark"] .loop-toggle[aria-pressed="true"] { background: rgba(255
 }
 .scroll-cue svg { width: 16px; animation: nudge 2s infinite; }
 @keyframes nudge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+@media (prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
 @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 
 /* ── SCIENCE SECTION ── */
