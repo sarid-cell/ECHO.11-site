@@ -38,8 +38,9 @@ footer.site-foot .sf-a11y:hover{border-color:#2DD4F0}
 footer.site-foot .sf-a11y:focus-visible{outline:2px solid #2DD4F0;outline-offset:3px}
 html[lang="he"] footer.site-foot .sf-a11y{font-family:inherit;letter-spacing:0;font-size:14px}
 /* the floating accessibility button steps aside while the footer (which has its own button) is on screen */
-.a11y-widget{transition:opacity .3s ease,visibility .3s}
-html.foot-in-view .a11y-widget:not(:focus-within){opacity:0;visibility:hidden}
+/* the accessibility button lives in the header capsule (site-header.js), so it never covers footer links */
+/* session pages keep a floating play button at the bottom: leave room under the footer so it never sits on the last row */
+@media (max-width:760px){body:has(.float-play) footer.site-foot.site-foot{padding-bottom:104px}}
 @media (max-width:760px){.site-foot .sf-cine{margin-bottom:40px}}
 /* page-level p/li/a colours must not leak into the footer */
 footer.site-foot.site-foot p,footer.site-foot.site-foot li{color:inherit}

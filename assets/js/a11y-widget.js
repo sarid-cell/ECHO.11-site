@@ -38,17 +38,22 @@
     link: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>'
   };
 
+  // Hebrew pages get Hebrew labels
+  var he = document.documentElement.lang === 'he';
+  var L = he
+    ? { title: 'נגישות', open: 'הגדרות נגישות', text: 'הגדלת טקסט', contrast: 'ניגודיות גבוהה', gray: 'גווני אפור', links: 'הדגשת קישורים', reset: 'איפוס הכל' }
+    : { title: 'Accessibility', open: 'Accessibility options', text: 'Larger Text', contrast: 'High Contrast', gray: 'Grayscale', links: 'Highlight Links', reset: 'Reset All' };
   var widget = document.createElement('div');
   widget.className = 'a11y-widget';
   widget.innerHTML =
-    '<button class="a11y-toggle" id="a11yToggle" aria-label="Accessibility options" title="Accessibility">' + icons.person + '</button>' +
+    '<button class="a11y-toggle" id="a11yToggle" aria-label="' + L.open + '" title="' + L.title + '">' + icons.person + '</button>' +
     '<div class="a11y-menu" id="a11yMenu">' +
-      '<p class="a11y-title">Accessibility</p>' +
-      '<button class="a11y-btn" data-mode="a11y-large-text">' + icons.text + 'Larger Text</button>' +
-      '<button class="a11y-btn" data-mode="a11y-high-contrast">' + icons.contrast + 'High Contrast</button>' +
-      '<button class="a11y-btn" data-mode="a11y-grayscale">' + icons.gray + 'Grayscale</button>' +
-      '<button class="a11y-btn" data-mode="a11y-highlight-links">' + icons.link + 'Highlight Links</button>' +
-      '<div class="a11y-reset"><button id="a11yReset">Reset All</button></div>' +
+      '<p class="a11y-title">' + L.title + '</p>' +
+      '<button class="a11y-btn" data-mode="a11y-large-text">' + icons.text + L.text + '</button>' +
+      '<button class="a11y-btn" data-mode="a11y-high-contrast">' + icons.contrast + L.contrast + '</button>' +
+      '<button class="a11y-btn" data-mode="a11y-grayscale">' + icons.gray + L.gray + '</button>' +
+      '<button class="a11y-btn" data-mode="a11y-highlight-links">' + icons.link + L.links + '</button>' +
+      '<div class="a11y-reset"><button id="a11yReset">' + L.reset + '</button></div>' +
     '</div>';
   document.body.appendChild(widget);
 

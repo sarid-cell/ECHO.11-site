@@ -12,8 +12,8 @@ import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 START, END = "<!-- SITE-FOOTER:START (written by tools/site_footer.py) -->", "<!-- SITE-FOOTER:END -->"
-CSS = ('<link rel="stylesheet" href="/assets/css/site-footer.css?v=20261212" media="print" onload="this.media=\'all\'">'
-       '<noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261212"></noscript>')
+CSS = ('<link rel="stylesheet" href="/assets/css/site-footer.css?v=20261213" media="print" onload="this.media=\'all\'">'
+       '<noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261213"></noscript>')
 MAIL = "mailto:shirasarid@gmail.com"
 PODCAST = "https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120"
 OUT = ' target="_blank" rel="noopener noreferrer"'

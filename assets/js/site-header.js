@@ -1,8 +1,8 @@
 /* ECHO.11 — shared header behavior
    Loaded on every page (single source of truth):
-   1. Navigation: a glass capsule (menu · logo · Listen) + centred panel (edit PANEL below)
+   1. Navigation: a glass capsule (menu · accessibility · logo · Listen) + centred panel (edit PANEL below)
    2. Glassmorphism surface
-   3. The bar stays fixed and visible while scrolling, in both directions
+   3. The capsule steps aside while reading down and returns on any scroll up
    Progressive enhancement over the static header markup in each page —
    with JS disabled the header simply stays fixed and fully functional. */
 (function () {
@@ -298,6 +298,24 @@
     'html.pill-nav header .hamburger.active span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }',
     'html.pill-nav header .hamburger.active span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); opacity: 1; }',
     'html.pill-nav header .hamburger:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    // the accessibility button sits in the capsule, beside the menu: never over the page
+    'html.pill-nav header .header-inner { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }',
+    'html.pill-nav header .cap-l { justify-self: start; display: flex; align-items: center; gap: 6px; }',
+    'html.pill-nav header .a11y-widget.a11y-widget { position: relative; inset: auto; z-index: auto; opacity: 1; visibility: visible; }',
+    'html.pill-nav header .a11y-toggle.a11y-toggle { width: 44px; height: 44px; border-radius: 50%; padding: 0;',
+    '  border: 1px solid rgba(26,26,26,0.14); background: transparent; color: var(--text, #1a1a1a); box-shadow: none; transform: none; }',
+    'html.pill-nav header .a11y-toggle.a11y-toggle:hover { transform: none; box-shadow: none; background: rgba(26,26,26,0.05); }',
+    'html.pill-nav header .a11y-toggle svg { width: 20px; height: 20px; }',
+    'html.pill-nav header .a11y-toggle:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    'html.pill-nav header .a11y-menu.a11y-menu { bottom: auto; top: calc(100% + 14px); left: -6px; right: auto; text-align: start; max-height: calc(100vh - 110px); overflow-y: auto; }',
+    'html[dir="rtl"].pill-nav header .a11y-menu.a11y-menu { left: auto; right: -6px; }',
+    'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle { border-color: rgba(255,255,255,0.18); }',
+    'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle:hover { background: rgba(255,255,255,0.08); }',
+    'body.a11y-high-contrast header .a11y-toggle.a11y-toggle { background: #fff; color: #000; }',
+    // tucking away: transform only, so nothing on the page moves
+    'html.pill-nav header { transition: transform .4s cubic-bezier(.2,.7,.2,1); }',
+    'html.pill-nav.cap-tuck header { transform: translateY(calc(-100% - 20px)); }',
+    '@media (prefers-reduced-motion: reduce) { html.pill-nav header { transition: none; } }',
     // the call to action: label + round arrow
     'html.pill-nav .pill-cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px;',
     '  padding: 0 4px 0 1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14);',
@@ -476,7 +494,45 @@
     heroObs.observe(hero);
   }
 
-  /* ── 4. No hide-on-scroll: the menu stays in view as the reader scrolls down. ── */
+  /* ── 4. The capsule steps aside while the reader scrolls down, so it never
+     covers values, headings or controls, and returns on any scroll up.
+     It stays put near the top, while the menu or the accessibility panel is
+     open, while focus is inside it, and just after a jump to a section.
+     One passive listener, at most one check per frame; transform only. ── */
+  (function () {
+    var root = document.documentElement;
+    var last = window.scrollY, run = 0, ticking = false, hold = 0;
+    var show = function () { run = 0; root.classList.remove('cap-tuck'); };
+    // keyboard focus in the capsule keeps it; a mouse click that leaves focus on a button does not
+    var focusVisibleIn = function (el) {
+      var a = document.activeElement;
+      if (!a || !el.contains(a)) return false;
+      try { return a.matches(':focus-visible'); } catch (e) { return true; }
+    };
+    var keep = function () {
+      return window.scrollY < 160 || Date.now() < hold ||
+        focusVisibleIn(header) ||
+        (sideMenu && sideMenu.classList.contains('active')) ||
+        document.querySelector('.a11y-menu.active');
+    };
+    var tick = function () {
+      ticking = false;
+      var y = window.scrollY, d = y - last; last = y;
+      if (keep()) return show();
+      if (d > 0) { run += d; if (run > 32) root.classList.add('cap-tuck'); }
+      else if (d < 0) show();
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+    }, { passive: true });
+    header.addEventListener('focusin', function () { if (focusVisibleIn(header)) show(); });
+    var jump = function () { hold = Date.now() + 900; show(); };
+    window.addEventListener('hashchange', jump);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a[href^="#"], a[href*=".html#"]')) jump();
+    }, true);
+    window.EchoCapsule = { show: function () { hold = Date.now() + 900; show(); } };
+  })();
 
   /* ── 5. Where listeners go next: one event for every way off the site that
      matters (the app beta, Instagram, YouTube, Substack), with where on the
@@ -499,14 +555,38 @@
     gtag('event', 'outbound_click', { destination: dest, placement: place, link_url: a.href, page: location.pathname });
   }, true);
 
-  /* ── 6. Accessibility settings, reachable from anywhere: the menu entry,
-     the footer button and the floating button all open the same panel.
-     The floating button steps aside while the footer is on screen (the
-     footer carries its own), so it never covers footer links. ── */
+  /* ── 6. Accessibility settings, reachable from anywhere: the button in the
+     capsule (beside the menu), the menu entry and the footer button all open
+     the same panel. The widget is moved into the capsule from wherever the
+     page put it (inline, or injected by a11y-widget.js), so it never sits
+     over the page. With no JS it simply stays where the page put it. ── */
+  function dockA11y() {
+    var w = document.querySelector('.a11y-widget');
+    var t = document.getElementById('a11yToggle');
+    var m = document.getElementById('a11yMenu');
+    var inner = header.querySelector('.header-inner');
+    if (!w || !t || !hamburger || !inner || w.closest('header')) return;
+    var cap = document.createElement('div');
+    cap.className = 'cap-l';
+    hamburger.parentNode.insertBefore(cap, hamburger);
+    cap.appendChild(hamburger);
+    cap.appendChild(w);
+    t.setAttribute('aria-label', isHebrew ? 'הגדרות נגישות' : 'Accessibility options');
+    if (m) {
+      t.setAttribute('aria-controls', 'a11yMenu');
+      var sync = function () { t.setAttribute('aria-expanded', m.classList.contains('active') ? 'true' : 'false'); };
+      sync();
+      new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['class'] });
+      w.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && m.classList.contains('active')) { m.classList.remove('active'); t.focus(); }
+      });
+    }
+  }
   function openA11y() {
     var t = document.getElementById('a11yToggle');
     var m = document.getElementById('a11yMenu');
     if (!t) return;
+    if (window.EchoCapsule) window.EchoCapsule.show();
     if (!m || !m.classList.contains('active')) t.click();
     var first = m && m.querySelector('button');
     if (first) first.focus({ preventScroll: true });
@@ -515,23 +595,12 @@
     var fb = document.querySelector('.sf-a11y');
     if (!fb || !document.getElementById('a11yToggle')) return;
     fb.hidden = false;
-    fb.addEventListener('click', function () {
-      var w = document.querySelector('.a11y-widget');
-      document.documentElement.classList.remove('foot-in-view');
-      if (w) w.style.visibility = 'visible';
-      openA11y();
-    });
-    var foot = document.querySelector('footer.site-foot');
-    if (foot && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        var m = document.getElementById('a11yMenu');
-        if (m && m.classList.contains('active')) return; // never hide an open panel
-        document.documentElement.classList.toggle('foot-in-view', en[0].isIntersecting);
-        var w = document.querySelector('.a11y-widget');
-        if (w) w.style.visibility = '';
-      }, { rootMargin: '0px 0px -80px 0px' }).observe(foot.querySelector('.sf-wrap') || foot);
-    }
+    fb.addEventListener('click', function (e) { e.stopPropagation(); openA11y(); });
   }
+  dockA11y();
+  // a11y-widget.js runs after this file and adds its widget then: dock it once the page is parsed
+  if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', dockA11y);
+  window.addEventListener('load', dockA11y);
   if (document.readyState === 'complete') wireFooter();
   else window.addEventListener('load', wireFooter);
 })();

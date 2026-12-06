@@ -890,6 +890,9 @@ html.vq-home.vq-home.pill-nav header .header-inner{background:rgba(28,31,35,.62)
 html.vq-home.vq-home.pill-nav header .logo{color:#fff}
 html.vq-home.vq-home.pill-nav header .hamburger{border-color:rgba(255,255,255,.22)}
 html.vq-home.vq-home.pill-nav header .hamburger span{background:#fff}
+html.vq-home.vq-home.pill-nav header .a11y-toggle{color:#fff;border-color:rgba(255,255,255,.22)}
+html.vq-home.vq-home.pill-nav header .a11y-toggle:hover{background:rgba(255,255,255,.08)}
+html.vq-home.vq-home.pill-nav header .a11y-toggle:focus-visible{outline-color:var(--aqua)}
 html.vq-home.vq-home.pill-nav .pill-cta{color:#fff;border-color:rgba(255,255,255,.22)}
 html.vq-home.vq-home.pill-nav .pill-cta i{background:#fff;color:var(--g1)}
 html.vq-home.vq-home.pill-nav .pill-cta:hover{background:rgba(255,255,255,.08)}
@@ -1105,7 +1108,7 @@ body.a11y-high-contrast .notes .sub,body.a11y-high-contrast .story .dek,body.a11
 .strip .say{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em}
 .gl{color:var(--silver)}
 </style>
-    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261212" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261212"></noscript>
+    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261213" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261213"></noscript>
 <style data-inline="tokens.css">
 html:root {
   --ink: #0E1013;
@@ -1466,27 +1469,27 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zM12 12c-3 0-5.5 1.5-6 4h12c-.5-2.5-3-4-6-4zM4.5 16.5h15" />
             </svg>
         </button>
-        <div class="a11y-menu" id="a11yMenu" role="menu" aria-label="Accessibility options">
+        <div class="a11y-menu" id="a11yMenu" role="group" aria-label="Accessibility options">
             <p class="a11y-title">Accessibility</p>
-            <button class="a11y-btn" data-mode="a11y-large-text" role="menuitem">
+            <button class="a11y-btn" data-mode="a11y-large-text">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
                 </svg>
                 Larger Text
             </button>
-            <button class="a11y-btn" data-mode="a11y-high-contrast" role="menuitem">
+            <button class="a11y-btn" data-mode="a11y-high-contrast">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
                 High Contrast
             </button>
-            <button class="a11y-btn" data-mode="a11y-grayscale" role="menuitem">
+            <button class="a11y-btn" data-mode="a11y-grayscale">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
                 </svg>
                 Grayscale
             </button>
-            <button class="a11y-btn" data-mode="a11y-highlight-links" role="menuitem">
+            <button class="a11y-btn" data-mode="a11y-highlight-links">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                 </svg>
@@ -1767,7 +1770,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         });
     })();
     </script>
-    <script src="assets/js/site-header.js?v=20261212" defer></script>
+    <script src="assets/js/site-header.js?v=20261213" defer></script>
     <script src="assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="assets/js/echo-ripple.js" defer></script>
