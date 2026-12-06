@@ -1,31 +1,45 @@
 /* ECHO.11 — the one footer, on every page (English and Hebrew).
-   Graphite ground, Outfit for words, IBM Plex Mono for the small labels,
-   aqua only on the dots. Markup lives in each page (crawlable); this file
+   Opens on the astronaut's eyes (cinematic, dark in both themes), then a
+   graphite ground. Outfit for words, IBM Plex Mono for labels, aqua only
+   on the sound dots. Markup lives in each page (crawlable); this file
    only styles it. Class names start with sf- so the older per-page footer
    rules cannot reach it. */
-footer.site-foot.site-foot{display:block;margin:0;padding:56px 0 96px;border:0;background:#1f2226;color:#f2f2f0;font:300 17px/1.6 Outfit,system-ui,-apple-system,sans-serif;text-align:start;letter-spacing:0}
+footer.site-foot.site-foot{display:block;margin:0;padding:0 0 96px;border:0;background:#202427;color:#ECEEEF;font:400 17px/1.6 Outfit,system-ui,-apple-system,sans-serif;text-align:start;letter-spacing:0}
+.site-foot .sf-cine{position:relative;margin:0 0 56px;height:clamp(240px,42vw,560px);overflow:hidden;background:#0E1013}
+.site-foot .sf-cine img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1)!important}
+.site-foot .sf-cine::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,16,19,.5) 0%,rgba(14,16,19,0) 28%,rgba(32,36,39,0) 62%,#202427 100%)}
 .site-foot .sf-wrap{width:100%;max-width:none;margin:0;padding:0 clamp(20px,2.5vw,64px);box-sizing:border-box}
 .site-foot *{box-sizing:border-box;min-width:0}
 .site-foot p,.site-foot ul{margin:0;padding:0}
 .site-foot ul{list-style:none}
 .site-foot .sf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:30px}
-.site-foot .sf-mark{font:600 clamp(44px,4.6vw,72px)/1 Outfit,system-ui,sans-serif;letter-spacing:-.035em;color:#f2f2f0}
-.site-foot .sf-stat{display:flex;align-items:center;gap:10px;margin-top:18px;font:400 12.5px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#c3c5c8}
+.site-foot .sf-mark{height:clamp(26px,2.6vw,40px);color:#F7F7F7}
+.site-foot .sf-mark svg{display:block;height:100%;width:auto;fill:currentColor}
+.site-foot .sf-stat{display:flex;align-items:center;gap:10px;margin-top:18px;font:400 12.5px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#CDD2D5}
 .site-foot .sf-bars{display:inline-flex;align-items:center;gap:3px;height:18px}
-.site-foot .sf-bars i{width:2px;height:6px;background:#5fe0ef;border-radius:2px;opacity:.8}
+.site-foot .sf-bars i{width:2px;height:6px;background:#2DD4F0;border-radius:2px;opacity:.8}
 .site-foot .sf-bars i:nth-child(2){height:12px}.site-foot .sf-bars i:nth-child(3){height:18px}.site-foot .sf-bars i:nth-child(4){height:10px}.site-foot .sf-bars i:nth-child(5){height:5px}
-.site-foot .sf-h{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font:500 11.5px/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.24em;text-transform:uppercase;color:#f2f2f0}
-.site-foot .sf-h::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#5fe0ef;box-shadow:0 0 10px #5fe0ef}
-.site-foot li a{display:inline-flex;align-items:center;min-height:36px;padding:0;font:300 16.5px/1.4 Outfit,system-ui,sans-serif;color:#c3c5c8;text-decoration:none;opacity:1;transform:none;background:none;border:0}
+.site-foot .sf-h{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font:500 11.5px/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.24em;text-transform:uppercase;color:#ECEEEF}
+.site-foot .sf-h::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#2DD4F0;box-shadow:0 0 10px #2DD4F0}
+.site-foot li a{display:inline-flex;align-items:center;min-height:36px;padding:0;font:400 16.5px/1.4 Outfit,system-ui,sans-serif;color:#CDD2D5;text-decoration:none;opacity:1;transform:none;background:none;border:0}
 .site-foot li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.site-foot a:focus-visible{outline:2px solid #5fe0ef;outline-offset:3px;border-radius:4px}
-.site-foot .sf-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#c3c5c8}
+.site-foot a:focus-visible{outline:2px solid #2DD4F0;outline-offset:3px;border-radius:4px}
+.site-foot .sf-legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#CDD2D5}
 html[lang="he"] .site-foot .sf-h,html[lang="he"] .site-foot .sf-stat{font-family:inherit;letter-spacing:0;font-size:13.5px}
 html[lang="he"] .site-foot .sf-h [lang="en"],html[lang="he"] .site-foot .sf-mark{direction:ltr}
 @media (max-width:1100px){.site-foot .sf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.site-foot .sf-grid>div:first-child{grid-column:1/-1}}
-@media (max-width:760px){footer.site-foot.site-foot{padding:44px 0 28px}.site-foot .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}}
+@media (max-width:760px){footer.site-foot.site-foot{padding:0 0 28px}.site-foot .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}}
 @media print{footer.site-foot.site-foot{background:#fff;color:#000}}
 body.a11y-high-contrast footer.site-foot.site-foot{background:#000;color:#fff}
 body.a11y-high-contrast .site-foot li a,body.a11y-high-contrast .site-foot .sf-legal,body.a11y-high-contrast .site-foot .sf-stat{color:#fff}
+footer.site-foot .sf-a11y{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:none;color:#ECEEEF;font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+footer.site-foot .sf-a11y[hidden]{display:none}
+footer.site-foot .sf-a11y:hover{border-color:#2DD4F0}
+footer.site-foot .sf-a11y:focus-visible{outline:2px solid #2DD4F0;outline-offset:3px}
+html[lang="he"] footer.site-foot .sf-a11y{font-family:inherit;letter-spacing:0;font-size:14px}
+/* the floating accessibility button steps aside while the footer (which has its own button) is on screen */
+.a11y-widget{transition:opacity .3s ease,visibility .3s}
+html.foot-in-view .a11y-widget:not(:focus-within){opacity:0;visibility:hidden}
+@media (max-width:760px){.site-foot .sf-cine{margin-bottom:40px}}
 /* page-level p/li/a colours must not leak into the footer */
 footer.site-foot.site-foot p,footer.site-foot.site-foot li{color:inherit}

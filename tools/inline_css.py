@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inline the three small render-blocking stylesheets into every page.
+"""Inline the small render-blocking stylesheets into every page.
 
 fonts.css, view-transitions.css and quiet-mode.css are tiny (about 10 KB
 together) but each one was a separate blocking request before first paint.
@@ -17,7 +17,11 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAMES = ["fonts.css", "view-transitions.css", "quiet-mode.css"]
+NAMES = ["fonts.css", "view-transitions.css", "quiet-mode.css", "tokens.css"]
+
+# Blocks that must come last in <head> so they win the cascade over the
+# per-page styles. On first run they are inserted just before </head>.
+LAST_IN_HEAD = {"tokens.css"}
 
 # Pages that keep plain <link>s because inlining measured slower there.
 # rem-sleep.html: Lighthouse mobile LCP 2.35 s with links vs 2.53 s inlined
@@ -44,6 +48,8 @@ def main():
         rel = page.relative_to(ROOT).as_posix()
         for n, block in blocks.items():
             if rel in EXCLUDE:  # undo any inlining, back to a plain link
+                if n in LAST_IN_HEAD and f"/assets/css/{n}" not in new:
+                    new = new.replace("</head>", f'<link rel="stylesheet" href="/assets/css/{n}">\n</head>', 1)
                 new = re.sub(r'<style data-inline="' + re.escape(n) + r'">.*?</style>',
                              lambda m: f'<link rel="stylesheet" href="/assets/css/{n}">', new, count=1, flags=re.S)
                 continue
@@ -51,8 +57,10 @@ def main():
             inline = re.compile(r'<style data-inline="' + re.escape(n) + r'">.*?</style>', re.S)
             if inline.search(new):
                 new = inline.sub(lambda m: block, new, count=1)
-            else:
+            elif link.search(new):
                 new = link.sub(lambda m: block, new, count=1)
+            elif n in LAST_IN_HEAD:
+                new = new.replace("</head>", block + "\n</head>", 1)
         if new != html:
             page.write_text(new, encoding="utf-8")
             changed += 1

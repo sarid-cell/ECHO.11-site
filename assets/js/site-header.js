@@ -87,17 +87,23 @@
         }).join('') + '</div>' : '';
         return '<li>' + head + sub + '</li>';
       }).join('');
+      // theme: Light · Dark · System (System is the default; see quiet-mode.js)
+      var T = isHebrew ? ['ערכת צבע', 'בהיר', 'כהה', 'מערכת'] : ['Theme', 'Light', 'Dark', 'System'];
+      var themeCtl = '<div class="pm-theme" role="group" aria-label="' + T[0] + '">' +
+        ['light', 'dark', 'system'].map(function (m, i) {
+          return '<button type="button" data-theme-set="' + m + '" aria-pressed="false">' + T[i + 1] + '</button>';
+        }).join('') + '</div>';
+      var a11yBtn = '<button type="button" class="pm-a11y">' + (isHebrew ? 'נגישות' : 'Accessibility') + '</button>';
       var minor = isHebrew
-        ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'),
-           '<button type="button" class="pm-quiet">מצב שקט</button>']
+        ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'), a11yBtn, themeCtl]
         : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : [])
-            .concat(['<button type="button" class="pm-quiet">Quiet mode</button>']);
+            .concat([a11yBtn, themeCtl]);
       // the free app leads (dark, full width); YouTube and the book share a row
       var YT = 'https://www.youtube.com/@shira_sarid';
       var cards =
         '<div class="pm-cards">' +
           '<a class="pm-card pm-card--feature" href="' + APP + '" target="_blank" rel="noopener">' +
-            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr">.11</span>' +
+            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr"><svg viewBox="0 -16 550 726" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="65" cy="638" r="65"/><rect x="250" y="0" width="80" height="694" rx="40"/><rect x="470" y="0" width="80" height="694" rx="40"/></svg></span>' +
             '<span class="pm-card-text">' +
               '<strong>' + (isHebrew ? 'האפליקציה החינמית&nbsp;&#8599;' : 'The free app&nbsp;&#8599;') + '</strong>' +
               '<span class="pm-card-k">' + (isHebrew ? '22 תדרים · בלי הרשמה' : '22 frequencies · No signup') + '</span>' +
@@ -122,6 +128,14 @@
       nav.innerHTML = clock + '<ul class="pm-list">' + big + '</ul>' +
         '<div class="pm-minor">' + minor.join('') + '</div>' + cards;
       sideMenu.setAttribute('aria-label', isHebrew ? 'תפריט' : 'Menu');
+      if (window.EchoTheme) window.EchoTheme.sync();
+      else {
+        var stored = null; try { stored = localStorage.getItem('echo11_theme'); } catch (e) {}
+        var cur = stored === 'light' || stored === 'dark' ? stored : 'system';
+        Array.prototype.forEach.call(nav.querySelectorAll('[data-theme-set]'), function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === cur ? 'true' : 'false');
+        });
+      }
       // on open: fetch the thumbnail (first time only), set the clock, move
       // focus into the panel; on close: focus goes back to the menu button
       var clockEl = nav.querySelector('.pm-clock b'), tick = null;
@@ -148,9 +162,10 @@
         }
       }).observe(sideMenu, { attributes: true, attributeFilter: ['class'] });
       nav.addEventListener('click', function (e) {
-        if (e.target.closest('.pm-quiet')) {
-          var q = document.querySelector('.quiet-toggle');
-          if (q) q.click();
+        if (e.target.closest('[data-theme-set]')) return; // quiet-mode.js handles it
+        if (e.target.closest('.pm-a11y')) {
+          if (sideMenu.classList.contains('active')) hamburger.click();
+          setTimeout(openA11y, 80);
           return;
         }
         // page scripts bound their close-toggle to the original anchors;
@@ -412,7 +427,25 @@
     '}',
     '@media (prefers-reduced-motion: reduce) { html.pill-nav .side-menu { transition: opacity .15s ease, visibility 0s linear .15s; }',
     '  html.pill-nav .side-menu.active * { animation: none !important; } }',
-    'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }'
+    'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }',
+    // theme control: one quiet segmented row (Light · Dark · System)
+    'html.pill-nav .side-menu .pm-minor .pm-theme { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin: 6px 0; border-radius: 999px;',
+    '  border: 1px solid rgba(14,16,19,0.14); }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button { min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 0.6875rem; color: #41474C; }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button:hover { text-decoration: none; color: #0E1013; }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button[aria-pressed="true"] { background: #0E1013; color: #F7F7F7; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme { border-color: rgba(255,255,255,0.18); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme button { color: #CDD2D5; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme button[aria-pressed="true"] { background: #F7F7F7; color: #0E1013; }',
+    'html[lang="he"].pill-nav .side-menu .pm-minor .pm-theme button { font-size: 0.875rem; }',
+    'html.pill-nav .side-menu .pm-minor { align-items: center; }',
+    // the app card carries the brand mark (dot + two slim bars)
+    'html.pill-nav .side-menu .pm-app-icon svg { height: 20px; width: auto; display: block; }',
+    // small phones: cards never run off the panel edge
+    'html.pill-nav .side-menu .pm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }',
+    'html.pill-nav .side-menu .pm-card { min-width: 0; }',
+    '@media (max-width: 420px) { html.pill-nav .side-menu .pm-card strong, html.pill-nav .side-menu .pm-card-k { white-space: normal; }',
+    '  html.pill-nav .side-menu .pm-card { padding-inline-end: 0.6rem; gap: 0.6rem; } }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
@@ -465,4 +498,40 @@
       : a.closest('footer') ? 'footer' : 'page';
     gtag('event', 'outbound_click', { destination: dest, placement: place, link_url: a.href, page: location.pathname });
   }, true);
+
+  /* ── 6. Accessibility settings, reachable from anywhere: the menu entry,
+     the footer button and the floating button all open the same panel.
+     The floating button steps aside while the footer is on screen (the
+     footer carries its own), so it never covers footer links. ── */
+  function openA11y() {
+    var t = document.getElementById('a11yToggle');
+    var m = document.getElementById('a11yMenu');
+    if (!t) return;
+    if (!m || !m.classList.contains('active')) t.click();
+    var first = m && m.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function wireFooter() {
+    var fb = document.querySelector('.sf-a11y');
+    if (!fb || !document.getElementById('a11yToggle')) return;
+    fb.hidden = false;
+    fb.addEventListener('click', function () {
+      var w = document.querySelector('.a11y-widget');
+      document.documentElement.classList.remove('foot-in-view');
+      if (w) w.style.visibility = 'visible';
+      openA11y();
+    });
+    var foot = document.querySelector('footer.site-foot');
+    if (foot && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        var m = document.getElementById('a11yMenu');
+        if (m && m.classList.contains('active')) return; // never hide an open panel
+        document.documentElement.classList.toggle('foot-in-view', en[0].isIntersecting);
+        var w = document.querySelector('.a11y-widget');
+        if (w) w.style.visibility = '';
+      }, { rootMargin: '0px 0px -80px 0px' }).observe(foot.querySelector('.sf-wrap') || foot);
+    }
+  }
+  if (document.readyState === 'complete') wireFooter();
+  else window.addEventListener('load', wireFooter);
 })();
