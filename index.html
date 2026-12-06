@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="vq-home">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
@@ -378,10 +378,6 @@ footer .footer-inner .footer-h { font-weight: 600; }
     transform: translate(-50%, -50%);
 }
 </style>
-    <link rel="stylesheet" href="assets/css/micro-interactions.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="assets/css/yt-facade.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="assets/css/yt-facade.css"></noscript>
-    <noscript><link rel="stylesheet" href="assets/css/micro-interactions.css"></noscript>
     <style>
         :root {
             --bg: #fafafa;
@@ -832,1160 +828,257 @@ footer .footer-inner .footer-h { font-weight: 600; }
             border-color: rgba(45, 212, 240, 0.4);
         }
 
-        /* Hero - Full width background with text overlay */
-        .hero {
-            min-height: 88vh;           /* fallback for browsers without svh */
-            min-height: 88svh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 1;
-            will-change: transform;
-        }
-
-        .hero-background img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 60%;
-            background: linear-gradient(to top, 
-                rgba(250,250,250,1) 0%, 
-                rgba(250,250,250,0.95) 30%,
-                rgba(250,250,250,0.7) 60%, 
-                rgba(250,250,250,0) 100%);
-            z-index: 2;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            padding: 0 2.5rem 5rem;
-            max-width: 1200px;
-            will-change: transform, opacity;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            font-weight: 400;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.03em;
-        }
-
-        /* Kinetic headline — each line rises out of its own mask on load,
-           then the whole headline "breathes" its variable-font weight,
-           barely perceptibly (Outfit is loaded as a variable font). */
-        .hero-line {
-            display: block;
-            overflow: hidden;
-        }
-        .hero-line-inner {
-            display: block;
-            animation: hero-line-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards,
-                       hero-breathe 8s ease-in-out 2s infinite alternate;
-        }
-        .hero-line:nth-child(2) .hero-line-inner { animation-delay: 0.32s, 2s; }
-        /* from-only keyframes: each animation ends at the element's natural
-           state, so no filled value lingers to block hover transitions */
-        @keyframes hero-line-up {
-            from { transform: translateY(110%); }
-        }
-        @keyframes hero-breathe {
-            from { font-variation-settings: 'wght' 400; }
-            to   { font-variation-settings: 'wght' 340; }
-        }
-
-        /* subtitle and door cards follow the headline, staggered */
-        .hero-eyebrow, .hero-sub, .hero-row, .hero-note, .hero-door {
-            animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        }
-        .hero-sub { animation-delay: 0.55s; }
-        .hero-rows .hero-row:nth-child(1) { animation-delay: 0.7s; }
-        .hero-rows .hero-row:nth-child(2) { animation-delay: 0.8s; }
-        .hero-rows .hero-row:nth-child(3) { animation-delay: 0.9s; }
-        .hero-note { animation-delay: 1s; }
-        .hero-doors .hero-door:nth-child(1) { animation-delay: 0.75s; }
-        .hero-doors .hero-door:nth-child(2) { animation-delay: 0.9s; }
-        @keyframes hero-rise {
-            from { opacity: 0; transform: translateY(24px); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .hero-line-inner, .hero-eyebrow, .hero-sub, .hero-row, .hero-note, .hero-door { animation: none; }
-        }
-
-        .hero p {
-            font-size: clamp(1rem, 1.8vw, 1.25rem);
-            color: var(--text-secondary);
-            max-width: 700px;
-            line-height: 1.8;
-            font-weight: 300;
-        }
-
-        /* What ECHO.11 is — the long summary, moved out of the hero
-           into its own quiet band directly under it */
-        .hero-summary-section {
-            padding-top: clamp(3rem, 6vw, 5rem);
-            padding-bottom: clamp(3rem, 6vw, 5rem);
-        }
-        .hero-summary {
-            font-size: clamp(1rem, 1.6vw, 1.2rem);
-            font-weight: 300;
-            color: var(--text-secondary);
-            max-width: 760px;
-            margin: 0 auto;
-            line-height: 1.9;
-        }
-
-        /* Scroll cue — the only thing telling a first-time visitor
-           the page continues. Opacity only; no motion to disable. */
-        .hero-cue {
-            display: inline-block; margin-top: 2.2rem;
-            font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
-            letter-spacing: 0.18em; text-transform: uppercase;
-            color: var(--text-secondary); text-decoration: none;
-            /* 0.75 over the hero plate dropped the effective contrast under
-               4.5:1; 0.85 on the darker token clears it and still reads as
-               a quiet cue. */
-            opacity: 0.85; transition: opacity 1.2s ease, color .3s ease;
-        }
-        .hero-cue:hover, .hero-cue:focus-visible { opacity: 1; color: var(--text); }
-
-        /* One visible focus ring for every control in the hero and the
-           bands row. 2px of --text at 3px offset reads on the light plate;
-           the dark theme flips --text to near-white, so it reads there too. */
-        .hero-cue:focus-visible,
-        .hero-content a:focus-visible,
-        .band-card:focus-visible,
-        .more-articles-btn:focus-visible {
-            outline: 2px solid var(--text);
-            outline-offset: 3px;
-        }
-
-        .hero-doors {
-            display: flex;
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            margin-top: 2.5rem;
-            max-width: 700px;
-        }
-
-        .hero-door {
-            flex: 1;
-            background: rgba(250,250,250,0.92);
-            padding: 1.5rem 1.8rem;
-            text-decoration: none;
-            border: 1px solid transparent;
-            transition: background 0.3s ease,
-                        border-color 0.3s ease,
-                        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .hero-door:hover,
-        .hero-door:focus-visible {
-            background: var(--white);
-            border-color: var(--border);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(26,26,26,0.08);
-        }
-
-        .hero-door-arrow {
-            display: inline-block;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .hero-door:hover .hero-door-arrow,
-        .hero-door:focus-visible .hero-door-arrow {
-            transform: translateX(6px);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .hero-door, .hero-door-arrow { transition: none; }
-            .hero-door:hover, .hero-door:focus-visible { transform: none; }
-        }
-
-        .hero-door-tag {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text-light);
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .hero-door-label {
-            font-size: 1.05rem;
-            font-weight: 400;
-            color: var(--text);
-            display: block;
-        }
-
-        .hero-door-hint {
-            font-size: 0.85rem;
-            font-weight: 300;
-            color: var(--text-secondary);
-            display: block;
-            margin-top: 0.3rem;
-        }
-
-        .hero-door-arrow {
-            display: inline-block;
-            transition: transform 0.3s ease;
-        }
-
-        .hero-door:hover .hero-door-arrow {
-            transform: translateX(4px);
-        }
-
-        @media (max-width: 640px) {
-            .hero-doors {
-                flex-direction: column;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                min-height: 90vh;
-                min-height: 90svh;
-            }
-            
-            .hero-content {
-                padding: 0 1.5rem 3rem;
-            }
-            
-            .hero-overlay {
-                height: 70%;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero {
-                min-height: 85vh;
-                min-height: 85svh;
-            }
-            
-            .hero h1 {
-                font-size: clamp(2rem, 8vw, 2.5rem);
-            }
-        }
-
-        /* ── Hero, listening first ──
-           Eyebrow, headline, sub, then three session rows: hairline
-           borders, a round play icon, label in Outfit, meta in Plex Mono. */
-        /* the hero-content carries its own padding; the generic section
-           padding only pushed the copy up over the figure */
-        .hero { padding: 0; max-width: none; }
-        .hero-content {
-            display: flex;
-            flex-direction: column;
-        }
-        .hero .hero-eyebrow {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            max-width: none;
-            margin-bottom: 1.25rem;
-        }
-        .hero .hero-sub { max-width: 520px; }
-        .hero-rows {
-            display: flex;
-            flex-direction: column;
-            max-width: 560px;
-            margin-top: 2rem;
-            border-top: 1px solid var(--text);
-        }
-        .hero-row {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-            min-height: 64px;
-            padding: 0.6rem 0;
-            border-bottom: 1px solid var(--text);
-            color: var(--text);
-            text-decoration: none;
-        }
-        .hero-row-icon {
-            flex-shrink: 0;
-            width: 40px; height: 40px;
-            box-sizing: border-box;
-            border-radius: 50%;
-            border: 1px solid var(--text);
-            color: var(--text);
-            display: flex; align-items: center; justify-content: center;
-            transition: background .25s ease, color .25s ease;
-        }
-        .hero-row-icon svg { margin-left: 2px; }
-        .hero-row-icon.is-filled,
-        .hero-row:hover .hero-row-icon,
-        .hero-row:focus-visible .hero-row-icon {
-            background: var(--text);
-            color: var(--bg);
-        }
-        .hero-row-text {
-            flex: 1;
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 1rem;
-            min-width: 0;
-        }
-        .hero-row-label {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 400;
-            letter-spacing: -0.01em;
-            line-height: 1.2;
-        }
-        .hero-row-meta {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            white-space: nowrap;
-        }
-        .hero-row:hover .hero-row-meta,
-        .hero-row:focus-visible .hero-row-meta { color: var(--text); }
-        .hero .hero-note {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            margin-top: 1.1rem;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            line-height: 1.4;
-            color: var(--text-secondary);
-            max-width: none;
-        }
-        .hero-note svg { flex-shrink: 0; }
-        .hero-cue {
-            align-self: flex-start;
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-        }
-        @media (max-width: 640px) {
-            .hero .hero-eyebrow { font-size: 0.66rem; letter-spacing: 0.1em; margin-bottom: 0.9rem; }
-            .hero h1 { margin-bottom: 1rem; }
-            .hero .hero-sub { font-size: 1rem; line-height: 1.6; }
-            .hero-rows { margin-top: 1.4rem; }
-            .hero-row { gap: 1rem; min-height: 56px; padding: 0.45rem 0; }
-            .hero-row-icon { width: 36px; height: 36px; }
-            .hero-row-text { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-            .hero-row-label { font-size: 1.25rem; }
-            .hero-row-meta { font-size: 0.66rem; }
-            .hero .hero-note { font-size: 0.66rem; margin-top: 0.9rem; }
-            .hero-cue { margin-top: 1rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .hero-row-icon { transition: none; }
-        }
-
-        /* Header inline links — desktop only; the drawer stays as is */
-        .header-nav { display: none; }
-
-        @media (min-width: 1024px) {
-            /* the logo lines up with the hero column at every width */
-            .header-inner {
-                max-width: none;
-                padding-left: 6rem;
-                padding-right: 3rem;
-            }
-            .header-nav {
-                display: flex;
-                align-items: center;
-                gap: 2.25rem;
-                margin-left: auto;
-                margin-right: 1.75rem;
-            }
-            .header-nav a {
-                display: inline-flex;
-                align-items: center;
-                min-height: 44px;
-                font-family: 'IBM Plex Mono', monospace;
-                font-size: 0.75rem;
-                font-weight: 500;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                color: var(--text);
-                text-decoration: none;
-                text-underline-offset: 5px;
-            }
-            .header-nav a:hover { text-decoration: underline; }
-            .header-nav a:focus-visible {
-                outline: 2px solid var(--text);
-                outline-offset: 3px;
-            }
-            /* the header sits above the drawer; with the drawer open the
-               inline links would run over its contents */
-            .header-nav { transition: opacity .25s ease, visibility 0s linear 0s; }
-            body.menu-open .header-nav {
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity .2s ease, visibility 0s linear .2s;
-            }
-
-            /* Desktop hero: text in a left column on the clean plate, the
-               figure in the right third. hero-wide.jpg is drawn at the hero's
-               height and pinned left, so the figure's left edge lands at
-               ~0.95 x hero height from the viewport's left edge whatever the
-               width. Every size below is therefore derived from the hero's
-               height (svh), not just the viewport width. The hero fills the
-               viewport; if content ever forces it taller the figure moves
-               further right, never into the text. */
-            .hero {
-                --hero-h: 100vh;
-                --hero-h: 100svh;
-                min-height: 100vh;
-                min-height: 100svh;
-                justify-content: stretch;
-                padding: 0;
-                max-width: none;
-            }
-            .hero-background img {
-                object-fit: cover;
-                object-position: left center;
-            }
-            /* the white bottom-up scrim washes the figure out here */
-            .hero-overlay { display: none; }
-
-            .hero-content {
-                flex: 1;
-                max-width: none;
-                /* left padding ~6rem; top clears the fixed header */
-                padding: calc(var(--header-h, 78px) + 1rem) 3rem 1.5rem 6rem;
-                /* column ends ~8% of the hero height before the figure */
-                --col: min(calc(0.87 * var(--hero-h) - 6rem),
-                           max(600px, min(calc(0.55 * var(--hero-h)), 780px)));
-            }
-            .hero-main {
-                margin: auto 0;
-                width: var(--col);
-                display: flex;
-                flex-direction: column;
-            }
-            .hero .hero-eyebrow { margin-bottom: clamp(0.9rem, 2.6svh, 1.6rem); }
-            .hero h1 {
-                /* 60px at 820px tall, bounded so "Free binaural beats"
-                   (~9.4em wide) always fits the column */
-                font-size: min(calc(0.073 * var(--hero-h)), calc(var(--col) / 9.4), 5.5rem);
-                line-height: 1.08;
-                margin-bottom: clamp(0.9rem, 2.6svh, 1.75rem);
-                white-space: nowrap;
-            }
-            .hero .hero-sub {
-                font-size: clamp(1rem, 2.3svh, 1.3rem);
-                line-height: 1.6;
-                max-width: min(520px, 100%);
-            }
-            .hero-rows {
-                width: 100%;
-                max-width: none;
-                margin-top: clamp(1.25rem, 3.4svh, 2.5rem);
-            }
-            .hero-row {
-                min-height: max(48px, min(8.3svh, 84px));
-                padding: 0;
-            }
-            .hero-row-label { font-size: clamp(1.25rem, 2.9svh, 1.75rem); }
-            .hero .hero-note { margin-top: clamp(0.8rem, 2svh, 1.4rem); }
-            .hero-cue { margin-top: 1rem; }
-        }
-        /* short desktop windows: the column narrows with the height, so
-           the meta drops under the label rather than squeezing it */
-        @media (min-width: 1024px) and (max-height: 700px) {
-            .hero-row-text { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
-            .hero-row-label { white-space: nowrap; }
-            .hero-row-meta { font-size: 0.68rem; }
-        }
-
-        /* Quiet Mode on desktop: the plate is bright, so dim it harder and
-           lay a soft night scrim over the text column only (left to right,
-           gone before the figure). Below 1024px the existing scrim stays. */
-        @media (min-width: 1024px) {
-            html[data-theme="dark"] .hero-background img {
-                filter: grayscale(20%) brightness(0.42) contrast(1.05);
-            }
-            html[data-theme="dark"] .hero-overlay {
-                display: block;
-                top: 0;
-                height: auto;
-                right: auto;
-                width: calc(0.95 * var(--hero-h));
-                background: linear-gradient(to right,
-                    rgba(14,16,19,0.82) 0%,
-                    rgba(14,16,19,0.72) 55%,
-                    rgba(14,16,19,0.35) 80%,
-                    rgba(14,16,19,0) 100%);
-            }
-        }
-
-        /* Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.45s ease, transform 0.45s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Content already on screen at first paint has nothing to reveal:
-           it arrives at full opacity with no transition. That also stops
-           contrast tooling from sampling a half-faded colour. */
-        .reveal.instant, .reveal-lines.instant .reveal-line {
-            transition: none;
-        }
-
-        .reveal-lines .reveal-line {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .reveal-lines.visible .reveal-line:nth-child(1) { transition-delay: 0s; }
-        .reveal-lines.visible .reveal-line:nth-child(2) { transition-delay: 0.08s; }
-        .reveal-lines.visible .reveal-line:nth-child(3) { transition-delay: 0.16s; }
-        .reveal-lines.visible .reveal-line:nth-child(4) { transition-delay: 0.24s; }
-        .reveal-lines.visible .reveal-line:nth-child(5) { transition-delay: 0.32s; }
-
-        .reveal-lines.visible .reveal-line {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Sections */
-        /* Section rhythm comes from two custom properties, so every
-           section keeps the same vertical beat at every width. */
-        section {
-            padding: var(--section-y) var(--section-x);
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        .section-label {
-            font-size: 0.8rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--text-light);
-            margin-bottom: 2.5rem;
-            font-weight: 400;
-        }
-
-        /* Vision */
-        .sessions-home {
-            border-top: 1px solid var(--border);
-            background: var(--bg);
-        }
-        .sessions-home .section-label { max-width: 1100px; margin: 0 auto 2.5rem; }
-        .sessions-home-grid {
-            max-width: 1100px; margin: 0 auto;
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1px; background: var(--border); border: 1px solid var(--border);
-        }
-        .home-session-card {
-            display: block; background: var(--bg);
-            padding: 2.4rem 2.2rem; text-decoration: none; color: var(--text);
-            transition: background .3s ease;
-        }
-        .home-session-card:hover { background: var(--white); }
-        .home-session-cell { background: var(--bg); display: flex; flex-direction: column; }
-        .home-session-cell .home-session-card { flex: 1; padding-bottom: 1.2rem; }
-        .home-session-he {
-            align-self: flex-start; margin: 0 2.2rem 1.8rem; padding: 0.3rem 0;
-            font-size: 0.85rem; color: var(--text-light); text-decoration: none;
-        }
-        .home-session-he:hover, .home-session-he:focus-visible { color: var(--text); text-decoration: underline; }
-        .home-session-band {
-            display: block; font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
-            color: var(--text-light); margin-bottom: 1rem;
-        }
-        .home-session-hz {
-            display: block; font-family: 'IBM Plex Mono', monospace;
-            font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 600;
-            line-height: 1.1; margin-bottom: 0.7rem;
-        }
-        .home-session-use {
-            font-size: 0.95rem; color: var(--text-secondary);
-            font-weight: 300; line-height: 1.7; margin-bottom: 1.3rem;
-        }
-        .sessions-home-yt {
-            max-width: 1100px; margin: 1.4rem auto 0;
-            font-size: 0.9rem; color: var(--text-secondary); font-weight: 300; line-height: 1.7;
-        }
-        .sessions-home-yt a { color: var(--text); }
-        .home-yt { max-width: 1100px; margin: 2.5rem auto 0; }
-        .home-yt-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 1rem; }
-        .home-yt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-        .home-yt-item { margin: 0; }
-        .home-yt-item .yt-facade, .home-yt-item .yt-frame { margin-top: 0; }
-        .home-yt-item figcaption { margin-top: 0.6rem; font-size: 0.88rem; color: var(--text-secondary); font-weight: 300; }
-        .home-yt .sessions-home-yt { margin-top: 1rem; }
-        @media (max-width: 768px) { .home-yt-grid { grid-template-columns: 1fr; } }
-        .home-session-play {
-            font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
-            letter-spacing: 0.1em; text-transform: uppercase;
-            border-bottom: 1px solid var(--text); padding-bottom: 2px;
-            display: inline-block;
-        }
-
-        .vision {
-            border-top: 1px solid var(--border);
-        }
-
-        .vision-content {
-            max-width: 950px;
-        }
-
-        .vision-content p {
-            font-size: clamp(1.25rem, 2.5vw, 1.6rem);
-            line-height: 1.9;
-            font-weight: 300;
-        }
-
-        .vision-content strong {
-            font-weight: 500;
-        }
-
-        .vision-image {
-            width: 100vw;
-            margin-left: calc(-50vw + 50%);
-            margin-top: 5rem;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .vision-image img {
-            width: 100%;
-            height: 550px;
-            object-fit: cover;
-            filter: grayscale(100%);
-        }
-
-        /* The awakening — eyes-closed is the base layer; the eyes-open
-           shot fades in over it, driven by scroll position, so the
-           astronaut wakes up as the reader moves through the vision.
-           Default is fully open (the pre-existing static image), then
-           scroll-driven animation or the JS fallback takes over. */
-        .awaken-open {
-            position: absolute;
-            inset: 0;
-        }
-
-        /* Scroll progress is computed in JS (rAF-throttled, opacity only).
-           CSS scroll-driven view() timelines can't work here: both
-           .vision-image (overflow: hidden) and body (overflow-x: hidden)
-           are scroll containers that never actually scroll, so a view
-           timeline resolves against them and never progresses. */
-        @media (prefers-reduced-motion: reduce) {
-            .awaken-open {
-                opacity: 1 !important;
-            }
-        }
-
-        /* Pillars */
-        /* .pillars is gone: the three columns now sit inside .vision */
-        .vision .pillars-grid { margin: 3.5rem 0 1rem; }
-
-        /* Substack subscribe: lazy iframe, loads only when scrolled near */
-        .subscribe { border-top: 1px solid var(--border); }
-        .subscribe-inner { max-width: 480px; margin: 0 auto; text-align: center; }
-        .subscribe-inner p { color: var(--text-secondary); margin: 0 0 1.5rem; line-height: 1.7; }
-        .subscribe-frame {
-            display: block; width: 100%; max-width: 480px; height: 320px;
-            margin: 0 auto; border: 0; background: transparent;
-        }
-
-        .pillars-grid {
-            display: grid;
-            /* min() lets the track fall below 300px once the container is
-               narrower than that — a bare minmax(300px, 1fr) keeps the floor
-               and pushes the column past the right edge on 320px screens. */
-            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-            gap: 3rem;
-        }
-
-        .pillar h3 {
-            font-size: 1.4rem;
-            font-weight: 500;
-            margin-bottom: 1rem;
-        }
-
-        .pillar p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            font-size: 1.05rem;
-            font-weight: 300;
-        }
-
-        /* Insights */
-        /* No top border: the white ground already separates it from the
-           sessions block above. */
-        .insights {
-            background: var(--white);
-            max-width: 100%;
-        }
-
-        .insights-inner {
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        .insights-header {
-            margin-bottom: 4rem;
-        }
-
-        .insights-header h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 300;
-            letter-spacing: -0.02em;
-        }
-
-        .insights-header p {
-            font-size: 1.4rem;
-            color: var(--text-light);
-            font-weight: 300;
-            margin-top: 0.5rem;
-        }
-
-        .insights-header p + p {
-            font-size: 1rem;
-            max-width: 46rem;
-            line-height: 1.9;
-            margin-top: 1.2rem;
-        }
-
-        /* At most two columns: the featured card spans the row above them */
-        .articles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(max(400px, calc((100% - 4rem) / 2)), 1fr));
-            gap: 4rem;
-        }
-
-        .article-card.featured {
-            grid-column: 1 / -1;
-        }
-
-        /* Covers come from Substack automatically; most have their subject
-           in the upper half, so the wide featured crop leans up. */
-        .article-card.featured .article-image img {
-            object-position: center 30%;
-        }
-
-        .article-badge {
-            align-self: flex-start;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            border: 1px solid currentColor;
-            border-radius: 999px;
-            padding: 0.25em 0.9em;
-            margin-bottom: 1rem;
-        }
-
-        .more-articles {
-            text-align: center;
-            margin-top: 4rem;
-            padding-top: 3rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .more-articles p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            font-weight: 300;
-        }
-
-        .more-articles-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 1rem 2rem;
-            background: var(--text);
-            color: var(--white);
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 400;
-            letter-spacing: 0.02em;
-            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-            border: 2px solid var(--text);
-        }
-
-        .more-articles-btn:hover {
-            background: transparent;
-            color: var(--text);
-        }
-
-        .more-articles-btn svg {
-            width: 18px;
-            height: 18px;
-            transition: transform 0.3s ease;
-        }
-
-        .more-articles-btn:hover svg {
-            transform: translateX(5px);
-        }
-
-        /* Latest Article from Substack (RSS) */
-        /* The bands index — hairline cards, no imagery, so the row reads
-           as a directory rather than competing with the session cards. */
-        /* No top border either: it sits on --bg under the white Insights. */
-        .bands {
-            background: var(--bg);
-        }
-        .bands-inner { max-width: 1100px; margin: 0 auto; }
-        .bands-line {
-            font-size: 1.05rem; font-weight: 300; line-height: 1.7;
-            color: var(--text-secondary); max-width: 34rem; margin-bottom: 2.2rem;
-        }
-        .bands-he { margin: 1.8rem 0 0; }
-        .bands-line a, .bands-he a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
-        .bands-line a:hover, .bands-line a:focus-visible, .bands-he a:hover, .bands-he a:focus-visible { text-decoration-color: currentColor; }
-        .bands-row {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
-            background: var(--border); border: 1px solid var(--border);
-        }
-        .band-card {
-            display: flex; flex-direction: column; gap: 0.5rem;
-            padding: 1.6rem 1.2rem; min-height: 132px;
-            background: var(--bg); color: var(--text); text-decoration: none;
-            transition: background .25s ease;
-        }
-        .band-card:hover { background: var(--white); }
-        .band-name {
-            font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
-            letter-spacing: 0.18em; text-transform: uppercase; color: var(--text);
-        }
-        .band-hz {
-            font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
-            letter-spacing: 0.08em; color: var(--text-light);
-        }
-        .band-state {
-            font-size: 0.95rem; font-weight: 300; color: var(--text-secondary);
-            margin-top: auto;
-        }
-        @media (max-width: 768px) {
-            .bands-row { grid-template-columns: repeat(2, 1fr); }
-            .band-card { min-height: 116px; }
-            /* five cards in a 2-column grid leave a hole; gamma takes the row */
-            .band-card:last-child { grid-column: 1 / -1; }
-        }
-
-        .article-card {
-            display: flex;
-            flex-direction: row;
-            gap: 2.5rem;
-            align-items: flex-start;
-        }
-
-        .article-card.reverse {
-            flex-direction: row-reverse;
-        }
-
-        @media (max-width: 900px) {
-            .article-card,
-            .article-card.reverse {
-                flex-direction: column;
-            }
-        }
-
-        .article-image {
-            flex: 1;
-            min-width: 280px;
-            overflow: hidden;
-        }
-
-        .article-image img {
-            width: 100%;
-            height: 450px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .article-card:hover .article-image img {
-            transform: scale(1.03);
-        }
-
-        .article-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .article-content h3 {
-            font-size: 1.8rem;
-            font-weight: 600;
-            line-height: 1.25;
-            margin-bottom: 1.2rem;
-        }
-
-        .article-content .subtitle {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-            font-weight: 300;
-        }
-
-        .read-more {
-            font-size: 1rem;
-            color: var(--text);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 400;
-            transition: gap 0.2s;
-        }
-
-        .read-more:hover {
-            gap: 1rem;
-        }
-
-        .read-more::after {
-            content: '→';
-            font-size: 1.2rem;
-        }
-
-        /* Astro Banner */
-        .astro-banner {
-            width: 100vw;
-            margin-left: calc(-50vw + 50%);
-            background: var(--white);
-            overflow: hidden;
-        }
-
-        .astro-banner img {
-            width: 100%;
-            height: auto;
-            display: block;
-            filter: grayscale(100%);
-        }
-
-        /* Footer */
-        .footer-banner {
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .footer-banner img {
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-            display: block;
-            filter: grayscale(100%);
-            object-fit: contain;
-        }
-
-        footer {
-            padding: 4rem 2.5rem;
-            background: var(--bg);
-        }
-
-        .footer-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .footer-brand {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-
-        .footer-contact h2,
-        .footer-column h2 {
-            font-size: 0.95rem;
-            font-weight: 500;
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-contact a,
-        .footer-column a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 300;
-        }
-
-        .footer-contact a:hover,
-        .footer-column a:hover {
-            opacity: 0.6;
-        }
-
-        .footer-column {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .footer-column span {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            font-weight: 300;
-        }
-
-        .footer-icon svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        @media (max-width: 900px) {
-            .footer-inner {
-                grid-template-columns: 1fr 1fr;
-                gap: 2rem;
-            }
-            .footer-brand {
-                grid-column: 1 / -1;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .footer-inner {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .footer-legal {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-legal p {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            font-weight: 300;
-        }
-
-        .footer-legal-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .footer-legal-links a {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 300;
-            transition: color 0.2s;
-        }
-
-        .footer-legal-links a:hover {
-            color: var(--text);
-        }
-
-        @media (max-width: 600px) {
-            .footer-legal {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            html {
-                font-size: 16px;
-            }
-
-            .header-inner {
-                padding: 1rem 1.5rem;
-            }
-
-            .hero-content {
-                padding: 0 1.5rem 3rem;
-            }
-
-            .pillars-grid {
-                gap: 2rem;
-            }
-
-            .articles-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .side-menu {
-                width: 100%;
-                right: -100%;
-            }
-
-            .vision-image img {
-                height: 350px;
-            }
-
-            .article-image img {
-                height: 300px;
-            }
-
-            .footer-banner img {
-                height: 120px;
-            }
-
-            footer {
-                padding: 3rem 1.5rem;
-            }
-        }
-
-        a:focus,
-        button:focus {
-            outline: 2px solid var(--text);
-            outline-offset: 3px;
-        }
-
-        @media (prefers-reduced-motion: reduce), print {
-            .reveal,
-            .reveal-lines .reveal-line {
-                opacity: 1;
-                transform: none;
-            }
-        }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+        @media (max-width: 768px) { html { font-size: 16px; } }
     </style>
-    <noscript><style>.reveal, .reveal-lines .reveal-line { opacity: 1; transform: none; }</style></noscript>
+    <style data-inline="home-visual-quiet">
+/* ── Homepage, "Visual Quiet" ──
+   VOICE    hushed, exact, honest. Few words, real numbers.
+   IDEA     one listening session as a day in graphite light: awake, the signal, reading, eyes closed, eyes open
+   PICTURE  translucent-suit figures on the right, gazing toward the words; waveforms drawn true to the sound
+   COLOUR   graphite to silver gradients, paper for reading, aqua only where sound is live
+   TYPE     Outfit for display and text (semibold, tight tracking, as on the book page), IBM Plex Mono for spec lines
+   The header capsule and its panel come from site-header.js; only their glass is tuned here. */
+:root{--g0:#16181b;--g1:#1f2226;--g2:#2c3035;--s2:#c9ccd0;--s3:#dfe1e3;--paper:#f3f4f5;--ink:#15171a;--w1:#f2f2f0;--w2:#c3c5c8;--t2:#4b4f55;--aqua:#5fe0ef;--aquaD:#0a6f82;--display:Outfit,system-ui,-apple-system,sans-serif;--sans:Outfit,system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+html{overflow-x:clip}
+body{background:var(--g1);overflow-x:clip}
+.vq{color:var(--w1);font:300 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.vq *{min-width:0}
+.vq img{max-width:100%;display:block}
+.vq a{color:inherit}
+.vq button{font:inherit;color:inherit;cursor:pointer}
+.vq h1,.vq h2,.vq h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+.lbl{font:500 12px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.spec{font:400 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:100%;padding-inline:clamp(20px,2.5vw,64px)}
+.vq a:focus:not(:focus-visible),.vq button:focus:not(:focus-visible){outline:none}
+.vq :focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.vq .light :focus-visible{outline-color:var(--aquaD)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dotA{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua);vertical-align:2px}
+.light .dotA{background:var(--aquaD);box-shadow:none}
+
+/* the shared capsule, in dark glass over the graphite chapters */
+html.vq-home.vq-home.pill-nav header .header-inner{background:rgba(28,31,35,.62);border-color:rgba(255,255,255,.16);box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+html.vq-home.vq-home.pill-nav header .logo{color:#fff}
+html.vq-home.vq-home.pill-nav header .hamburger{border-color:rgba(255,255,255,.22)}
+html.vq-home.vq-home.pill-nav header .hamburger span{background:#fff}
+html.vq-home.vq-home.pill-nav .pill-cta{color:#fff;border-color:rgba(255,255,255,.22)}
+html.vq-home.vq-home.pill-nav .pill-cta i{background:#fff;color:var(--g1)}
+html.vq-home.vq-home.pill-nav .pill-cta:hover{background:rgba(255,255,255,.08)}
+html.vq-home.vq-home.pill-nav header .hamburger:focus-visible,html.vq-home.vq-home.pill-nav .pill-cta:focus-visible{outline-color:var(--aqua)}
+
+/* chapter frames: words left, figure right */
+.ch{position:relative;overflow:hidden}
+.fig{position:absolute;top:0;right:0;bottom:0;width:62%;pointer-events:none;margin:0}
+.fig img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 34%);mask-image:linear-gradient(to right,transparent 0%,#000 34%)}
+.ch .wrap{position:relative;z-index:1}
+.col{max-width:min(50vw,820px)}
+html[data-theme="dark"] .vq img{filter:none}
+
+/* 1 hero: three sessions that play right here */
+.hero{min-height:min(100svh,940px);display:grid;align-items:center;background:linear-gradient(96deg,var(--g1) 0%,#33373c 34%,#8f9398 66%,#d9dadc 100%)}
+.hero .fig img{object-position:30% 0}
+.hero .wrap{width:100%;padding-top:130px;padding-bottom:70px}
+.hero .lbl{color:var(--w2)}
+.hero h1{font-size:clamp(44px,5.4vw,92px);margin:22px 0}
+.lede{font-size:clamp(18px,1.4vw,21px);color:var(--w2);max-width:28em;margin:0 0 34px}
+.player{max-width:600px}
+.gl{display:flex;gap:10px;margin:0;padding:18px 12px 6px;color:var(--aqua)}
+.grp+.grp{margin-top:10px}
+.row{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto 44px;align-items:center;gap:18px;padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.18);border-radius:14px 14px 0 0;transition:background .5s var(--ease)}
+.row.is-playing{background:linear-gradient(90deg,rgba(95,224,239,.22),rgba(95,224,239,.04) 70%,transparent)}
+.pb{width:48px;height:48px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:transparent;display:grid;place-items:center;transition:border-color .3s,color .3s,box-shadow .3s}
+.pb:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.pb svg{width:14px;height:14px;grid-area:1/1}
+.pb .i-pause,.is-playing .pb .i-play{display:none}
+.is-playing .pb .i-pause{display:block}
+.row.is-playing .pb{border-color:var(--aqua);color:var(--aqua);box-shadow:0 0 18px rgba(95,224,239,.35)}
+.row.is-loading .pb{animation:vq-pulse 1s ease-in-out infinite alternate}
+@keyframes vq-pulse{to{border-color:rgba(255,255,255,.25)}}
+.nm{font:400 clamp(22px,1.7vw,27px)/1.15 var(--display);letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+.nm:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.row.is-playing .nm{color:#dffaff}
+.row .spec{color:var(--w2);white-space:nowrap}
+.row.is-playing .ilisten-time{font-weight:500;color:var(--aqua)}
+.row .ilisten-state{display:none}
+.row .ilisten-bar{position:absolute;left:12px;right:12px;bottom:-1px;height:1px;overflow:hidden}
+.row .ilisten-bar span{display:block;height:100%;background:var(--aqua);transform:scaleX(0);transform-origin:left}
+.go{width:44px;height:44px;display:grid;place-items:center;text-decoration:none;border-radius:50%}
+.go:hover{background:rgba(255,255,255,.1)}
+.status{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:30px 0 0;color:var(--w2)}
+.status span:empty{display:none}
+.status .sep{opacity:.5}
+.bars{display:inline-flex;align-items:center;gap:3px;height:18px}
+.bars i{width:2px;height:6px;background:var(--aqua);border-radius:2px;opacity:.8}
+.bars i:nth-child(2){height:12px}.bars i:nth-child(3){height:18px}.bars i:nth-child(4){height:10px}.bars i:nth-child(5){height:5px}
+.live .bars i{animation:vq-eq 1s ease-in-out infinite alternate}
+.live .bars i:nth-child(2){animation-delay:-.3s}.live .bars i:nth-child(3){animation-delay:-.6s}.live .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes vq-eq{to{transform:scaleY(.35)}}
+.heln{margin:14px 0 0;font-size:15px;color:var(--w2)}
+.heln a{text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
+.heln a:hover{text-decoration-color:currentColor}
+
+/* 2 the signal */
+.signal{padding:120px 0 70px;background:linear-gradient(96deg,var(--g0) 0%,#25282c 40%,#6d7176 72%,#a3a6aa 100%)}
+.signal .fig{width:58%}
+.signal .fig img{object-position:30% 0}
+.signal .lbl{color:var(--w2)}
+.signal h2{font-size:clamp(38px,4.4vw,76px);margin:20px 0 18px}
+.signal .copy{color:var(--w2);max-width:32em;margin:0}
+.scope{margin-top:34px;max-width:680px}
+.tr{display:grid;grid-template-columns:110px minmax(0,1fr) 88px;align-items:center;gap:14px;height:56px}
+.tr .spec{color:var(--w2)}
+.tr .v{font:500 13px var(--mono);color:var(--w1);text-align:end;white-space:nowrap}
+.tr svg{width:100%;height:46px;display:block;overflow:visible}
+.tr path{fill:none;stroke:rgba(242,242,240,.75);stroke-width:1.3}
+.tr.b path{stroke:var(--aqua);stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(95,224,239,.55))}
+.tr.b .spec,.tr.b .v{color:var(--aqua)}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 6px}
+.chip{height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.03);font:500 11.5px var(--mono)!important;letter-spacing:.18em;text-transform:uppercase;transition:background .3s,border-color .3s}
+.chip:hover{border-color:rgba(255,255,255,.6)}
+.chip[aria-pressed=true]{background:rgba(95,224,239,.2);border-color:var(--aqua);color:#e6fcff}
+.slide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin-top:6px}
+.slide span{font:400 17px var(--display)}
+.rng{width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:44px;margin:0}
+.rng::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--aqua) var(--p,23%),rgba(242,242,240,.28) var(--p,23%))}
+.rng::-moz-range-track{height:2px;background:rgba(242,242,240,.28)}
+.rng::-moz-range-progress{height:2px;background:var(--aqua)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--aqua);margin-top:-9px;box-shadow:0 0 14px rgba(95,224,239,.7)}
+.rng::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--aqua);box-shadow:0 0 14px rgba(95,224,239,.7)}
+.bandline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:10px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);color:var(--w2);font-size:16px}
+.bandline b{font:500 21px var(--display);letter-spacing:-.02em;color:var(--w1)}
+.bandline a{font:500 11.5px/44px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);text-decoration:none;white-space:nowrap}
+.hear{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:20px;padding:0 22px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:none;font:500 12px var(--mono)!important;letter-spacing:.18em;text-transform:uppercase}
+.hear .c{width:34px;height:34px;border-radius:50%;background:var(--w1);color:var(--ink);display:grid;place-items:center}
+.hear[aria-pressed=true]{border-color:var(--aqua);color:var(--aqua)}
+.hear[aria-pressed=true] .c{background:var(--aqua)}
+.caveat{font-size:14.5px;color:var(--w2);max-width:40em;margin:18px 0 0}
+.bidx{margin-top:56px;max-width:900px}
+.bidx .lbl{color:var(--w2);margin:0 0 14px}
+.bidx ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
+.bidx li a{display:flex;flex-direction:column;gap:2px;padding:14px 12px 14px 0;text-decoration:none;min-height:44px}
+.bidx li a b{font:500 21px/1.15 var(--display);letter-spacing:-.02em}
+.bidx li a span{font:400 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--w2)}
+.bidx li a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.bidx .heln{margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:60px;padding-top:36px;border-top:1px solid rgba(255,255,255,.16)}
+.tile{display:flex;align-items:center;gap:16px;min-height:92px;padding:16px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.26);background:rgba(20,22,25,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-decoration:none;transition:border-color .3s,background .3s}
+.tile:hover{border-color:rgba(255,255,255,.6)}
+.tile.app{background:linear-gradient(120deg,rgba(95,224,239,.24),rgba(95,224,239,.06));border-color:rgba(95,224,239,.55)}
+.tile svg,.tile img{flex:none}
+.tile img{width:44px;height:44px;border-radius:10px;object-fit:cover;filter:grayscale(1)!important}
+.tile b{display:block;font:500 20px/1.15 var(--display);letter-spacing:-.02em}
+.tile small{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--w2);margin-top:4px}
+.tile .ar{margin-inline-start:auto}
+
+/* 3 field notes (the cards are written by tools/update_field_notes.py) */
+.notes{color:var(--ink);background:linear-gradient(180deg,#a3a6aa 0%,var(--s3) 18%,var(--paper) 46%);padding:110px 0 120px}
+.notes .lbl{color:var(--t2)}
+.notes h2{font-size:clamp(46px,5.4vw,88px);margin-top:16px}
+.notes .sub{font-size:clamp(18px,1.5vw,21px);color:var(--t2);margin:10px 0 0}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:56px}
+.story{text-decoration:none;display:block}
+.story .ph{aspect-ratio:16/10;overflow:hidden;background:var(--s2)}
+.story .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02)!important;transition:transform 1.2s var(--ease),filter .8s}
+.story:hover .ph img{transform:scale(1.03);filter:grayscale(.2)!important}
+.figl{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--t2)}
+.figl::after{content:"";flex:1;height:1px;background:rgba(21,23,26,.18)}
+.story h3{font-weight:500;letter-spacing:-.02em;font-size:clamp(22px,1.7vw,28px);line-height:1.18}
+.story:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.story .dek{color:var(--t2);font-size:17px;margin:12px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.story .meta{color:var(--t2);margin:16px 0 0}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:56px;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid var(--aquaD)}
+html[data-theme="dark"] .notes{color:var(--w1);background:linear-gradient(180deg,#6d7176 0%,#2c3035 18%,var(--g1) 46%)}
+html[data-theme="dark"] .notes .lbl,html[data-theme="dark"] .notes .sub,html[data-theme="dark"] .story .dek,html[data-theme="dark"] .story .meta,html[data-theme="dark"] .figl{color:var(--w2)}
+html[data-theme="dark"] .figl::after{background:rgba(255,255,255,.18)}
+html[data-theme="dark"] .notes .dotA{background:var(--aqua)}
+html[data-theme="dark"] .notes :focus-visible{outline-color:var(--aqua)}
+html[data-theme="dark"] .more{border-bottom-color:var(--aqua)}
+
+/* 4 vision, eyes closed */
+.vision{min-height:min(100svh,900px);display:grid;grid-template-rows:1fr auto;background:linear-gradient(96deg,var(--g1) 0%,#2f3237 40%,#6b6f74 70%,#8b8f93 100%)}
+.vision .fig{width:56%;bottom:150px}
+.vision .fig img{object-position:55% 30%}
+.vision>.wrap{align-self:center;width:100%;padding-top:130px;padding-bottom:50px}
+.vision .lbl{color:var(--w2)}
+.vision h2{font-size:clamp(44px,5vw,84px);margin:22px 0 26px}
+.vision .col>p{color:var(--w2);max-width:30em;font-size:19px;margin:0}
+.auth{display:inline-flex;align-items:center;gap:14px;margin-top:30px;text-decoration:none}
+.auth img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1)!important}
+.auth b{display:block;font-weight:500}
+.auth .spec{color:var(--w2)}
+.strip{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.2);background:rgba(22,24,27,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:34px;padding-bottom:40px}
+.strip .say{font:500 clamp(26px,2.4vw,38px)/1.15 var(--display);letter-spacing:-.025em;margin:0}
+.cta2{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:none;font:500 12px var(--mono)!important;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.btn .c{width:32px;height:32px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.btn.aq{border-color:var(--aqua);background:rgba(95,224,239,.18)}
+.btn:hover{background:rgba(255,255,255,.08)}
+.wave{position:absolute;left:0;bottom:0;width:100%;height:60px;pointer-events:none;opacity:.7}
+.wave path{fill:none;stroke:var(--aqua);stroke-width:1;opacity:.5}
+.subf{flex-basis:100%;margin:0}
+.subf[hidden]{display:none}
+.subf p{font-size:15px;color:var(--w2);margin:0 0 12px}
+.subf iframe{display:block;width:100%;max-width:480px;height:150px;border:0;border-radius:14px;background:#fff}
+
+/* 5 eyes open + footer */
+.open{position:relative;height:min(64svh,620px);overflow:hidden;background:var(--g0);margin:0}
+.open img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:grayscale(1)!important}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(22,24,27,.35) 0%,rgba(22,24,27,0) 30%,rgba(22,24,27,0) 70%,var(--g1) 100%)}
+.open figcaption{position:absolute;left:clamp(20px,2.5vw,64px);bottom:28px;z-index:1;color:var(--w2)}
+
+/* tablet */
+@media (max-width:1100px){
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bidx ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* phone: figure on top, words under it */
+@media (max-width:760px){
+ .vq{font-size:17px}
+ .col{max-width:none}
+ .fig{position:relative;width:100%;height:50svh;min-height:320px}
+ .fig img,.hero .fig img{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+ .hero{display:block;min-height:0;background:linear-gradient(180deg,#d5d7d9 0%,#6d7176 18%,#2a2d31 30%,var(--g1) 42%)}
+ .hero .wrap{padding-top:0;margin-top:-56px;padding-bottom:50px}
+ .hero h1{margin:14px 0 16px}
+ .lede{margin-bottom:24px}
+ .row{grid-template-columns:48px minmax(0,1fr) 40px;gap:4px 14px;padding:12px 6px}
+ .row .nm{grid-column:2;grid-row:1}
+ .row .spec{grid-column:2;grid-row:2;font-size:11px}
+ .pb{width:46px;height:46px;grid-row:1/3}
+ .row .go{grid-column:3;grid-row:1/3}
+ .status{margin-top:22px;font-size:11px}
+ .signal{padding:0 0 60px;background:linear-gradient(180deg,#a3a6aa 0%,#55595e 14%,#25282c 24%,var(--g0) 34%)}
+ .signal .fig{width:100%;height:42svh}
+ .signal .wrap{margin-top:-40px}
+ .tr{grid-template-columns:72px minmax(0,1fr) 66px;gap:10px;height:50px}
+ .tr .spec{font-size:10.5px;letter-spacing:.06em}
+ .tr .v{font-size:11.5px}
+ .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .chip{letter-spacing:.1em}
+ .bidx ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:minmax(0,1fr);margin-top:44px}
+ .tile{min-height:76px}
+ .notes{padding:80px 0}
+ .ngrid{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:36px}
+ .vision{display:block;min-height:0;background:linear-gradient(180deg,#8b8f93 0%,#55595e 24%,#2f3237 38%,var(--g1) 50%)}
+ .vision .fig{width:100%;height:46svh}
+ .vision>.wrap{padding-top:0;margin-top:-40px}
+ .strip .say{font-size:26px}
+ .btn{width:100%;justify-content:center}
+ .cta2{width:100%}
+ .open{height:48svh}
+}
+@media (prefers-reduced-motion:reduce){.vq *,.vq *::before,.vq *::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-transparency:reduce){.tile,.strip{background:var(--g2);-webkit-backdrop-filter:none;backdrop-filter:none}}
+body.a11y-high-contrast .vq,body.a11y-high-contrast .notes{color:#fff;background:#000}
+body.a11y-high-contrast .vq .ch,body.a11y-high-contrast .fig{background:#000}
+body.a11y-high-contrast .fig{display:none}
+body.a11y-high-contrast .notes .sub,body.a11y-high-contrast .story .dek,body.a11y-high-contrast .story .meta,body.a11y-high-contrast .figl{color:#fff}
+    </style>
+    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261206" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261206"></noscript>
 </head>
 <body>
     <!-- Custom Cursor -->
@@ -2025,17 +1118,17 @@ footer .footer-inner .footer-h { font-weight: 600; }
                 <ul class="menu-sublist">
                     <li><a href="frequency.html" class="menu-sublink">10 Hz &middot; Calm</a></li>
                     <li><a href="40hz.html" class="menu-sublink">40 Hz &middot; Focus</a></li>
-                    <li><a href="sleep.html" class="menu-sublink">Delta &middot; Sleep</a></li>
+                    <li><a href="sleep.html" class="menu-sublink">Sleep</a></li>
                 </ul>
             </li>
             <li>
                 <a href="book.html" class="menu-link">The Book</a>
             </li>
             <li>
-                <a href="#insights" class="menu-link current">Field Notes</a>
+                <a href="#insights" class="menu-link">Field Notes</a>
             </li>
             <li>
-                <a href="#vision" class="menu-link current">The Vision</a>
+                <a href="#vision" class="menu-link">The Vision</a>
             </li>
             <li>
                 <a href="about.html" class="menu-link">About</a>
@@ -2050,329 +1143,173 @@ footer .footer-inner .footer-h { font-weight: 600; }
         </nav>
     </aside>
 
-    <main id="main-content">
-        <!-- Hero -->
-        <section class="hero" id="home" data-hero="light">
-            <div class="hero-background">
-                <picture>
-                    <source media="(min-width: 1024px)" srcset="assets/images/hero-wide.webp" type="image/webp">
-                    <source media="(min-width: 1024px)" srcset="assets/images/hero-wide.jpg" type="image/jpeg">
-                    <source srcset="assets/images/hero.webp" type="image/webp">
-                    <img src="assets/images/hero.png" alt="Futuristic figure in flowing white garments" fetchpriority="high" width="1536" height="768">
-                </picture>
-            </div>
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <div class="hero-main">
-                    <p class="hero-eyebrow">Free &middot; No signup &middot; Runs in your browser</p>
-                    <h1 class="hero-headline">
-                        <span class="hero-line"><span class="hero-line-inner">Free binaural beats</span></span>
-                        <span class="hero-line"><span class="hero-line-inner">for a quieter mind.</span></span>
-                    </h1>
-                    <p class="hero-sub">Sound sessions generated live as you listen. 10 Hz alpha for the moments a nervous system will not settle, 40 Hz gamma for one clear task, delta for lights out.</p>
-                    <nav class="hero-rows" aria-label="Start a session">
-                        <a class="hero-row" href="frequency.html">
-                            <span class="hero-row-icon is-filled"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></span>
-                            <span class="hero-row-text">
-                                <span class="hero-row-label">10 Hz &middot; Calm</span>
-                                <span class="hero-row-meta">Alpha &middot; 11:00</span>
-                            </span>
-                        </a>
-                        <a class="hero-row" href="40hz.html">
-                            <span class="hero-row-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></span>
-                            <span class="hero-row-text">
-                                <span class="hero-row-label">40 Hz &middot; Focus</span>
-                                <span class="hero-row-meta">Gamma &middot; 11:00 or loop</span>
-                            </span>
-                        </a>
-                        <a class="hero-row" href="sleep.html">
-                            <span class="hero-row-icon"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></span>
-                            <span class="hero-row-text">
-                                <span class="hero-row-label">Delta &middot; Sleep</span>
-                                <span class="hero-row-meta">30:00 &middot; No headphones</span>
-                            </span>
-                        </a>
-                    </nav>
-                    <p class="hero-note">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/></svg>
-                        <span>Headphones on for 10 Hz and 40 Hz</span>
-                    </p>
+    <main id="main-content" class="vq">
+        <!-- 1 · Awake: three sessions that play right here -->
+        <section class="ch hero" id="top" aria-labelledby="home-h1">
+            <figure class="fig"><img src="assets/images/home/fig-headset.webp" alt="A figure in profile, eyes closed, wearing a clear helmet with built-in headphones" width="1060" height="816" fetchpriority="high"></figure>
+            <div class="wrap"><div class="col">
+                <p class="lbl">Generated live in your browser &middot; No signup</p>
+                <h1 id="home-h1">Free binaural beats for a quieter mind.</h1>
+                <p class="lede">Binaural beats for calm and focus, on headphones. Brown noise for sleep, on any speaker.</p>
+                <div class="player" id="sessions">
+                    <div class="grp" role="group" aria-labelledby="grp-bb">
+                    <p class="gl spec" id="grp-bb"><span>Binaural beats</span><span aria-hidden="true">&middot;</span><span>Headphones</span></p>
+                    <div class="row ilisten" data-id="10hz" data-hz="10" data-l="200" data-r="210" data-min="11" data-name="10 Hz Calm">
+                        <button type="button" class="pb ilisten-btn" aria-pressed="false" aria-label="Play 10 Hz Calm on this page"><svg class="i-play" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 1l9 6-9 6z"/></svg><svg class="i-pause" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3v12H2zM7 1h3v12H7z"/></svg></button>
+                        <a class="nm" href="frequency.html">10 Hz &middot; Calm</a>
+                        <span class="spec">Alpha &middot; <span class="ilisten-time">11:00</span><span class="ilisten-state"></span></span>
+                        <a class="go" href="frequency.html" tabindex="-1" aria-hidden="true"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                    <div class="row ilisten" data-id="40hz" data-hz="40" data-l="200" data-r="240" data-min="11" data-name="40 Hz Focus">
+                        <button type="button" class="pb ilisten-btn" aria-pressed="false" aria-label="Play 40 Hz Focus on this page"><svg class="i-play" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 1l9 6-9 6z"/></svg><svg class="i-pause" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3v12H2zM7 1h3v12H7z"/></svg></button>
+                        <a class="nm" href="40hz.html">40 Hz &middot; Focus</a>
+                        <span class="spec">Gamma &middot; <span class="ilisten-time">11:00</span><span class="ilisten-state"></span></span>
+                        <a class="go" href="40hz.html" tabindex="-1" aria-hidden="true"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                    </div>
+                    <div class="grp" role="group" aria-labelledby="grp-bn">
+                    <p class="gl spec" id="grp-bn"><span>Brown noise</span><span aria-hidden="true">&middot;</span><span>Any speaker</span></p>
+                    <div class="row ilisten" data-id="sleep" data-src="/assets/audio/sleep-30.m4a" data-min="30" data-name="Sleep">
+                        <button type="button" class="pb ilisten-btn" aria-pressed="false" aria-label="Play Sleep on this page"><svg class="i-play" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 1l9 6-9 6z"/></svg><svg class="i-pause" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3v12H2zM7 1h3v12H7z"/></svg></button>
+                        <a class="nm" href="sleep.html">Sleep</a>
+                        <span class="spec">Fades out &middot; <span class="ilisten-time">30:00</span><span class="ilisten-state"></span></span>
+                        <a class="go" href="sleep.html" tabindex="-1" aria-hidden="true"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                    </div>
                 </div>
-                <a href="#sessions" class="hero-cue">Decoding the algorithm of human resilience &darr;</a>
+                <p class="status spec" id="status"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="stA">Ready</span><span class="sep" aria-hidden="true">&middot;</span><span id="stB"></span><span class="sep" aria-hidden="true">&middot;</span><span id="stC"></span></p>
+                <p class="sr" id="live" aria-live="polite"></p>
+                <p class="heln"><span lang="he" dir="rtl">בעברית: <a href="/he/teder-10hz.html" hreflang="he">הרגעה</a> &middot; <a href="/he/teder-40hz.html" hreflang="he">ריכוז</a> &middot; <a href="/he/sheina.html" hreflang="he">שינה</a></span></p>
+            </div></div>
+        </section>
+
+        <!-- 2 · The signal: what a binaural beat is, drawn true to the sound -->
+        <section class="ch signal" id="signal" aria-labelledby="signal-h">
+            <figure class="fig"><img src="assets/images/home/fig-circuit.webp" alt="A figure in profile inside a glowing glass helmet lined with fine circuitry" width="1060" height="816" loading="lazy" decoding="async"></figure>
+            <div class="wrap">
+                <div class="col">
+                    <p class="lbl">The Signal</p>
+                    <h2 id="signal-h">Two tones. One in each ear. You hear a third.</h2>
+                    <p class="copy">The pulse isn't in either ear. It's what your hearing makes of the small gap between the two tones. Pick a band or drag to change it.</p>
+                    <div class="scope" role="group" aria-label="Binaural beat demonstration">
+                        <div class="tr"><span class="spec">Left ear</span><svg viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path id="pL"/></svg><span class="v">200.0 Hz</span></div>
+                        <div class="tr"><span class="spec">Right ear</span><svg viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path id="pR"/></svg><span class="v" id="vR">210.0 Hz</span></div>
+                        <div class="tr b"><span class="spec">The beat</span><svg viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path id="pB"/></svg><span class="v" id="vB">10.0 Hz</span></div>
+                        <div class="chips" id="chips" role="group" aria-label="Bands">
+                            <button type="button" class="chip" data-at="2" aria-pressed="false">Delta</button><button type="button" class="chip" data-at="6" aria-pressed="false">Theta</button><button type="button" class="chip" data-at="10" aria-pressed="true">Alpha</button><button type="button" class="chip" data-at="20" aria-pressed="false">Beta</button><button type="button" class="chip" data-at="40" aria-pressed="false">Gamma</button>
+                        </div>
+                        <div class="slide"><span aria-hidden="true">1 Hz</span><input class="rng" id="beat" type="range" min="1" max="40" step="0.5" value="10" aria-label="Beat frequency" aria-valuetext="10 hertz, alpha band"><span aria-hidden="true">40 Hz</span></div>
+                        <p class="bandline" id="bl" aria-live="polite"><b>Alpha</b><span>8&ndash;13 Hz &middot; on an EEG, strongest awake, calm, eyes closed.</span><a href="/bands/alpha.html">Read the evidence &rarr;</a></p>
+                        <button type="button" class="hear" id="hear" aria-pressed="false"><span class="c"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span><span id="hearT">Hear it &middot; headphones</span></button>
+                        <p class="caveat">Whether listening changes mood or focus is still being studied, and results so far are mixed. Each band page shows what the evidence supports, and what it doesn't. Self-care sound, not medical advice.</p>
+                    </div>
+                </div>
+                <nav class="bidx" aria-labelledby="bidx-h">
+                    <p class="lbl" id="bidx-h">The evidence, band by band</p>
+                    <ul>
+                        <li><a href="/bands/delta.html"><b>Delta</b><span>0.5&ndash;4 Hz &middot; Sleep</span></a></li>
+                        <li><a href="/bands/theta.html"><b>Theta</b><span>4&ndash;8 Hz &middot; Drift</span></a></li>
+                        <li><a href="/bands/alpha.html"><b>Alpha</b><span>8&ndash;13 Hz &middot; Calm</span></a></li>
+                        <li><a href="/bands/beta.html"><b>Beta</b><span>13&ndash;30 Hz &middot; Alert</span></a></li>
+                        <li><a href="/bands/gamma.html"><b>Gamma</b><span>30&ndash;100 Hz &middot; Focus</span></a></li>
+                        <li><a href="/rem-sleep.html"><b>REM sleep</b><span>The dreaming stage</span></a></li>
+                    </ul>
+                    <p class="heln"><span lang="he" dir="rtl">בעברית: <a href="/he/delta-waves.html" hreflang="he">גלי דלתא</a> &middot; <a href="/he/theta-waves.html" hreflang="he">גלי תטא</a> &middot; <a href="/he/alpha-waves.html" hreflang="he">גלי אלפא</a> &middot; <a href="/he/beta-waves.html" hreflang="he">גלי בטא</a> &middot; <a href="/he/gamma-waves.html" hreflang="he">גלי גמא</a> &middot; <a href="/he/shnat-rem.html" hreflang="he">שנת REM</a></span></p>
+                </nav>
+                <div class="tiles">
+                    <a class="tile app" href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=home" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><b>The free app</b><small>22 frequencies &middot; No signup</small></span><span class="ar" aria-hidden="true">&#8599;</span></a>
+                    <a class="tile" href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer"><svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="26" height="20" rx="5"/><path d="M11 7l7 4-7 4z"/></svg><span><b>YouTube</b><small>Longer sessions</small></span><span class="ar" aria-hidden="true">&#8599;</span></a>
+                    <a class="tile" href="frequencies.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg><span><b>All sessions</b><small>Calm &middot; Focus &middot; Sleep</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+                    <a class="tile" href="book.html"><img src="assets/images/menu-book.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>The Book</b><small>Art book &middot; $38</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+                </div>
             </div>
         </section>
 
-        <!-- What ECHO.11 is — moved out of the hero, unchanged -->
-        <section class="hero-summary-section" aria-label="About ECHO.11">
-            <p class="hero-summary reveal">ECHO.11 is two things in one place. Two free frequency sessions — 10Hz for the moments a nervous system will not settle, 40Hz for the hours that need one clear task — and a body of writing on where consumer psychology and generative AI actually meet. Both come from the same question: what makes a mind resilient when the noise does not stop.</p>
-        </section>
-
-
-        <!-- The Sessions -->
-        <section class="sessions-home" id="sessions">
-            <h2 class="section-label reveal">The Sessions</h2>
-            <div class="sessions-home-grid">
-                <div class="home-session-cell reveal">
-                    <a class="home-session-card" href="frequency.html">
-                        <span class="home-session-band">Alpha Wave · 11:00 · Free</span>
-                        <span class="home-session-hz">10 Hz · Calm</span>
-                        <p class="home-session-use">For the moments your mind won't slow down.</p>
-                        <span class="home-session-play">Play →</span>
-                    </a>
-                    <a class="home-session-he" href="/he/teder-10hz.html" lang="he" dir="rtl" hreflang="he">בעברית ←</a>
-                </div>
-                <div class="home-session-cell reveal">
-                    <a class="home-session-card" href="40hz.html">
-                        <span class="home-session-band">Gamma Wave · 11:00 or loop · Free</span>
-                        <span class="home-session-hz">40 Hz · Focus</span>
-                        <p class="home-session-use">For deep work — press play and start the task.</p>
-                        <span class="home-session-play">Play →</span>
-                    </a>
-                    <a class="home-session-he" href="/he/teder-40hz.html" lang="he" dir="rtl" hreflang="he">בעברית ←</a>
-                </div>
-                <div class="home-session-cell reveal">
-                    <a class="home-session-card" href="sleep.html">
-                        <span class="home-session-band">No headphones · 30:00 · Free</span>
-                        <span class="home-session-hz">Delta · Sleep</span>
-                        <p class="home-session-use">For lights out — a speaker on the bedside table, then silence.</p>
-                        <span class="home-session-play">Play →</span>
-                    </a>
-                    <a class="home-session-he" href="/he/sheina.html" lang="he" dir="rtl" hreflang="he">בעברית ←</a>
-                </div>
-            </div>
-            <div class="home-yt reveal" id="youtube">
-                <p class="home-yt-label">Longer versions on YouTube</p>
-                <div class="home-yt-grid">
-                    <figure class="home-yt-item">
-                        <button type="button" class="yt-facade" data-yt="ta6u4jEJdp8"
-                            aria-label="Play Brown Noise for Sleep, 10 hours, dark screen (YouTube)">
-                            <picture>
-                                <source type="image/webp" srcset="https://i.ytimg.com/vi_webp/ta6u4jEJdp8/maxresdefault.webp">
-                                <img class="yt-thumb" src="https://i.ytimg.com/vi/ta6u4jEJdp8/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
-                            </picture>
-                            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
-                        </button>
-                        <figcaption>Sleep · 10 hours of brown noise</figcaption>
-                    </figure>
-                    <figure class="home-yt-item">
-                        <button type="button" class="yt-facade" data-yt="1Q91omkK7Io"
-                            aria-label="Play Deep Focus, 40 Hz gamma binaural beats for studying, 2 hours (YouTube)">
-                            <picture>
-                                <source type="image/webp" srcset="https://i.ytimg.com/vi_webp/1Q91omkK7Io/maxresdefault.webp">
-                                <img class="yt-thumb" src="https://i.ytimg.com/vi/1Q91omkK7Io/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
-                            </picture>
-                            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
-                        </button>
-                        <figcaption>Focus · 2 hours at 40 Hz</figcaption>
-                    </figure>
-                    <figure class="home-yt-item">
-                        <button type="button" class="yt-facade" data-yt="52V1dwB3ldU"
-                            aria-label="Play Calm Music for an Anxious Mind, 432 Hz, 1 hour (YouTube)">
-                            <picture>
-                                <source type="image/webp" srcset="https://i.ytimg.com/vi_webp/52V1dwB3ldU/maxresdefault.webp">
-                                <img class="yt-thumb" src="https://i.ytimg.com/vi/52V1dwB3ldU/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
-                            </picture>
-                            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
-                        </button>
-                        <figcaption>Calm · 1 hour of 432 Hz music</figcaption>
-                    </figure>
-                </div>
-                <p class="sessions-home-yt">They keep playing with the screen off in the YouTube app. · <a href="https://www.youtube.com/@shira_sarid?sub_confirmation=1" target="_blank" rel="noopener noreferrer" data-yt-out="home-subscribe">Subscribe on YouTube</a></p>
-            </div>
-        </section>
-
-        <!-- Insights -->
-        <section class="insights" id="insights">
-            <div class="insights-inner">
-                <div class="insights-header reveal">
-                    <h2>Field Notes</h2>
-                    <p>Selected essays on psychology, AI, and quieter digital spaces.</p>
-                    <p>They cover the psychology underneath AI adoption — why capable people stall in front of a blank prompt, why using a tool can feel like cheating, and what shifts when the bottleneck turns out to be belief rather than technology.</p>
-                </div>
-                
-                <div class="articles-grid">
+        <!-- 3 · Field Notes -->
+        <section class="notes light" id="insights" aria-labelledby="notes-h" data-ga-placement="field_notes">
+            <div class="wrap">
+                <p class="lbl">The editorial &middot; Ideas in practice</p>
+                <h2 id="notes-h">Field Notes</h2>
+                <p class="sub">Essays at the edge of AI, human behavior and design.</p>
+                <div class="ngrid">
                     <!-- FIELD-NOTES:START (auto-updated from Substack by tools/update_field_notes.py; edit tools/field-notes-overrides.json, not this block) -->
-                    <article class="article-card featured reveal">
-                        <div class="article-content">
-                            <span class="article-badge">Latest</span>
-                            <h3>Digital Vertigo: The Cognitive Tax of Building an Identity on Shifting Ground</h3>
-                            <p class="subtitle">We&amp;#8217;re told to be human, then pushed to act like robots for the algorithm. How do you build an identity when the platforms are losing theirs?</p>
-                            <a href="https://shirasarid.substack.com/p/digital-vertigo-the-cognitive-tax" target="_blank" rel="noopener noreferrer" class="read-more">Read: Digital Vertigo</a>
-                        </div>
-                        <div class="article-image">
-                            <img src="assets/images/notes/digital-vertigo-the-cognitive-tax.webp" alt="" loading="lazy" width="1200" height="600">
-                        </div>
-                    </article>
+                    <a class="story" href="https://shirasarid.substack.com/p/digital-vertigo-the-cognitive-tax" target="_blank" rel="noopener noreferrer">
+                        <div class="ph"><img src="assets/images/notes/digital-vertigo-the-cognitive-tax.webp" alt="" loading="lazy" width="1200" height="600"></div>
+                        <p class="figl spec"><span class="dotA" aria-hidden="true"></span>Fig. 01 &middot; Latest</p>
+                        <h3>Digital Vertigo: The Cognitive Tax of Building an Identity on Shifting Ground</h3>
+                        <p class="dek">We’re told to be human, then pushed to act like robots for the algorithm. How do you build an identity when the platforms are losing theirs?</p>
+                        <p class="meta spec">Read on Substack &#8599;</p>
+                    </a>
 
-                    <article class="article-card reveal">
-                        <div class="article-content">
-                            <h3>The fear of being transparent: how artificial intelligence is rewiring our brains.</h3>
-                            <p class="subtitle">The paradox of authenticity, and the moment when we censor our own voice just so that the machine will approve of us.</p>
-                            <a href="https://shirasarid.substack.com/p/the-fear-of-being-transparent-how" target="_blank" rel="noopener noreferrer" class="read-more">Read: The fear of being transparent</a>
-                        </div>
-                        <div class="article-image">
-                            <img src="assets/images/notes/the-fear-of-being-transparent-how.webp" alt="" loading="lazy" width="1200" height="800">
-                        </div>
-                    </article>
+                    <a class="story" href="https://shirasarid.substack.com/p/the-fear-of-being-transparent-how" target="_blank" rel="noopener noreferrer">
+                        <div class="ph"><img src="assets/images/notes/the-fear-of-being-transparent-how.webp" alt="" loading="lazy" width="1200" height="800"></div>
+                        <p class="figl spec"><span class="dotA" aria-hidden="true"></span>Fig. 02 &middot; Essay</p>
+                        <h3>The fear of being transparent: how artificial intelligence is rewiring our brains.</h3>
+                        <p class="dek">The paradox of authenticity, and the moment when we censor our own voice just so that the machine will approve of us.</p>
+                        <p class="meta spec">Read on Substack &#8599;</p>
+                    </a>
 
-                    <article class="article-card reverse reveal">
-                        <div class="article-content">
-                            <h3>An AI asked me what makes me uncomfortable about AI. I needed a minute.</h3>
-                            <p class="subtitle">Three questions from Anthropic's public interview, and the rule I didn't know I had. Sep 30, 2026</p>
-                            <a href="https://substack.com/home/post/p-218151990" target="_blank" rel="noopener noreferrer" class="read-more">Read: An AI asked me</a>
-                        </div>
-                        <div class="article-image">
-                            <img src="assets/images/ai-asked-me.webp" alt="A silver sofa and an ivory armchair on a pale rock under a deep teal sky with soft clouds" loading="lazy" width="966" height="967" style="object-position: center 80%">
-                        </div>
-                    </article>
+                    <a class="story" href="https://substack.com/home/post/p-218151990" target="_blank" rel="noopener noreferrer">
+                        <div class="ph"><img src="assets/images/ai-asked-me.webp" alt="A silver sofa and an ivory armchair on a pale rock under a deep teal sky with soft clouds" loading="lazy" width="966" height="967" style="object-position: center 80%"></div>
+                        <p class="figl spec"><span class="dotA" aria-hidden="true"></span>Fig. 03 &middot; Essay</p>
+                        <h3>An AI asked me what makes me uncomfortable about AI. I needed a minute.</h3>
+                        <p class="dek">Three questions from Anthropic's public interview, and the rule I didn't know I had. Sep 30, 2026</p>
+                        <p class="meta spec">Read on Substack &#8599;</p>
+                    </a>
                     <!-- FIELD-NOTES:END -->
                 </div>
-                
-                <!-- More Articles CTA -->
-                <div class="more-articles reveal">
-                    <p>Explore more thoughts on AI, psychology, and the future of human potential.</p>
-                    <a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer" class="more-articles-btn">
-                        All field notes
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </a>
-                </div>
+                <a class="more" href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Explore all Field Notes &rarr;</a>
             </div>
         </section>
 
-        <!-- The bands — an index row, not a nav. Cards are hairline only:
-             no images, so the row stays quiet next to the session cards. -->
-        <section class="bands" id="bands">
-            <div class="bands-inner">
-                <h2 class="section-label reveal">The Bands</h2>
-                <p class="bands-line reveal">Five frequency bands, what the research says about each, and what it does not. Plus <a href="/rem-sleep.html">REM sleep</a>, the dreaming stage.</p>
-                <div class="bands-row reveal">
-                    <a class="band-card" href="/bands/delta.html">
-                        <span class="band-name">Delta waves</span>
-                        <span class="band-hz">0.5&ndash;4 Hz</span>
-                        <span class="band-state">Sleep</span>
-                    </a>
-                    <a class="band-card" href="/bands/theta.html">
-                        <span class="band-name">Theta</span>
-                        <span class="band-hz">4&ndash;8 Hz</span>
-                        <span class="band-state">Drift</span>
-                    </a>
-                    <a class="band-card" href="/bands/alpha.html">
-                        <span class="band-name">Alpha</span>
-                        <span class="band-hz">8&ndash;13 Hz</span>
-                        <span class="band-state">Calm</span>
-                    </a>
-                    <a class="band-card" href="/bands/beta.html">
-                        <span class="band-name">Beta</span>
-                        <span class="band-hz">13&ndash;30 Hz</span>
-                        <span class="band-state">Alert</span>
-                    </a>
-                    <a class="band-card" href="/bands/gamma.html">
-                        <span class="band-name">Gamma</span>
-                        <span class="band-hz">30&ndash;100 Hz</span>
-                        <span class="band-state">Focus</span>
-                    </a>
+        <!-- 4 · The vision, eyes closed -->
+        <section class="ch vision" id="vision" aria-labelledby="vision-h">
+            <figure class="fig"><img src="assets/images/home/fig-light.webp" alt="A figure in a luminous translucent hood, looking up through soft points of light" width="1060" height="816" loading="lazy" decoding="async"></figure>
+            <div class="wrap"><div class="col">
+                <p class="lbl">The Vision</p>
+                <h2 id="vision-h">Psychology first, pixels second.</h2>
+                <p>With a background in consumer psychology, I use generative AI to strip away the excess and build digital spaces that feel human, intuitive and calm. How do we stay human in a world that never goes quiet?</p>
+                <a class="auth" href="about.html"><img src="assets/images/shira-sarid.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span><b>Shira Sarid</b><span class="spec">About Echo.11 &rarr;</span></span></a>
+            </div></div>
+            <div class="strip" id="subscribe">
+                <div class="wrap">
+                    <p class="say">Eleven minutes. Headphones on. That's all it asks.</p>
+                    <div class="cta2">
+                        <a class="btn aq" href="#top"><span class="c"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span>Listen</a>
+                        <button type="button" class="btn" id="subB" aria-expanded="false" aria-controls="subF"><span class="c"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x=".5" y=".5" width="13" height="10" rx="1.5"/><path d="M1 1l6 5 6-5"/></svg></span>Field Notes by email</button>
+                    </div>
+                    <div class="subf" id="subF" hidden>
+                        <p>New essays on psychology, AI and quieter digital spaces, by email. The form below is Substack's.</p>
+                    </div>
                 </div>
-                <p class="bands-line bands-he reveal"><span lang="he" dir="rtl">בעברית: <a href="/he/delta-waves.html" hreflang="he">גלי דלתא</a> &middot; <a href="/he/theta-waves.html" hreflang="he">גלי תטא</a> &middot; <a href="/he/alpha-waves.html" hreflang="he">גלי אלפא</a> &middot; <a href="/he/beta-waves.html" hreflang="he">גלי בטא</a> &middot; <a href="/he/gamma-waves.html" hreflang="he">גלי גמא</a> &middot; <a href="/he/shnat-rem.html" hreflang="he">שנת REM</a></span></p>
+                <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path id="w1"/><path id="w2"/><path id="w3"/></svg>
             </div>
         </section>
 
-        <!-- Vision -->
-        <section class="vision" id="vision">
-            <h2 class="section-label reveal">The Vision</h2>
-            <div class="vision-content reveal-lines">
-                <p>
-                    <span class="reveal-line"><strong>Psychology First, Pixels Second.</strong> With a background in consumer psychology, I use generative AI to strip away the excess and build digital spaces that feel human, intuitive, and calm.</span>
-                </p>
-            </div>
-            <div class="vision-image reveal">
-                <picture><source srcset="assets/images/astro-eyes-closed.webp" type="image/webp"><img src="assets/images/astro-eyes-closed.png" alt="Close-up portrait of a woman astronaut, eyes closed" loading="lazy" width="1456" height="816"></picture>
-                <picture class="awaken-open"><source srcset="assets/images/astro-eyes-open.webp" type="image/webp"><img src="assets/images/astro-eyes-open.png" alt="Close-up portrait of woman astronaut, eyes opening as you scroll" loading="lazy" width="1456" height="816"></picture>
-            </div>
-
-            <!-- The approach folded in, and seated between the two portraits:
-                 the cross-fade plate closes the Vision text, the three columns
-                 keep it from touching the footer plate. -->
-            <div class="pillars-grid reveal">
-                <div class="pillar">
-                    <h3>The Human Edge</h3>
-                    <p>Technology is code; intuition is the spark.</p>
-                </div>
-                <div class="pillar">
-                    <h3>Generative AI</h3>
-                    <p>AI as an instrument of precision and focus, not just output.</p>
-                </div>
-                <div class="pillar">
-                    <h3>Future-Proof Strategy</h3>
-                    <p>Algorithms change daily; human nature does not.</p>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- Substack subscribe: loading="lazy" keeps the iframe off the initial load -->
-        <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
-            <div class="subscribe-inner reveal">
-                <h2 class="section-label" id="subscribe-title">Field Notes by email</h2>
-                <p>New essays on psychology, AI, and quieter digital spaces, straight to your inbox.</p>
-                <iframe class="subscribe-frame"
-                    src="https://shirasarid.substack.com/embed"
-                    title="Subscribe to Shira Sarid on Substack"
-                    loading="lazy"
-                    width="480" height="320"
-                    scrolling="no"></iframe>
-            </div>
-        </section>
-
+        <!-- 5 · Eyes open -->
+        <figure class="open">
+            <img src="assets/images/astro-eyes-open-960.webp" srcset="assets/images/astro-eyes-open-480.webp 480w, assets/images/astro-eyes-open-960.webp 960w, assets/images/astro-eyes-open.webp 1456w" sizes="100vw" alt="Close-up of a face inside a space helmet, eyes open" width="1456" height="816" loading="lazy" decoding="async">
+            <figcaption class="lbl">Eyes open</figcaption>
+        </figure>
     </main>
 
-    <!-- Footer -->
-    <div class="footer-banner">
-        <picture><source srcset="assets/images/astro-eyes-closed.webp" type="image/webp"><img src="assets/images/astro-eyes-closed.png" alt="Astronaut helmet closeup" loading="lazy" width="1456" height="816"></picture>
-    </div>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">ECHO.11</div>
-            
-            <div class="footer-contact">
-                <p class="footer-h">Let's connect in the noise</p>
-                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
-            </div>
-            
-            <div class="footer-column">
-                <p class="footer-h">Channels</p>
-                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
-                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
-            </div>
-            
-            <div class="footer-column">
-                <p class="footer-h">Explore</p>
-                <a href="/about.html">About</a>
-                <a href="/bands/">The Science</a>
-                <a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes</a>
-                <a href="/frequencies.html">Sessions</a>
-            </div>
-            
-            <div class="footer-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
-                </svg>
-            </div>
-        </div>
-        
-        <div class="footer-legal">
-            <p>© 2026 ECHO.11 (echo11) by Shira Sarid. All rights reserved.</p>
-            <div class="footer-legal-links">
-                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast — archive</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="accessibility.html">Accessibility</a>
-            </div>
-        </div>
-    </footer>
+    <!-- SITE-FOOTER:START (written by tools/site_footer.py) -->
+<footer class="site-foot">
+<div class="sf-wrap">
+<div class="sf-grid">
+<div><p class="sf-mark">ECHO.11</p><p class="sf-stat"><span class="sf-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Generated live &middot; No signup</p></div>
+<div><p class="sf-h">Contact</p><ul><li><a href="mailto:shirasarid@gmail.com">Write to Shira &rarr;</a></li></ul></div>
+<div><p class="sf-h">Channels</p><ul><li><a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li></ul></div>
+<div><p class="sf-h">Explore</p><ul><li><a href="/frequencies.html">Sessions</a></li><li><a href="/bands/">The Science</a></li><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes</a></li><li><a href="/book.html">The Book</a></li><li><a href="/about.html">About</a></li></ul></div>
+<div><p class="sf-h">Legal</p><ul><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></div>
+</div>
+<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) by Shira Sarid</p><p>Sound for self-care. Not medical advice.</p></div>
+</div>
+</footer>
+<!-- SITE-FOOTER:END -->
 
     <!-- Accessibility Widget -->
     <div class="a11y-widget">
@@ -2413,6 +1350,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
         </div>
     </div>
 
+
     <script>
         // Menu
         const hamburger = document.getElementById('hamburger');
@@ -2444,37 +1382,6 @@ footer .footer-inner .footer-h { font-weight: 600; }
             if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
         });
 
-        // Reveal
-        const revealElements = document.querySelectorAll('.reveal, .reveal-lines');
-        // Very old browsers without IntersectionObserver: show everything
-        if (!('IntersectionObserver' in window)) revealElements.forEach(el => el.classList.add('instant', 'visible'));
-        else {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-
-        revealElements.forEach(el => observer.observe(el));
-
-        // Anything in the first viewport is shown at once, without the fade
-        revealElements.forEach(el => {
-            if (el.getBoundingClientRect().top < window.innerHeight) {
-                el.classList.add('instant', 'visible');
-            }
-        });
-
-        window.addEventListener('load', () => {
-            revealElements.forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight) el.classList.add('instant', 'visible');
-            });
-        });
-        }
-
-        // No timed fallback: text below the fold appears only as the reader scrolls to it.
-        // (The text is in the HTML either way, so search engines still read all of it.)
-
         // Custom Cursor Dot
         const cursorDot = document.querySelector('.cursor-dot');
         
@@ -2489,27 +1396,6 @@ footer .footer-inner .footer-h { font-weight: 600; }
             interactiveElements.forEach(el => {
                 el.addEventListener('mouseenter', () => cursorDot.classList.add('hover'));
                 el.addEventListener('mouseleave', () => cursorDot.classList.remove('hover'));
-            });
-        }
-
-        // Hero Parallax Effect
-        const heroContent = document.querySelector('.hero-content');
-        const heroBackground = document.querySelector('.hero-background');
-        const hero = document.querySelector('.hero');
-
-        if (heroContent && heroBackground && hero) {
-            window.addEventListener('scroll', () => {
-                const scrolled = window.pageYOffset;
-                const heroHeight = hero.offsetHeight;
-                
-                if (scrolled < heroHeight) {
-                    // Background moves slower (parallax effect)
-                    heroBackground.style.transform = `translateY(${scrolled * 0.4}px)`;
-                    
-                    // Text moves up as user scrolls
-                    heroContent.style.transform = `translateY(${-scrolled * 0.3}px)`;
-                    heroContent.style.opacity = 1 - (scrolled / heroHeight) * 0.8;
-                }
             });
         }
 
@@ -2595,39 +1481,146 @@ footer .footer-inner .footer-h { font-weight: 600; }
                 banner.style.display = 'none';
             });
         })();
-
-        // Awakening cross-fade — scroll-linked, all browsers.
-        // (CSS view() timelines can't track here; see the CSS comment.)
-        (function () {
-            const open = document.querySelector('.awaken-open');
-            if (!open) return;
-            const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-            function update() {
-                if (rm.matches) { open.style.opacity = ''; return; }
-                const r = open.parentElement.getBoundingClientRect();
-                const vh = window.innerHeight;
-                // 0 as the image enters from below → 1 when its top nears mid-viewport
-                const progress = (vh - r.top) / (vh * 0.55);
-                open.style.opacity = Math.min(1, Math.max(0, progress));
-            }
-
-            let ticking = false;
-            window.addEventListener('scroll', () => {
-                if (!ticking) {
-                    ticking = true;
-                    requestAnimationFrame(() => { update(); ticking = false; });
-                }
-            }, { passive: true });
-            window.addEventListener('resize', update, { passive: true });
-            update();
-        })();
     </script>
-    <!-- YouTube facade: below the fold, so load its script after the page, off the LCP path -->
-    <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
-    <script src="assets/js/site-header.js?v=20261209" defer></script>
+    <!-- Home players: the session rows are .ilisten blocks. listen-inline.js (the same engine and GA events as the band pages)
+         is fetched on the first press of a play button, never on page load. -->
+    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261204';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <script>
+    (function () {
+        'use strict';
+        var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var $ = function (s) { return document.querySelector(s); };
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        var rows = [].slice.call(document.querySelectorAll('.row.ilisten'));
+        var status = $('#status'), live = $('#live');
+        var demo = null, demoCtx = null;
+
+        function clockText() { var d = new Date(); return 'Your time ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+        function setStatus(a, b, c) { $('#stA').textContent = a; $('#stB').textContent = b; $('#stC').textContent = c; }
+        function idle() { status.classList.remove('live'); setStatus('Ready', '', clockText()); }
+        idle();
+        setInterval(function () { if (!status.classList.contains('live')) $('#stC').textContent = clockText(); }, 15000);
+
+        /* the status line reports what is really playing: the audio device's
+           own sample rate for the live tones, the file for sleep */
+        function player(row) {
+            var ps = window.EchoListen ? window.EchoListen.players : [];
+            for (var i = 0; i < ps.length; i++) if (ps[i].box === row) return ps[i];
+            return null;
+        }
+        function onRow(row) {
+            if (row.classList.contains('is-playing')) {
+                stopDemo();
+                var p = player(row), name = row.getAttribute('data-name');
+                status.classList.add('live');
+                if (row.hasAttribute('data-src')) setStatus('Playing', 'Brown noise', 'A speaker is fine');
+                else setStatus('Live' + (p && p.ctx ? ' · ' + (p.ctx.sampleRate / 1000).toFixed(1).replace('.0', '') + ' kHz' : ''), row.getAttribute('data-hz') + ' Hz beat', 'Headphones on');
+                live.textContent = 'Playing ' + name;
+            } else if (!rows.some(function (r) { return r.classList.contains('is-playing'); }) && !demo) {
+                idle();
+                live.textContent = 'Paused';
+            }
+        }
+        var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { onRow(m.target); }); });
+        rows.forEach(function (r) { mo.observe(r, { attributes: true, attributeFilter: ['class'] }); });
+
+        /* the signal: two tones and their sum, drawn true to the sound (slowed so it can be seen) */
+        var BANDS = [
+            { n: 'Delta', lo: 0.5, hi: 4, seen: 'dominant in deep, dreamless sleep', href: '/bands/delta.html' },
+            { n: 'Theta', lo: 4, hi: 8, seen: 'seen as you drift off', href: '/bands/theta.html' },
+            { n: 'Alpha', lo: 8, hi: 13, seen: 'strongest awake, calm, eyes closed', href: '/bands/alpha.html' },
+            { n: 'Beta', lo: 13, hi: 30, seen: 'active thinking and alertness', href: '/bands/beta.html' },
+            { n: 'Gamma', lo: 30, hi: 100, seen: 'tied in studies to attention', href: '/bands/gamma.html' }
+        ];
+        var beat = $('#beat');
+        function bandOf(f) { for (var i = 0; i < BANDS.length; i++) if (f >= BANDS[i].lo && f < BANDS[i].hi) return BANDS[i]; return BANDS[4]; }
+        function path(id, fn, n) {
+            var d = '';
+            for (var i = 0; i <= n; i++) { var x = i / n * 600, y = 23 + fn(i / n) * 19; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+            $(id).setAttribute('d', d);
+        }
+        function draw() {
+            var b = +beat.value, carrier = 26, fR = carrier + 0.6 + b * 0.12, band = bandOf(b), T = 2 * Math.PI;
+            path('#pL', function (t) { return Math.sin(T * carrier * t); }, 600);
+            path('#pR', function (t) { return Math.sin(T * fR * t); }, 600);
+            path('#pB', function (t) { return (Math.sin(T * carrier * t) + Math.sin(T * fR * t)) / 2; }, 1200);
+            $('#vR').textContent = (200 + b).toFixed(1) + ' Hz';
+            $('#vB').textContent = b.toFixed(1) + ' Hz';
+            beat.setAttribute('aria-valuetext', b + ' hertz, ' + band.n.toLowerCase() + ' band');
+            beat.style.setProperty('--p', ((b - 1) / 39 * 100) + '%');
+            [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', String(c.textContent === band.n)); });
+            $('#bl').innerHTML = '<b>' + band.n + '</b><span>' + band.lo + '–' + band.hi + ' Hz · on an EEG, ' + band.seen + '.</span><a href="' + band.href + '">Read the evidence →</a>';
+            if (demo) { demo.r.frequency.setTargetAtTime(200 + b, demoCtx.currentTime, 0.05); $('#hearT').textContent = 'Stop · ' + b + ' Hz'; }
+        }
+        beat.addEventListener('input', draw);
+        $('#chips').addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) { beat.value = c.getAttribute('data-at'); draw(); } });
+        draw();
+
+        /* Hear it: the site's own recipe, 200 Hz left and 200 + beat right, level 0.2, 1.5 s in, 0.9 s out */
+        function stopDemo() {
+            if (!demo) return;
+            var d = demo, t = demoCtx.currentTime;
+            demo = null;
+            d.g.gain.cancelScheduledValues(t);
+            d.g.gain.setValueAtTime(Math.max(d.g.gain.value, 0.0001), t);
+            d.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+            setTimeout(function () { d.l.stop(); d.r.stop(); }, 1000);
+            $('#hear').setAttribute('aria-pressed', 'false');
+            $('#hearT').textContent = 'Hear it · headphones';
+            if (!rows.some(function (r) { return r.classList.contains('is-playing'); })) idle();
+        }
+        $('#hear').addEventListener('click', function () {
+            if (demo) { stopDemo(); live.textContent = 'Stopped'; return; }
+            if (window.EchoListen) window.EchoListen.players.forEach(function (p) { if (p.playing) p.pause('other'); });
+            var C = window.AudioContext || window.webkitAudioContext;
+            if (!C) return;
+            demoCtx = demoCtx || new C();
+            if (demoCtx.resume) demoCtx.resume();
+            var c = demoCtx, g = c.createGain(), m = c.createChannelMerger(2), l = c.createOscillator(), r = c.createOscillator(), b = +beat.value;
+            l.frequency.value = 200; r.frequency.value = 200 + b;
+            l.connect(m, 0, 0); r.connect(m, 0, 1); m.connect(g); g.connect(c.destination);
+            g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.2, c.currentTime + 1.5);
+            l.start(); r.start();
+            demo = { g: g, l: l, r: r };
+            $('#hear').setAttribute('aria-pressed', 'true');
+            $('#hearT').textContent = 'Stop · ' + b + ' Hz';
+            status.classList.add('live');
+            setStatus('Live · ' + (c.sampleRate / 1000).toFixed(1).replace('.0', '') + ' kHz', b + ' Hz beat', 'The Signal');
+            live.textContent = 'Playing a ' + b + ' hertz beat';
+            if (typeof gtag === 'function') gtag('event', 'signal_demo', { hz: String(b), page: location.pathname });
+        });
+        addEventListener('pagehide', stopDemo);
+
+        /* closing wave lines: drawn once, moving only while on screen */
+        function w(id, f, a, ph) { var d = ''; for (var x = 0; x <= 1440; x += 8) d += (x ? 'L' : 'M') + x + ' ' + (32 + a * Math.sin(x / 1440 * Math.PI * 2 * f + ph)).toFixed(1); $(id).setAttribute('d', d); }
+        var wp = 0;
+        function waves() { w('#w1', 2, 14, wp); w('#w2', 3, 9, wp * 1.4 + 1); w('#w3', 1.5, 18, -wp * 0.7 + 2); }
+        waves();
+        if (!RM && 'IntersectionObserver' in window) {
+            var on = false;
+            var loop = function () { if (!on) return; wp += 0.004; waves(); requestAnimationFrame(loop); };
+            new IntersectionObserver(function (es) { var was = on; on = es[0].isIntersecting; if (on && !was) loop(); }).observe($('.wave'));
+        }
+
+        /* Field Notes by email: Substack's form loads only after this click */
+        $('#subB').addEventListener('click', function () {
+            var btn = this, box = $('#subF'), open = btn.getAttribute('aria-expanded') !== 'true';
+            btn.setAttribute('aria-expanded', String(open));
+            box.hidden = !open;
+            if (open && !box.querySelector('iframe')) {
+                var f = document.createElement('iframe');
+                f.src = 'https://shirasarid.substack.com/embed';
+                f.title = 'Subscribe to Shira Sarid on Substack';
+                f.width = '480'; f.height = '150';
+                f.setAttribute('scrolling', 'no');
+                box.appendChild(f);
+                if (typeof gtag === 'function') gtag('event', 'newsletter_open', { placement: 'home', page: location.pathname });
+            }
+        });
+    })();
+    </script>
+    <script src="assets/js/site-header.js?v=20261210" defer></script>
     <script src="assets/js/quiet-mode.js" defer></script>
-    <script src="assets/js/micro-interactions.js" defer></script>
     <script src="assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
     <script defer src="/_vercel/insights/script.js"></script>

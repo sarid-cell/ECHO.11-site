@@ -46,14 +46,14 @@ def parse_feed(xml_bytes):
     root = ET.fromstring(xml_bytes)
     posts = []
     for item in root.iter("item"):
-        title = (item.findtext("title") or "").strip()
+        title = html.unescape((item.findtext("title") or "").strip())
         link = (item.findtext("link") or "").strip()
         if not title or "/p/" not in link:
             continue  # skip podcasts/notes without a post page
         enc = item.find("enclosure")
         posts.append({
             "title": title,
-            "subtitle": (item.findtext("description") or "").strip(),
+            "subtitle": html.unescape((item.findtext("description") or "").strip()),
             "url": link.split("?")[0],
             "slug": link.split("/p/")[1].split("?")[0].strip("/"),
             "cover": enc.get("url") if enc is not None and (enc.get("type") or "").startswith("image") else None,
@@ -67,12 +67,6 @@ def override_for(title, overrides):
         if o["match"].lower() in t:
             return o
     return {}
-
-
-def short_title(title):
-    head = re.split(r"[:?.!]", title, maxsplit=1)[0].strip()
-    words = head.split()
-    return " ".join(words[:6]) if len(words) > 6 else head
 
 
 def save_cover(post):
@@ -110,22 +104,18 @@ def card(post, i, overrides):
         img, w, h = FALLBACK_IMG["image"], FALLBACK_IMG["width"], FALLBACK_IMG["height"]
     alt = o.get("alt", "")   # auto covers are decorative: the title sits right beside them
     style = f' style="object-position: {o["position"]}"' if o.get("position") else ""
-    cls = ["article-card", "featured" if i == 0 else "reverse" if i == 2 else "", "reveal"]
     e = lambda s: html.escape(s, quote=False).replace('"', "&quot;")
-    badge = '                            <span class="article-badge">Latest</span>\n' if i == 0 else ""
-    sub = f'                            <p class="subtitle">{e(post["subtitle"])}</p>\n' if post["subtitle"] else ""
+    kind = "Latest" if i == 0 else "Essay"
+    sub = f'                        <p class="dek">{e(post["subtitle"])}</p>\n' if post["subtitle"] else ""
+    # The whole card is one link: picture, figure label, title, dek, source.
     return (
-        f'                    <article class="{" ".join(c for c in cls if c)}">\n'
-        f'                        <div class="article-content">\n'
-        f'{badge}'
-        f'                            <h3>{e(post["title"])}</h3>\n'
+        f'                    <a class="story" href="{e(url)}" target="_blank" rel="noopener noreferrer">\n'
+        f'                        <div class="ph"><img src="{e(img)}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}"{style}></div>\n'
+        f'                        <p class="figl spec"><span class="dotA" aria-hidden="true"></span>Fig. {i + 1:02d} &middot; {kind}</p>\n'
+        f'                        <h3>{e(post["title"])}</h3>\n'
         f'{sub}'
-        f'                            <a href="{e(url)}" target="_blank" rel="noopener noreferrer" class="read-more">Read: {e(o.get("short") or short_title(post["title"]))}</a>\n'
-        f'                        </div>\n'
-        f'                        <div class="article-image">\n'
-        f'                            <img src="{e(img)}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}"{style}>\n'
-        f'                        </div>\n'
-        f'                    </article>\n'
+        f'                        <p class="meta spec">Read on Substack &#8599;</p>\n'
+        f'                    </a>\n'
     )
 
 

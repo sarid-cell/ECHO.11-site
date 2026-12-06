@@ -458,7 +458,9 @@
       : (host === 'youtube.com' || host === 'youtu.be') ? 'youtube'
       : /(^|\.)substack\.com$/.test(host) ? 'substack' : '';
     if (!dest) return;
-    var place = a.closest('#completeModal') ? 'session_complete'
+    var tagged = a.closest('[data-ga-placement]');
+    var place = tagged ? tagged.getAttribute('data-ga-placement')
+      : a.closest('#completeModal') ? 'session_complete'
       : a.closest('.side-menu') ? 'menu'
       : a.closest('footer') ? 'footer' : 'page';
     gtag('event', 'outbound_click', { destination: dest, placement: place, link_url: a.href, page: location.pathname });
