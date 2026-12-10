@@ -397,6 +397,14 @@ if (loopToggle) {
 }
 setLoop(!!cfg.loop);
 
+// how this session shows in the capsule (see EchoAudio in site-header.js)
+const hubOwner = {
+    name: cfg.label,
+    isPlaying: () => isPlaying,
+    remaining: () => remaining,
+    pause: (reason) => { if (!isPlaying) return; if (pendingComplete) endSession(); else pauseSession(reason || 'pause'); },
+    resume: () => { if (!isPlaying) beginSession(); }
+};
 function endSession() {
     clearInterval(timerInt); stopAudio();
     if (mediaEl) mediaEl.currentTime = 0;
@@ -419,6 +427,7 @@ function endSession() {
     document.getElementById('completeMeta').textContent = metaParts.join(' · ');
     openModal(completeModal);
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+    if (window.EchoAudio) window.EchoAudio.release(hubOwner);
 }
 
 function beginSession() {
@@ -450,6 +459,7 @@ function beginSession() {
         if (remaining <= 0) endSession();
     }, 1000);
     isPlaying = true;
+    if (window.EchoAudio) window.EchoAudio.claim(hubOwner);
     iconPlay.style.display = 'none'; iconPause.style.display = 'block';
     playBtn.classList.add('playing'); timerWrap.classList.add('playing');
     playBtn.setAttribute('aria-label', cfg.pauseLabel);
@@ -487,6 +497,7 @@ function pauseSession(reason) {
     playBtn.setAttribute('aria-label', cfg.playLabel);
     setState(STRINGS.paused);
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+    if (window.EchoAudio) window.EchoAudio.update();
 }
 
 playBtn.addEventListener('click', () => {

@@ -17,7 +17,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAMES = ["fonts.css", "view-transitions.css", "quiet-mode.css", "tokens.css"]
+NAMES = ["fonts.css", "view-transitions.css", "quiet-mode.css", "tokens.css", "expedition.css"]
 
 # Blocks that must come last in <head> so they win the cascade over the
 # per-page styles. On first run they are inserted just before </head>.

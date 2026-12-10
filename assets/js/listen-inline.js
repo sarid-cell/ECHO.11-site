@@ -70,9 +70,18 @@ function Player(box) {
     this.ctx = null; this.gains = null; this.oscs = null;
     this.audio = null;
     var self = this;
+    // how this player shows in the capsule (see EchoAudio in site-header.js)
+    this.hub = {
+        name: this.name,
+        isPlaying: function () { return self.playing; },
+        remaining: function () { return self.total - self.elapsed(); },
+        pause: function (reason) { self.pause(reason || 'pause'); },
+        resume: function () { if (!self.playing) self.play(); }
+    };
     this.btn.addEventListener('click', function () { self.toggle(); });
     this.render();
 }
+function hub() { return window.EchoAudio || null; }
 
 Player.prototype.dims = function (extra) {
     var d = { hz: this.hz ? String(this.hz) : this.id, id: this.id, placement: 'inline', page: location.pathname };
@@ -110,6 +119,7 @@ Player.prototype.play = function (handle) {
     if (this.src) this.playFile(handle && handle.audio);
     else this.playTones(handle && handle.ctx);
     this.playing = true;
+    if (hub()) hub().claim(this.hub);
     if (!this.started) { this.started = true; ev('frequency_start', this.dims()); }
     clearInterval(this.tick);
     this.tick = setInterval(function () { self.onTick(); }, 500);
@@ -195,6 +205,7 @@ Player.prototype.pause = function (reason) {
     if (reason !== 'error') this.setState(T.paused);
     ev('frequency_stop', this.dims({ seconds_played: Math.round(this.played), reason: reason, transport_type: 'beacon' }));
     this.render();
+    if (hub()) hub().update();
 };
 
 Player.prototype.onTick = function () {
@@ -209,6 +220,7 @@ Player.prototype.finish = function () {
     this.setState(T.done);
     ev('frequency_complete', this.dims());
     this.render();
+    if (hub()) hub().release(this.hub);
 };
 
 var boxes = document.querySelectorAll('.ilisten');
