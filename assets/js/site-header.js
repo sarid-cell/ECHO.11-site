@@ -15,7 +15,13 @@
         { href: '/frequency.html', label: '10 Hz · Calm' },
         { href: '/40hz.html',      label: '40 Hz · Focus' },
         { href: '/sleep.html',     label: 'Sleep' } ] },
-    { href: '/bands/', label: 'The Science' },
+    { href: '/bands/', label: 'The Science', children: [
+        { href: '/bands/delta.html', label: 'Delta' },
+        { href: '/bands/theta.html', label: 'Theta' },
+        { href: '/bands/alpha.html', label: 'Alpha' },
+        { href: '/bands/beta.html',  label: 'Beta' },
+        { href: '/bands/gamma.html', label: 'Gamma' },
+        { href: '/rem-sleep.html',   label: 'REM sleep' } ] },
     { href: '/book.html',  label: 'The Book' },
     { href: '/about.html', label: 'About' }
   ];
