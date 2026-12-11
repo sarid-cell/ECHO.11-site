@@ -71,8 +71,11 @@ function Player(box) {
     this.audio = null;
     var self = this;
     // how this player shows in the capsule (see EchoAudio in site-header.js)
+    // the capsule shows a short session name, not the sentence-style data-name
+    var SHORT = { '10hz': '10 Hz \u00b7 Calm', '40hz': '40 Hz \u00b7 Focus', 'sleep': 'Sleep',
+        '10hz-he': '10 \u05d4\u05e8\u05e5 \u00b7 \u05e8\u05d5\u05d2\u05e2', '40hz-he': '40 \u05d4\u05e8\u05e5 \u00b7 \u05e8\u05d9\u05db\u05d5\u05d6', 'sleep-he': '\u05e9\u05d9\u05e0\u05d4' };
     this.hub = {
-        name: this.name,
+        name: SHORT[this.id] || this.name,
         isPlaying: function () { return self.playing; },
         remaining: function () { return self.total - self.elapsed(); },
         pause: function (reason) { self.pause(reason || 'pause'); },

@@ -879,7 +879,7 @@ html.xp body{background:var(--g1);color:var(--w1);font:400 18px/1.7 var(--sans);
 html[data-theme=dark] .xp-main .lt :focus-visible{outline-color:var(--aqua)}
 .xp-main .lbl{font:500 12px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase}
 .xp-main .spec{font:400 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.xp-main .no{font:500 12px/1 var(--mono);letter-spacing:.24em;margin-inline-end:14px;opacity:.7}
+.xp-main .no{font:500 12px/1 var(--mono);letter-spacing:.24em;margin-inline-end:14px}
 .xp-main .wrap{padding-inline:var(--px)}
 .xp-main .it{font-style:italic}
 .xp-main .arrow{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid currentColor}
@@ -927,6 +927,7 @@ html.js:not(.rm) [data-m=rings] .rings circle:not(.pt){transform-box:fill-box;tr
 html.js:not(.rm) [data-m=rings] .rings circle:nth-child(2){transition-delay:.25s}
 html.js:not(.rm) [data-m=rings] .rings circle:nth-child(3){transition-delay:.5s}
 html.js:not(.rm) [data-m=rings] .rings circle:nth-child(4){transition-delay:.75s}
+html.js [data-m].now,html.js [data-m].now *{transition:none;animation:none}
 @keyframes xpRise{from{opacity:.01;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes xpDawn{from{opacity:.01;transform:scale(1.035)}to{opacity:1;transform:none}}
 html.js:not(.rm) [data-first] [data-m=rise],html.js:not(.rm) [data-first][data-m=rise]{opacity:1;transform:none;transition:none;animation:xpRise .9s var(--out) var(--d,0s) both}
@@ -1837,8 +1838,8 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     </script>
     <!-- Home players: the session rows are .ilisten blocks. listen-inline.js (the same engine and GA events as the band pages)
          is fetched on the first press of a play button, never on page load. -->
-    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261214';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
-    <script src="/assets/js/expedition.js?v=20261214"></script>
+    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261215';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <script src="/assets/js/expedition.js?v=20261215"></script>
     <script>
     /* The homepage: the session status line, the first-signal demo, the
        last call to listen, and the Substack form behind a click.

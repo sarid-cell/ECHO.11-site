@@ -27,6 +27,11 @@
     requestAnimationFrame(function () { $$('[data-first] [data-m], [data-first][data-m]').forEach(show); });
   } else els.forEach(show);
   addEventListener('beforeprint', function () { els.forEach(show); });
+  // keyboard focus never lands on something still waiting to arrive
+  document.addEventListener('focusin', function (e) {
+    var m = e.target.closest && e.target.closest('[data-m]');
+    while (m) { m.classList.add('now'); show(m); m = m.parentElement && m.parentElement.closest('[data-m]'); }
+  });
 
   /* 2 + 3. capsule tone and the thread */
   var toned = $$('[data-tone]'), scenes = $$('[data-scene]');
