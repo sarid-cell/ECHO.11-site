@@ -350,7 +350,8 @@ function ev(name, params) {
     if (typeof gtag === 'function') gtag('event', name, params || {});
 }
 function evDims(extra) {
-    return Object.assign({ hz: HZ_DIM, id: cfg.id }, extra || {});
+    // same parameters as the inline players (listen-inline.js), so one report covers both
+    return Object.assign({ hz: HZ_DIM, id: cfg.id, placement: 'session', page: location.pathname }, extra || {});
 }
 function reportProgress() {
     PROGRESS_MINUTES.forEach(function (m) {
@@ -419,7 +420,7 @@ function endSession() {
     playBtn.setAttribute('aria-label', cfg.playLabel);
     setState(STRINGS.complete);
     remaining = TOTAL; timerEl.textContent = fmt(TOTAL); updateRing();
-    if (typeof gtag==='function') gtag('event','frequency_complete',{duration: TOTAL * cycles, hz: HZ_DIM, id: cfg.id});
+    ev('frequency_complete', evDims({ duration: TOTAL * cycles }));
     const sessionsRow = document.querySelector('.sessions-row');
     const metaParts = [];
     if (cycles > 1) metaParts.push(STRINGS.cycles(cycles));

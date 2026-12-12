@@ -25,7 +25,13 @@
                            Hebrew in Heebo without touching any rule. The 12 KB
                            file is fetched only by pages that contain Hebrew.
    Hebrew faces come first: a later face wins where ranges overlap, so Latin
-   punctuation stays in the Latin fonts. */
+   punctuation stays in the Latin fonts.
+   Each Hebrew face repeats the weight and style of the Latin faces it joins.
+   Browsers only combine faces whose descriptors match exactly, so a Hebrew face
+   declared as 100 900 next to Latin faces declared as 400 or 500 700 is never
+   used, and Hebrew in those styles falls back to a system font. The italic
+   Instrument Serif slot points at the upright Heebo file on purpose: Hebrew has
+   no italic, and declaring it italic stops the browser from faking a slant. */
 
 @font-face {
   font-family: 'Heebo';
@@ -38,7 +44,7 @@
 @font-face {
   font-family: 'Outfit';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 700;
   font-display: swap;
   src: url(../fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -46,7 +52,15 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
   font-display: swap;
   src: url(../fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -54,7 +68,15 @@
 @font-face {
   font-family: 'Instrument Serif';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
   src: url(../fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;

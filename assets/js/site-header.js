@@ -456,6 +456,7 @@
     'html.pill-nav .np-btn i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #1a1a1a; color: #fff; }',
     'html.pill-nav .np-btn .np-dot { width: 6px; height: 6px; border-radius: 50%; background: #0B6F80; flex: none; }',
     'html.pill-nav .np-btn .np-t { font-variant-numeric: tabular-nums; }',
+    'html.pill-nav .np-btn .np-a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }',
     'html.pill-nav .np-btn .np-n { max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
     'html.pill-nav .np-btn:hover { background: rgba(26,26,26,0.05); }',
     'html.pill-nav .np-btn:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
@@ -637,7 +638,7 @@
       btn.type = 'button';
       btn.className = 'np-btn';
       btn.hidden = true;
-      btn.innerHTML = '<span class="np-dot" aria-hidden="true"></span><span class="np-n"></span><span class="np-t" aria-hidden="true"></span><i aria-hidden="true"></i>';
+      btn.innerHTML = '<span class="np-dot" aria-hidden="true"></span><span class="np-a"></span><span class="np-n"></span><span class="np-t" aria-hidden="true"></span><i aria-hidden="true"></i>';
       right.insertBefore(btn, right.querySelector('.pill-cta'));
       btn.addEventListener('click', function () {
         if (!cur) return;
@@ -661,7 +662,8 @@
         lastState = state;
         b.querySelector('.np-n').textContent = cur.name;
         b.querySelector('i').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-        b.setAttribute('aria-label', (playing ? L.pause : L.resume) + ' ' + cur.name);
+        // the action word is read out but not shown; the name stays the visible words (WCAG 2.5.3)
+        b.querySelector('.np-a').textContent = (playing ? L.pause : L.resume) + ' ';
         b.classList.toggle('is-paused', !playing);
       }
     }

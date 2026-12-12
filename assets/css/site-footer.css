@@ -4,7 +4,7 @@
    in each page (crawlable) and is written by tools/site_footer.py; this file
    only styles it. Class names start with sf- and the root is doubled
    (footer.site-foot.site-foot) so older per-page footer rules cannot reach it. */
-footer.site-foot.site-foot{display:block;margin:0;padding:70px 0 40px;border:0;background:#1f2226;color:#c3c5c8;font:400 15.5px/1.7 Outfit,'Heebo',system-ui,-apple-system,sans-serif;text-align:start;letter-spacing:0}
+footer.site-foot.site-foot{display:block;margin:0;padding:70px 0 40px;border:0;background:#202427;color:#c3c5c8;font:400 15.5px/1.7 Outfit,'Heebo',system-ui,-apple-system,sans-serif;text-align:start;letter-spacing:0}
 .site-foot *{box-sizing:border-box;min-width:0}
 .site-foot p,.site-foot ul{margin:0;padding:0}
 .site-foot ul{list-style:none}

@@ -68,7 +68,7 @@
 @font-face {
   font-family: 'Outfit';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 700;
   font-display: swap;
   src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -76,7 +76,15 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
   font-display: swap;
   src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -84,7 +92,15 @@
 @font-face {
   font-family: 'Instrument Serif';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
   src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -806,7 +822,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
 
         .thankyou-card h1 {
             font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 400;
+            font-weight: 300;
             letter-spacing: -0.03em;
             margin-bottom: 1.5rem;
         }
@@ -1005,7 +1021,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             .reveal, .reveal-lines .reveal-line { opacity: 1; transform: none; }
         }
     </style>
-    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261215" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261215"></noscript>
+    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216"></noscript>
 <style data-inline="tokens.css">
 html:root {
   --ink: #0E1013;
@@ -1338,9 +1354,16 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         }
 
         // Purchase conversion — firing this page = a successful PayPal payment
-        if (typeof gtag === 'function') {
+        // Once per browser: a reload or a revisit of this page must not count a second sale.
+        // PayPal's own transaction id (tx) is used when PayPal sends it back, so GA4 can drop repeats.
+        var paidTx = new URLSearchParams(location.search).get('tx');
+        var sentKey = 'echo11_purchase_sent';
+        var alreadySent = false;
+        var sentVal = paidTx || '1'; // a new PayPal id is a new sale
+        try { alreadySent = localStorage.getItem(sentKey) === sentVal; localStorage.setItem(sentKey, sentVal); } catch (e) {}
+        if (typeof gtag === 'function' && !alreadySent) {
             gtag('event', 'purchase', {
-                transaction_id: 'pp_' + Date.now(),
+                transaction_id: paidTx ? 'pp_' + paidTx : 'pp_' + Date.now(),
                 currency: 'USD',
                 value: 38,
                 items: [{ item_name: 'ECHO.11 Behind the Scenes — Digital Edition' }]
@@ -1387,7 +1410,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             });
         })();
     </script>
-    <script src="assets/js/site-header.js?v=20261214" defer></script>
+    <script src="assets/js/site-header.js?v=20261216" defer></script>
     <script src="assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="assets/js/micro-interactions.js" defer></script>
