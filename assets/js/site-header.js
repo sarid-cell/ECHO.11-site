@@ -595,6 +595,22 @@
     gtag('event', 'outbound_click', { destination: dest, placement: place, link_url: a.href, page: location.pathname });
   }, true);
 
+  /* language_switch: a link to this site in the other language (any a[hreflang]
+     whose language differs from the page's). Only the two language codes and
+     where the link sat are sent. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[hreflang]');
+    if (!a || typeof gtag !== 'function' || a.origin !== location.origin) return;
+    var from = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    var to = a.getAttribute('hreflang').slice(0, 2).toLowerCase();
+    if (!to || to === from) return;
+    var tagged = a.closest('[data-ga-placement]');
+    var place = tagged ? tagged.getAttribute('data-ga-placement')
+      : a.closest('.side-menu') ? 'menu'
+      : a.closest('footer') ? 'footer' : 'page';
+    gtag('event', 'language_switch', { from: from, to: to, placement: place });
+  }, true);
+
   /* ── 7. One sound at a time, and a now-playing control in the capsule ──
      Every player on the site (the inline rows, the session pages, the
      homepage demo) registers here as it starts: EchoAudio.claim(owner),
