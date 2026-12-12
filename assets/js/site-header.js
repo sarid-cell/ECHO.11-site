@@ -8,14 +8,24 @@
 (function () {
   'use strict';
 
-  /* The panel under the capsule: four big links, each section's pages in a
-     small row beneath it. */
+  /* The panel under the capsule: the big links, each section's pages in a
+     small row beneath it. Sessions are things to play; The Science is the
+     brainwave and sleep reading, band by band. */
   var PANEL = [
     { href: '/frequencies.html', label: 'Sessions', children: [
         { href: '/frequency.html', label: '10 Hz · Calm' },
         { href: '/40hz.html',      label: '40 Hz · Focus' },
         { href: '/sleep.html',     label: 'Sleep' } ] },
-    { href: '/bands/', label: 'The Science' },
+    { href: '/bands/', label: 'The Science', children: [
+        { href: '/bands/delta.html', label: 'Delta' },
+        { href: '/bands/theta.html', label: 'Theta' },
+        { href: '/bands/alpha.html', label: 'Alpha' },
+        { href: '/bands/beta.html',  label: 'Beta' },
+        { href: '/bands/gamma.html', label: 'Gamma' },
+        { href: '/rem-sleep.html',   label: 'REM sleep' },
+        { href: '/archive.html',     label: 'From the Archive' } ] },
+    { href: '/app.html',   label: 'The App' },
+    { href: '/#insights',  label: 'Field Notes' },
     { href: '/book.html',  label: 'The Book' },
     { href: '/about.html', label: 'About' }
   ];
@@ -404,8 +414,10 @@
     'html.pill-nav .side-menu.active .pm-list > li:nth-child(2) { animation-delay: .08s; }',
     'html.pill-nav .side-menu.active .pm-list > li:nth-child(3) { animation-delay: .12s; }',
     'html.pill-nav .side-menu.active .pm-list > li:nth-child(4) { animation-delay: .16s; }',
-    'html.pill-nav .side-menu.active .pm-minor { animation-delay: .2s; }',
-    'html.pill-nav .side-menu.active .pm-cards { animation-delay: .24s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(5) { animation-delay: .2s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(6) { animation-delay: .24s; }',
+    'html.pill-nav .side-menu.active .pm-minor { animation-delay: .26s; }',
+    'html.pill-nav .side-menu.active .pm-cards { animation-delay: .3s; }',
     // a mouse click on the menu button shows no ring; the keyboard still does
     'html.pill-nav header .hamburger:focus:not(:focus-visible) { outline: none; box-shadow: none; }',
     // ══ Quiet mode: dark glass ══
@@ -436,6 +448,33 @@
     'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-card-k { color: rgba(14,16,19,0.72); }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-app-icon { background: #0e1013; color: #fafafa; }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-yt-icon { background: #fafafa; color: #0e1013; }',
+    // ══ Now playing: the Listen pill becomes the session's own control ══
+    'html.pill-nav .np-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 4px 0 0.85rem;',
+    '  border-radius: 999px; border: 1px solid #0B6F80; background: transparent; color: var(--text, #1a1a1a); cursor: pointer;',
+    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }",
+    'html.pill-nav .np-btn[hidden], html.np-on.pill-nav .pill-cta { display: none; }',
+    'html.pill-nav .np-btn i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #1a1a1a; color: #fff; }',
+    'html.pill-nav .np-btn .np-dot { width: 6px; height: 6px; border-radius: 50%; background: #0B6F80; flex: none; }',
+    'html.pill-nav .np-btn .np-t { font-variant-numeric: tabular-nums; }',
+    'html.pill-nav .np-btn .np-a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }',
+    'html.pill-nav .np-btn .np-n { max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
+    'html.pill-nav .np-btn:hover { background: rgba(26,26,26,0.05); }',
+    'html.pill-nav .np-btn:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    'html.np-playing .np-btn .np-dot { animation: np-breathe 2.4s ease-in-out infinite; }',
+    '@keyframes np-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(45,212,240,0.55); } 50% { box-shadow: 0 0 0 5px rgba(45,212,240,0); } }',
+    'html[lang="he"].pill-nav .np-btn { padding: 0 0.85rem 0 4px; }',
+    'html[lang="he"].pill-nav .np-btn .np-n { font-family: inherit; letter-spacing: 0; text-transform: none; font-size: 0.85rem; }',
+    'html[data-theme="dark"].pill-nav .np-btn { color: #fff; border-color: #2DD4F0; }',
+    'html[data-theme="dark"].pill-nav .np-btn .np-dot { background: #2DD4F0; }',
+    'html[data-theme="dark"].pill-nav .np-btn i { background: #fff; color: #0e1013; }',
+    '@media (max-width: 600px) { html.pill-nav .np-btn .np-n { display: none; } }',
+    '@media (max-width: 380px) { html.pill-nav .np-btn .np-dot { display: none; } html.pill-nav .np-btn { padding-inline-start: 0.6rem; } }',
+    '@media (prefers-reduced-motion: reduce) { html.np-playing .np-btn .np-dot { animation: none; } }',
+    '.echo-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 100000; max-width: calc(100vw - 32px);',
+    "  margin: 0; background: rgba(14,16,19,0.94); color: #ececea; font: 500 12px/1.5 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em;",
+    '  padding: 12px 18px; border-radius: 999px; text-align: center; opacity: 0; transition: opacity .3s ease; pointer-events: none; }',
+    'html[lang="he"] .echo-toast { font-family: inherit; font-size: 14px; letter-spacing: 0; }',
+    '.echo-toast.on { opacity: 1; }',
     // no blur support or a request for less transparency: solid surfaces
     '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {',
     '  html.pill-nav header .header-inner, html.pill-nav .side-menu { background: var(--bg, #fafafa); }',
@@ -513,7 +552,8 @@
       return window.scrollY < 160 || Date.now() < hold ||
         focusVisibleIn(header) ||
         (sideMenu && sideMenu.classList.contains('active')) ||
-        document.querySelector('.a11y-menu.active');
+        document.querySelector('.a11y-menu.active') ||
+        root.classList.contains('np-on');
     };
     var tick = function () {
       ticking = false;
@@ -554,6 +594,114 @@
       : a.closest('footer') ? 'footer' : 'page';
     gtag('event', 'outbound_click', { destination: dest, placement: place, link_url: a.href, page: location.pathname });
   }, true);
+
+  /* ── 7. One sound at a time, and a now-playing control in the capsule ──
+     Every player on the site (the inline rows, the session pages, the
+     homepage demo) registers here as it starts: EchoAudio.claim(owner),
+     where owner = { name, isPlaying(), remaining() (seconds or null),
+     pause(reason), resume() }. Starting one pauses whatever else plays, in
+     this tab and, through a BroadcastChannel, in any other ECHO.11 tab.
+     While a session is on, the capsule's Listen pill becomes a pause/resume
+     button with the session's name and the time left. And while sound
+     plays, a link that would replace this page opens in a new tab instead,
+     with a short notice, so navigating never cuts the sound off. ── */
+  (function () {
+    var root = document.documentElement;
+    var L = isHebrew
+      ? { pause: 'השהיית', resume: 'המשך', toast: 'הצליל ממשיך כאן · העמוד נפתח בלשונית חדשה', other: 'הושהה כאן: צליל התחיל בלשונית אחרת' }
+      : { pause: 'Pause', resume: 'Resume', toast: 'Sound keeps playing here · the page opened in a new tab', other: 'Paused here: sound started in another tab' };
+    var ICON_PAUSE = '<svg viewBox="0 0 12 14" width="11" height="12" fill="currentColor"><path d="M2 1h3v12H2zM7 1h3v12H7z"/></svg>';
+    var ICON_PLAY = '<svg viewBox="0 0 12 14" width="11" height="12" fill="currentColor"><path d="M2 1l9 6-9 6z"/></svg>';
+    var cur = null, tickT = null, btn = null, toastEl = null, lastState = '';
+    var TAB = Math.random().toString(36).slice(2);
+    var bc = null;
+    try { bc = new BroadcastChannel('echo11-audio'); } catch (e) {}
+
+    function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function toast(msg) {
+      if (!toastEl) {
+        toastEl = document.createElement('p');
+        toastEl.className = 'echo-toast';
+        toastEl.setAttribute('role', 'status');
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      toastEl.classList.add('on');
+      clearTimeout(toastEl.t);
+      toastEl.t = setTimeout(function () { toastEl.classList.remove('on'); }, 4500);
+    }
+    function ensureBtn() {
+      if (btn) return btn;
+      var right = header.querySelector('.header-right');
+      if (!right) return null;
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'np-btn';
+      btn.hidden = true;
+      btn.innerHTML = '<span class="np-dot" aria-hidden="true"></span><span class="np-a"></span><span class="np-n"></span><span class="np-t" aria-hidden="true"></span><i aria-hidden="true"></i>';
+      right.insertBefore(btn, right.querySelector('.pill-cta'));
+      btn.addEventListener('click', function () {
+        if (!cur) return;
+        if (cur.isPlaying()) cur.pause('pause'); else cur.resume();
+        render();
+      });
+      return btn;
+    }
+    function render() {
+      var b = ensureBtn();
+      var on = !!cur, playing = on && cur.isPlaying();
+      root.classList.toggle('np-on', on);
+      root.classList.toggle('np-playing', playing);
+      if (!b) return;
+      b.hidden = !on;
+      if (!on) { clearInterval(tickT); tickT = null; lastState = ''; return; }
+      var left = cur.remaining ? cur.remaining() : null;
+      b.querySelector('.np-t').textContent = left != null ? fmt(left) : '';
+      var state = (playing ? 'p' : 's') + cur.name;
+      if (state !== lastState) {
+        lastState = state;
+        b.querySelector('.np-n').textContent = cur.name;
+        b.querySelector('i').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+        // the action word is read out but not shown; the name stays the visible words (WCAG 2.5.3)
+        b.querySelector('.np-a').textContent = (playing ? L.pause : L.resume) + ' ';
+        b.classList.toggle('is-paused', !playing);
+      }
+    }
+    window.EchoAudio = {
+      claim: function (o) {
+        var prev = cur;
+        cur = o;
+        if (prev && prev !== o && prev.isPlaying()) { try { prev.pause('other'); } catch (e) {} }
+        if (bc) { try { bc.postMessage({ t: 'claim', id: TAB }); } catch (e) {} }
+        if (!tickT) tickT = setInterval(render, 1000);
+        render();
+      },
+      update: function () { render(); },
+      release: function (o) { if (cur === o) cur = null; render(); },
+      current: function () { return cur; }
+    };
+    if (bc) bc.onmessage = function (e) {
+      if (!e.data || e.data.t !== 'claim' || e.data.id === TAB) return;
+      if (cur && cur.isPlaying()) { cur.pause('other_tab'); render(); toast(L.other); }
+    };
+    // while sound plays, links that would replace this page open in a new tab
+    document.addEventListener('click', function (e) {
+      if (!cur || !cur.isPlaying()) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.hasAttribute('download')) return;
+      var t = a.getAttribute('target');
+      if (t && t !== '_self') return;
+      if (/^\s*(mailto:|tel:|javascript:|#)/i.test(a.getAttribute('href'))) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search && u.hash) return;
+      a.setAttribute('target', '_blank');
+      if (!/\bnoopener\b/.test(a.rel)) a.rel = (a.rel ? a.rel + ' ' : '') + 'noopener';
+      setTimeout(function () { a.removeAttribute('target'); }, 0);
+      toast(L.toast);
+    }, true);
+  })();
 
   /* ── 6. Accessibility settings, reachable from anywhere: the button in the
      capsule (beside the menu), the menu entry and the footer button all open

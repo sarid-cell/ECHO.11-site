@@ -1,0 +1,123 @@
+/* ECHO.11 — The Human Expedition (homepage, /app, /archive)
+   Shared layer for the three pages built on the approved design.
+   Source of truth: edit here, then run  python3 tools/inline_css.py
+   (pages hold a <style data-inline="expedition.css"> block).
+
+   VOICE: exact, curious, unhurried. An expedition, not an escape.
+   COLOUR and TYPE: Visual Quiet. Graphite, paper, silver, one aqua for live
+   sound. Instrument Serif display, Outfit text, Plex Mono spec lines, all
+   self-hosted (fonts.css). Light and dark follow html[data-theme].
+   MOTION: things arrive, they don't perform. Opacity, transform and
+   clip-path only; each element moves once; reduced motion shows everything.
+   SURFACES: --paper, --ink and --g1 are the brand tokens from tokens.css
+   (Paper #F7F7F7, Ink #0E1013, Graphite #202427), so these pages and the
+   inner pages share one background family. --g0 and --g2 are one step
+   darker and lighter than Graphite, for cinematic depth only. */
+
+html.xp{--g0:#16181b;--g1:#202427;--g2:#2c3035;--s2:#c9ccd0;--s3:#dfe1e3;--paper:#F7F7F7;--ink:#0E1013;--w1:#f2f2f0;--w2:#c3c5c8;--t2:#4b4f55;--aqua:#5fe0ef;--aquaD:#0a6f82;
+ --serif:'Instrument Serif','Iowan Old Style',Georgia,serif;--sans:Outfit,'Heebo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.2,.7,.2,1);--px:clamp(20px,2.5vw,64px);overflow-x:clip}
+@media (min-width:1101px){html.xp{--px:clamp(76px,5.6vw,104px)}}
+html.xp body{background:var(--g1);color:var(--w1);font:400 18px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:where(.xp-main) *{box-sizing:border-box;min-width:0}
+:where(.xp-main) img{max-width:100%;display:block;height:auto}
+:where(.xp-main) a{color:inherit}
+:where(.xp-main) button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:where(.xp-main) :is(h1,h2,h3){font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:0;text-wrap:balance}
+:where(.xp-main) p{margin:0}
+.xp-main :focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.xp-main .lt :focus-visible{outline-color:var(--aquaD)}
+html[data-theme=dark] .xp-main .lt :focus-visible{outline-color:var(--aqua)}
+.xp-main .lbl{font:500 12px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.xp-main .spec{font:400 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.xp-main .no{font:500 12px/1 var(--mono);letter-spacing:.24em;margin-inline-end:14px}
+.xp-main .wrap{padding-inline:var(--px)}
+.xp-main .it{font-style:italic}
+.xp-main .arrow{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid currentColor}
+.xp-main .btn{flex:none;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 10px 0 24px;border-radius:999px;font:500 16px var(--sans);text-decoration:none;white-space:nowrap}
+.xp-main .btn i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.xp-main .btn.w{background:var(--w1);color:var(--ink)}.xp-main .btn.w i{background:var(--ink);color:var(--w1)}
+.xp-main .btn.k{background:var(--ink);color:var(--w1)}.xp-main .btn.k i{background:var(--w1);color:var(--ink)}
+.xp-main .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.xp[data-theme=dark]{color-scheme:dark}
+
+/* the capsule takes the tone of the scene under it: dark glass on graphite,
+   the site's light glass on paper (html.cap-light is set by the page script) */
+html.xp:not(.cap-light).pill-nav header .header-inner{background:rgba(28,31,35,.62);border-color:rgba(255,255,255,.16);box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+html.xp:not(.cap-light).pill-nav header .logo{color:#fff}
+html.xp:not(.cap-light).pill-nav header .hamburger{border-color:rgba(255,255,255,.22)}
+html.xp:not(.cap-light).pill-nav header .hamburger span{background:#fff}
+html.xp:not(.cap-light).pill-nav header .a11y-toggle{color:#fff;border-color:rgba(255,255,255,.22)}
+html.xp:not(.cap-light).pill-nav header .a11y-toggle:hover{background:rgba(255,255,255,.08)}
+html.xp:not(.cap-light).pill-nav .pill-cta,html.xp:not(.cap-light).pill-nav .np-btn{color:#fff;border-color:rgba(255,255,255,.22)}
+html.xp:not(.cap-light).pill-nav .pill-cta i,html.xp:not(.cap-light).pill-nav .np-btn i{background:#fff;color:var(--g1)}
+html.xp:not(.cap-light).pill-nav .pill-cta:hover,html.xp:not(.cap-light).pill-nav .np-btn:hover{background:rgba(255,255,255,.08)}
+html.xp:not(.cap-light).pill-nav header :focus-visible{outline-color:var(--aqua)}
+html.xp header .header-inner{transition:background-color .4s,border-color .4s,box-shadow .4s,transform .35s ease}
+
+/* ===== motion ===== */
+html.js:not(.rm) [data-m]{transition-delay:var(--d,0s)}
+html.js:not(.rm) [data-m=rise]{opacity:0;transform:translateY(14px);transition:opacity .9s var(--out) var(--d,0s),transform .9s var(--out) var(--d,0s)}
+html.js:not(.rm) [data-m=fade]{opacity:0;transition:opacity 1.1s ease var(--d,0s)}
+html.js:not(.rm) [data-m=dawn]{opacity:0;transform:scale(1.035);transition:opacity 2.2s ease .05s,transform 3.2s var(--out) .05s}
+html.js:not(.rm) [data-m=aperture]{clip-path:inset(9% 14% 9% 14% round 8px);transition:clip-path 1.6s var(--out) var(--d,0s)}
+html.js:not(.rm) [data-m=aperture] img{transform:scale(1.12);transition:transform 2.4s var(--out)}
+html.js:not(.rm) [data-m=settle]{overflow:hidden}
+html.js:not(.rm) [data-m=settle] img{opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 2.2s var(--out)}
+html.js:not(.rm) [data-m=draw] path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--out) .4s}
+html.js:not(.rm) [data-m=draw] .tr:nth-child(2) path{transition-delay:.6s}
+html.js:not(.rm) [data-m=draw] .tr.b path{transition-delay:1.1s;transition-duration:2.2s}
+html.js:not(.rm) [data-m=light] img{opacity:0;filter:grayscale(.2) brightness(.55);transform:scale(1.04);transition:opacity 1.2s ease,filter 2.6s ease .2s,transform 2.6s var(--out)}
+html.js:not(.rm) [data-m=stagger]>*{opacity:0;transform:translateY(18px);transition:opacity .8s var(--out),transform .9s var(--out)}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(2){transition-delay:.12s}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(3){transition-delay:.24s}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(4){transition-delay:.36s}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(n+5){transition-delay:.48s}
+html.js:not(.rm) [data-m=windows] .win::after{content:'';position:absolute;inset:-1px;background:var(--win-bg,#121417);transform-origin:50% 0;transition:transform 1.3s var(--out)}
+html.js:not(.rm) [data-m=windows] .po:nth-child(2) .win::after{transition-delay:.15s}
+html.js:not(.rm) [data-m=windows] .po:nth-child(3) .win::after{transition-delay:.3s}
+html.js:not(.rm) [data-m=windows] .po>:not(.win){opacity:0;transition:opacity .9s ease .5s}
+html.js:not(.rm) [data-m=eyes]{overflow:hidden}
+html.js:not(.rm) [data-m=eyes] img{opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 2.8s var(--out)}
+html.js:not(.rm) [data-m=rings] .rings circle:not(.pt){transform-box:fill-box;transform-origin:center;transform:scale(.55);opacity:0;transition:transform 1.6s var(--out),opacity 1.2s ease}
+html.js:not(.rm) [data-m=rings] .rings circle:nth-child(2){transition-delay:.25s}
+html.js:not(.rm) [data-m=rings] .rings circle:nth-child(3){transition-delay:.5s}
+html.js:not(.rm) [data-m=rings] .rings circle:nth-child(4){transition-delay:.75s}
+/* focused by keyboard: arrive at once, no fade */
+html.js [data-m].now,html.js [data-m].now *{transition:none;animation:none}
+/* the first screen: a CSS entrance that starts with the first paint and never waits for a script,
+   so the headline and hero count as painted at once (fast LCP) and still ease in */
+@keyframes xpRise{from{opacity:.01;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes xpDawn{from{opacity:.01;transform:scale(1.035)}to{opacity:1;transform:none}}
+html.js:not(.rm) [data-first] [data-m=rise],html.js:not(.rm) [data-first][data-m=rise]{opacity:1;transform:none;transition:none;animation:xpRise .9s var(--out) var(--d,0s) both}
+html.js:not(.rm) [data-first] [data-m=dawn],html.js:not(.rm) [data-first][data-m=dawn]{opacity:1;transform:none;transition:none;animation:xpDawn 2.2s ease .05s both}
+html.js [data-m].in,html.js [data-m].in img,html.js [data-m=stagger].in>*{opacity:1;transform:none}
+html.js [data-m=aperture].in{clip-path:inset(0 0 0 0 round 0)}
+html.js [data-m=draw].in path{stroke-dashoffset:0}
+html.js [data-m=light].in img{filter:grayscale(1) brightness(1)}
+html[data-theme=dark].js [data-m=light].in img{filter:grayscale(1) brightness(.8)}
+html.js [data-m=windows].in .win::after{transform:scaleY(0)}
+html.js [data-m=windows].in .po>:not(.win){opacity:1}
+html.js [data-m=rings].in .rings circle:not(.pt){transform:none;opacity:.28}
+html.js [data-m=rings].in .rings circle:nth-child(1){opacity:.5}
+html.js [data-m=rings].in .rings circle:nth-child(4){opacity:.14}
+@media (prefers-reduced-motion:reduce){html.xp{scroll-behavior:auto}.xp-main *,.xp-main *::after{transition:none!important;animation:none!important}}
+html.rm .xp-main *,html.rm .xp-main *::after{transition:none!important;animation:none!important}
+@media print{html.js [data-m],html.js [data-m] *{opacity:1!important;transform:none!important;clip-path:none!important}}
+
+/* ===== the Signal Aqua thread: point -> waveform -> rings ===== */
+.rail{position:fixed;left:14px;top:50%;z-index:15;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 5px;border-radius:999px;background:rgba(28,31,35,.5);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .4s,border-color .4s,opacity .6s}
+.rail svg{width:24px;height:24px;fill:none;stroke:var(--aqua);stroke-width:1.6;opacity:0;transition:opacity .7s ease}
+.rail .gl0 circle,.rail .gl2 .c{fill:var(--aqua);stroke:none}
+.rail .gl2 circle:nth-child(2){opacity:.6}.rail .gl2 circle:nth-child(3){opacity:.3}
+.rail>svg{position:absolute;top:8px}
+.rail::before{content:'';width:24px;height:24px;display:block}
+.rail[data-g="0"] .gl0,.rail[data-g="1"] .gl1,.rail[data-g="2"] .gl2{opacity:1}
+.rail .trk{position:relative;width:2px;height:110px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.rail .trk i{position:absolute;inset:0;background:var(--aqua);transform-origin:50% 0;transform:scaleY(0)}
+.rail .sn{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--w2)}
+.rail.on-light{background:rgba(250,250,250,.7);border-color:rgba(21,23,26,.1)}
+.rail.on-light svg{stroke:var(--aquaD)}.rail.on-light .gl0 circle,.rail.on-light .gl2 .c{fill:var(--aquaD)}
+.rail.on-light .trk{background:rgba(21,23,26,.14)}.rail.on-light .trk i{background:var(--aquaD)}
+.rail.on-light .sn{color:var(--t2)}
+@media (max-width:1100px){.rail{display:none}}
+

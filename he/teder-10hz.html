@@ -84,7 +84,7 @@
 @font-face {
   font-family: 'Outfit';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 700;
   font-display: swap;
   src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -92,7 +92,15 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
   font-display: swap;
   src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -100,7 +108,15 @@
 @font-face {
   font-family: 'Instrument Serif';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
   src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
   unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
@@ -298,7 +314,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
 </style>
     <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
-    <link rel="stylesheet" href="/assets/css/session.css?v=20261212">
+    <link rel="stylesheet" href="/assets/css/session.css?v=20261216">
     <link rel="stylesheet" href="/assets/css/rtl.css">
     <style>
         .hero-plate picture { display: block; width: 100%; height: 100%; }
@@ -484,7 +500,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
     ]
 }
     </script>
-    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261213" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261213"></noscript>
+    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216"></noscript>
 <style data-inline="tokens.css">
 html:root {
   --ink: #0E1013;
@@ -865,19 +881,17 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     </main>
 
     <!-- SITE-FOOTER:START (written by tools/site_footer.py) -->
-<footer class="site-foot">
-<figure class="sf-cine" aria-hidden="true"><img src="/assets/images/astro-eyes-open-960.webp" srcset="/assets/images/astro-eyes-open-480.webp 480w, /assets/images/astro-eyes-open-960.webp 960w" sizes="100vw" width="960" height="538" alt="" loading="lazy" decoding="async"></figure>
-<div class="sf-wrap">
+<footer class="site-foot" data-tone="dark"><div class="sf-wrap">
 <div class="sf-grid">
-<div><p class="sf-mark" lang="en"><svg viewBox="0 -16 3708 726" role="img" aria-label="ECHO.11" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></p><p class="sf-stat"><span class="sf-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>נוצר בזמן אמת &middot; בלי הרשמה</p></div>
-<div><p class="sf-h">יצירת קשר</p><ul><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li></ul></div>
-<div><p class="sf-h">ערוצים</p><ul><li><a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></li></ul></div>
-<div><p class="sf-h">עוד בעברית</p><ul><li><a href="/he/teder-10hz.html">תדר 10 הרץ להרגעה</a></li><li><a href="/he/teder-40hz.html">תדר 40 הרץ לריכוז</a></li><li><a href="/he/sheina.html">צלילים לשינה</a></li><li><a href="/he/delta-waves.html">גלי דלתא</a></li><li><a href="/he/theta-waves.html">גלי תטא</a></li><li><a href="/he/alpha-waves.html">גלי אלפא</a></li><li><a href="/he/beta-waves.html">גלי בטא</a></li><li><a href="/he/gamma-waves.html">גלי גמא</a></li><li><a href="/he/shnat-rem.html">שנת REM</a></li></ul></div>
-<div><p class="sf-h">מידע</p><ul><li><a href="/privacy.html" lang="en">Privacy Policy (English)</a></li><li><a href="/accessibility.html" lang="en">Accessibility (English)</a></li><li><a href="https://shirasarid.substack.com/" lang="en" target="_blank" rel="noopener noreferrer">Field Notes (English)</a></li><li><a href="/" lang="en" hreflang="en">ECHO.11 in English</a></li></ul></div>
+<div><a class="sf-mark" href="/" aria-label="ECHO.11, home" lang="en"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a><p class="sf-tag">צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.</p></div>
+<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li></ul></nav>
+<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/delta-waves.html">גלי דלתא</a></li><li><a href="/he/theta-waves.html">גלי תטא</a></li><li><a href="/he/alpha-waves.html">גלי אלפא</a></li><li><a href="/he/beta-waves.html">גלי בטא</a></li><li><a href="/he/gamma-waves.html">גלי גמא</a></li><li><a href="/he/shnat-rem.html">שנת REM</a></li></ul></nav>
+<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li></ul></nav>
+<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/book.html">The book (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></nav>
+<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/privacy.html" lang="en">Privacy Policy</a></li><li><a href="/accessibility.html" lang="en">Accessibility statement</a></li></ul></nav>
 </div>
-<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) · שירה שריד</p><p>צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p><button type="button" class="sf-a11y" hidden>אפשרויות נגישות</button></div>
-</div>
-</footer>
+<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p><p><a href="/frequency.html" lang="en" hreflang="en">English</a> &middot; <a href="https://orion11.space/he" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>אפשרויות נגישות</button></p></div>
+</div></footer>
 <!-- SITE-FOOTER:END -->
 
     <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
@@ -930,10 +944,10 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             }
         };
     </script>
-    <script src="/assets/js/session.js?v=20261124b" defer></script>
+    <script src="/assets/js/session.js?v=20261216" defer></script>
     <!-- YouTube facade: below the fold, so load its script after the page, off the LCP path -->
     <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
-    <script src="/assets/js/site-header.js?v=20261213" defer></script>
+    <script src="/assets/js/site-header.js?v=20261216" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="/assets/js/micro-interactions.js" defer></script>

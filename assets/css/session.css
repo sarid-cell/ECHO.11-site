@@ -556,6 +556,8 @@ html[data-theme="dark"] .loop-toggle[aria-pressed="true"] { background: rgba(255
     display: flex; align-items: center; gap: 1rem;
 }
 .section-label::after { content:''; flex:1; height:1px; background: var(--border); }
+/* the Hebrew pages use a real h2 here: keep it a label, not a bold heading */
+h2.section-label { font-weight: 500; }
 
 /* Frequency diagram */
 .freq-diagram {

@@ -3,3 +3,6 @@
 tools/
 audit/
 .vercelignore
+# Unpublished essay drafts and the Substack template: kept in the repo, not served.
+# Field Notes are published on Substack. See essays/README.md.
+essays/

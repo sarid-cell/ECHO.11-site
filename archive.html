@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en" class="xp xp-ar">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+  gtag('js', new Date());
+
+  // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+  var echoInternal = false;
+  try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+  gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+
+  // Load the actual gtag.js library off the critical rendering path:
+  // on first interaction, or after a short idle delay, whichever is first.
+  // dataLayer.push already queues consent/js/config above, so nothing is lost.
+  (function () {
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      // production only: Vercel previews and local copies send nothing to GA
+      if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+      document.head.appendChild(s);
+    }
+    ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+      window.addEventListener(ev, loadGtag, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+  })();
+</script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC).
+         Stored choice -> night hours (20:00-07:00) -> system preference. -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
+    <title>From the Archive: What’s Known About Binaural Beats | ECHO.11</title>
+    <meta name="description" content="What is established about binaural beats, what is limited, and what is only history, like the 1983 Gateway report. Kept apart on purpose, with sources.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://echo11.app/archive.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="From the Archive: What’s Known About Binaural Beats | ECHO.11">
+    <meta property="og:description" content="What is established about binaural beats, what is limited, and what is only history, like the 1983 Gateway report. Kept apart on purpose, with sources.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://echo11.app/archive.html">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://echo11.app/assets/images/hero.png">
+    <meta property="og:image:width" content="1536">
+    <meta property="og:image:height" content="768">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="From the Archive: What’s Known About Binaural Beats | ECHO.11">
+    <meta name="twitter:description" content="What is established about binaural beats, what is limited, and what is only history, like the 1983 Gateway report. Kept apart on purpose, with sources.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/hero.png">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://echo11.app/archive.html#article",
+    "headline": "From the Archive: what is known, what was studied, and what is art",
+    "description": "What is established about binaural beats, what is limited, and what is history, including the 1983 Gateway report.",
+    "url": "https://echo11.app/archive.html",
+    "mainEntityOfPage": "https://echo11.app/archive.html",
+    "image": "https://echo11.app/assets/images/expedition/terrain.webp",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "inLanguage": "en",
+    "author": {
+        "@id": "https://echo11.app/#shira-sarid"
+    },
+    "publisher": {
+        "@id": "https://echo11.app/#organization"
+    },
+    "citation": [
+        {
+            "@type": "ScholarlyArticle",
+            "name": "Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis",
+            "url": "https://doi.org/10.1007/s00426-018-1066-8"
+        },
+        {
+            "@type": "ScholarlyArticle",
+            "name": "Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity, and the implications for psychological research and intervention",
+            "url": "https://doi.org/10.1371/journal.pone.0286023"
+        },
+        {
+            "@type": "ScholarlyArticle",
+            "name": "Binaural beat: a failure to enhance EEG power and emotional arousal",
+            "url": "https://doi.org/10.3389/fnhum.2017.00557"
+        }
+    ]
+}
+    </script>
+    <!-- Fonts -->
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-latin-400-normal.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <script>
+    /* motion is opt-in: scenes start hidden only once this runs, and if the page script never arrives they show anyway */
+    document.documentElement.classList.add('js');
+    setTimeout(function(){ if (!window.__xpm) document.documentElement.classList.remove('js'); }, 2500);
+    </script>
+    <style>
+        :root {
+            --bg: #fafafa;
+            --text: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-light: #666666;
+            --white: #fff;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --section-y: 6rem;
+            --section-x: 2.5rem;
+        }
+        @media (max-width: 768px) {
+            :root { --section-y: 4rem; --section-x: 1.5rem; }
+        }
+
+        html {
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+        /* Anchor targets clear the fixed bar; scroll-padding-top comes
+           from site-header.js, which owns the bar's height. */
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-weight: 400;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor Dot */
+        .cursor-dot {
+            width: 20px;
+            height: 20px;
+            background: rgba(100, 100, 100, 0.6);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot.hover {
+            width: 35px;
+            height: 35px;
+            background: rgba(80, 80, 80, 0.5);
+        }
+
+        /* Restore cursor on interactive elements for accessibility */
+        a, button, input, textarea, select {
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+            .cursor-dot {
+                display: none;
+            }
+        }
+
+        /* Accessibility Widget */
+        .a11y-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9998;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .a11y-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--text);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .a11y-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .a11y-toggle svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .a11y-menu {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            min-width: 220px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .a11y-menu.active {
+            display: block;
+        }
+
+        .a11y-menu .a11y-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .a11y-btn {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            margin-bottom: 0.4rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.2s;
+        }
+
+        .a11y-btn:hover {
+            background: var(--text);
+            color: var(--white);
+            border-color: var(--text);
+        }
+
+        .a11y-btn.active {
+            background: var(--text);
+            color: var(--white);
+            border-color: var(--text);
+        }
+
+        .a11y-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .a11y-reset {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .a11y-reset button {
+            width: 100%;
+            padding: 0.5rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+
+        .a11y-reset button:hover {
+            color: var(--text);
+        }
+
+        /* Accessibility Modes */
+        body.a11y-large-text {
+            font-size: 22px !important;
+        }
+
+        body.a11y-large-text h1 {
+            font-size: 3.5rem !important;
+        }
+
+        body.a11y-high-contrast {
+            --bg: #000 !important;
+            --text: #fff !important;
+            --text-secondary: #fff !important;
+            --text-light: #ccc !important;
+            --white: #000 !important;
+            --border: #fff !important;
+        }
+
+        body.a11y-high-contrast .a11y-toggle {
+            background: #fff;
+            color: #000;
+        }
+
+        body.a11y-high-contrast .a11y-menu {
+            background: #000;
+            border-color: #fff;
+        }
+
+        body.a11y-high-contrast .a11y-btn {
+            background: #000;
+            border-color: #fff;
+            color: #fff;
+        }
+
+        body.a11y-grayscale {
+            filter: grayscale(100%);
+        }
+
+        body.a11y-highlight-links a {
+            background: yellow !important;
+            color: #000 !important;
+            padding: 2px 4px;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px; /* fully off-screen: the link is ~55px tall */
+            left: 0;
+            background: var(--text);
+            color: var(--white);
+            padding: 12px 20px;
+            z-index: 9999;
+            transition: top 0.3s;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Logo */
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            /* site-header.js owns the surface: transparent over the hero,
+               the opaque page ground past it. No blur — the scrolled bar
+               is fully opaque, so it would composite for nothing. */
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .clock {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            width: 26px;
+            height: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger:focus {
+            outline: 2px solid var(--text);
+            outline-offset: 4px;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 1.5px;
+            background: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Side Menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            background: var(--bg);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0s linear .4s;
+            visibility: hidden;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+        }
+
+        .side-menu.active {
+            right: 0;
+            visibility: visible;
+            transition-delay: 0s;
+        }
+
+        .side-menu nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .side-menu a {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text);
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .side-menu a:hover {
+            opacity: 0.6;
+            transform: translateX(10px);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* App link (free open beta) in side menu */
+        .menu-app {
+            margin-top: 0.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .menu-app-title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #0284c7;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .menu-app-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #0369a1;
+            background: #e0f4fa;
+            border: 1px solid #7dd3fc;
+            border-radius: 999px;
+            padding: 0.25em 0.8em;
+            white-space: nowrap;
+        }
+        .menu-app-desc {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+        body.a11y-high-contrast .menu-app-title { color: var(--text) !important; }
+        body.a11y-high-contrast .menu-app-badge {
+            color: var(--text) !important;
+            background: var(--bg) !important;
+            border-color: var(--text) !important;
+        }
+        body.a11y-high-contrast .menu-app-desc { color: var(--text) !important; }
+        html[data-theme="dark"] .menu-app-title { color: #2dd4f0; }
+        html[data-theme="dark"] .menu-app-badge {
+            color: #7ce4f5;
+            background: rgba(45, 212, 240, 0.12);
+            border-color: rgba(45, 212, 240, 0.4);
+        }
+
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+        @media (max-width: 768px) { html { font-size: 16px; } }
+    </style>
+<style data-inline="expedition.css">
+html.xp{--g0:#16181b;--g1:#202427;--g2:#2c3035;--s2:#c9ccd0;--s3:#dfe1e3;--paper:#F7F7F7;--ink:#0E1013;--w1:#f2f2f0;--w2:#c3c5c8;--t2:#4b4f55;--aqua:#5fe0ef;--aquaD:#0a6f82;
+ --serif:'Instrument Serif','Iowan Old Style',Georgia,serif;--sans:Outfit,'Heebo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.2,.7,.2,1);--px:clamp(20px,2.5vw,64px);overflow-x:clip}
+@media (min-width:1101px){html.xp{--px:clamp(76px,5.6vw,104px)}}
+html.xp body{background:var(--g1);color:var(--w1);font:400 18px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:where(.xp-main) *{box-sizing:border-box;min-width:0}
+:where(.xp-main) img{max-width:100%;display:block;height:auto}
+:where(.xp-main) a{color:inherit}
+:where(.xp-main) button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:where(.xp-main) :is(h1,h2,h3){font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:0;text-wrap:balance}
+:where(.xp-main) p{margin:0}
+.xp-main :focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.xp-main .lt :focus-visible{outline-color:var(--aquaD)}
+html[data-theme=dark] .xp-main .lt :focus-visible{outline-color:var(--aqua)}
+.xp-main .lbl{font:500 12px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.xp-main .spec{font:400 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.xp-main .no{font:500 12px/1 var(--mono);letter-spacing:.24em;margin-inline-end:14px}
+.xp-main .wrap{padding-inline:var(--px)}
+.xp-main .it{font-style:italic}
+.xp-main .arrow{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid currentColor}
+.xp-main .btn{flex:none;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 10px 0 24px;border-radius:999px;font:500 16px var(--sans);text-decoration:none;white-space:nowrap}
+.xp-main .btn i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.xp-main .btn.w{background:var(--w1);color:var(--ink)}.xp-main .btn.w i{background:var(--ink);color:var(--w1)}
+.xp-main .btn.k{background:var(--ink);color:var(--w1)}.xp-main .btn.k i{background:var(--w1);color:var(--ink)}
+.xp-main .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.xp[data-theme=dark]{color-scheme:dark}
+html.xp:not(.cap-light).pill-nav header .header-inner{background:rgba(28,31,35,.62);border-color:rgba(255,255,255,.16);box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+html.xp:not(.cap-light).pill-nav header .logo{color:#fff}
+html.xp:not(.cap-light).pill-nav header .hamburger{border-color:rgba(255,255,255,.22)}
+html.xp:not(.cap-light).pill-nav header .hamburger span{background:#fff}
+html.xp:not(.cap-light).pill-nav header .a11y-toggle{color:#fff;border-color:rgba(255,255,255,.22)}
+html.xp:not(.cap-light).pill-nav header .a11y-toggle:hover{background:rgba(255,255,255,.08)}
+html.xp:not(.cap-light).pill-nav .pill-cta,html.xp:not(.cap-light).pill-nav .np-btn{color:#fff;border-color:rgba(255,255,255,.22)}
+html.xp:not(.cap-light).pill-nav .pill-cta i,html.xp:not(.cap-light).pill-nav .np-btn i{background:#fff;color:var(--g1)}
+html.xp:not(.cap-light).pill-nav .pill-cta:hover,html.xp:not(.cap-light).pill-nav .np-btn:hover{background:rgba(255,255,255,.08)}
+html.xp:not(.cap-light).pill-nav header :focus-visible{outline-color:var(--aqua)}
+html.xp header .header-inner{transition:background-color .4s,border-color .4s,box-shadow .4s,transform .35s ease}
+html.js:not(.rm) [data-m]{transition-delay:var(--d,0s)}
+html.js:not(.rm) [data-m=rise]{opacity:0;transform:translateY(14px);transition:opacity .9s var(--out) var(--d,0s),transform .9s var(--out) var(--d,0s)}
+html.js:not(.rm) [data-m=fade]{opacity:0;transition:opacity 1.1s ease var(--d,0s)}
+html.js:not(.rm) [data-m=dawn]{opacity:0;transform:scale(1.035);transition:opacity 2.2s ease .05s,transform 3.2s var(--out) .05s}
+html.js:not(.rm) [data-m=aperture]{clip-path:inset(9% 14% 9% 14% round 8px);transition:clip-path 1.6s var(--out) var(--d,0s)}
+html.js:not(.rm) [data-m=aperture] img{transform:scale(1.12);transition:transform 2.4s var(--out)}
+html.js:not(.rm) [data-m=settle]{overflow:hidden}
+html.js:not(.rm) [data-m=settle] img{opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 2.2s var(--out)}
+html.js:not(.rm) [data-m=draw] path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--out) .4s}
+html.js:not(.rm) [data-m=draw] .tr:nth-child(2) path{transition-delay:.6s}
+html.js:not(.rm) [data-m=draw] .tr.b path{transition-delay:1.1s;transition-duration:2.2s}
+html.js:not(.rm) [data-m=light] img{opacity:0;filter:grayscale(.2) brightness(.55);transform:scale(1.04);transition:opacity 1.2s ease,filter 2.6s ease .2s,transform 2.6s var(--out)}
+html.js:not(.rm) [data-m=stagger]>*{opacity:0;transform:translateY(18px);transition:opacity .8s var(--out),transform .9s var(--out)}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(2){transition-delay:.12s}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(3){transition-delay:.24s}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(4){transition-delay:.36s}
+html.js:not(.rm) [data-m=stagger]>*:nth-child(n+5){transition-delay:.48s}
+html.js:not(.rm) [data-m=windows] .win::after{content:'';position:absolute;inset:-1px;background:var(--win-bg,#121417);transform-origin:50% 0;transition:transform 1.3s var(--out)}
+html.js:not(.rm) [data-m=windows] .po:nth-child(2) .win::after{transition-delay:.15s}
+html.js:not(.rm) [data-m=windows] .po:nth-child(3) .win::after{transition-delay:.3s}
+html.js:not(.rm) [data-m=windows] .po>:not(.win){opacity:0;transition:opacity .9s ease .5s}
+html.js:not(.rm) [data-m=eyes]{overflow:hidden}
+html.js:not(.rm) [data-m=eyes] img{opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 2.8s var(--out)}
+html.js:not(.rm) [data-m=rings] .rings circle:not(.pt){transform-box:fill-box;transform-origin:center;transform:scale(.55);opacity:0;transition:transform 1.6s var(--out),opacity 1.2s ease}
+html.js:not(.rm) [data-m=rings] .rings circle:nth-child(2){transition-delay:.25s}
+html.js:not(.rm) [data-m=rings] .rings circle:nth-child(3){transition-delay:.5s}
+html.js:not(.rm) [data-m=rings] .rings circle:nth-child(4){transition-delay:.75s}
+html.js [data-m].now,html.js [data-m].now *{transition:none;animation:none}
+@keyframes xpRise{from{opacity:.01;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes xpDawn{from{opacity:.01;transform:scale(1.035)}to{opacity:1;transform:none}}
+html.js:not(.rm) [data-first] [data-m=rise],html.js:not(.rm) [data-first][data-m=rise]{opacity:1;transform:none;transition:none;animation:xpRise .9s var(--out) var(--d,0s) both}
+html.js:not(.rm) [data-first] [data-m=dawn],html.js:not(.rm) [data-first][data-m=dawn]{opacity:1;transform:none;transition:none;animation:xpDawn 2.2s ease .05s both}
+html.js [data-m].in,html.js [data-m].in img,html.js [data-m=stagger].in>*{opacity:1;transform:none}
+html.js [data-m=aperture].in{clip-path:inset(0 0 0 0 round 0)}
+html.js [data-m=draw].in path{stroke-dashoffset:0}
+html.js [data-m=light].in img{filter:grayscale(1) brightness(1)}
+html[data-theme=dark].js [data-m=light].in img{filter:grayscale(1) brightness(.8)}
+html.js [data-m=windows].in .win::after{transform:scaleY(0)}
+html.js [data-m=windows].in .po>:not(.win){opacity:1}
+html.js [data-m=rings].in .rings circle:not(.pt){transform:none;opacity:.28}
+html.js [data-m=rings].in .rings circle:nth-child(1){opacity:.5}
+html.js [data-m=rings].in .rings circle:nth-child(4){opacity:.14}
+@media (prefers-reduced-motion:reduce){html.xp{scroll-behavior:auto}.xp-main *,.xp-main *::after{transition:none!important;animation:none!important}}
+html.rm .xp-main *,html.rm .xp-main *::after{transition:none!important;animation:none!important}
+@media print{html.js [data-m],html.js [data-m] *{opacity:1!important;transform:none!important;clip-path:none!important}}
+.rail{position:fixed;left:14px;top:50%;z-index:15;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 5px;border-radius:999px;background:rgba(28,31,35,.5);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .4s,border-color .4s,opacity .6s}
+.rail svg{width:24px;height:24px;fill:none;stroke:var(--aqua);stroke-width:1.6;opacity:0;transition:opacity .7s ease}
+.rail .gl0 circle,.rail .gl2 .c{fill:var(--aqua);stroke:none}
+.rail .gl2 circle:nth-child(2){opacity:.6}.rail .gl2 circle:nth-child(3){opacity:.3}
+.rail>svg{position:absolute;top:8px}
+.rail::before{content:'';width:24px;height:24px;display:block}
+.rail[data-g="0"] .gl0,.rail[data-g="1"] .gl1,.rail[data-g="2"] .gl2{opacity:1}
+.rail .trk{position:relative;width:2px;height:110px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.rail .trk i{position:absolute;inset:0;background:var(--aqua);transform-origin:50% 0;transform:scaleY(0)}
+.rail .sn{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--w2)}
+.rail.on-light{background:rgba(250,250,250,.7);border-color:rgba(21,23,26,.1)}
+.rail.on-light svg{stroke:var(--aquaD)}.rail.on-light .gl0 circle,.rail.on-light .gl2 .c{fill:var(--aquaD)}
+.rail.on-light .trk{background:rgba(21,23,26,.14)}.rail.on-light .trk i{background:var(--aquaD)}
+.rail.on-light .sn{color:var(--t2)}
+@media (max-width:1100px){.rail{display:none}}
+</style>
+<style data-page="archive">
+/* /archive: one reading column, four drawers keyed by the Signal Key. Shared layer: expedition.css */
+html.xp-ar{--bg:var(--g0);--line:rgba(255,255,255,.14);--ink2:var(--w1);--soft:#c3c5c8;--mute:#9a9fa5;--mark:var(--aqua)}
+html.xp-ar:not([data-theme=dark]){--bg:var(--paper);--line:rgba(21,23,26,.16);--ink2:var(--ink);--soft:#3b4046;--mute:#5d636a;--mark:var(--aquaD)}
+html.xp-ar body{background:var(--bg);color:var(--ink2)}
+.xp-ar .xp-main{font-size:18px;line-height:1.7}
+.xp-ar .lbl{color:var(--mute)}
+.xp-ar :focus-visible{outline-color:var(--mark)}
+.aband{position:relative}
+.aband img{width:100%;aspect-ratio:1456/520;object-fit:cover;object-position:50% 40%}
+html[data-theme=dark] .aband img{filter:brightness(.55) contrast(1.05)}
+.aband::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 55%)}
+.col{max-width:880px;margin:0 auto;padding:0 var(--px)}
+.ahead{position:relative;z-index:2;margin-top:clamp(-170px,-11vw,-70px)}
+.xp-ar h1{font-size:clamp(52px,6vw,100px);margin:14px 0 18px}
+.adek{font:italic 400 clamp(22px,2vw,30px)/1.25 var(--serif);color:var(--soft);max-width:30em}
+.legend{list-style:none;padding:0;margin:46px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.legend li{padding:14px 12px 16px 0;font-size:15px;color:var(--soft);line-height:1.4}
+.legend i{display:block;font-style:normal;color:var(--mark);font-family:var(--mono);font-size:18px;margin-bottom:4px}
+.legend b{display:block;color:var(--ink2);font-weight:500}
+.drawers details{border-bottom:1px solid var(--line)}
+.drawers details:first-of-type{margin-top:40px;border-top:1px solid var(--line)}
+.drawers summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:22px 0;min-height:44px}
+.drawers summary::-webkit-details-marker{display:none}
+.drawers summary i{font-style:normal;font-family:var(--mono);font-size:20px;color:var(--mark)}
+.drawers summary h2{font-size:clamp(28px,2.6vw,40px)}
+.drawers summary span{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);grid-column:2;grid-row:2}
+.drawers summary::after{content:'+';font:400 26px var(--sans);color:var(--mute);grid-column:3;grid-row:1}
+.drawers details[open] summary::after{content:'\2013'}
+.dbody{padding:0 0 30px 48px;display:grid;gap:16px;color:var(--soft)}
+.dbody p{max-width:36em}
+.dbody strong{color:var(--ink2);font-weight:500}
+.dbody a:not(.arrow){text-underline-offset:4px}
+.doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+.doc .paper{background:#fff;padding:8px;transform:rotate(-2.5deg);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.facts{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts b{font:500 11.5px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.xp-ar .arrow{color:var(--mark)}
+.aspec{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:center}
+.aspec img{border-radius:4px;filter:grayscale(1)}
+.refs{margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+.refs h2{font-size:clamp(26px,2.2vw,34px);margin-bottom:12px}
+.refs ol{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:15.5px;color:var(--soft)}
+.refs a{color:inherit;text-underline-offset:4px;word-break:break-word}
+.trio{margin-top:34px;display:flex;flex-wrap:wrap;gap:6px 26px}
+.aend{margin:40px 0 90px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+@media (max-width:760px){
+ .aband img{aspect-ratio:4/3}
+ .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dbody{padding-left:0}
+ .doc,.aspec{grid-template-columns:1fr}
+ .doc .paper{width:60%}
+ .aspec img{width:60%}
+ .facts li{grid-template-columns:96px 1fr}
+}
+</style>
+<style data-inline="tokens.css">
+html:root {
+  --ink: #0E1013;
+  --graphite: #202427;
+  --silver: #CDD2D5;
+  --paper: #F7F7F7;
+  --aqua: #2DD4F0;
+  --aqua-ink: #0B6F80;
+  --aqua-dim: rgba(45,212,240,.18);
+  --bg: #F7F7F7;
+  --text: #0E1013;
+  --text-secondary: #41474C;
+  --text-light: #5C6369;
+  --label: #5C6369;
+  --white: #FFFFFF;
+  --surface: #FFFFFF;
+  --border: #DDE1E3;
+  --border-strong: #B9BFC3;
+  --focus: #0B6F80;
+  --signal: #0B6F80;
+  --accent: #2DD4F0;
+  --cine-bg: #0E1013;
+  --cine-raise: #202427;
+  --cine-text: #ECEEEF;
+  --cine-muted: #CDD2D5;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Outfit', 'Heebo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-display: clamp(2.6rem, 6.2vw, 5.4rem);
+  --fs-h1: clamp(2.1rem, 4.6vw, 3.6rem);
+  --fs-h2: clamp(1.55rem, 2.8vw, 2.3rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-label: .72rem;
+  --fw-light: 300;
+  --fw-body: 400;
+  --fw-medium: 500;
+  --lh-body: 1.75;
+  --lh-tight: 1.15;
+  --ls-label: .16em;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --space-9: 112px;
+  --section: clamp(72px, 10vw, 140px);
+  --w-text: 68ch;
+  --w-content: 1120px;
+  --w-wide: 1360px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --r-s: 6px; --r-m: 12px; --r-l: 20px; --r-pill: 999px;
+  --line: 1px solid var(--border);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+  --btn-h: 48px;
+  --btn-pad: 0 22px;
+  --btn-bg: var(--text);
+  --btn-fg: var(--bg);
+  --btn-ghost-line: var(--border-strong);
+  --card-bg: var(--surface);
+  --card-line: var(--border);
+  --card-pad: clamp(20px, 3vw, 32px);
+  --card-radius: var(--r-m);
+  --player-idle-bg: var(--text);
+  --player-idle-fg: var(--bg);
+  --player-loading-opacity: .6;
+  --player-active-line: var(--aqua-ink);
+  --player-progress: var(--aqua);
+  --player-glow: var(--aqua-dim);
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-head: 450ms;
+  --dur-text: 300ms;
+  --dur-image: 900ms;
+  --stagger: 80ms;
+  --rise: 10px;
+}
+html[data-theme="dark"]:root {
+  --bg: #0E1013;
+  --text: #ECEEEF;
+  --text-secondary: #CDD2D5;
+  --text-light: #9AA1A6;
+  --label: #CDD2D5;
+  --white: #181B1F;
+  --surface: #181B1F;
+  --border: #2E3337;
+  --border-strong: #454B50;
+  --focus: #2DD4F0;
+  --signal: #2DD4F0;
+  --player-active-line: var(--aqua);
+}
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ilisten.is-playing { border-color: var(--player-active-line); }
+.ilisten.is-loading .ilisten-btn { opacity: var(--player-loading-opacity); }
+.ilisten.is-playing .ilisten-btn { box-shadow: 0 0 0 1px var(--player-active-line), 0 0 18px var(--player-glow); }
+.ilisten-bar span { background: var(--player-progress); }
+.logo svg, .sf-mark svg { display: block; height: 1em; width: auto; fill: currentColor; }
+.ds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--btn-h); padding: var(--btn-pad); border-radius: var(--r-pill);
+  font: 500 .95rem/1 var(--font-sans); letter-spacing: .02em; text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-fg); border: 1px solid transparent; cursor: pointer;
+}
+.ds-btn--ghost { background: transparent; color: var(--text); border-color: var(--btn-ghost-line); }
+.ds-card {
+  background: var(--card-bg); border: 1px solid var(--card-line);
+  border-radius: var(--card-radius); padding: var(--card-pad);
+}
+.ds-label {
+  font: 500 var(--fs-label)/1.4 var(--font-mono); letter-spacing: var(--ls-label);
+  text-transform: uppercase; color: var(--label);
+}
+html.motion .mv { transition: opacity var(--dur-text) var(--ease-out), transform var(--dur-text) var(--ease-out); }
+html.motion .mv:not(.mv-in) { opacity: 0; transform: translateY(var(--rise)); }
+html.motion .mv-h { transition-duration: var(--dur-head); }
+html.motion .mv-card { transition-delay: calc(var(--mv-i, 0) * var(--stagger)); }
+html.motion .mv-img:not(.mv-in) { transform: none; }
+html.motion .mv-img { transition: opacity var(--dur-image) var(--ease-out); overflow: hidden; }
+html.motion .mv-img img { transition: transform 1.4s var(--ease-out); }
+html.motion .mv-img:not(.mv-in) img { transform: scale(1.04); }
+html.motion .mv-draw:not(.mv-in) { transform: none; }
+html.motion .mv-draw path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease-out); }
+html.motion .mv-draw:not(.mv-in) path { stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) { html.motion .mv { opacity: 1 !important; transform: none !important; } }
+@media print { .mv { opacity: 1 !important; transform: none !important; } }
+a.logo { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216"></noscript>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <a href="/" class="logo" aria-label="ECHO.11, home"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a>
+
+            <nav class="header-nav" aria-label="Main">
+                <a href="frequencies.html">Sessions</a>
+                <a href="bands/">The Science</a>
+                <a href="book.html">The Book</a>
+                <a href="about.html">About</a>
+            </nav>
+
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+            <li>
+                <a href="frequencies.html" class="menu-link">Sessions</a>
+                <ul class="menu-sublist">
+                    <li><a href="frequency.html" class="menu-sublink">10 Hz &middot; Calm</a></li>
+                    <li><a href="40hz.html" class="menu-sublink">40 Hz &middot; Focus</a></li>
+                    <li><a href="sleep.html" class="menu-sublink">Sleep</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="book.html" class="menu-link">The Book</a>
+            </li>
+            <li>
+                <a href="/#insights" class="menu-link">Field Notes</a>
+            </li>
+            <li>
+                <a href="/#vision" class="menu-link">The Vision</a>
+            </li>
+            <li>
+                <a href="about.html" class="menu-link">About</a>
+            </li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">The App
+                    <span class="menu-app-badge">Free beta</span>
+                </span>
+                <span class="menu-app-desc">22 frequencies, open to everyone.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content" class="xp-main">
+ <div class="aband" data-tone="dark"><img src="/assets/images/expedition/terrain.webp" srcset="/assets/images/expedition/terrain-760.webp 760w, /assets/images/expedition/terrain.webp 1456w" sizes="100vw" alt="A pale landscape whose hills are drawn like sound waves, marked with points and lines" width="1456" height="816" fetchpriority="high"></div>
+ <article class="col ahead" data-first aria-labelledby="ar-h1">
+  <p class="lbl" data-m="rise">Appendix</p>
+  <h1 id="ar-h1" data-m="rise" style="--d:.1s">From the Archive</h1>
+  <p class="adek" data-m="rise" style="--d:.2s">What is known, what was studied, and what is art. Kept apart on purpose, so you can weigh each one for what it is.</p>
+  <ul class="legend" aria-label="The Signal Key" data-m="rise" style="--d:.3s">
+   <li><i aria-hidden="true">&#9679;</i><b>Established</b>Repeated, well understood</li>
+   <li><i aria-hidden="true">&#9680;</i><b>Limited</b>Small studies, mixed results</li>
+   <li><i aria-hidden="true">&#9634;</i><b>History</b>What was studied, and by whom</li>
+   <li><i aria-hidden="true">&#9675;</i><b>Experience</b>What listening is like for one person</li>
+   <li><i aria-hidden="true">&#10023;</i><b>Imagination</b>The art and the story</li>
+  </ul>
+
+  <div class="drawers">
+  <details open>
+   <summary><i aria-hidden="true">&#9679;</i><h2>The beat is made by your hearing</h2><span>Established</span></summary>
+   <div class="dbody"><p>Play one tone in the left ear and a slightly different tone in the right, and you hear a slow pulse that exists in neither. The pulse is built by the hearing system from the gap between the two. That is why binaural beats need headphones, and why brown noise does not.</p></div>
+  </details>
+
+  <details open>
+   <summary><i aria-hidden="true">&#9680;</i><h2>What it does for mood and focus</h2><span>Limited</span></summary>
+   <div class="dbody"><p>A 2019 meta-analysis pooled mostly small studies and found effects on anxiety, memory, attention and pain ratings, with large differences from one study to the next.<sup><a href="#r1" aria-label="Source 1">1</a></sup> A 2023 systematic review found that the claim at the heart of it, that the brain falls into step with the beat, is supported in some studies and contradicted in others.<sup><a href="#r2" aria-label="Source 2">2</a></sup> One controlled EEG study found no such entrainment and no change in emotional arousal.<sup><a href="#r3" aria-label="Source 3">3</a></sup> Many listeners notice nothing at all.</p><p><strong>It is not a treatment.</strong> If you are managing chronic pain or an anxiety condition, this is a complement to care, not a replacement.</p><a class="arrow" href="/bands/">The evidence, band by band &rarr;</a></div>
+  </details>
+
+  <details open>
+   <summary><i aria-hidden="true">&#9634;</i><h2>The Gateway files</h2><span>History &middot; not evidence</span></summary>
+   <div class="dbody">
+    <div class="doc">
+     <div class="paper"><img src="/assets/images/expedition/gateway.webp" srcset="/assets/images/expedition/gateway-480.webp 480w, /assets/images/expedition/gateway.webp 760w" sizes="(max-width:760px) 60vw, 200px" alt="First page of the declassified memo, Analysis and Assessment of Gateway Process" width="760" height="984" loading="lazy" decoding="async"></div>
+     <div>
+      <p>In 1983, the US Army commissioned a classified analysis of The Monroe Institute&rsquo;s research into binaural frequencies and altered consciousness. The document, <em>Analysis and Assessment of Gateway Process</em>, was declassified and released by the CIA in 2003.</p>
+      <ul class="facts">
+       <li><b>Written</b>1983, for the US Army</li>
+       <li><b>Subject</b>The Monroe Institute&rsquo;s Gateway Process</li>
+       <li><b>Released</b>2003, CIA reading room</li>
+       <li><b>Status</b>History. A starting point for curiosity, not evidence.</li>
+      </ul>
+      <p style="margin-top:16px;font-size:15px">Echo.11 is not affiliated with or endorsed by any government body.</p>
+      <a class="arrow" style="margin-top:8px" href="https://www.cia.gov/readingroom/docs/CIA-RDP96-00788R001700210016-5.pdf" target="_blank" rel="noopener noreferrer" data-ga-placement="archive_gateway">The declassified document &#8599;</a>
+     </div>
+    </div>
+   </div>
+  </details>
+
+  <details>
+   <summary><i aria-hidden="true">&#10023;</i><h2>The astronaut and the frozen worlds</h2><span>Imagination</span></summary>
+   <div class="dbody aspec"><p>The explorer, the ice, the light and the glass are art. They set a mood and tell a story about curiosity. They are not claims about what sound does.</p><img src="/assets/images/expedition/artifact.webp" alt="A clear glass cube holding a small architecture of light, on a white plinth" width="800" height="1062" loading="lazy" decoding="async"></div>
+  </details>
+  </div>
+
+  <section class="refs" aria-labelledby="refs-h">
+   <h2 id="refs-h">Sources</h2>
+   <ol>
+    <li id="r1">Garcia-Argibay M, Santed MA, Reales JM. Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis. <em>Psychological Research</em>. 2019;83(2):357&ndash;372. <a href="https://doi.org/10.1007/s00426-018-1066-8" target="_blank" rel="noopener">doi:10.1007/s00426-018-1066-8</a></li>
+    <li id="r2">Ingendoh RM, Posny ES, Heine A. Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity, and the implications for psychological research and intervention. <em>PLOS ONE</em>. 2023;18(5):e0286023. <a href="https://doi.org/10.1371/journal.pone.0286023" target="_blank" rel="noopener">doi:10.1371/journal.pone.0286023</a></li>
+    <li id="r3">L&oacute;pez-Caballero F, Escera C. Binaural beat: a failure to enhance EEG power and emotional arousal. <em>Frontiers in Human Neuroscience</em>. 2017;11:557. <a href="https://doi.org/10.3389/fnhum.2017.00557" target="_blank" rel="noopener">doi:10.3389/fnhum.2017.00557</a></li>
+   </ol>
+   <p class="trio"><a class="arrow" href="/bands/">All five bands</a><a class="arrow" href="/frequency.html">Listen: 10 Hz</a><a class="arrow" href="/app.html">The app</a></p>
+  </section>
+
+  <p class="aend">Self-care sound, not medical advice. If you have a health concern, talk to a professional. Written by <a href="/about.html">Shira Sarid</a>.</p>
+ </article>
+    </main>
+
+<!-- SITE-FOOTER:START (written by tools/site_footer.py) -->
+<footer class="site-foot" data-tone="dark"><div class="sf-wrap">
+<div class="sf-grid">
+<div><a class="sf-mark" href="/" aria-label="ECHO.11, home" lang="en"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a><p class="sf-tag">Sound, science and human perception. Self-care, not medical advice.</p></div>
+<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">Listen</p><ul><li><a href="/frequency.html">10 Hz &middot; Calm</a></li><li><a href="/40hz.html">40 Hz &middot; Focus</a></li><li><a href="/sleep.html">Sleep</a></li><li><a href="/frequencies.html">All sessions</a></li></ul></nav>
+<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">Science</p><ul><li><a href="/bands/">All frequencies</a><span class="sf-bands"><a href="/bands/delta.html">Delta</a> &middot; <a href="/bands/theta.html">Theta</a> &middot; <a href="/bands/alpha.html">Alpha</a> &middot; <a href="/bands/beta.html">Beta</a> &middot; <a href="/bands/gamma.html">Gamma</a></span></li><li><a href="/rem-sleep.html">REM sleep</a></li><li><a href="/archive.html">From the Archive</a></li></ul></nav>
+<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">App</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">Open the app &#8599;</a></li><li><a href="/app.html">What&rsquo;s inside</a></li></ul></nav>
+<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">Read and watch</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes</a></li><li><a href="/book.html">The book</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></nav>
+<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">About</p><ul><li><a href="/about.html">About</a></li><li><a href="/shira-sarid.html">Shira Sarid</a></li><li><a href="mailto:shirasarid@gmail.com">Write to Shira &rarr;</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/accessibility.html">Accessibility statement</a></li></ul></nav>
+</div>
+<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) by Shira Sarid &middot; Sound for self-care. Not medical advice.</p><p><a href="/he/teder-10hz.html" lang="he" hreflang="he">עברית</a> &middot; <a href="https://orion11.space/" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>Accessibility options</button></p></div>
+</div></footer>
+<!-- SITE-FOOTER:END -->
+
+
+    <!-- Accessibility Widget -->
+    <div class="a11y-widget">
+        <button class="a11y-toggle" id="a11yToggle" aria-label="Open accessibility menu" title="Accessibility Options">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zM12 12c-3 0-5.5 1.5-6 4h12c-.5-2.5-3-4-6-4zM4.5 16.5h15" />
+            </svg>
+        </button>
+        <div class="a11y-menu" id="a11yMenu" role="group" aria-label="Accessibility options">
+            <p class="a11y-title">Accessibility</p>
+            <button class="a11y-btn" data-mode="a11y-large-text">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+                Larger Text
+            </button>
+            <button class="a11y-btn" data-mode="a11y-high-contrast">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                High Contrast
+            </button>
+            <button class="a11y-btn" data-mode="a11y-grayscale">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+                </svg>
+                Grayscale
+            </button>
+            <button class="a11y-btn" data-mode="a11y-highlight-links">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                </svg>
+                Highlight Links
+            </button>
+            <div class="a11y-reset">
+                <button id="a11yReset">Reset All</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+            document.body.classList.toggle('menu-open', !isOpen);
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (sideMenu.classList.contains('active')) toggleMenu();
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Custom Cursor Dot
+        const cursorDot = document.querySelector('.cursor-dot');
+        
+        if (cursorDot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+            });
+
+            // Add hover effect on links and buttons
+            const interactiveElements = document.querySelectorAll('a, button');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursorDot.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursorDot.classList.remove('hover'));
+            });
+        }
+
+        // Custom Accessibility Widget
+        const a11yToggle = document.getElementById('a11yToggle');
+        const a11yMenu = document.getElementById('a11yMenu');
+        const a11yBtns = document.querySelectorAll('.a11y-btn');
+        const a11yReset = document.getElementById('a11yReset');
+
+        // Load saved preferences
+        const savedA11y = JSON.parse(localStorage.getItem('a11y') || '{}');
+        Object.keys(savedA11y).forEach(mode => {
+            if (savedA11y[mode]) document.body.classList.add(mode);
+        });
+        updateButtonStates();
+
+        a11yToggle.addEventListener('click', () => {
+            a11yMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.a11y-widget')) {
+                a11yMenu.classList.remove('active');
+            }
+        });
+
+        a11yBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mode = btn.dataset.mode;
+                document.body.classList.toggle(mode);
+                btn.classList.toggle('active');
+                
+                // Save preference
+                const current = JSON.parse(localStorage.getItem('a11y') || '{}');
+                current[mode] = document.body.classList.contains(mode);
+                localStorage.setItem('a11y', JSON.stringify(current));
+            });
+        });
+
+        a11yReset.addEventListener('click', () => {
+            a11yBtns.forEach(btn => {
+                document.body.classList.remove(btn.dataset.mode);
+                btn.classList.remove('active');
+            });
+            localStorage.removeItem('a11y');
+        });
+
+        function updateButtonStates() {
+            a11yBtns.forEach(btn => {
+                if (document.body.classList.contains(btn.dataset.mode)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+    </script>
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <span>We use Google Analytics to understand site usage. <a href="privacy.html" style="color:#fff;text-decoration:underline;">Read the privacy policy</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">Accept</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">Decline</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script src="/assets/js/expedition.js?v=20261215" defer></script>
+    <script src="/assets/js/site-header.js?v=20261216" defer></script>
+    <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
