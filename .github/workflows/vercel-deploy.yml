@@ -65,10 +65,14 @@ env:
 
 jobs:
   deploy:
-    # pushes do nothing until cut-over; never runs in a fork
+    # pushes do nothing until cut-over; never runs in a fork.
+    # TEMPORARY self-test: pushes to this workflow's own branch make a preview,
+    # because a manual run is possible only once the file is on main.
+    # Remove the ref_name line before merging.
     if: >-
       github.repository == 'sarid-cell/ECHO.11-site' &&
-      (github.event_name != 'push' || vars.ECHO_DEPLOY_MODE == 'actions')
+      (github.event_name != 'push' || vars.ECHO_DEPLOY_MODE == 'actions' ||
+       github.ref_name == 'claude/actions-deploy-workflow')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
