@@ -1,5 +1,8 @@
 # Daily: pull the newest Substack posts into the homepage Field Notes.
 # Commits only when something changed; Vercel then deploys main as usual.
+# After cut-over to Actions deploys (ECHO_DEPLOY_MODE=actions), the deploy job
+# below publishes the new commit instead: a push made with the workflow's own
+# token doesn't start other workflows, so it has to be called from here.
 name: Field Notes from Substack
 
 on:
@@ -18,6 +21,9 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,9 +32,11 @@ jobs:
       - run: pip install "pillow==11.1.0"
       - run: python3 tools/update_field_notes.py
       - name: Commit if the homepage changed
+        id: commit
         run: |
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard assets/images/notes)" ]; then
             echo "No new posts."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
@@ -36,3 +44,17 @@ jobs:
           git add index.html assets/images/notes
           git commit -m "Field Notes: sync latest Substack posts"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' && vars.ECHO_DEPLOY_MODE == 'actions'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/vercel-deploy.yml
+    with:
+      target: production
+      ref: ${{ needs.sync.outputs.sha }}
+    secrets: inherit
