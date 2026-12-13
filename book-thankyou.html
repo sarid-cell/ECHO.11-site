@@ -1353,14 +1353,15 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             });
         }
 
-        // Purchase conversion: only when PayPal sends the buyer back with its own
-        // transaction id (?tx=...). A direct visit, a bookmark or a refresh carries
-        // no new id, so it never counts as a sale. Each id is sent once per browser.
-        // PayPal stays the source of truth: GA4 is reconciled against PayPal reports.
+        // Purchase conversion, reported from the browser: only when the return URL
+        // carries a PayPal-style transaction id (?tx=...), once per id per browser.
+        // This is NOT proof of payment: anyone can type such a URL. It only keeps
+        // direct visits and refreshes out of GA4. Real verification is server-side
+        // (PayPal webhook or PDT); PayPal stays the source of truth for sales.
         (function () {
             var q = new URLSearchParams(location.search);
             var tx = (q.get('tx') || '').trim();
-            if (!/^[A-Za-z0-9]{8,32}$/.test(tx)) return;           // no PayPal id: not a verified sale
+            if (!/^[A-Za-z0-9]{8,32}$/.test(tx)) return;           // no transaction id in the URL: report nothing
             var st = q.get('st');
             if (st && st.toLowerCase() !== 'completed') return;     // PayPal says not completed
             var cc = (q.get('cc') || 'USD').toUpperCase();
