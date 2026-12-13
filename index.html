@@ -978,6 +978,8 @@ html.rm .xp-main *,html.rm .xp-main *::after{transition:none!important;animation
 .rail.on-light .trk{background:rgba(21,23,26,.14)}.rail.on-light .trk i{background:var(--aquaD)}
 .rail.on-light .sn{color:var(--t2)}
 @media (max-width:1100px){.rail{display:none}}
+@media (prefers-reduced-motion:reduce){.rail,.rail *{transition:none!important}}
+html.rm .rail,html.rm .rail *{transition:none!important}
 </style>
 <style data-page="home">
 /* homepage scenes (I-VIII). Shared layer: expedition.css */
@@ -1863,7 +1865,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     <!-- Home players: the session rows are .ilisten blocks. listen-inline.js (the same engine and GA events as the band pages)
          is fetched on the first press of a play button, never on page load. -->
     <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261215';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
-    <script src="/assets/js/expedition.js?v=20261215"></script>
+    <script src="/assets/js/expedition.js?v=20261218"></script>
     <script>
     /* The homepage: the session status line, the first-signal demo, the
        last call to listen, and the Substack form behind a click.

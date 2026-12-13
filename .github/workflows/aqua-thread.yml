@@ -1,0 +1,36 @@
+# Homepage aqua thread (scroll indicator): regression test in three engines.
+# Runs on pull requests that touch the homepages or the thread's code.
+name: Aqua thread
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "he/index.html"
+      - "assets/js/expedition.js"
+      - "assets/css/expedition.css"
+      - "tests/aqua-thread.test.js"
+      - ".github/workflows/aqua-thread.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock playwright@1.63.0
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tests/aqua-thread.test.js
+        env:
+          BROWSERS: ${{ matrix.browser }}
