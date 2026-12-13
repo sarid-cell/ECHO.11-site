@@ -9,3 +9,6 @@ essays/
 
 # Regression tests: repo only
 tests/
+
+# Book protection: no PDF is ever deployed (keep the book off the public site)
+*.pdf
