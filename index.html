@@ -1109,11 +1109,13 @@ html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2
 .app .sub{color:#d5d8da;max-width:34em;margin:0 auto;font-size:19px}
 .app .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 22px;margin-top:32px;align-items:center}
 .app .ctas .arrow{color:var(--w1)}
-.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,2.4vw,40px);margin-top:clamp(50px,5vw,80px);height:clamp(420px,44vw,640px);overflow:hidden}
+/* top-aligned: every device shows its full top frame; only the bottoms run off the edge */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2.4vw,40px);margin-top:clamp(50px,5vw,80px);height:clamp(420px,44vw,640px);overflow:hidden}
+.app .phones{padding-top:clamp(10px,1.4vw,24px)} /* beats .app .in, which the reveal script also puts on .phones */
 .phone{position:relative;width:clamp(190px,18vw,290px);aspect-ratio:390/844;border-radius:38px;border:8px solid #0b0c0e;outline:1px solid rgba(255,255,255,.18);overflow:hidden;background:#000;flex:none;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .phone img{width:100%;height:100%;object-fit:cover}
-.phone.mid{width:clamp(220px,21vw,340px);top:6%}
-.phone.side{top:20%}
+.phone.mid{width:clamp(220px,21vw,340px)}
+.phone.side{top:clamp(70px,11.4vw,180px)}
 .feat{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16);background:#0d0f12;text-align:left;list-style:none;margin:0;padding:0}
 .feat li{padding:22px 18px 26px;border-right:1px solid rgba(255,255,255,.08)}
 .feat b{display:block;font:500 18px var(--sans)}
