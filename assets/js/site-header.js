@@ -46,6 +46,10 @@
      have one, so there is never a dead link. Keys are paths without
      .html so clean URLs match too. */
   var TWINS = {
+    '':                 { href: '/he/',               label: 'עברית',   lang: 'he' },
+    '/index':           { href: '/he/',               label: 'עברית',   lang: 'he' },
+    '/he':              { href: '/',                  label: 'English', lang: 'en' },
+    '/he/index':        { href: '/',                  label: 'English', lang: 'en' },
     '/frequency':        { href: '/he/teder-10hz.html', label: 'עברית',   lang: 'he' },
     '/40hz':             { href: '/he/teder-40hz.html', label: 'עברית',   lang: 'he' },
     '/he/teder-10hz':    { href: '/frequency.html',     label: 'English', lang: 'en' },

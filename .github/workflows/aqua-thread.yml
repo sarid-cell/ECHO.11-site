@@ -1,5 +1,5 @@
-# Homepage aqua thread (scroll indicator): regression test in three engines.
-# Runs on pull requests that touch the homepages or the thread's code.
+# Homepage aqua thread (scroll indicator) in three engines, and the
+# Hebrew navigation / hreflang / sitemap consistency check.
 name: Aqua thread
 
 on:
@@ -9,7 +9,10 @@ on:
       - "he/index.html"
       - "assets/js/expedition.js"
       - "assets/css/expedition.css"
-      - "tests/aqua-thread.test.js"
+      - "he/**"
+      - "sitemap.xml"
+      - "assets/js/site-header.js"
+      - "tests/**"
       - ".github/workflows/aqua-thread.yml"
   workflow_dispatch: {}
 
@@ -34,3 +37,15 @@ jobs:
       - run: node tests/aqua-thread.test.js
         env:
           BROWSERS: ${{ matrix.browser }}
+
+  hebrew-nav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/hebrew-nav.test.js

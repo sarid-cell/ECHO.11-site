@@ -25,8 +25,8 @@ A11Y_HE = '<button type="button" class="sf-a11y" hidden>אפשרויות נגי�
 APP = "https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer"
 SUB = "https://shirasarid.substack.com/"
 YT = "https://www.youtube.com/@shira_sarid"
-# fallback for pages with no Hebrew twin (until the Hebrew homepage exists)
-HE_HOME = "/he/teder-10hz.html"
+# fallback for English pages with no Hebrew twin: the Hebrew homepage
+HE_HOME = "/he/"
 NEW = ' target="_blank" rel="noopener"'
 
 
@@ -39,8 +39,9 @@ def a(h, t, x=""):
     return f'<a href="{h}"{x}>{t}</a>'
 
 
-def brand(tag):
-    return (f'<div><a class="sf-mark" href="/" aria-label="ECHO.11, home" lang="en">{MARK.replace(" role=\"img\" aria-label=\"ECHO.11\"", " aria-hidden=\"true\"")}</a>'
+def brand(tag, he=False):
+    home = '<a class="sf-mark" href="/he/" aria-label="ECHO.11 – לדף הבית">' if he else '<a class="sf-mark" href="/" aria-label="ECHO.11, home" lang="en">'
+    return (f'<div>{home}{MARK.replace(" role=\"img\" aria-label=\"ECHO.11\"", " aria-hidden=\"true\"")}</a>'
             f'<p class="sf-tag">{tag}</p></div>')
 
 
@@ -69,7 +70,7 @@ def he_footer(en_href):
     E = ' lang="en"'
     return (
         '<footer class="site-foot" data-tone="dark"><div class="sf-wrap">\n<div class="sf-grid">\n'
-        + brand("צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.") + "\n"
+        + brand("צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.", he=True) + "\n"
         + nav("l", "האזנה", [a("/he/teder-10hz.html", "10 הרץ &middot; רוגע"), a("/he/teder-40hz.html", "40 הרץ &middot; ריכוז"),
                              a("/he/sheina.html", "שינה")]) + "\n"
         + nav("s", "המדע", [a("/he/delta-waves.html", "גלי דלתא"), a("/he/theta-waves.html", "גלי תטא"),
