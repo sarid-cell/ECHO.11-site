@@ -24,9 +24,11 @@ ECHO.11 started during the 2025 war nights in Israel, when Shira used sound and 
 - [Alpha, 8–13 Hz](https://echo11.app/bands/alpha.html): Relaxed wakefulness; the band behind the 10 Hz session.
 - [Beta, 13–30 Hz](https://echo11.app/bands/beta.html): Ordinary alert wakefulness. More of it is not better.
 - [Gamma, 30–100 Hz](https://echo11.app/bands/gamma.html): The fastest band; the 40 Hz session sits low in it.
+- [From the Archive](https://echo11.app/archive.html): What is established about binaural beats, what is limited (small studies, mixed results), and what is only history, such as the 1983 Gateway report. Kept apart on purpose, with sources.
 
 ## The App (free open beta)
 
+- [The ECHO.11 app, explained](https://echo11.app/app.html): What the app does (22 frequencies, a dial, timers, paced breathing) and what the evidence does and does not show.
 - [echo·11 app](https://www.echo11.space/): The full echo·11 web app: 22 binaural-beat and pure-tone frequencies for calm, focus and rest, with a listening history kept on your own device. Free during the open beta; runs in the browser, no download. Stereo headphones for binaural sessions.
 
 ## More
