@@ -1353,22 +1353,33 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             });
         }
 
-        // Purchase conversion — firing this page = a successful PayPal payment
-        // Once per browser: a reload or a revisit of this page must not count a second sale.
-        // PayPal's own transaction id (tx) is used when PayPal sends it back, so GA4 can drop repeats.
-        var paidTx = new URLSearchParams(location.search).get('tx');
-        var sentKey = 'echo11_purchase_sent';
-        var alreadySent = false;
-        var sentVal = paidTx || '1'; // a new PayPal id is a new sale
-        try { alreadySent = localStorage.getItem(sentKey) === sentVal; localStorage.setItem(sentKey, sentVal); } catch (e) {}
-        if (typeof gtag === 'function' && !alreadySent) {
+        // Purchase conversion: only when PayPal sends the buyer back with its own
+        // transaction id (?tx=...). A direct visit, a bookmark or a refresh carries
+        // no new id, so it never counts as a sale. Each id is sent once per browser.
+        // PayPal stays the source of truth: GA4 is reconciled against PayPal reports.
+        (function () {
+            var q = new URLSearchParams(location.search);
+            var tx = (q.get('tx') || '').trim();
+            if (!/^[A-Za-z0-9]{8,32}$/.test(tx)) return;           // no PayPal id: not a verified sale
+            var st = q.get('st');
+            if (st && st.toLowerCase() !== 'completed') return;     // PayPal says not completed
+            var cc = (q.get('cc') || 'USD').toUpperCase();
+            var amt = parseFloat(q.get('amt'));
+            var value = (cc === 'USD' && amt > 0) ? Math.round(amt * 100) / 100 : 38;
+            var key = 'echo11_purchase_ids', seen = [];
+            try { seen = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+            if (!Array.isArray(seen)) seen = [];
+            if (seen.indexOf(tx) !== -1) return;                     // refresh / revisit of the same sale
+            if (typeof gtag !== 'function') return;
             gtag('event', 'purchase', {
-                transaction_id: paidTx ? 'pp_' + paidTx : 'pp_' + Date.now(),
+                transaction_id: 'pp_' + tx,
                 currency: 'USD',
-                value: 38,
-                items: [{ item_name: 'ECHO.11 Behind the Scenes — Digital Edition' }]
+                value: value,
+                items: [{ item_id: 'echo11-bts-digital', item_name: 'ECHO.11 Behind the Scenes — Digital Edition', price: value, quantity: 1 }]
             });
-        }
+            seen.push(tx);
+            try { localStorage.setItem(key, JSON.stringify(seen.slice(-20))); localStorage.removeItem('echo11_purchase_sent'); } catch (e) {}
+        })();
 
         // Download click tracking
         const downloadButton = document.getElementById('downloadButton');
@@ -1410,7 +1421,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             });
         })();
     </script>
-    <script src="assets/js/site-header.js?v=20261216" defer></script>
+    <script src="assets/js/site-header.js?v=20261217" defer></script>
     <script src="assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="assets/js/micro-interactions.js" defer></script>
