@@ -55,7 +55,7 @@
     <meta name="description" content="סשנים חינמיים של צליל שנוצר בזמן אמת בדפדפן: 10 הרץ להרגעה, 40 הרץ לריכוז ורעש חום של 30 דקות לשינה. בלי הרשמה ובלי הורדה.">
     <meta name="author" content="Shira Sarid">
     <meta name="keywords" content="binaural beats, 10hz frequency, calm technology, consumer psychology, generative AI, human resilience, sound frequencies, digital strategy, marketing psychology">
-    <meta name="robots" content="noindex, follow">
+    <meta name="robots" content="index, follow">
     <meta name="p:domain_verify" content="594ebcdfe77c6d09a6e48410de8560d0"/>
     <link rel="canonical" href="https://echo11.app/he/" />
     
@@ -66,15 +66,17 @@
     <meta property="og:url" content="https://echo11.app/he/">
     <meta property="og:site_name" content="ECHO.11">
     <meta property="og:locale" content="he_IL">
-    <meta property="og:image" content="https://echo11.app/assets/images/hero.png">
-    <meta property="og:image:width" content="1536">
-    <meta property="og:image:height" content="768">
+    <meta property="og:image" content="https://echo11.app/assets/images/og/og-home-he.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ECHO.11 בעברית: הארכיטקטורה של התהודה. דמות בקסדה שקופה עם אוזניות מובנות.">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ECHO.11 בעברית — ביטים בינאורליים חינם להרגעה, ריכוז ושינה">
     <meta name="twitter:description" content="סשנים חינמיים של צליל שנוצר בזמן אמת בדפדפן: 10 הרץ להרגעה, 40 הרץ לריכוז ורעש חום של 30 דקות לשינה. בלי הרשמה ובלי הורדה.">
-    <meta name="twitter:image" content="https://echo11.app/assets/images/hero.png">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/og/og-home-he.jpg">
+    <meta name="twitter:image:alt" content="ECHO.11 בעברית: הארכיטקטורה של התהודה. דמות בקסדה שקופה עם אוזניות מובנות.">
 
     <!-- Structured Data for LLMs and Search Engines -->
     <script type="application/ld+json">
@@ -86,7 +88,7 @@
             "@id": "https://echo11.app/#shira-sarid",
             "name": "Shira Sarid",
             "alternateName": ["shira.sarid", "שירה שריד"],
-            "url": "https://echo11.app/",
+            "url": "https://echo11.app/shira-sarid.html",
             "email": "shirasarid@gmail.com",
             "description": "Writes about how the brain rewires: neuroplasticity, perception and AI, in plain language. Creator of ECHO.11, free sound sessions for calm, focus and sleep.",
             "knowsAbout": [
@@ -1045,6 +1047,9 @@ html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2
 .sig .band img{width:100%;aspect-ratio:1456/560;object-fit:cover;object-position:50% 46%}
 .sig .band::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--g0) 2%,rgba(22,24,27,.35) 40%,transparent 70%)}
 .sg{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,5vw,96px);align-items:start;margin-top:clamp(-260px,-17vw,-120px)}
+/* DOM order is intro, demo, facts (so phones reach the demo sooner and screen readers hear it in that order); on wide screens the facts sit under the intro */
+.sg{grid-template-areas:"intro inst" "facts inst";grid-template-rows:auto 1fr;row-gap:0}
+.sg>.intro{grid-area:intro}.sg>.inst{grid-area:inst}.sg>.facts{grid-area:facts}
 .sig .lbl{color:var(--w2);margin-bottom:16px}
 .sig h2{font-size:clamp(38px,4vw,68px);margin-bottom:18px}
 .sig .copy{color:var(--w2);max-width:28em}
@@ -1250,7 +1255,8 @@ html[data-theme=dark] .res .btn.k{background:var(--w1);color:var(--ink)}html[dat
  .arr img{aspect-ratio:4/5}
  .arr::before{display:none}
  .sig .band img{aspect-ratio:4/3}
- .sg{grid-template-columns:1fr;margin-top:-70px;gap:30px}
+ .sg{grid-template-columns:1fr;grid-template-areas:"intro" "inst" "facts";grid-template-rows:auto;margin-top:-70px;gap:30px}
+ .sg>.facts .ev{margin-top:0}
  .inst{padding:18px 16px}
  .tr{grid-template-columns:70px minmax(0,1fr) 62px;gap:8px}
  .chips{gap:6px}
@@ -1553,11 +1559,6 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
    <p class="lbl"><span class="no">III</span>האות הראשון</p>
    <h2 id="signal-h">שני צלילים. פעימה אחת שנוצרת בתפיסה שלנו.</h2>
    <p class="copy">הפעימה לא נמצאת באף אחת מהאוזניים. השמיעה שלכם יוצרת אותה מהפער הקטן בין שני הצלילים. בחרו תחום, והקשיבו.</p>
-   <ul class="ev">
-    <li><i aria-hidden="true">&#9679;</i><span><b>מבוסס.</b> את הפעימה יוצרת השמיעה, לא האוויר.</span></li>
-    <li><i aria-hidden="true">&#9680;</i><span><b>עדיין פתוח.</b> השפעה על מצב רוח או ריכוז: מחקרים קטנים, תוצאות מעורבות.</span></li>
-   </ul>
-   <p class="more"><a class="arrow" href="/archive.html" hreflang="en">&#9634; מהארכיון</a><a class="arrow" href="/he/alpha-waves.html">גלי המוח, אחד אחד</a></p>
   </div>
   <div class="inst" data-m="rise" style="--d:.15s" role="group" aria-label="הדגמה של ביט בינאורלי">
    <div class="scope" aria-hidden="true" data-m="draw">
@@ -1569,6 +1570,13 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
    <div class="slide"><span aria-hidden="true">1 הרץ</span><input class="rng" id="beat" type="range" min="1" max="40" step="0.5" value="10" aria-label="תדר הפעימה" aria-valuetext="10 הרץ, תחום אלפא"><span aria-hidden="true">40 הרץ</span></div>
    <p class="bandline" id="bl" aria-live="polite"><b>אלפא</b><span><span dir="ltr">8&ndash;13</span> הרץ &middot; ב-EEG, הכי בולט בערות רגועה ובעיניים עצומות.</span><a class="deep" href="/he/alpha-waves.html">אלפא, לעומק &larr;</a></p>
    <button type="button" class="hear" id="hear" aria-pressed="false"><span class="c" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span><span id="hearT">להאזין &middot; באוזניות</span></button>
+  </div>
+  <div class="facts" data-m="rise">
+   <ul class="ev">
+    <li><i aria-hidden="true">&#9679;</i><span><b>מבוסס.</b> את הפעימה יוצרת השמיעה, לא האוויר.</span></li>
+    <li><i aria-hidden="true">&#9680;</i><span><b>עדיין פתוח.</b> השפעה על מצב רוח או ריכוז: מחקרים קטנים, תוצאות מעורבות.</span></li>
+   </ul>
+   <p class="more"><a class="arrow" href="/archive.html" hreflang="en">&#9634; מהארכיון</a><a class="arrow" href="/he/alpha-waves.html">גלי המוח, אחד אחד</a></p>
   </div>
  </div>
  <p class="wrap foot">צליל לטיפוח עצמי, לא ייעוץ רפואי.</p>
@@ -2021,7 +2029,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
         });
     })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261216" defer></script>
+    <script src="/assets/js/site-header.js?v=20261217" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
