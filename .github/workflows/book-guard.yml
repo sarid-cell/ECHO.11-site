@@ -1,0 +1,31 @@
+# Book protection: fail any pull request or push that would put the book
+# (or any PDF) back into the repository or link to it from the site.
+name: Book guard
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  no-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v5
+      - name: No PDF files are tracked
+        run: |
+          found=$(git ls-files -- '*.pdf' '*.PDF')
+          if [ -n "$found" ]; then
+            echo "::error::PDF files must not be committed:"; echo "$found"; exit 1
+          fi
+      - name: No page links to the book file
+        run: |
+          if git grep -n -I -i -E 'echo11-book|echo11pdf|assets/docs/[^"]*\.pdf' -- . ':!.github/'; then
+            echo "::error::A file still references the book PDF"; exit 1
+          fi
+          echo "OK: no PDF tracked, no link to the book file"

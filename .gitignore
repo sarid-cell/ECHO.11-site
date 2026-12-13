@@ -1,0 +1,3 @@
+# Book protection: PDFs never go into this public repository.
+# Keep the book file in private storage only (e.g. Google Drive).
+*.pdf
