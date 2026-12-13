@@ -47,8 +47,8 @@
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
-    <title>ECHO.11 | Thank You — Your Book Is Ready</title>
-    <meta name="description" content="Your copy of ECHO.11: Behind the Scenes is ready. Download the 111-page PDF on anxiety self-care in the AI age, and start wherever the noise is loudest.">
+    <title>ECHO.11 | Thank You</title>
+    <meta name="description" content="Thank you for your interest in ECHO.11: Behind the Scenes, the 111-page book on anxiety self-care in the AI age.">
     <meta name="author" content="Shira Sarid">
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://echo11.app/book-thankyou.html" />
@@ -1035,15 +1035,11 @@ footer .footer-inner .footer-h { font-weight: 600; }
     <main id="main-content">
         <section class="thankyou" id="thankyou">
             <div class="thankyou-card">
-                <div class="section-label reveal">PAYMENT CONFIRMED</div>
+                <div class="section-label reveal">ECHO&middot;11 &mdash; BEHIND THE SCENES</div>
                 <h1 class="reveal">Thank You.</h1>
-                <p class="lede reveal">Your copy of <strong>echo&middot;11 &mdash; Behind the Scenes</strong> is ready. 111 pages, yours to keep.</p>
+                <p class="lede reveal">Thank you for your interest in <strong>echo&middot;11 &mdash; Behind the Scenes</strong>. The digital edition is not available for download right now.</p>
 
-                <a href="https://echo11.app/assets/docs/echo11-book-a462e33f7d998336.pdf" class="buy-btn reveal" id="downloadButton" download="echo11-behind-the-scenes.pdf">
-                    Download Your Book
-                </a>
-
-                <p class="price-note reveal">A receipt was sent to your PayPal email. If the download doesn&rsquo;t start, or you need any help &mdash; <a href="mailto:shirasarid@gmail.com">email me directly</a> and I&rsquo;ll send the file myself.</p>
+                <p class="price-note reveal">If you completed a payment or have any question, <a href="mailto:shirasarid@gmail.com">write to me directly</a> and I&rsquo;ll take care of it personally.</p>
 
                 <p class="price-note reveal" style="margin-top:1.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;color:var(--text-light);">
                     Personal use only. No reproduction, sharing, or distribution permitted.<br>
@@ -1055,7 +1051,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
         <!-- Post-purchase: keep the loop going -->
         <section class="whats-next">
             <div class="whats-next-inner">
-                <div class="whats-next-title reveal">While the book downloads</div>
+                <div class="whats-next-title reveal">While you&rsquo;re here</div>
                 <div class="next-grid reveal">
                     <a href="frequency.html" class="next-card">
                         <span class="next-card-tag">01 · Practice</span>
@@ -1212,25 +1208,8 @@ footer .footer-inner .footer-h { font-weight: 600; }
             });
         }
 
-        // Purchase conversion — firing this page = a successful PayPal payment
-        if (typeof gtag === 'function') {
-            gtag('event', 'purchase', {
-                transaction_id: 'pp_' + Date.now(),
-                currency: 'USD',
-                value: 38,
-                items: [{ item_name: 'ECHO.11 Behind the Scenes — Digital Edition' }]
-            });
-        }
+        // Sales are not active: this page reports no purchase event.
 
-        // Download click tracking
-        const downloadButton = document.getElementById('downloadButton');
-        if (downloadButton) {
-            downloadButton.addEventListener('click', () => {
-                if (typeof gtag === 'function') {
-                    gtag('event', 'file_download', { file_name: 'echo11-behind-the-scenes.pdf' });
-                }
-            });
-        }
     </script>
 
     <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="Cookie consent">
