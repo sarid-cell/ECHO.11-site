@@ -48,7 +48,9 @@
       if (r.top <= 40 && r.bottom > 40) { cap = toned[i].getAttribute('data-tone'); break; }
     }
     root.classList.toggle('cap-light', cap === 'light' && !dark);
-    if (!rail || rail.offsetParent === null) return;
+    // the rail is position:fixed, so offsetParent is always null; it is
+    // hidden (display:none) below 1100px, where it has no client rects
+    if (!rail || !prog || !sn || !rail.getClientRects().length) return;
     var h = root.scrollHeight - innerHeight;
     prog.style.transform = 'scaleY(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
     var cur = '01', light = false, mid = innerHeight * 0.5;
@@ -57,12 +59,14 @@
       if (r.top <= mid) { cur = scenes[i].getAttribute('data-scene'); light = scenes[i].getAttribute('data-tone') === 'light' && !dark; }
     }
     if (rail.getAttribute('data-g') !== String(G[cur])) rail.setAttribute('data-g', G[cur]);
-    sn.textContent = cur;
+    if (sn.textContent !== cur) sn.textContent = cur;
     rail.classList.toggle('on-light', light);
   }
   var ask = function () { if (!rq) rq = requestAnimationFrame(frame); };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   new MutationObserver(ask).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  // the page can grow under a still reader (images, late content): keep the line true
+  if (rail && 'ResizeObserver' in window) new ResizeObserver(ask).observe(document.body);
   frame();
 })();

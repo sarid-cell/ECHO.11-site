@@ -120,4 +120,7 @@ html.rm .xp-main *,html.rm .xp-main *::after{transition:none!important;animation
 .rail.on-light .trk{background:rgba(21,23,26,.14)}.rail.on-light .trk i{background:var(--aquaD)}
 .rail.on-light .sn{color:var(--t2)}
 @media (max-width:1100px){.rail{display:none}}
+/* reduced motion: the glyphs swap and the thread moves without easing */
+@media (prefers-reduced-motion:reduce){.rail,.rail *{transition:none!important}}
+html.rm .rail,html.rm .rail *{transition:none!important}
 
