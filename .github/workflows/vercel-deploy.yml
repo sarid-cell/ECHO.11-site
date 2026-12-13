@@ -1,0 +1,162 @@
+# Deploy echo11.app to Vercel from GitHub Actions, as a replacement for
+# Vercel's own Git integration. Needed only if this repository becomes
+# private: on the Vercel Hobby plan, the Git integration deploys a private
+# repository's commits only when the Hobby team owner wrote them, so Claude's
+# commits and the Field Notes bot's commits would be blocked.
+#
+# DORMANT until the repository variable ECHO_DEPLOY_MODE is set to "actions".
+#   Before that:     pushes do nothing here (the job is skipped, 0 minutes used);
+#                    a manual "Run workflow" can make a preview, to test.
+#   After cut-over:  every push to a branch → preview; push to main → production;
+#                    Field Notes updates → production (see field-notes.yml).
+#                    Disconnect Vercel's Git integration at the same moment,
+#                    or every push deploys twice.
+#
+# One secret is needed: VERCEL_TOKEN, a Vercel token scoped to the
+# echo-11-site project only. The team and project IDs below are not secret.
+#
+# Security:
+#   - Runs on pushes to this repository and manual runs only. It never runs
+#     on pull_request or pull_request_target, so code from a fork never runs
+#     with the token.
+#   - The token reaches only the deploy step, as an environment variable;
+#     it is never printed, never passed on a command line, never written to disk.
+#   - The checkout keeps no Git credentials, and the job can only read code
+#     and write commit statuses.
+#   - Deploys an export of the commit (git archive), so no PDF that isn't
+#     committed can be uploaded, and the book guard below runs first.
+name: Vercel deploy
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "preview (any branch) or production (main only, after cut-over)"
+        type: choice
+        options: [preview, production]
+        default: preview
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+      ref:
+        description: "commit to deploy (Field Notes passes the commit it just pushed)"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  statuses: write
+
+concurrency:
+  # one deploy at a time per branch and target; a newer preview replaces an
+  # older one still running, a production deploy is never cancelled
+  group: vercel-${{ inputs.target || (github.ref_name == 'main' && 'production' || 'preview') }}-${{ github.ref_name }}
+  cancel-in-progress: ${{ (inputs.target || (github.ref_name == 'main' && 'production' || 'preview')) == 'preview' }}
+
+env:
+  VERCEL_ORG_ID: team_dStGtFPjiKJIY11UiT52JgnF
+  VERCEL_PROJECT_ID: prj_7YHSOeerB6Fjzi1O7uvgUyNAnaYa
+  VERCEL_CLI: vercel@69.1.0
+  VERCEL_TELEMETRY_DISABLED: "1"
+
+jobs:
+  deploy:
+    # pushes do nothing until cut-over; never runs in a fork.
+    # TEMPORARY self-test: pushes to this workflow's own branch make a preview,
+    # because a manual run is possible only once the file is on main.
+    # Remove the ref_name line before merging.
+    if: >-
+      github.repository == 'sarid-cell/ECHO.11-site' &&
+      (github.event_name != 'push' || vars.ECHO_DEPLOY_MODE == 'actions' ||
+       github.ref_name == 'claude/actions-deploy-workflow')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Decide target
+        id: plan
+        env:
+          INPUT_TARGET: ${{ inputs.target }}
+          REF_NAME: ${{ github.ref_name }}
+          MODE: ${{ vars.ECHO_DEPLOY_MODE }}
+          SHA: ${{ inputs.ref || github.sha }}
+        run: |
+          target="$INPUT_TARGET"
+          if [ -z "$target" ]; then
+            if [ "$REF_NAME" = "main" ]; then target=production; else target=preview; fi
+          fi
+          case "$target" in preview|production) ;; *) echo "::error::Unknown target '$target'"; exit 1 ;; esac
+          if [ "$target" = production ] && [ "$REF_NAME" != main ]; then
+            echo "::error::Production deploys come from main only (this run is on '$REF_NAME')."; exit 1
+          fi
+          if [ "$target" = production ] && [ "$MODE" != actions ]; then
+            echo "::error::Production still deploys through Vercel's Git integration. Set ECHO_DEPLOY_MODE=actions at cut-over."; exit 1
+          fi
+          if ! printf '%s' "$SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::Not a full commit id: '$SHA'"; exit 1
+          fi
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "Deploying $SHA ($REF_NAME) as $target"
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ steps.plan.outputs.sha }}
+          persist-credentials: false
+
+      - name: Book guard (no PDF, no link to the book file)
+        run: |
+          pdfs="$(git ls-files -- '*.pdf' '*.PDF')"
+          if [ -n "$pdfs" ]; then echo "::error::PDF files are committed:"; echo "$pdfs"; exit 1; fi
+          if git grep -n -I -i -E 'echo11-book|echo11pdf|assets/docs/[^"]*\.pdf' -- . ':!.github/'; then
+            echo "::error::A page still links to the book file."; exit 1
+          fi
+
+      - name: Export the commit
+        # a clean copy of exactly what is committed: no .git folder (so no commit
+        # author is sent to Vercel), no stray local files
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          git archive --format=tar HEAD | tar -x -C "$RUNNER_TEMP/site"
+          echo "$(find "$RUNNER_TEMP/site" -type f | wc -l) files exported"
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+
+      - name: Deploy to Vercel
+        id: deploy
+        working-directory: ${{ runner.temp }}/site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          TARGET: ${{ steps.plan.outputs.target }}
+          SHA: ${{ steps.plan.outputs.sha }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::The VERCEL_TOKEN secret is not set (Settings → Secrets and variables → Actions)."; exit 1
+          fi
+          args=(deploy --yes --meta "source=github-actions" --meta "commit=$SHA" --meta "branch=$REF_NAME")
+          if [ "$TARGET" = production ]; then args+=(--prod); fi
+          # the CLI prints the deployment URL on stdout and its progress on stderr
+          url="$(npx --yes "$VERCEL_CLI" "${args[@]}" 2>"$RUNNER_TEMP/vercel.log")" || {
+            echo "::error::Vercel deploy failed"; cat "$RUNNER_TEMP/vercel.log"; exit 1; }
+          url="$(printf '%s\n' "$url" | grep -Eo 'https://[^ ]+\.vercel\.app' | tail -1)"
+          if [ -z "$url" ]; then echo "::error::No deployment URL returned"; cat "$RUNNER_TEMP/vercel.log"; exit 1; fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### Vercel $TARGET" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show the link on the commit and its pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.url }}
+          TARGET: ${{ steps.plan.outputs.target }}
+          SHA: ${{ steps.plan.outputs.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+            -f state=success -f context="Vercel ($TARGET, via Actions)" \
+            -f target_url="$URL" -f description="Deployed" > /dev/null
