@@ -3,3 +3,5 @@
 tools/
 audit/
 .vercelignore
+# Book protection: no PDF is ever deployed (keep the book off the public site)
+*.pdf
