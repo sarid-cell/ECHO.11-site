@@ -6,7 +6,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -47,7 +47,7 @@
     <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
     <title>מדיניות פרטיות | ECHO.11</title>
-    <meta name="description" content="מה האתר echo11.app אוסף ומה לא: בלי חשבונות, טפסים או תשלומים, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.">
+    <meta name="description" content="מה האתר echo11.app אוסף ומה לא: בלי חשבונות ותשלומים, בלי טפסים משלנו, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.">
     <meta name="author" content="Shira Sarid">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://echo11.app/he/pratiut.html" />
@@ -57,7 +57,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="מדיניות פרטיות | ECHO.11">
-    <meta property="og:description" content="מה האתר echo11.app אוסף ומה לא: בלי חשבונות, טפסים או תשלומים, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.">
+    <meta property="og:description" content="מה האתר echo11.app אוסף ומה לא: בלי חשבונות ותשלומים, בלי טפסים משלנו, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://echo11.app/he/pratiut.html">
     <meta property="og:site_name" content="ECHO.11">
@@ -67,7 +67,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="מדיניות פרטיות | ECHO.11">
-    <meta name="twitter:description" content="מה האתר echo11.app אוסף ומה לא: בלי חשבונות, טפסים או תשלומים, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.">
+    <meta name="twitter:description" content="מה האתר echo11.app אוסף ומה לא: בלי חשבונות ותשלומים, בלי טפסים משלנו, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/hero.png">
 
     <!-- Structured Data for LLMs and Search Engines -->
@@ -733,7 +733,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
       "@id": "https://echo11.app/he/pratiut.html#webpage",
       "url": "https://echo11.app/he/pratiut.html",
       "name": "מדיניות פרטיות | ECHO.11",
-      "description": "מה האתר echo11.app אוסף ומה לא: בלי חשבונות, טפסים או תשלומים, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.",
+      "description": "מה האתר echo11.app אוסף ומה לא: בלי חשבונות ותשלומים, בלי טפסים משלנו, עוגיות מדידה רק בהסכמה, והזכויות שעומדות לך.",
       "isPartOf": {
         "@id": "https://echo11.app/#website"
       },
@@ -829,7 +829,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 
         <h2>בקצרה</h2>
         <ul>
-            <li>אין באתר הזה חשבונות, טפסי הרשמה או תשלומים.</li>
+            <li>אין באתר הזה חשבונות או תשלומים, ואין טפסי הרשמה משלנו. הטופס היחיד שאפשר לפתוח הוא טופס ההרשמה לניוזלטר של Substack בדף הבית, ש־Substack מפעילה.</li>
             <li>האתר עצמו לא שומר עוגיות. Google Analytics שומר עוגיות רק אם לוחצים <strong>אישור</strong> בהודעת העוגיות.</li>
             <li>הסשנים נוצרים בתוך הדפדפן. שום דבר לא מוקלט, והאתר אף פעם לא מבקש גישה למיקרופון.</li>
             <li>כמה הגדרות, כמו ערכת הצבעים והשפה, נשמרות בדפדפן שלך ולא נשלחות אלינו.</li>
@@ -837,10 +837,10 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 
         <h2>המידע שאנחנו אוספים</h2>
         <ul>
-            <li><strong>מדידה (Google Analytics):</strong> אנחנו משתמשים ב־Google Analytics 4 כדי לראות אילו דפים נקראים ובאילו חלקים באתר משתמשים: צפיות בדפים, ולחיצות על דברים כמו התפריט, החלפת השפה, בחירת סשן, הפעלת סרטון וקישורים לאתרים אחרים. Google עשויה לרשום גם פרטים כלליים כמו סוג המכשיר, הדפדפן, האתר שממנו הגעת ומיקום משוער. עד שלוחצים <strong>אישור</strong>, ‏Google Analytics פועל במצב הסכמה עם אחסון המדידה כבוי: הוא לא שומר עוגיות מדידה, ו־Google עשויה לקבל רק אותות בסיסיים בלי עוגיות. מי שלוחץ <strong>לא, תודה</strong> נשאר במצב הזה. המדידה פועלת רק באתר echo11.app עצמו. לפרטים, ראו את <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות של Google</a>.</li>
+            <li><strong>מדידה (Google Analytics):</strong> אנחנו משתמשים ב־Google Analytics 4 כדי לראות אילו דפים נקראים ובאילו חלקים באתר משתמשים: צפיות בדפים, ולחיצות על דברים כמו התפריט, החלפת השפה, בחירת סשן, הפעלת סרטון וקישורים לאתרים אחרים. Google עשויה לרשום גם פרטים כלליים כמו סוג המכשיר, הדפדפן, האתר שממנו הגעת ומיקום משוער. עד שלוחצים <strong>אישור</strong>, ‏Google Analytics פועל במצב הסכמה עם אחסון המדידה כבוי: הוא לא שומר עוגיות מדידה, ו־Google עשויה לקבל רק אותות בסיסיים בלי עוגיות. מי שלוחץ <strong>לא, תודה</strong> נשאר במצב הזה. אחסון לפרסום והתאמת פרסומות כבויים תמיד, בלי קשר לבחירה, כי אין באתר פרסומות. המדידה פועלת רק באתר echo11.app עצמו. לפרטים, ראו את <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות של Google</a>.</li>
             <li><strong>אחסון וספירת צפיות (Vercel):</strong> האתר מאוחסן אצל Vercel. כמו כל שירות אחסון, Vercel מעבדת נתונים טכניים של כל בקשה, כמו כתובת ה־IP וסוג הדפדפן, כדי להציג את הדפים ולהגן על האתר. ‏Vercel Web Analytics סופרת צפיות בדפים בלי עוגיות ובלי לבנות עליך פרופיל בין אתרים. לפרטים, ראו את <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות של Vercel</a>.</li>
             <li><strong>סרטוני YouTube:</strong> בדפים עם סרטון מוצגת תמונה מקדימה שנטענת משרת התמונות של YouTube ‏(<span lang="en" dir="ltr">i.ytimg.com</span>), כך שהדפדפן מתחבר ל־Google כשהדף נפתח. נגן הסרטון עצמו ‏(<span lang="en" dir="ltr">youtube-nocookie.com</span>) נטען רק כשלוחצים על הפעלה.</li>
-            <li><strong>ניוזלטר:</strong> בדף הבית אפשר לפתוח תיבת הרשמה ל־Substack של שירה. היא נטענת רק כשפותחים אותה, וכתובת הדוא"ל שמקלידים בה עוברת ל־Substack, לא לאתר הזה. לפרטים, ראו את <a href="https://substack.com/privacy" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות של Substack</a>.</li>
+            <li><strong>ניוזלטר:</strong> בדף הבית אפשר לפתוח טופס הרשמה ל־Substack של שירה. זה טופס של צד שלישי ש־Substack מפעילה: הוא נטען רק כשפותחים אותו, וכתובת הדוא"ל שמקלידים בה עוברת ל־Substack, לא לאתר הזה. לפרטים, ראו את <a href="https://substack.com/privacy" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות של Substack</a>.</li>
             <li><strong>הספר ורשימת ההמתנה:</strong> הספר לא נמכר כרגע, ואין באתר תשלום או הורדה. גם אין טופס רשימת המתנה: כדי לדעת מתי הספר יוצא, או לשאול על עותק מודפס, עוקבים אחרי שירה באינסטגרם או שולחים לה הודעה שם. על כך חלה מדיניות הפרטיות של אינסטגרם, ואנחנו רואים רק את מה שנשלח אלינו שם. אם המכירה תיפתח בעתיד, המדיניות תעודכן לפני כן.</li>
             <li><strong>דוא"ל:</strong> אם כותבים אלינו, אנחנו מקבלים את כתובת הדוא"ל ואת תוכן ההודעה, ושומרים אותם כדי לענות.</li>
         </ul>

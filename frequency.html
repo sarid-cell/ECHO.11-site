@@ -5,7 +5,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -1307,7 +1307,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                         <p>Not affiliated with or endorsed by any government body. <a href="https://www.cia.gov/readingroom/docs/CIA-RDP96-00788R001700210016-5.pdf" target="_blank" rel="noopener noreferrer">View the declassified CIA document →</a></p>
                     </li>
                 </ul>
-                <p class="d-note">Research findings, not medical claims. If you're managing chronic pain or an anxiety condition, this is a complement to care — not a replacement. <a href="#disclaimer">Read the full disclaimer.</a> For the brain rhythm itself, see <a href="bands/alpha.html">what alpha waves are</a>.</p>
+                <p class="d-note">No study has tested the Echo.11 sessions themselves: the findings above come from published studies. Research findings, not medical claims. If you're managing chronic pain or an anxiety condition, this is a complement to care — not a replacement. <a href="#disclaimer">Read the full disclaimer.</a> For the brain rhythm itself, see <a href="bands/alpha.html">what alpha waves are</a>.</p>
             </div>
 
             <!-- 5. Why 11 minutes -->
