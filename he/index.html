@@ -6,7 +6,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
 
   // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
@@ -183,6 +183,7 @@
     </script>
     
     <!-- Fonts -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/heebo-hebrew-variable.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" crossorigin>
@@ -988,7 +989,7 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 <style data-page="home">
 /* homepage scenes (I-VIII). Shared layer: expedition.css */
 /* I · departure */
-.hero{position:relative;overflow:hidden;min-height:min(100svh,940px);display:grid;align-items:center;background:linear-gradient(96deg,var(--g1) 0%,#33373c 34%,#8f9398 66%,#d9dadc 100%)}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;align-items:center;background:linear-gradient(96deg,var(--g1) 0%,#33373c 34%,#8f9398 66%,#d9dadc 100%)}
 .hero .fig{position:absolute;top:0;right:0;bottom:0;width:60%;margin:0}
 .hero .fig img{width:100%;height:100%;object-fit:cover;object-position:30% 0;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 34%);mask-image:linear-gradient(to right,transparent 0%,#000 34%)}
 .hero .wrap{position:relative;z-index:1;padding-top:112px;padding-bottom:48px;width:100%}
@@ -1041,6 +1042,28 @@ html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2
 @supports (animation-timeline:view()){
  html.js:not(.rm) .arr .ap.in img{animation:near linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
  @keyframes near{from{transform:scale(1.06)}to{transform:scale(1)}}
+}
+
+/* I → II · the departure fills the screen, then hands over to Arrival as you scroll.
+   Scroll-linked (no script): the figure drifts slower than the page (parallax), the copy
+   lifts and softens, and a veil in Arrival's ground colour rises so the dark scene dissolves
+   into the light one instead of cutting. Transforms and opacity only: no layout shift.
+   Off for reduced motion, for keyboard focus inside the hero, and where unsupported. */
+.hero{--hand:#e4e6e6}
+html[data-theme=dark] .hero{--hand:var(--g0)}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  html.js:not(.rm) .hero{view-timeline:--dep block}
+  html.js:not(.rm) .hero .fig{animation:depFig linear both;animation-timeline:--dep;animation-range:exit 0% exit 100%}
+  html.js:not(.rm) .hero .wrap{animation:depCopy linear both;animation-timeline:--dep;animation-range:exit 10% exit 90%}
+  html.js:not(.rm) .hero::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--hand);opacity:0;animation:depVeil linear both;animation-timeline:--dep;animation-range:exit 35% exit 100%}
+  html.js:not(.rm) .arr .t{animation:arrLift linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  html.js:not(.rm) .hero:has(:focus-visible) .fig,html.js:not(.rm) .hero:has(:focus-visible) .wrap,html.js:not(.rm) .hero:has(:focus-visible)::after{animation:none}
+ }
+ @keyframes depFig{from{transform:none}to{transform:translate3d(0,16%,0) scale(1.03)}}
+ @keyframes depCopy{from{transform:none;opacity:1}to{transform:translate3d(0,-7vh,0);opacity:.2}}
+ @keyframes depVeil{from{opacity:0}to{opacity:.85}}
+ @keyframes arrLift{from{transform:translate3d(0,40px,0)}to{transform:none}}
 }
 
 /* III · the first signal */
@@ -1236,8 +1259,9 @@ html[data-theme=dark] .res .btn.k{background:var(--w1);color:var(--ink)}html[dat
 /* phones */
 @media (max-width:760px){
  html.xp body{font-size:17px}
- .hero{min-height:auto;display:block;background:var(--g1)}
- .hero .fig{position:relative;width:100%;height:190px;margin-top:76px}
+ .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--g1)}
+ .hero .fig{position:relative;width:100%;height:auto;flex:1 0 190px;margin-top:76px}
+ .hero .fig img{position:absolute;inset:0}
  .hero .fig img{object-position:40% 18%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
  .hero .wrap{padding-top:0;padding-bottom:36px;margin-top:-40px}
  .hcol{max-width:none}
@@ -1443,22 +1467,22 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
     <!-- Custom Cursor -->
     <div class="cursor-dot"></div>
 
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
 
     <!-- Header -->
     <header>
         <div class="header-inner">
             <a href="/he/" class="logo" aria-label="ECHO.11 – לדף הבית"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a>
 
-            <nav class="header-nav" aria-label="Main">
-                <a href="/frequencies.html">Sessions</a>
-                <a href="/bands/">The Science</a>
-                <a href="/book.html">The Book</a>
-                <a href="/about.html">About</a>
+            <nav class="header-nav" aria-label="ראשי">
+                <a href="/he/tedarim.html">סשנים</a>
+                <a href="/he/galei-moach.html">המדע</a>
+                <a href="/he/hasefer.html">הספר</a>
+                <a href="/he/odot.html">אודות</a>
             </nav>
 
             <div class="header-right">
-                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -1472,32 +1496,34 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
     <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
         <nav>
             <ul class="menu-list">
-            <li>
-                <a href="/frequencies.html" class="menu-link">Sessions</a>
-                <ul class="menu-sublist">
-                    <li><a href="/frequency.html" class="menu-sublink">10 Hz &middot; Calm</a></li>
-                    <li><a href="/40hz.html" class="menu-sublink">40 Hz &middot; Focus</a></li>
-                    <li><a href="/sleep.html" class="menu-sublink">Sleep</a></li>
-                </ul>
-            </li>
-            <li>
-                <a href="/book.html" class="menu-link">The Book</a>
-            </li>
-            <li>
-                <a href="#insights" class="menu-link">Field Notes</a>
-            </li>
-            <li>
-                <a href="#vision" class="menu-link">The Vision</a>
-            </li>
-            <li>
-                <a href="/about.html" class="menu-link">About</a>
-            </li>
+                <li><a href="/he/tedarim.html" class="menu-link">סשנים</a>
+                    <ul class="menu-sublist">
+                    <li><a href="/he/teder-10hz.html" class="menu-sublink">10 הרץ · רוגע</a></li>
+                    <li><a href="/he/teder-40hz.html" class="menu-sublink">40 הרץ · ריכוז</a></li>
+                    <li><a href="/he/sheina.html" class="menu-sublink">שינה</a></li>
+                    </ul>
+                </li>
+                <li><a href="/he/galei-moach.html" class="menu-link">המדע</a>
+                    <ul class="menu-sublist">
+                    <li><a href="/he/delta-waves.html" class="menu-sublink">גלי דלתא</a></li>
+                    <li><a href="/he/theta-waves.html" class="menu-sublink">גלי תטא</a></li>
+                    <li><a href="/he/alpha-waves.html" class="menu-sublink">גלי אלפא</a></li>
+                    <li><a href="/he/beta-waves.html" class="menu-sublink">גלי בטא</a></li>
+                    <li><a href="/he/gamma-waves.html" class="menu-sublink">גלי גמא</a></li>
+                    <li><a href="/he/shnat-rem.html" class="menu-sublink">שנת REM</a></li>
+                    <li><a href="/he/archion.html" class="menu-sublink">מהארכיון</a></li>
+                    </ul>
+                </li>
+                <li><a href="/he/aplikatzia.html" class="menu-link">האפליקציה</a></li>
+                <li><a href="/he/hasefer.html" class="menu-link">הספר</a></li>
+                <li><a href="/he/odot.html" class="menu-link">אודות</a></li>
+                <li><a href="/" class="menu-link" lang="en" hreflang="en">English</a></li>
             </ul>
             <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
-                <span class="menu-app-title">The App
-                    <span class="menu-app-badge">Free beta</span>
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
                 </span>
-                <span class="menu-app-desc">22 frequencies, open to everyone.</span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
             </a>
         </nav>
     </aside>
@@ -1542,7 +1568,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
   </div>
   <p class="status spec" id="status" data-m="rise" style="--d:.5s"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stA">מוכן</span><span id="stB"></span><span aria-hidden="true">&middot;</span><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=home_he" target="_blank" rel="noopener">או פתחו את האפליקציה החינמית &#8599;</a></p>
   <p class="sr" id="live" aria-live="polite"></p>
-  <p class="heln"><span lang="en" dir="ltr">In English: <a href="/" hreflang="en">Home</a> &middot; <a href="/frequency.html" hreflang="en">Calm</a> &middot; <a href="/40hz.html" hreflang="en">Focus</a> &middot; <a href="/sleep.html" hreflang="en">Sleep</a></span></p>
+  <p class="heln"><span lang="en" dir="ltr">In English: <a href="/he/" hreflang="en">Home</a> &middot; <a href="/he/teder-10hz.html" hreflang="en">Calm</a> &middot; <a href="/he/teder-40hz.html" hreflang="en">Focus</a> &middot; <a href="/he/sheina.html" hreflang="en">Sleep</a></span></p>
  </div></div>
 </section>
 
@@ -1580,7 +1606,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
     <li><i aria-hidden="true">&#9679;</i><span><b>מבוסס.</b> את הפעימה יוצרת השמיעה, לא האוויר.</span></li>
     <li><i aria-hidden="true">&#9680;</i><span><b>עדיין פתוח.</b> השפעה על מצב רוח או ריכוז: מחקרים קטנים, תוצאות מעורבות.</span></li>
    </ul>
-   <p class="more"><a class="arrow" href="/archive.html" hreflang="en">&#9634; מהארכיון</a><a class="arrow" href="/he/alpha-waves.html">גלי המוח, אחד אחד</a></p>
+   <p class="more"><a class="arrow" href="/he/archion.html" hreflang="en">&#9634; מהארכיון</a><a class="arrow" href="/he/alpha-waves.html">גלי המוח, אחד אחד</a></p>
   </div>
  </div>
  <p class="wrap foot">צליל לטיפוח עצמי, לא ייעוץ רפואי.</p>
@@ -1610,7 +1636,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
   <p class="lbl" data-m="rise"><span class="no">V</span>הכלי האישי &middot; אפליקציה חינמית</p>
   <h2 id="app-h" data-m="rise" style="--d:.1s">מרחב משלכם. בכל מקום.</h2>
   <p class="sub">22 תדרים, החוגה, תרגילי נשימה והיסטוריית ההאזנה שלכם. נפתחת בדפדפן, והכול חינם בתקופת הגישה המוקדמת.</p>
-  <div class="ctas"><a class="btn w" href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=home_he" target="_blank" rel="noopener">לפתיחת האפליקציה <i aria-hidden="true">&#8599;</i></a><a class="arrow" href="/app.html" hreflang="en">מה יש בפנים</a></div>
+  <div class="ctas"><a class="btn w" href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=home_he" target="_blank" rel="noopener">לפתיחת האפליקציה <i aria-hidden="true">&#8599;</i></a><a class="arrow" href="/he/aplikatzia.html" hreflang="en">מה יש בפנים</a></div>
   <div class="phones" data-m="stagger">
    <div class="phone side"><img src="/assets/images/expedition/app-library2.webp" alt="ספריית התדרים באפליקציה" width="560" height="1212" loading="lazy" decoding="async"></div>
    <div class="phone mid"><img src="/assets/images/expedition/app-home.webp" alt="מסך הבית של האפליקציה" width="560" height="1212" loading="lazy" decoding="async"></div>
@@ -1661,7 +1687,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
  <div class="wrap">
   <div class="owh" data-m="rise"><p class="lbl"><span class="no">VII</span>עולמות אחרים</p><h2 id="ow-h">יקום אחד. עולמות נוספים.</h2><p class="sub">שלוש דלתות. לכל אחת האור שלה.</p></div>
   <div class="portals" data-m="windows">
-   <a class="po" href="/book.html"><div class="win"><img src="/assets/images/expedition/booksilence-400.webp" srcset="/assets/images/expedition/booksilence-400.webp 400w, /assets/images/expedition/booksilence.webp 600w" sizes="(max-width:760px) 100vw, 33vw" alt="עמוד מהספר: פנים בקסדה, עיניים עצומות" width="600" height="900" loading="lazy" decoding="async"><img class="cov" src="/assets/images/expedition/bookcover.webp" alt="הכריכה של ספר ECHO.11" width="583" height="700" loading="lazy" decoding="async"></div><p class="lbl">הספר</p><h3>מאחורי הקלעים, כרך ראשון</h3><p>ספר האמנות: איך היקום הזה נוצר, תמונה אחר תמונה.</p><span class="arrow">לספר</span></a>
+   <a class="po" href="/he/hasefer.html"><div class="win"><img src="/assets/images/expedition/booksilence-400.webp" srcset="/assets/images/expedition/booksilence-400.webp 400w, /assets/images/expedition/booksilence.webp 600w" sizes="(max-width:760px) 100vw, 33vw" alt="עמוד מהספר: פנים בקסדה, עיניים עצומות" width="600" height="900" loading="lazy" decoding="async"><img class="cov" src="/assets/images/expedition/bookcover.webp" alt="הכריכה של ספר ECHO.11" width="583" height="700" loading="lazy" decoding="async"></div><p class="lbl">הספר</p><h3>מאחורי הקלעים, כרך ראשון</h3><p>ספר האמנות: איך היקום הזה נוצר, תמונה אחר תמונה.</p><span class="arrow">לספר</span></a>
    <a class="po" href="#films"><div class="win"><img src="/assets/images/expedition/gates-640.webp" srcset="/assets/images/expedition/gates-640.webp 640w, /assets/images/expedition/gates.webp 1100w" sizes="(max-width:760px) 100vw, 33vw" alt="שלושה פתחים גבוהים של אור בנוף חשוך" width="1100" height="550" loading="lazy" decoding="async"><i class="ply" aria-hidden="true">&#9654;</i></div><p class="lbl">סרטים</p><h3>סרטי האזנה</h3><p>צליל ארוך לכל מסך, מלילה של עשר שעות ועד איפוס של אחת-עשרה דקות.</p><span class="arrow">עכשיו על המסך &darr;</span></a>
    <a class="po or" href="https://orion11.space/he" target="_blank" rel="noopener" data-orion><div class="win"><img src="/assets/images/expedition/orion-world-640.webp" srcset="/assets/images/expedition/orion-world-640.webp 640w, /assets/images/expedition/orion-world.webp 1280w" sizes="(max-width:760px) 100vw, 33vw" alt="ORION: אסטרונאוט קטן למרגלות גרם מדרגות מזכוכית, מתחת לכוכב חיוור" width="1280" height="853" loading="lazy" decoding="async"></div><p class="lbl">&#10023; עולם אחות</p><p class="wm" lang="en">Orion</p><p>כוכב קפוא של שנים-עשר מזלות. אסטרולוגיה אישית לפי תאריך לידה: דמיון, בנפרד מהמדע.</p><span class="arrow"><bdi>orion11.space/he</bdi> &#8599;</span></a>
   </div>
@@ -1702,11 +1728,11 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
 <footer class="site-foot" data-tone="dark"><div class="sf-wrap">
 <div class="sf-grid">
 <div><a class="sf-mark" href="/he/" aria-label="ECHO.11 – לדף הבית"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a><p class="sf-tag">צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.</p></div>
-<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li></ul></nav>
-<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/delta-waves.html">גלי דלתא</a></li><li><a href="/he/theta-waves.html">גלי תטא</a></li><li><a href="/he/alpha-waves.html">גלי אלפא</a></li><li><a href="/he/beta-waves.html">גלי בטא</a></li><li><a href="/he/gamma-waves.html">גלי גמא</a></li><li><a href="/he/shnat-rem.html">שנת REM</a></li></ul></nav>
-<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li></ul></nav>
-<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/book.html">The book (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></nav>
-<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/privacy.html" lang="en">Privacy Policy</a></li><li><a href="/accessibility.html" lang="en">Accessibility statement</a></li></ul></nav>
+<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li><li><a href="/he/tedarim.html">כל הסשנים</a></li></ul></nav>
+<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/galei-moach.html">כל גלי המוח</a><span class="sf-bands"><a href="/he/delta-waves.html">דלתא</a> &middot; <a href="/he/theta-waves.html">תטא</a> &middot; <a href="/he/alpha-waves.html">אלפא</a> &middot; <a href="/he/beta-waves.html">בטא</a> &middot; <a href="/he/gamma-waves.html">גמא</a></span></li><li><a href="/he/shnat-rem.html">שנת REM</a></li><li><a href="/he/archion.html">מהארכיון</a></li></ul></nav>
+<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li><li><a href="/he/aplikatzia.html">מה יש בה</a></li></ul></nav>
+<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/he/hasefer.html">הספר (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">הפודקאסט CTRL+HUMAN</a></li></ul></nav>
+<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="/he/odot.html">אודות</a></li><li><a href="/he/shira-sarid.html">שירה שריד</a></li><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/he/pratiut.html">מדיניות פרטיות</a></li><li><a href="/he/negishut.html">הצהרת נגישות</a></li></ul></nav>
 </div>
 <div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11 &middot; אקו 11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p><p><a href="/" lang="en" hreflang="en">English</a> &middot; <a href="https://orion11.space/he" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>אפשרויות נגישות</button></p></div>
 </div></footer>
@@ -1721,39 +1747,39 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
 
     <!-- Accessibility Widget -->
     <div class="a11y-widget">
-        <button class="a11y-toggle" id="a11yToggle" aria-label="Open accessibility menu" title="Accessibility Options">
+        <button class="a11y-toggle" id="a11yToggle" aria-label="פתיחת תפריט הנגישות" title="אפשרויות נגישות">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zM12 12c-3 0-5.5 1.5-6 4h12c-.5-2.5-3-4-6-4zM4.5 16.5h15" />
             </svg>
         </button>
-        <div class="a11y-menu" id="a11yMenu" role="group" aria-label="Accessibility options">
-            <p class="a11y-title">Accessibility</p>
+        <div class="a11y-menu" id="a11yMenu" role="group" aria-label="אפשרויות נגישות">
+            <p class="a11y-title">נגישות</p>
             <button class="a11y-btn" data-mode="a11y-large-text">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
                 </svg>
-                Larger Text
+                הגדלת טקסט
             </button>
             <button class="a11y-btn" data-mode="a11y-high-contrast">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
-                High Contrast
+                ניגודיות גבוהה
             </button>
             <button class="a11y-btn" data-mode="a11y-grayscale">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
                 </svg>
-                Grayscale
+                גווני אפור
             </button>
             <button class="a11y-btn" data-mode="a11y-highlight-links">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                 </svg>
-                Highlight Links
+                הדגשת קישורים
             </button>
             <div class="a11y-reset">
-                <button id="a11yReset">Reset All</button>
+                <button id="a11yReset">איפוס הכל</button>
             </div>
         </div>
     </div>
@@ -1862,10 +1888,10 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
     </script>
 
     <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
-        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;" lang="he">למדיניות הפרטיות</a></span>
+        <span>האתר משתמש ב-Google Analytics כדי להבין איך משתמשים בו. <a href="/he/pratiut.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
         <div style="display:flex;gap:8px;">
             <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
-            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא, תודה</button>
         </div>
     </div>
     <script>
@@ -2033,7 +2059,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
         });
     })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261218" defer></script>
+    <script src="/assets/js/site-header.js?v=20261220" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->

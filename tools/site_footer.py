@@ -67,20 +67,20 @@ def en_footer(he_href):
 
 
 def he_footer(en_href):
-    E = ' lang="en"'
+    bands = " &middot; ".join(a(f"/he/{e}-waves.html", h) for e, h in
+                              (("delta", "דלתא"), ("theta", "תטא"), ("alpha", "אלפא"), ("beta", "בטא"), ("gamma", "גמא")))
     return (
         '<footer class="site-foot" data-tone="dark"><div class="sf-wrap">\n<div class="sf-grid">\n'
         + brand("צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.", he=True) + "\n"
         + nav("l", "האזנה", [a("/he/teder-10hz.html", "10 הרץ &middot; רוגע"), a("/he/teder-40hz.html", "40 הרץ &middot; ריכוז"),
-                             a("/he/sheina.html", "שינה")]) + "\n"
-        + nav("s", "המדע", [a("/he/delta-waves.html", "גלי דלתא"), a("/he/theta-waves.html", "גלי תטא"),
-                            a("/he/alpha-waves.html", "גלי אלפא"), a("/he/beta-waves.html", "גלי בטא"),
-                            a("/he/gamma-waves.html", "גלי גמא"), a("/he/shnat-rem.html", "שנת REM")]) + "\n"
-        + nav("a", "האפליקציה", [a(APP, "לפתוח את האפליקציה &#8599;", NEW + ' data-ga-placement="footer"')]) + "\n"
-        + nav("r", "קריאה וצפייה", [a(SUB, "Field Notes (באנגלית)", OUT), a("/book.html", "The book (באנגלית)"),
-                                     a(YT, "YouTube", OUT), a(PODCAST, "CTRL+HUMAN podcast", OUT)]) + "\n"
-        + nav("b", "אודות", [a(MAIL, "לכתוב לשירה &larr;"), a("/privacy.html", "Privacy Policy", E),
-                             a("/accessibility.html", "Accessibility statement", E)]) + "\n"
+                             a("/he/sheina.html", "שינה"), a("/he/tedarim.html", "כל הסשנים")]) + "\n"
+        + nav("s", "המדע", [a("/he/galei-moach.html", "כל גלי המוח") + f'<span class="sf-bands">{bands}</span>',
+                            a("/he/shnat-rem.html", "שנת REM"), a("/he/archion.html", "מהארכיון")]) + "\n"
+        + nav("a", "האפליקציה", [a(APP, "לפתוח את האפליקציה &#8599;", NEW + ' data-ga-placement="footer"'), a("/he/aplikatzia.html", "מה יש בה")]) + "\n"
+        + nav("r", "קריאה וצפייה", [a(SUB, "Field Notes (באנגלית)", OUT), a("/he/hasefer.html", "הספר (באנגלית)"),
+                                     a(YT, "YouTube", OUT), a(PODCAST, "הפודקאסט CTRL+HUMAN", OUT)]) + "\n"
+        + nav("b", "אודות", [a("/he/odot.html", "אודות"), a("/he/shira-sarid.html", "שירה שריד"), a(MAIL, "לכתוב לשירה &larr;"),
+                             a("/he/pratiut.html", "מדיניות פרטיות"), a("/he/negishut.html", "הצהרת נגישות")]) + "\n"
         '</div>\n<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11 &middot; אקו 11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p>'
         f'<p>{a(en_href, "English", " lang=\"en\" hreflang=\"en\"")} &middot; {a("https://orion11.space/he", "ORION &#8599;", NEW + " data-orion")} &middot; '
         f'{a("https://instagram.com/shira.sarid", "Instagram &#8599;", OUT)} &middot; {a("https://linkedin.com/in/shirasarid", "LinkedIn &#8599;", OUT)} &middot; '
