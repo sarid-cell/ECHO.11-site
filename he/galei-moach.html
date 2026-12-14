@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="supports-dark">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('js', new Date());
+      // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
+      var echoInternal = false;
+      try { var iq = location.search.match(/[?&]internal=([01])/); if (iq) localStorage.setItem('echo11_internal', iq[1]); echoInternal = localStorage.getItem('echo11_internal') === '1'; } catch (e) {}
+      gtag('config', 'G-TP9YRD6TN8', echoInternal ? { traffic_type: 'internal' } : {});
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          // production only: Vercel previews and local copies send nothing to GA
+          if (!/(^|\.)echo11\.app$/.test(location.hostname)) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TP9YRD6TN8';
+          document.head.appendChild(s);
+        }
+        ['scroll', 'click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadGtag, 3000); });
+      })();
+    </script>
+    <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
+    <script>
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
+    <title>גלי מוח: דלתא, תטא, אלפא, בטא וגמא, בהסבר פשוט | ECHO.11</title>
+    <meta name="description" content="מה זה גלי מוח? חמשת תחומי התדר שנמדדים ב־EEG, מדלתא ועד גמא: מה המחקר מקשר לכל אחד, ומה הוא לא אומר. עם מקורות, ובלי הבטחות.">
+    <meta name="author" content="Shira Sarid">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://echo11.app/he/galei-moach.html" />
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/galei-moach.html" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/bands/" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="גלי מוח: דלתא, תטא, אלפא, בטא וגמא, בהסבר פשוט | ECHO.11">
+    <meta property="og:description" content="דלתא, תטא, אלפא, בטא וגמא: מה כל תחום של גלי מוח, מה המחקר מקשר אליו, ומה לא. עם מקורות, ובלי הבטחות.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://echo11.app/he/galei-moach.html">
+    <meta property="og:site_name" content="ECHO.11">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://echo11.app/assets/images/ghost-machine.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="גלי מוח: דלתא, תטא, אלפא, בטא וגמא, בהסבר פשוט | ECHO.11">
+    <meta name="twitter:description" content="דלתא, תטא, אלפא, בטא וגמא: מה כל תחום של גלי מוח, מה המחקר מקשר אליו, ומה לא. עם מקורות, ובלי הבטחות.">
+    <meta name="twitter:image" content="https://echo11.app/assets/images/ghost-machine.png">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/heebo-hebrew-variable.woff2" crossorigin>
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
+    <style data-inline="fonts.css">
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+    <style data-inline="view-transitions.css">
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-out;
+}
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both echo-page-in;
+}
+@keyframes echo-page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes echo-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.logo {
+  view-transition-name: echo-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+</style>
+    <style data-inline="quiet-mode.css">
+html[data-theme="dark"] {
+    --accent-dim: rgba(45,212,240,0.18);
+    color-scheme: dark;
+}
+html[data-theme="dark"] img,
+html[data-theme="dark"] video {
+    filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .vision-image img,
+html[data-theme="dark"] .astro-banner img,
+html[data-theme="dark"] .footer-banner img {
+    filter: grayscale(100%) brightness(0.72);
+}
+html[data-theme="dark"] .hero-bg img,
+html[data-theme="dark"] .hero-background img {
+    filter: grayscale(20%) brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] .info-block-img img {
+    filter: grayscale(15%) brightness(0.8) contrast(1.05);
+}
+html[data-theme="dark"] .hero-overlay {
+    height: 88%;
+    background: linear-gradient(to top,
+        rgba(14,16,19,1) 0%,
+        rgba(14,16,19,0.98) 40%,
+        rgba(14,16,19,0.94) 65%,
+        rgba(14,16,19,0.72) 82%,
+        rgba(14,16,19,0.40) 94%,
+        rgba(14,16,19,0) 100%);
+}
+html[data-theme="dark"] .hero-door {
+    background: rgba(22,24,28,0.92);
+}
+html[data-theme="dark"] .hero-door:hover,
+html[data-theme="dark"] .hero-door:focus-visible {
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .cursor-dot {
+    background: rgba(200,200,200,0.5);
+}
+html[data-theme="dark"] .soft-cta {
+    background: rgba(22,24,28,0.65);
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+    transition: background-color 1s ease, color 1s ease,
+                border-color 1s ease, filter 1s ease !important;
+}
+.quiet-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    opacity: 0.65;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.quiet-toggle:hover,
+.quiet-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+.quiet-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+.quiet-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .quiet-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .quiet-toggle .icon-moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade body,
+    html.theme-fade * { transition: none !important; }
+    .quiet-toggle { transition: none; }
+    .quiet-toggle:hover { transform: none; }
+}
+footer .footer-inner .footer-h { font-weight: 600; }
+.hamburger, .quiet-toggle, .home-session-he, .band-card-more { position: relative; }
+.hamburger::after, .quiet-toggle::after, .home-session-he::after, .band-card-more::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+}
+</style>
+    <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css?v=20261216">
+    <link rel="stylesheet" href="/assets/css/essay.css?v=20261212">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261212">
+    <link rel="stylesheet" href="/assets/css/yt-facade.css?v=20261212" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/yt-facade.css?v=20261212"></noscript>
+    <style>
+        /* ── Band cards: an animated trace per band, plus its Short where one exists ── */
+        .band-cards { margin-top: 3.4rem; border-top: 1px solid var(--border); }
+        .band-card {
+            display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center;
+            padding: 2.4rem 0; border-bottom: 1px solid var(--border);
+        }
+        .band-card.has-short { grid-template-columns: 1fr 9.5rem; }
+        .band-wave { display: block; width: 100%; height: 64px; margin-bottom: 1.2rem; overflow: hidden; }
+        .band-wave path {
+            fill: none; stroke: var(--text); stroke-width: 1.4; opacity: .55;
+            vector-effect: non-scaling-stroke;
+            animation: band-drift var(--dur) linear infinite;
+        }
+        .band-card:hover .band-wave path { opacity: .9; }
+        @keyframes band-drift { to { transform: translateX(-600px); } }
+        .band-card .note-title a { color: var(--text); text-decoration: none; }
+        .band-card .note-title a:hover, .band-card .note-title a:focus-visible { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+        .band-card-more {
+            display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: .68rem;
+            letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none;
+        }
+        .band-card-more:hover { color: var(--text); }
+        .band-short { display: flex; flex-direction: column; gap: .6rem; }
+        .band-short .yt-facade--short, .band-short .yt-frame { aspect-ratio: 9 / 16; margin-top: 0; border-radius: 10px; }
+        .yt-facade--short .yt-play { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+        .yt-facade--short .yt-play svg { width: 20px; height: 20px; }
+        .band-short-label {
+            font-family: var(--mono); font-size: .62rem; letter-spacing: .14em;
+            text-transform: uppercase; color: var(--text-light); text-align: center;
+        }
+        @media (max-width: 640px) {
+            .band-card.has-short { grid-template-columns: 1fr 7.5rem; gap: 1.25rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .band-wave path { animation: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216"></noscript>
+<style data-inline="tokens.css">
+html:root {
+  --ink: #0E1013;
+  --graphite: #202427;
+  --silver: #CDD2D5;
+  --paper: #F7F7F7;
+  --aqua: #2DD4F0;
+  --aqua-ink: #0B6F80;
+  --aqua-dim: rgba(45,212,240,.18);
+  --bg: #F7F7F7;
+  --text: #0E1013;
+  --text-secondary: #41474C;
+  --text-light: #5C6369;
+  --label: #5C6369;
+  --white: #FFFFFF;
+  --surface: #FFFFFF;
+  --border: #DDE1E3;
+  --border-strong: #B9BFC3;
+  --focus: #0B6F80;
+  --signal: #0B6F80;
+  --accent: #2DD4F0;
+  --cine-bg: #0E1013;
+  --cine-raise: #202427;
+  --cine-text: #ECEEEF;
+  --cine-muted: #CDD2D5;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Outfit', 'Heebo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-display: clamp(2.6rem, 6.2vw, 5.4rem);
+  --fs-h1: clamp(2.1rem, 4.6vw, 3.6rem);
+  --fs-h2: clamp(1.55rem, 2.8vw, 2.3rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-label: .72rem;
+  --fw-light: 300;
+  --fw-body: 400;
+  --fw-medium: 500;
+  --lh-body: 1.75;
+  --lh-tight: 1.15;
+  --ls-label: .16em;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --space-9: 112px;
+  --section: clamp(72px, 10vw, 140px);
+  --w-text: 68ch;
+  --w-content: 1120px;
+  --w-wide: 1360px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --r-s: 6px; --r-m: 12px; --r-l: 20px; --r-pill: 999px;
+  --line: 1px solid var(--border);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+  --btn-h: 48px;
+  --btn-pad: 0 22px;
+  --btn-bg: var(--text);
+  --btn-fg: var(--bg);
+  --btn-ghost-line: var(--border-strong);
+  --card-bg: var(--surface);
+  --card-line: var(--border);
+  --card-pad: clamp(20px, 3vw, 32px);
+  --card-radius: var(--r-m);
+  --player-idle-bg: var(--text);
+  --player-idle-fg: var(--bg);
+  --player-loading-opacity: .6;
+  --player-active-line: var(--aqua-ink);
+  --player-progress: var(--aqua);
+  --player-glow: var(--aqua-dim);
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-head: 450ms;
+  --dur-text: 300ms;
+  --dur-image: 900ms;
+  --stagger: 80ms;
+  --rise: 10px;
+}
+html[data-theme="dark"]:root {
+  --bg: #0E1013;
+  --text: #ECEEEF;
+  --text-secondary: #CDD2D5;
+  --text-light: #9AA1A6;
+  --label: #CDD2D5;
+  --white: #181B1F;
+  --surface: #181B1F;
+  --border: #2E3337;
+  --border-strong: #454B50;
+  --focus: #2DD4F0;
+  --signal: #2DD4F0;
+  --player-active-line: var(--aqua);
+}
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ilisten.is-playing { border-color: var(--player-active-line); }
+.ilisten.is-loading .ilisten-btn { opacity: var(--player-loading-opacity); }
+.ilisten.is-playing .ilisten-btn { box-shadow: 0 0 0 1px var(--player-active-line), 0 0 18px var(--player-glow); }
+.ilisten-bar span { background: var(--player-progress); }
+.logo svg, .sf-mark svg { display: block; height: 1em; width: auto; fill: currentColor; }
+.ds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--btn-h); padding: var(--btn-pad); border-radius: var(--r-pill);
+  font: 500 .95rem/1 var(--font-sans); letter-spacing: .02em; text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-fg); border: 1px solid transparent; cursor: pointer;
+}
+.ds-btn--ghost { background: transparent; color: var(--text); border-color: var(--btn-ghost-line); }
+.ds-card {
+  background: var(--card-bg); border: 1px solid var(--card-line);
+  border-radius: var(--card-radius); padding: var(--card-pad);
+}
+.ds-label {
+  font: 500 var(--fs-label)/1.4 var(--font-mono); letter-spacing: var(--ls-label);
+  text-transform: uppercase; color: var(--label);
+}
+html.motion .mv { transition: opacity var(--dur-text) var(--ease-out), transform var(--dur-text) var(--ease-out); }
+html.motion .mv:not(.mv-in) { opacity: 0; transform: translateY(var(--rise)); }
+html.motion .mv-h { transition-duration: var(--dur-head); }
+html.motion .mv-card { transition-delay: calc(var(--mv-i, 0) * var(--stagger)); }
+html.motion .mv-img:not(.mv-in) { transform: none; }
+html.motion .mv-img { transition: opacity var(--dur-image) var(--ease-out); overflow: hidden; }
+html.motion .mv-img img { transition: transform 1.4s var(--ease-out); }
+html.motion .mv-img:not(.mv-in) img { transform: scale(1.04); }
+html.motion .mv-draw:not(.mv-in) { transform: none; }
+html.motion .mv-draw path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease-out); }
+html.motion .mv-draw:not(.mv-in) path { stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) { html.motion .mv { opacity: 1 !important; transform: none !important; } }
+@media print { .mv { opacity: 1 !important; transform: none !important; } }
+a.logo { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+    <link rel="stylesheet" href="/assets/css/rtl.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://echo11.app/#shira-sarid",
+      "name": "Shira Sarid",
+      "alternateName": "שירה שריד",
+      "url": "https://echo11.app/shira-sarid.html"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://echo11.app/#website",
+      "name": "ECHO.11",
+      "url": "https://echo11.app/",
+      "publisher": {
+        "@id": "https://echo11.app/#shira-sarid"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://echo11.app/he/galei-moach.html#webpage",
+      "url": "https://echo11.app/he/galei-moach.html",
+      "name": "גלי מוח: דלתא, תטא, אלפא, בטא וגמא, בהסבר פשוט | ECHO.11",
+      "description": "חמשת תחומי התדר של גלי המוח שנמדדים ב־EEG, מדלתא ועד גמא: מה המחקר מקשר לכל אחד, ומה הוא לא אומר. עם מקורות, ובלי הבטחות.",
+      "inLanguage": "he",
+      "isPartOf": {
+        "@id": "https://echo11.app/#website"
+      },
+      "publisher": {
+        "@id": "https://echo11.app/#shira-sarid"
+      },
+      "mainEntity": {
+        "@id": "https://echo11.app/he/galei-moach.html#list"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://echo11.app/he/galei-moach.html#list",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "גלי דלתא (0.5–4 הרץ)",
+          "description": "התחום האיטי ביותר, והחתימה של השינה העמוקה. זה לא מצב שנכנסים אליו בערנות. סשן השינה נקרא על שמו.",
+          "url": "https://echo11.app/he/delta-waves.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "גלי תטא (4–8 הרץ)",
+          "description": "בין שינה לערות. הם מופיעים גם בנמנום וגם בריכוז מאומץ, ולכן אי אפשר לתאר אותם בתחושה אחת.",
+          "url": "https://echo11.app/he/theta-waves.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "גלי אלפא (8–13 הרץ)",
+          "description": "הקצב של ערות רגועה, והתחום שמאחוריו הראיות העקביות ביותר. סשן 10 הרץ נמצא באמצע שלו.",
+          "url": "https://echo11.app/he/alpha-waves.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "גלי בטא (13–30 הרץ)",
+          "description": "קצב הרקע של ערנות רגילה. יותר ממנו זה לא יותר טוב, ואף סשן כאן לא משתמש בו.",
+          "url": "https://echo11.app/he/beta-waves.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "גלי גמא (30–100 הרץ)",
+          "description": "התחום המהיר ביותר, והקשה ביותר למדידה נקייה. סשן 40 הרץ נמצא בחלק הנמוך שלו.",
+          "url": "https://echo11.app/he/gamma-waves.html"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://echo11.app/he/galei-moach.html#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "דף הבית",
+          "item": "https://echo11.app/he/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "גלי מוח"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+    <div class="cursor-dot"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/he/" class="logo" aria-label="ECHO.11 – לדף הבית"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a>
+            <div class="header-right">
+                <button class="hamburger" id="hamburger" aria-label="פתיחת התפריט" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="/he/tedarim.html" class="menu-link">סשנים</a>
+                    <ul class="menu-sublist">
+                    <li><a href="/he/teder-10hz.html" class="menu-sublink">10 הרץ · רוגע</a></li>
+                    <li><a href="/he/teder-40hz.html" class="menu-sublink">40 הרץ · ריכוז</a></li>
+                    <li><a href="/he/sheina.html" class="menu-sublink">שינה</a></li>
+                    </ul>
+                </li>
+                <li><a href="/he/galei-moach.html" class="menu-link">המדע</a>
+                    <ul class="menu-sublist">
+                    <li><a href="/he/delta-waves.html" class="menu-sublink">גלי דלתא</a></li>
+                    <li><a href="/he/theta-waves.html" class="menu-sublink">גלי תטא</a></li>
+                    <li><a href="/he/alpha-waves.html" class="menu-sublink">גלי אלפא</a></li>
+                    <li><a href="/he/beta-waves.html" class="menu-sublink">גלי בטא</a></li>
+                    <li><a href="/he/gamma-waves.html" class="menu-sublink">גלי גמא</a></li>
+                    <li><a href="/he/shnat-rem.html" class="menu-sublink">שנת REM</a></li>
+                    <li><a href="/he/archion.html" class="menu-sublink">מהארכיון</a></li>
+                    </ul>
+                </li>
+                <li><a href="/he/aplikatzia.html" class="menu-link">האפליקציה</a></li>
+                <li><a href="/he/hasefer.html" class="menu-link">הספר</a></li>
+                <li><a href="/he/odot.html" class="menu-link">אודות</a></li>
+                <li><a href="/bands/" class="menu-link" lang="en" hreflang="en">English</a></li>
+            </ul>
+            <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
+                <span class="menu-app-title">האפליקציה
+                    <span class="menu-app-badge">בטא חינמית</span>
+                </span>
+                <span class="menu-app-desc">22 תדרים, פתוחה לכולם.</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <section class="essay">
+            <div class="essay-inner">
+                <div class="essay-eyebrow"><span>גלי מוח</span></div>
+                <h1>גלי מוח, בהסבר פשוט</h1>
+                <p class="essay-standfirst">חמישה תחומי תדר, מה המחקר אומר על כל אחד, ומה הוא לא אומר. בכל עמוד מופיעים המקורות, כשהם קיימים, ונאמר בפשטות איפה הראיות דלות.</p>
+
+                <div class="band-cards">
+                    <article class="band-card band-card--delta has-short">
+                        <div class="band-card-body">
+                            <svg class="band-wave" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                <path style="--dur:7s" d="M0,30 Q150.00,4.0 300.00,30 Q450.00,56.0 600.00,30 Q750.00,4.0 900.00,30 Q1050.00,56.0 1200.00,30"/>
+                            </svg>
+                            <span class="note-date"><bdi>0.5&ndash;4 הרץ</bdi> &middot; שינה</span>
+                            <h2 class="note-title"><a href="/he/delta-waves.html">גלי דלתא (<bdi>0.5&ndash;4 הרץ</bdi>): מה הם</a></h2>
+                            <p class="note-sub">התחום האיטי ביותר, והחתימה של השינה העמוקה. זה לא מצב שנכנסים אליו בערנות. סשן השינה נקרא על שמו.</p>
+                            <a class="band-card-more" href="/he/delta-waves.html" tabindex="-1" aria-hidden="true">למדריך &larr;</a>
+                        </div>
+                        <div class="band-short">
+                            <button type="button" class="yt-facade yt-facade--short" data-yt="C_4IaJAvat4"
+                                aria-label="הפעלת סרטון קצר ב־YouTube, באנגלית: What are delta waves?">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/C_4IaJAvat4/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                            </button>
+                            <span class="band-short-label">סרטון קצר &middot; דלתא (באנגלית)</span>
+                        </div>
+                    </article>
+                    <article class="band-card band-card--theta has-short">
+                        <div class="band-card-body">
+                            <svg class="band-wave" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                <path style="--dur:5s" d="M0,30 Q75.00,10.0 150.00,30 Q225.00,50.0 300.00,30 Q375.00,10.0 450.00,30 Q525.00,50.0 600.00,30 Q675.00,10.0 750.00,30 Q825.00,50.0 900.00,30 Q975.00,10.0 1050.00,30 Q1125.00,50.0 1200.00,30"/>
+                            </svg>
+                            <span class="note-date"><bdi>4&ndash;8 הרץ</bdi> &middot; ריחוף</span>
+                            <h2 class="note-title"><a href="/he/theta-waves.html">גלי תטא (<bdi>4&ndash;8 הרץ</bdi>): מה הם</a></h2>
+                            <p class="note-sub">בין שינה לעֵרוּת. הם מופיעים גם בנמנום וגם בריכוז מאומץ, ולכן אי אפשר לתאר אותם בתחושה אחת.</p>
+                            <a class="band-card-more" href="/he/theta-waves.html" tabindex="-1" aria-hidden="true">למדריך &larr;</a>
+                        </div>
+                        <div class="band-short">
+                            <button type="button" class="yt-facade yt-facade--short" data-yt="PevZELgj8hA"
+                                aria-label="הפעלת סרטון קצר ב־YouTube, באנגלית: What are theta waves?">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/PevZELgj8hA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                            </button>
+                            <span class="band-short-label">סרטון קצר &middot; תטא (באנגלית)</span>
+                        </div>
+                    </article>
+                    <article class="band-card band-card--alpha has-short">
+                        <div class="band-card-body">
+                            <svg class="band-wave" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                <path style="--dur:3.5s" d="M0,30 Q37.50,14.0 75.00,30 Q112.50,46.0 150.00,30 Q187.50,14.0 225.00,30 Q262.50,46.0 300.00,30 Q337.50,14.0 375.00,30 Q412.50,46.0 450.00,30 Q487.50,14.0 525.00,30 Q562.50,46.0 600.00,30 Q637.50,14.0 675.00,30 Q712.50,46.0 750.00,30 Q787.50,14.0 825.00,30 Q862.50,46.0 900.00,30 Q937.50,14.0 975.00,30 Q1012.50,46.0 1050.00,30 Q1087.50,14.0 1125.00,30 Q1162.50,46.0 1200.00,30"/>
+                            </svg>
+                            <span class="note-date"><bdi>8&ndash;13 הרץ</bdi> &middot; רוגע</span>
+                            <h2 class="note-title"><a href="/he/alpha-waves.html">גלי אלפא (<bdi>8&ndash;13 הרץ</bdi>): מה הם</a></h2>
+                            <p class="note-sub">הקצב של עֵרוּת רגועה, והתחום שמאחוריו הראיות העקביות ביותר. סשן 10 הרץ נמצא באמצע שלו.</p>
+                            <a class="band-card-more" href="/he/alpha-waves.html" tabindex="-1" aria-hidden="true">למדריך &larr;</a>
+                        </div>
+                        <div class="band-short">
+                            <button type="button" class="yt-facade yt-facade--short" data-yt="c9ZthVgxrYs"
+                                aria-label="הפעלת סרטון קצר ב־YouTube, באנגלית: What are alpha waves?">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/c9ZthVgxrYs/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                            </button>
+                            <span class="band-short-label">סרטון קצר &middot; אלפא (באנגלית)</span>
+                        </div>
+                    </article>
+                    <article class="band-card band-card--beta has-short">
+                        <div class="band-card-body">
+                            <svg class="band-wave" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                <path style="--dur:2.4s" d="M0,30 Q18.75,20.0 37.50,30 Q56.25,40.0 75.00,30 Q93.75,20.0 112.50,30 Q131.25,40.0 150.00,30 Q168.75,20.0 187.50,30 Q206.25,40.0 225.00,30 Q243.75,20.0 262.50,30 Q281.25,40.0 300.00,30 Q318.75,20.0 337.50,30 Q356.25,40.0 375.00,30 Q393.75,20.0 412.50,30 Q431.25,40.0 450.00,30 Q468.75,20.0 487.50,30 Q506.25,40.0 525.00,30 Q543.75,20.0 562.50,30 Q581.25,40.0 600.00,30 Q618.75,20.0 637.50,30 Q656.25,40.0 675.00,30 Q693.75,20.0 712.50,30 Q731.25,40.0 750.00,30 Q768.75,20.0 787.50,30 Q806.25,40.0 825.00,30 Q843.75,20.0 862.50,30 Q881.25,40.0 900.00,30 Q918.75,20.0 937.50,30 Q956.25,40.0 975.00,30 Q993.75,20.0 1012.50,30 Q1031.25,40.0 1050.00,30 Q1068.75,20.0 1087.50,30 Q1106.25,40.0 1125.00,30 Q1143.75,20.0 1162.50,30 Q1181.25,40.0 1200.00,30"/>
+                            </svg>
+                            <span class="note-date"><bdi>13&ndash;30 הרץ</bdi> &middot; דריכות</span>
+                            <h2 class="note-title"><a href="/he/beta-waves.html">גלי בטא (<bdi>13&ndash;30 הרץ</bdi>): מה הם</a></h2>
+                            <p class="note-sub">קצב הרקע של ערנות רגילה. יותר ממנו זה לא יותר טוב, ואף סשן כאן לא משתמש בו.</p>
+                            <a class="band-card-more" href="/he/beta-waves.html" tabindex="-1" aria-hidden="true">למדריך &larr;</a>
+                        </div>
+                        <div class="band-short">
+                            <button type="button" class="yt-facade yt-facade--short" data-yt="2qxJWrLA01k"
+                                aria-label="הפעלת סרטון קצר ב־YouTube, באנגלית: What are beta waves?">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/2qxJWrLA01k/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                            </button>
+                            <span class="band-short-label">סרטון קצר &middot; בטא (באנגלית)</span>
+                        </div>
+                    </article>
+                    <article class="band-card band-card--gamma has-short">
+                        <div class="band-card-body">
+                            <svg class="band-wave" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                <path style="--dur:1.6s" d="M0,30 Q9.38,24.0 18.75,30 Q28.12,36.0 37.50,30 Q46.88,24.0 56.25,30 Q65.62,36.0 75.00,30 Q84.38,24.0 93.75,30 Q103.12,36.0 112.50,30 Q121.88,24.0 131.25,30 Q140.62,36.0 150.00,30 Q159.38,24.0 168.75,30 Q178.12,36.0 187.50,30 Q196.88,24.0 206.25,30 Q215.62,36.0 225.00,30 Q234.38,24.0 243.75,30 Q253.12,36.0 262.50,30 Q271.88,24.0 281.25,30 Q290.62,36.0 300.00,30 Q309.38,24.0 318.75,30 Q328.12,36.0 337.50,30 Q346.88,24.0 356.25,30 Q365.62,36.0 375.00,30 Q384.38,24.0 393.75,30 Q403.12,36.0 412.50,30 Q421.88,24.0 431.25,30 Q440.62,36.0 450.00,30 Q459.38,24.0 468.75,30 Q478.12,36.0 487.50,30 Q496.88,24.0 506.25,30 Q515.62,36.0 525.00,30 Q534.38,24.0 543.75,30 Q553.12,36.0 562.50,30 Q571.88,24.0 581.25,30 Q590.62,36.0 600.00,30 Q609.38,24.0 618.75,30 Q628.12,36.0 637.50,30 Q646.88,24.0 656.25,30 Q665.62,36.0 675.00,30 Q684.38,24.0 693.75,30 Q703.12,36.0 712.50,30 Q721.88,24.0 731.25,30 Q740.62,36.0 750.00,30 Q759.38,24.0 768.75,30 Q778.12,36.0 787.50,30 Q796.88,24.0 806.25,30 Q815.62,36.0 825.00,30 Q834.38,24.0 843.75,30 Q853.12,36.0 862.50,30 Q871.88,24.0 881.25,30 Q890.62,36.0 900.00,30 Q909.38,24.0 918.75,30 Q928.12,36.0 937.50,30 Q946.88,24.0 956.25,30 Q965.62,36.0 975.00,30 Q984.38,24.0 993.75,30 Q1003.12,36.0 1012.50,30 Q1021.88,24.0 1031.25,30 Q1040.62,36.0 1050.00,30 Q1059.38,24.0 1068.75,30 Q1078.12,36.0 1087.50,30 Q1096.88,24.0 1106.25,30 Q1115.62,36.0 1125.00,30 Q1134.38,24.0 1143.75,30 Q1153.12,36.0 1162.50,30 Q1171.88,24.0 1181.25,30 Q1190.62,36.0 1200.00,30"/>
+                            </svg>
+                            <span class="note-date"><bdi>30&ndash;100 הרץ</bdi> &middot; ריכוז</span>
+                            <h2 class="note-title"><a href="/he/gamma-waves.html">גלי גמא (<bdi>30&ndash;100 הרץ</bdi>): מה הם</a></h2>
+                            <p class="note-sub">התחום המהיר ביותר, והקשה ביותר למדידה נקייה. סשן 40 הרץ נמצא בחלק הנמוך שלו.</p>
+                            <a class="band-card-more" href="/he/gamma-waves.html" tabindex="-1" aria-hidden="true">למדריך &larr;</a>
+                        </div>
+                        <div class="band-short">
+                            <button type="button" class="yt-facade yt-facade--short" data-yt="klWqlWk_B7k"
+                                aria-label="הפעלת סרטון קצר ב־YouTube, באנגלית: Gamma waves explained">
+                                <img class="yt-thumb" src="https://i.ytimg.com/vi/klWqlWk_B7k/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                            </button>
+                            <span class="band-short-label">סרטון קצר &middot; גמא (באנגלית)</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="essay-foot">
+                    <a href="/he/">דף הבית</a>
+                    <a href="/he/tedarim.html">הסשנים</a>
+                    <a href="/he/shnat-rem.html">שנת REM, בהסבר פשוט</a>
+                    <a href="/he/archion.html">מהארכיון</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SITE-FOOTER:START (written by tools/site_footer.py) -->
+<footer class="site-foot" data-tone="dark"><div class="sf-wrap">
+<div class="sf-grid">
+<div><a class="sf-mark" href="/he/" aria-label="ECHO.11 – לדף הבית"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a><p class="sf-tag">צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.</p></div>
+<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li><li><a href="/he/tedarim.html">כל הסשנים</a></li></ul></nav>
+<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/galei-moach.html">כל גלי המוח</a><span class="sf-bands"><a href="/he/delta-waves.html">דלתא</a> &middot; <a href="/he/theta-waves.html">תטא</a> &middot; <a href="/he/alpha-waves.html">אלפא</a> &middot; <a href="/he/beta-waves.html">בטא</a> &middot; <a href="/he/gamma-waves.html">גמא</a></span></li><li><a href="/he/shnat-rem.html">שנת REM</a></li><li><a href="/he/archion.html">מהארכיון</a></li></ul></nav>
+<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li><li><a href="/he/aplikatzia.html">מה יש בה</a></li></ul></nav>
+<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/he/hasefer.html">הספר (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">הפודקאסט CTRL+HUMAN</a></li></ul></nav>
+<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="/he/odot.html">אודות</a></li><li><a href="/he/shira-sarid.html">שירה שריד</a></li><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/he/pratiut.html">מדיניות פרטיות</a></li><li><a href="/he/negishut.html">הצהרת נגישות</a></li></ul></nav>
+</div>
+<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p><p><a href="/bands/" lang="en" hreflang="en">English</a> &middot; <a href="https://orion11.space/he" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>אפשרויות נגישות</button></p></div>
+</div></footer>
+<!-- SITE-FOOTER:END -->
+
+    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <span>האתר משתמש ב-Google Analytics כדי להבין איך משתמשים בו. <a href="/he/pratiut.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <div style="display:flex;gap:8px;">
+            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא, תודה</button>
+        </div>
+    </div>
+    <script>
+        (function(){
+            var consent = localStorage.getItem('echo11_consent');
+            var banner = document.getElementById('cookieConsent');
+            if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            document.getElementById('cookieAccept').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'granted');
+                if (typeof gtag === 'function') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                    // count this page again with cookies on, so the visit keeps its real
+                    // source (Instagram, Google...) instead of starting on the next page
+                    // with echo11.app as its referrer
+                    gtag('event', 'page_view');
+                }
+                banner.style.display = 'none';
+            });
+            document.getElementById('cookieDecline').addEventListener('click', function(){
+                localStorage.setItem('echo11_consent', 'denied');
+                banner.style.display = 'none';
+            });
+        })();
+    </script>
+    <script>
+        // Menu
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu  = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            const isOpen = sideMenu.classList.contains('active');
+            hamburger.classList.toggle('active');
+            sideMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isOpen);
+            sideMenu.setAttribute('aria-hidden', isOpen);
+            if (isOpen) { sideMenu.setAttribute('inert', ''); } else { sideMenu.removeAttribute('inert'); }
+            document.body.style.overflow = isOpen ? '' : 'hidden';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sideMenu.classList.contains('active')) toggleMenu();
+        });
+
+        // Cursor
+        const dot = document.querySelector('.cursor-dot');
+        if (dot && window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', ()=>dot.classList.add('hover'));
+                el.addEventListener('mouseleave', ()=>dot.classList.remove('hover'));
+            });
+        }
+    </script>
+    <!-- YouTube facade: load after the page, off the LCP path -->
+    <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
+    <script src="/assets/js/site-header.js?v=20261219" defer></script>
+    <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
+    <script src="/assets/js/motion.js?v=20261212" defer></script>
+    <script src="/assets/js/micro-interactions.js" defer></script>
+    <script src="/assets/js/echo-ripple.js" defer></script>
+    <script src="/assets/js/a11y-widget.js?v=20261213" defer></script>
+    <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
