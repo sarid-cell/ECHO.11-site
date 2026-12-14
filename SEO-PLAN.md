@@ -44,7 +44,7 @@ Add a `research/index.html` hub, plus Article schema with author = the Person en
 ## Phase 2: Hebrew
 - [ ] A Hebrew version of each evidence page (`/he/research/...`). Write it natively for an Israeli audience, not as a literal translation
 - [x] Hebrew versions of the 5 band pages (`/he/bands/...`). **Done (approved by Shira 4 and 5 Dec 2026):** live as `/he/delta-waves.html`, `/he/theta-waves.html`, `/he/alpha-waves.html`, `/he/beta-waves.html`, `/he/gamma-waves.html`, plus `/he/shnat-rem.html` (URLs chosen by Shira), with reciprocal hreflang and sitemap entries.
-- [ ] Reciprocal hreflang (en ↔ he ↔ x-default) on every pair
+- [x] Reciprocal hreflang (en ↔ he ↔ x-default) on every pair. **Done in PR #88 (awaiting Shira's approval):** 19 EN ↔ HE pairs, including 9 new Hebrew pages (`/he/tedarim.html`, `/he/galei-moach.html`, `/he/aplikatzia.html`, `/he/archion.html`, `/he/hasefer.html`, `/he/odot.html`, `/he/shira-sarid.html`, `/he/pratiut.html`, `/he/negishut.html`), all in the sitemap and checked by `tests/hebrew-nav.test.js`.
 **Done when:** every page has a pair with valid hreflang, RTL is correct, and the sitemap is updated.
 
 ## Phase 3: Upgrading the band pages

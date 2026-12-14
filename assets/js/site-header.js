@@ -30,46 +30,38 @@
     { href: '/about.html', label: 'About' }
   ];
   var PANEL_HE = [
-    { href: '/he/teder-10hz.html', label: 'הרגעה' },
-    { href: '/he/teder-40hz.html', label: 'ריכוז' },
-    { href: '/he/sheina.html',     label: 'שינה' },
-    { label: 'גלי מוח ושינה', children: [
+    { href: '/he/tedarim.html', label: 'סשנים', children: [
+        { href: '/he/teder-10hz.html', label: '10 הרץ · רוגע' },
+        { href: '/he/teder-40hz.html', label: '40 הרץ · ריכוז' },
+        { href: '/he/sheina.html',     label: 'שינה' } ] },
+    { href: '/he/galei-moach.html', label: 'המדע', children: [
         { href: '/he/delta-waves.html', label: 'דלתא' },
         { href: '/he/theta-waves.html', label: 'תטא' },
         { href: '/he/alpha-waves.html', label: 'אלפא' },
         { href: '/he/beta-waves.html',  label: 'בטא' },
         { href: '/he/gamma-waves.html', label: 'גמא' },
-        { href: '/he/shnat-rem.html',   label: 'REM' } ] }
+        { href: '/he/shnat-rem.html',   label: 'שנת REM' },
+        { href: '/he/archion.html',     label: 'מהארכיון' } ] },
+    { href: '/he/aplikatzia.html', label: 'האפליקציה' },
+    { href: '/he/#insights',       label: 'Field Notes' },
+    { href: '/he/hasefer.html',    label: 'הספר' },
+    { href: '/he/odot.html',       label: 'אודות' }
   ];
 
-  /* Language twins — the header toggle only appears on pages that
-     have one, so there is never a dead link. Keys are paths without
-     .html so clean URLs match too. */
-  var TWINS = {
-    '':                 { href: '/he/',               label: 'עברית',   lang: 'he' },
-    '/index':           { href: '/he/',               label: 'עברית',   lang: 'he' },
-    '/he':              { href: '/',                  label: 'English', lang: 'en' },
-    '/he/index':        { href: '/',                  label: 'English', lang: 'en' },
-    '/frequency':        { href: '/he/teder-10hz.html', label: 'עברית',   lang: 'he' },
-    '/40hz':             { href: '/he/teder-40hz.html', label: 'עברית',   lang: 'he' },
-    '/he/teder-10hz':    { href: '/frequency.html',     label: 'English', lang: 'en' },
-    '/he/teder-40hz':    { href: '/40hz.html',          label: 'English', lang: 'en' },
-    '/sleep':            { href: '/he/sheina.html',     label: 'עברית',   lang: 'he' },
-    '/he/sheina':        { href: '/sleep.html',         label: 'English', lang: 'en' },
-    // every page with a twin shows the toggle in the same place, top of the bar
-    '/he/alpha-waves':   { href: '/bands/alpha.html',   label: 'English', lang: 'en' },
-    '/he/delta-waves':   { href: '/bands/delta.html',   label: 'English', lang: 'en' },
-    '/he/shnat-rem':     { href: '/rem-sleep.html',     label: 'English', lang: 'en' },
-    '/he/theta-waves':   { href: '/bands/theta.html',   label: 'English', lang: 'en' },
-    '/he/beta-waves':    { href: '/bands/beta.html',    label: 'English', lang: 'en' },
-    '/he/gamma-waves':   { href: '/bands/gamma.html',   label: 'English', lang: 'en' },
-    '/bands/alpha':      { href: '/he/alpha-waves.html', label: 'עברית',  lang: 'he' },
-    '/bands/delta':      { href: '/he/delta-waves.html', label: 'עברית',  lang: 'he' },
-    '/bands/theta':      { href: '/he/theta-waves.html', label: 'עברית',  lang: 'he' },
-    '/bands/beta':       { href: '/he/beta-waves.html',  label: 'עברית',  lang: 'he' },
-    '/bands/gamma':      { href: '/he/gamma-waves.html', label: 'עברית',  lang: 'he' },
-    '/rem-sleep':        { href: '/he/shnat-rem.html',   label: 'עברית',  lang: 'he' }
-  };
+  /* Language twins: every page names its twin in <head> (the reciprocal
+     hreflang links that search engines read too), so the menu and footer
+     language links always go to the same page in the other language, and a
+     page without a twin simply shows no toggle. */
+  function twinOf(lang) {
+    var l = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+    if (!l) return null;
+    var u;
+    try { u = new URL(l.getAttribute('href'), location.href); } catch (e) { return null; }
+    var path = u.pathname;
+    var self = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    if (path.replace(/\.html$/, '').replace(/\/$/, '') === self) return null;
+    return path + u.hash;
+  }
 
   var header    = document.querySelector('header');
   var sideMenu  = document.getElementById('sideMenu');
@@ -88,7 +80,8 @@
   function link(h, label, cls, extra) {
     return '<a href="' + h + '"' + (cls ? ' class="' + cls + '"' : '') + cur(h) + (extra || '') + '>' + label + '</a>';
   }
-  var twin = TWINS[location.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
+  var twinHref = twinOf(isHebrew ? 'en' : 'he');
+  var twin = twinHref ? { href: twinHref } : null;
   var APP = 'https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu';
 
   if (sideMenu && hamburger) {
@@ -130,10 +123,10 @@
               '<span class="pm-card-k">' + (isHebrew ? 'סשנים' : 'Full sessions') + '</span>' +
             '</span>' +
           '</a>' +
-          '<a class="pm-card" href="/book.html"' + (isHebrew ? ' lang="en"' : '') + '>' +
+          '<a class="pm-card" href="' + (isHebrew ? '/he/hasefer.html' : '/book.html') + '">' +
             '<span class="pm-card-img"><img alt="" width="88" height="88" decoding="async" data-src="/assets/images/menu-book.webp"></span>' +
             '<span class="pm-card-text">' +
-              '<strong>' + (isHebrew ? '<span lang="he" dir="rtl">הספר</span>' : 'The Book') + '</strong>' +
+              '<strong>' + (isHebrew ? 'הספר' : 'The Book') + '</strong>' +
               '<span class="pm-card-k">$38</span>' +
             '</span>' +
           '</a>' +
@@ -198,7 +191,7 @@
   if (right) {
     var cta = document.createElement('a');
     cta.className = 'pill-cta';
-    cta.href = isHebrew ? '/he/teder-10hz.html' : '/frequencies.html';
+    cta.href = isHebrew ? '/he/tedarim.html' : '/frequencies.html';
     cta.innerHTML = '<span>' + (isHebrew ? 'להאזנה' : 'Listen') + '</span><i aria-hidden="true">&#8599;</i>';
     right.appendChild(cta);
   }
@@ -288,7 +281,11 @@
     // capsule inside it is a surface
     'html.pill-nav header { background: transparent !important; border: 0 !important;',
     '  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;',
-    '  box-shadow: none !important; padding: 12px 12px 0; pointer-events: none; }',
+    '  box-shadow: none !important; padding: 12px 12px 0; }',
+    // click-through and tucking belong to the site bar only (body > header):
+    // a bare "header" also matched the band pages' hero <header>, which made
+    // its "Play on this page" link unclickable and slid the hero up on scroll
+    'html.pill-nav body > header { pointer-events: none; }',
     'html.pill-nav { --header-h: 76px; }',
     'html.pill-nav header .header-inner {',
     '  pointer-events: auto; position: relative;',
@@ -327,9 +324,9 @@
     'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle:hover { background: rgba(255,255,255,0.08); }',
     'body.a11y-high-contrast header .a11y-toggle.a11y-toggle { background: #fff; color: #000; }',
     // tucking away: transform only, so nothing on the page moves
-    'html.pill-nav header { transition: transform .4s cubic-bezier(.2,.7,.2,1); }',
-    'html.pill-nav.cap-tuck header { transform: translateY(calc(-100% - 20px)); }',
-    '@media (prefers-reduced-motion: reduce) { html.pill-nav header { transition: none; } }',
+    'html.pill-nav body > header { transition: transform .4s cubic-bezier(.2,.7,.2,1); }',
+    'html.pill-nav.cap-tuck body > header { transform: translateY(calc(-100% - 20px)); }',
+    '@media (prefers-reduced-motion: reduce) { html.pill-nav body > header { transition: none; } }',
     // the call to action: label + round arrow
     'html.pill-nav .pill-cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px;',
     '  padding: 0 4px 0 1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14);',
@@ -604,16 +601,57 @@
      where the link sat are sent. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[hreflang]');
-    if (!a || typeof gtag !== 'function' || a.origin !== location.origin) return;
+    if (!a || a.origin !== location.origin) return;
     var from = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
     var to = a.getAttribute('hreflang').slice(0, 2).toLowerCase();
     if (!to || to === from) return;
+    // remember the choice (see the language hint below)
+    try { localStorage.setItem('echo11_lang', to); } catch (x) {}
+    if (typeof gtag !== 'function') return;
     var tagged = a.closest('[data-ga-placement]');
     var place = tagged ? tagged.getAttribute('data-ga-placement')
       : a.closest('.side-menu') ? 'menu'
       : a.closest('footer') ? 'footer' : 'page';
     gtag('event', 'language_switch', { from: from, to: to, placement: place });
   }, true);
+
+  /* ── 5b. The visitor's language, kept across the site ──
+     Choosing a language in the menu or footer is remembered (echo11_lang).
+     Every link on a Hebrew page stays in Hebrew, so the choice holds while
+     browsing. If a visitor who chose one language lands on a page in the
+     other (from a search result or a shared link), a small dismissible note
+     offers the same page in their language. It never redirects: search
+     engines and people who want the other language still get this page. */
+  (function () {
+    var pref = null;
+    try { pref = localStorage.getItem('echo11_lang'); if (sessionStorage.getItem('echo11_lang_hint')) return; } catch (e) { return; }
+    var lang = isHebrew ? 'he' : 'en';
+    if (!pref || pref === lang || (pref !== 'he' && pref !== 'en') || !twin) return;
+    var he = pref === 'he';
+    var box = document.createElement('div');
+    box.className = 'lang-hint';
+    box.setAttribute('role', 'note');
+    box.setAttribute('lang', pref);
+    box.dir = he ? 'rtl' : 'ltr';
+    box.innerHTML = '<a href="' + twin.href + '" hreflang="' + pref + '" data-ga-placement="lang_hint">' +
+      (he ? 'העמוד הזה קיים גם בעברית&nbsp;&larr;' : 'This page in English&nbsp;&rarr;') + '</a>' +
+      '<button type="button" aria-label="' + (he ? 'סגירה' : 'Close') + '">&times;</button>';
+    box.querySelector('button').addEventListener('click', function () {
+      box.remove();
+      try { sessionStorage.setItem('echo11_lang_hint', '1'); } catch (e) {}
+    });
+    var st = document.createElement('style');
+    st.textContent = '.lang-hint{position:fixed;inset-inline-start:16px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:2px;' +
+      'background:rgba(14,16,19,.94);color:#ececea;border-radius:999px;padding:4px 4px 4px 16px;font:500 14px/1.3 Heebo,Outfit,system-ui,sans-serif;' +
+      'box-shadow:0 8px 28px rgba(0,0,0,.18)}.lang-hint[dir=rtl]{padding:4px 16px 4px 4px}' +
+      '.lang-hint a{color:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}' +
+      '.lang-hint button{background:none;border:0;color:inherit;font-size:20px;line-height:1;width:44px;height:44px;border-radius:50%;cursor:pointer}' +
+      '.lang-hint a:focus-visible,.lang-hint button:focus-visible{outline:2px solid #2DD4F0;outline-offset:2px}' +
+      'html[data-theme=dark] .lang-hint{background:#f2f2f0;color:#0e1013}';
+    document.head.appendChild(st);
+    function show() { document.body.appendChild(box); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  })();
 
   /* ── 7. One sound at a time, and a now-playing control in the capsule ──
      Every player on the site (the inline rows, the session pages, the

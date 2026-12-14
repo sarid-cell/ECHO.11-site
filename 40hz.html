@@ -5,7 +5,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -379,7 +379,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
                 "height": 800
             },
             "datePublished": "2026-09-12",
-            "dateModified": "2026-11-11",
+            "dateModified": "2026-12-14",
             "inLanguage": "en",
             "speakable": {
                 "@type": "SpeakableSpecification",
@@ -397,7 +397,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             "image": "https://echo11.app/assets/images/40hz-og.jpg",
             "inLanguage": "en",
             "datePublished": "2026-09-12",
-            "dateModified": "2026-11-11",
+            "dateModified": "2026-12-14",
             "author": {
                 "@id": "https://echo11.app/#shira-sarid"
             },
@@ -484,7 +484,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
                     "name": "Do 40 Hz binaural beats help you focus?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Possibly a little, for some people. In small lab studies with students, a 40 Hz beat narrowed attention on one visual task and cut errors on another, compared with a plain tone or pink noise. A 2019 review of 22 studies found a medium average effect across attention, memory, anxiety and pain, but results varied with the frequency, the timing and how long people listened. No study has shown a lasting boost. Treat it as a focus ritual and test it on yourself."
+                        "text": "Possibly a little, for some people. In small lab studies with students, a 40 Hz beat narrowed attention on one visual task and cut errors on another, compared with a plain tone or pink noise. A 2019 review of 22 studies, which tested beats at many frequencies, found a medium average effect across attention, memory, anxiety and pain, but results varied with the frequency, the timing and how long people listened. No study has shown a lasting boost. Treat it as a focus ritual and test it on yourself."
                     }
                 },
                 {
@@ -1349,17 +1349,17 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                     <li class="finding">
                         <span class="ev">Review · 22 studies</span>
                         <h3>Across 22 studies, a medium effect with big caveats</h3>
-                        <p>A 2019 meta-analysis pooled 22 studies on memory, attention, anxiety and pain and found a medium average effect. The size and direction depended on the beat frequency, how long people listened, and when: listening before the task worked better than listening only during it.<a class="cite" href="#ref-4" aria-label="Source 4">4</a> That is why step two says to press play first.</p>
+                        <p>A 2019 meta-analysis pooled 22 studies on memory, attention, anxiety and pain and found a medium average effect. Those studies used beats at many frequencies, not only 40 Hz. The size and direction depended on the beat frequency, how long people listened, and when: listening before the task worked better than listening only during it.<a class="cite" href="#ref-4" aria-label="Source 4">4</a> That is why step two says to press play first.</p>
                     </li>
                     <li class="finding">
                         <span class="ev ev-weak">Review · 14 EEG studies · mixed</span>
                         <h3>Does the brain actually lock on to 40 Hz? Unclear.</h3>
-                        <p>A 2023 systematic review found 5 brain-recording (EEG) studies consistent with binaural beats pulling brainwaves toward the beat, 8 that contradicted it, and 1 mixed.<a class="cite" href="#ref-5" aria-label="Source 5">5</a> The 24-student study above saw fewer errors but no clear rise in 40 Hz brain activity.<a class="cite" href="#ref-2" aria-label="Source 2">2</a> If the beat helps, it may not be by tuning your brain to it.</p>
+                        <p>A 2023 systematic review found 5 brain-recording (EEG) studies consistent with binaural beats pulling brainwaves toward the beat, 8 that contradicted it, and 1 mixed. It covered beats in several frequency bands, not 40 Hz alone.<a class="cite" href="#ref-5" aria-label="Source 5">5</a> The 24-student study above saw fewer errors but no clear rise in 40 Hz brain activity.<a class="cite" href="#ref-2" aria-label="Source 2">2</a> If the beat helps, it may not be by tuning your brain to it.</p>
                     </li>
                     <li class="finding" id="mit">
                         <span class="ev ev-weak">Mice · a different sound</span>
                         <h3>The famous 40 Hz research used a different stimulus</h3>
-                        <p>At MIT, light flickering 40 times a second reduced amyloid, a protein linked to Alzheimer&rsquo;s disease, in mice.<a class="cite" href="#ref-6" aria-label="Source 6">6</a> A later study used a tone clicking on and off 40 times a second, an hour a day for a week: the mice remembered better and had less amyloid.<a class="cite" href="#ref-7" aria-label="Source 7">7</a> Those stimuli pulse in the air. A binaural beat does not; it forms inside your head. Human trials of 40 Hz light-and-sound devices are still running, and this session makes no claims about that work.</p>
+                        <p>At MIT, light flickering 40 times a second reduced amyloid, a protein linked to Alzheimer&rsquo;s disease, in mice.<a class="cite" href="#ref-6" aria-label="Source 6">6</a> A later study used a tone clicking on and off 40 times a second, an hour a day for a week: the mice remembered better and had less amyloid.<a class="cite" href="#ref-7" aria-label="Source 7">7</a> Those stimuli pulse in the air. A binaural beat does not; it forms inside your head. None of this work tested binaural beats, so it is not evidence that a binaural beat treats or prevents anything. Human trials of 40 Hz light-and-sound devices are still running.</p>
                     </li>
                     <li class="finding">
                         <span class="ev ev-weak">Retracted · not used here</span>
@@ -1367,7 +1367,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                         <p>A 2017 study on 40 Hz binaural beats and how the brain links visual features was retracted by its journal in 2021. It is not used as evidence on this page. Details are in the sources.</p>
                     </li>
                 </ul>
-                <p class="d-note">Research findings, not medical claims. Nothing here treats or prevents any condition. <a href="#disclaimer">Read the safety notes.</a> For the brain rhythm itself, see <a href="bands/gamma.html">what gamma waves are</a>.</p>
+                <p class="d-note">No study has tested the Echo.11 sessions themselves: the findings above come from lab studies of binaural beats. Research findings, not medical claims. Nothing here treats or prevents any condition. <a href="#disclaimer">Read the safety notes.</a> For the brain rhythm itself, see <a href="bands/gamma.html">what gamma waves are</a>.</p>
             </div>
 
             <!-- 4. Questions -->
@@ -1381,7 +1381,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                     </details>
                     <details class="qa" id="focus-q">
                         <summary><h3>Do 40 Hz binaural beats help you focus?</h3></summary>
-                        <div class="qa-a">Possibly a little, for some people. In small lab studies with students, a 40 Hz beat narrowed attention on one visual task and cut errors on another, compared with a plain tone or pink noise. A 2019 review of 22 studies found a medium average effect across attention, memory, anxiety and pain, but results varied with the frequency, the timing and how long people listened. No study has shown a lasting boost. Treat it as a focus ritual and test it on yourself.</div>
+                        <div class="qa-a">Possibly a little, for some people. In small lab studies with students, a 40 Hz beat narrowed attention on one visual task and cut errors on another, compared with a plain tone or pink noise. A 2019 review of 22 studies, which tested beats at many frequencies, found a medium average effect across attention, memory, anxiety and pain, but results varied with the frequency, the timing and how long people listened. No study has shown a lasting boost. Treat it as a focus ritual and test it on yourself.</div>
                     </details>
                     <details class="qa" id="mit-q">
                         <summary><h3>Is this the same as the MIT 40 Hz Alzheimer&rsquo;s research?</h3></summary>
@@ -1660,7 +1660,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     </script>
     <!-- YouTube facade: below the fold, so load its script after the page, off the LCP path -->
     <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
-    <script src="assets/js/site-header.js?v=20261218" defer></script>
+    <script src="assets/js/site-header.js?v=20261220" defer></script>
     <script src="assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="assets/js/micro-interactions.js" defer></script>

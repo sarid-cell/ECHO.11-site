@@ -37,6 +37,9 @@ jobs:
       - run: node tests/aqua-thread.test.js
         env:
           BROWSERS: ${{ matrix.browser }}
+      - run: node tests/play-link.test.js
+        env:
+          BROWSERS: ${{ matrix.browser }}
 
   hebrew-nav:
     runs-on: ubuntu-latest

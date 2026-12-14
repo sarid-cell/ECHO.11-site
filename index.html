@@ -6,7 +6,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
 
   // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
@@ -1000,7 +1000,7 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 <style data-page="home">
 /* homepage scenes (I-VIII). Shared layer: expedition.css */
 /* I · departure */
-.hero{position:relative;overflow:hidden;min-height:min(100svh,940px);display:grid;align-items:center;background:linear-gradient(96deg,var(--g1) 0%,#33373c 34%,#8f9398 66%,#d9dadc 100%)}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;align-items:center;background:linear-gradient(96deg,var(--g1) 0%,#33373c 34%,#8f9398 66%,#d9dadc 100%)}
 .hero .fig{position:absolute;top:0;right:0;bottom:0;width:60%;margin:0}
 .hero .fig img{width:100%;height:100%;object-fit:cover;object-position:30% 0;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 34%);mask-image:linear-gradient(to right,transparent 0%,#000 34%)}
 .hero .wrap{position:relative;z-index:1;padding-top:112px;padding-bottom:48px;width:100%}
@@ -1053,6 +1053,28 @@ html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2
 @supports (animation-timeline:view()){
  html.js:not(.rm) .arr .ap.in img{animation:near linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
  @keyframes near{from{transform:scale(1.06)}to{transform:scale(1)}}
+}
+
+/* I → II · the departure fills the screen, then hands over to Arrival as you scroll.
+   Scroll-linked (no script): the figure drifts slower than the page (parallax), the copy
+   lifts and softens, and a veil in Arrival's ground colour rises so the dark scene dissolves
+   into the light one instead of cutting. Transforms and opacity only: no layout shift.
+   Off for reduced motion, for keyboard focus inside the hero, and where unsupported. */
+.hero{--hand:#e4e6e6}
+html[data-theme=dark] .hero{--hand:var(--g0)}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  html.js:not(.rm) .hero{view-timeline:--dep block}
+  html.js:not(.rm) .hero .fig{animation:depFig linear both;animation-timeline:--dep;animation-range:exit 0% exit 100%}
+  html.js:not(.rm) .hero .wrap{animation:depCopy linear both;animation-timeline:--dep;animation-range:exit 10% exit 90%}
+  html.js:not(.rm) .hero::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--hand);opacity:0;animation:depVeil linear both;animation-timeline:--dep;animation-range:exit 35% exit 100%}
+  html.js:not(.rm) .arr .t{animation:arrLift linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  html.js:not(.rm) .hero:has(:focus-visible) .fig,html.js:not(.rm) .hero:has(:focus-visible) .wrap,html.js:not(.rm) .hero:has(:focus-visible)::after{animation:none}
+ }
+ @keyframes depFig{from{transform:none}to{transform:translate3d(0,16%,0) scale(1.03)}}
+ @keyframes depCopy{from{transform:none;opacity:1}to{transform:translate3d(0,-7vh,0);opacity:.2}}
+ @keyframes depVeil{from{opacity:0}to{opacity:.85}}
+ @keyframes arrLift{from{transform:translate3d(0,40px,0)}to{transform:none}}
 }
 
 /* III · the first signal */
@@ -1248,8 +1270,9 @@ html[data-theme=dark] .res .btn.k{background:var(--w1);color:var(--ink)}html[dat
 /* phones */
 @media (max-width:760px){
  html.xp body{font-size:17px}
- .hero{min-height:auto;display:block;background:var(--g1)}
- .hero .fig{position:relative;width:100%;height:190px;margin-top:76px}
+ .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--g1)}
+ .hero .fig{position:relative;width:100%;height:auto;flex:1 0 190px;margin-top:76px}
+ .hero .fig img{position:absolute;inset:0}
  .hero .fig img{object-position:40% 18%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
  .hero .wrap{padding-top:0;padding-bottom:36px;margin-top:-40px}
  .hcol{max-width:none}
@@ -2023,7 +2046,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         });
     })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261218" defer></script>
+    <script src="/assets/js/site-header.js?v=20261220" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
