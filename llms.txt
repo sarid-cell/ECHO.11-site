@@ -2,6 +2,8 @@
 
 > ECHO.11 is Shira Sarid's site on how the brain rewires: free sound sessions for calm, focus and sleep, generated live in the browser, and plain-language pages on brainwaves, neuroplasticity and perception that say what the research shows and what it does not.
 
+Also known as: echo11, Echo 11 (official site: https://echo11.app)
+
 ECHO.11 started during the 2025 war nights in Israel, when Shira used sound and AI-made visuals to steady her own nervous system. Today the site has three free sessions and a reference section on the five EEG bands. Every claim is hedged to the evidence, and every session page carries a full disclaimer: these are self-care tools, not medical treatment.
 
 ## Sessions (free, no signup, no download)
@@ -10,8 +12,21 @@ ECHO.11 started during the 2025 war nights in Israel, when Shira used sound and 
 - [10 Hz · Calm](https://echo11.app/frequency.html): An 11-minute 10 Hz alpha binaural beat for anxious moments and a mind that will not settle. Stereo headphones required.
 - [40 Hz · Focus](https://echo11.app/40hz.html): An 11-minute 40 Hz gamma binaural beat for starting one clear task; can loop for longer work blocks. Stereo headphones required. Includes a sourced summary of the 40 Hz focus research (small lab studies, a 22-study meta-analysis, mixed EEG evidence) and how it differs from the MIT 40 Hz Alzheimer's work in mice.
 - [Delta · Sleep](https://echo11.app/sleep.html): "The 30-Minute Descent", brown noise and a low tone that swell at six breaths a minute, then fade to silence. Not a binaural beat; made for a bedside speaker. Includes a sourced summary of the research on music, noise and sleep (Cochrane 2022 and others).
-- [10 Hz in Hebrew](https://echo11.app/he/teder-10hz.html): תדר 10 הרץ להרגעה. The same session, written in Hebrew.
-- [40 Hz in Hebrew](https://echo11.app/he/teder-40hz.html): תדר 40 הרץ לריכוז. The same session, written in Hebrew.
+
+## In Hebrew (בעברית)
+
+The whole site is also written in Hebrew for readers in Israel. Each Hebrew page is written for Hebrew readers, not translated word for word, and links to its English twin with hreflang. The book itself exists only in English.
+
+- [דף הבית](https://echo11.app/he/): The Hebrew homepage: the three sessions, the first-signal demo and the founder story.
+- [תדרים להרגעה, לריכוז ולשינה](https://echo11.app/he/tedarim.html): All three sessions and which one fits which state.
+- [תדר 10 הרץ להרגעה](https://echo11.app/he/teder-10hz.html): The 10 Hz calm session.
+- [תדר 40 הרץ לריכוז](https://echo11.app/he/teder-40hz.html): The 40 Hz focus session, with the same sourced research summary as the English page.
+- [שינה](https://echo11.app/he/sheina.html): The 30-minute sleep descent, with the same sources as the English page.
+- [גלי מוח, בהסבר פשוט](https://echo11.app/he/galei-moach.html): The five EEG bands: [דלתא](https://echo11.app/he/delta-waves.html), [תטא](https://echo11.app/he/theta-waves.html), [אלפא](https://echo11.app/he/alpha-waves.html), [בטא](https://echo11.app/he/beta-waves.html), [גמא](https://echo11.app/he/gamma-waves.html), and [שנת REM](https://echo11.app/he/shnat-rem.html).
+- [מהארכיון](https://echo11.app/he/archion.html): What is established, limited and only history about binaural beats.
+- [האפליקציה](https://echo11.app/he/aplikatzia.html): The echo·11 app explained in Hebrew.
+- [הספר](https://echo11.app/he/hasefer.html): The book described in Hebrew; the book is in English and not on sale yet.
+- [אודות](https://echo11.app/he/odot.html), [שירה שריד](https://echo11.app/he/shira-sarid.html), [מדיניות פרטיות](https://echo11.app/he/pratiut.html), [הצהרת נגישות](https://echo11.app/he/negishut.html)
 
 ## The Bands (reference)
 
@@ -22,9 +37,11 @@ ECHO.11 started during the 2025 war nights in Israel, when Shira used sound and 
 - [Alpha, 8–13 Hz](https://echo11.app/bands/alpha.html): Relaxed wakefulness; the band behind the 10 Hz session.
 - [Beta, 13–30 Hz](https://echo11.app/bands/beta.html): Ordinary alert wakefulness. More of it is not better.
 - [Gamma, 30–100 Hz](https://echo11.app/bands/gamma.html): The fastest band; the 40 Hz session sits low in it.
+- [From the Archive](https://echo11.app/archive.html): What is established about binaural beats, what is limited (small studies, mixed results), and what is only history, such as the 1983 Gateway report. Kept apart on purpose, with sources.
 
 ## The App (free open beta)
 
+- [The ECHO.11 app, explained](https://echo11.app/app.html): What the app does (22 frequencies, a dial, timers, paced breathing) and what the evidence does and does not show.
 - [echo·11 app](https://www.echo11.space/): The full echo·11 web app: 22 binaural-beat and pure-tone frequencies for calm, focus and rest, with a listening history kept on your own device. Free during the open beta; runs in the browser, no download. Stereo headphones for binaural sessions.
 
 ## More

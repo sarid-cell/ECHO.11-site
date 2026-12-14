@@ -5,7 +5,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -31,25 +31,30 @@
     </script>
     <!-- Quiet Mode bootstrap: resolve theme before first paint (no FOUC). -->
     <script>
-    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=20||h<7)||matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    (function(){try{var t=localStorage.getItem('echo11_theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
-    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
-    <title>EEG Alpha Waves (8–13 Hz): What They Are and What They Mean</title>
-    <meta name="description" content="Alpha waves are the 8–13 Hz EEG rhythm of eyes-closed rest. Watch alpha appear and vanish, why it may be a gatekeeper, not idling, and what sound studies show.">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
+    <title>Alpha Waves (8–13 Hz): What They Are + Free 10 Hz Session</title>
+    <meta name="description" content="Alpha waves are the 8–13 Hz brain rhythm of eyes-closed rest. What they mean on an EEG, what sound studies really show, and a free 10 Hz session to play.">
     <meta name="author" content="Shira Sarid">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://echo11.app/bands/alpha.html" />
 
+    <!-- Reciprocal hreflang: this page, its Hebrew twin, and the default -->
+    <link rel="alternate" hreflang="en" href="https://echo11.app/bands/alpha.html" />
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/alpha-waves.html" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/bands/alpha.html" />
+
     <!-- Open Graph -->
-    <meta property="og:title" content="EEG Alpha Waves (8–13 Hz): What They Are and What They Mean">
-    <meta property="og:description" content="Alpha waves are the 8–13 Hz EEG rhythm of eyes-closed rest. Watch alpha appear and vanish, why it may be a gatekeeper, not idling, and what sound studies show.">
+    <meta property="og:title" content="Alpha Waves (8–13 Hz): What They Are + Free 10 Hz Session">
+    <meta property="og:description" content="Alpha waves are the 8–13 Hz brain rhythm of eyes-closed rest. What they mean on an EEG, what sound studies really show, and a free 10 Hz session to play.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://echo11.app/bands/alpha.html">
     <meta property="og:site_name" content="ECHO.11">
@@ -57,13 +62,61 @@
     <meta property="article:modified_time" content="2026-11-10">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="EEG Alpha Waves (8–13 Hz): What They Are and What They Mean">
-    <meta name="twitter:description" content="Alpha waves are the 8–13 Hz EEG rhythm of eyes-closed rest. Watch alpha appear and vanish, why it may be a gatekeeper, not idling, and what sound studies show.">
+    <meta name="twitter:title" content="Alpha Waves (8–13 Hz): What They Are + Free 10 Hz Session">
+    <meta name="twitter:description" content="Alpha waves are the 8–13 Hz brain rhythm of eyes-closed rest. What they mean on an EEG, what sound studies really show, and a free 10 Hz session to play.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/10hz-og.jpg">
 
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
     <style data-inline="fonts.css">
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/heebo-hebrew-variable.woff2) format('woff2');
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
@@ -83,7 +136,7 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 500 700;
   font-display: swap;
   src: url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -91,25 +144,9 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 500 700;
   font-display: swap;
   src: url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/assets/fonts/ibm-plex-mono-600.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/assets/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -126,6 +163,22 @@
   font-weight: 200 700;
   font-display: swap;
   src: url(/assets/fonts/outfit-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
@@ -161,12 +214,6 @@
 </style>
     <style data-inline="quiet-mode.css">
 html[data-theme="dark"] {
-    --bg: #0e1013;
-    --text: #e9e9e7;
-    --text-secondary: #b3b3b0;
-    --text-light: #8f8f8c;
-    --white: #16181c;
-    --border: #2a2d31;
     --accent-dim: rgba(45,212,240,0.18);
     color-scheme: dark;
 }
@@ -263,11 +310,11 @@ footer .footer-inner .footer-h { font-weight: 600; }
 </style>
     <link rel="stylesheet" href="/assets/css/micro-interactions.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
-    <link rel="stylesheet" href="/assets/css/session.css">
-    <link rel="stylesheet" href="/assets/css/essay.css">
-    <link rel="stylesheet" href="/assets/css/band.css?v=20261124">
-    <link rel="stylesheet" href="/assets/css/yt-facade.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="/assets/css/yt-facade.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/session.css?v=20261216">
+    <link rel="stylesheet" href="/assets/css/essay.css?v=20261212">
+    <link rel="stylesheet" href="/assets/css/band.css?v=20261212">
+    <link rel="stylesheet" href="/assets/css/yt-facade.css?v=20261212" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/yt-facade.css?v=20261212"></noscript>
 
     <script type="application/ld+json">
 {
@@ -277,7 +324,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             "@type": "Person",
             "@id": "https://echo11.app/#shira-sarid",
             "name": "Shira Sarid",
-            "url": "https://echo11.app/"
+            "url": "https://echo11.app/shira-sarid.html"
         },
         {
             "@type": "WebSite",
@@ -297,8 +344,8 @@ footer .footer-inner .footer-h { font-weight: 600; }
             "@type": "WebPage",
             "@id": "https://echo11.app/bands/alpha.html#webpage",
             "url": "https://echo11.app/bands/alpha.html",
-            "name": "EEG Alpha Waves (8–13 Hz): What They Are and What They Mean",
-            "description": "Alpha waves are the 8–13 Hz EEG rhythm of eyes-closed rest. Watch alpha appear and vanish, why it may be a gatekeeper, not idling, and what sound studies show.",
+            "name": "Alpha Waves (8–13 Hz): What They Are + Free 10 Hz Session",
+            "description": "Alpha waves are the 8–13 Hz brain rhythm of eyes-closed rest. What they mean on an EEG, what sound studies really show, and a free 10 Hz session to play.",
             "inLanguage": "en",
             "isPartOf": {
                 "@id": "https://echo11.app/#website"
@@ -314,7 +361,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             "@type": "Article",
             "@id": "https://echo11.app/bands/alpha.html#article",
             "headline": "What Are Alpha Waves?",
-            "description": "Alpha waves are the 8–13 Hz EEG rhythm of eyes-closed rest. Watch alpha appear and vanish, why it may be a gatekeeper, not idling, and what sound studies show.",
+            "description": "Alpha waves are the 8–13 Hz brain rhythm of eyes-closed rest. What they mean on an EEG, what sound studies really show, and a free 10 Hz session to play.",
             "image": "https://echo11.app/assets/images/10hz.png",
             "inLanguage": "en",
             "datePublished": "2026-09-14",
@@ -449,6 +496,132 @@ footer .footer-inner .footer-h { font-weight: 600; }
     ]
 }
 </script>
+    <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216"></noscript>
+<style data-inline="tokens.css">
+html:root {
+  --ink: #0E1013;
+  --graphite: #202427;
+  --silver: #CDD2D5;
+  --paper: #F7F7F7;
+  --aqua: #2DD4F0;
+  --aqua-ink: #0B6F80;
+  --aqua-dim: rgba(45,212,240,.18);
+  --bg: #F7F7F7;
+  --text: #0E1013;
+  --text-secondary: #41474C;
+  --text-light: #5C6369;
+  --label: #5C6369;
+  --white: #FFFFFF;
+  --surface: #FFFFFF;
+  --border: #DDE1E3;
+  --border-strong: #B9BFC3;
+  --focus: #0B6F80;
+  --signal: #0B6F80;
+  --accent: #2DD4F0;
+  --cine-bg: #0E1013;
+  --cine-raise: #202427;
+  --cine-text: #ECEEEF;
+  --cine-muted: #CDD2D5;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Outfit', 'Heebo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-display: clamp(2.6rem, 6.2vw, 5.4rem);
+  --fs-h1: clamp(2.1rem, 4.6vw, 3.6rem);
+  --fs-h2: clamp(1.55rem, 2.8vw, 2.3rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-label: .72rem;
+  --fw-light: 300;
+  --fw-body: 400;
+  --fw-medium: 500;
+  --lh-body: 1.75;
+  --lh-tight: 1.15;
+  --ls-label: .16em;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --space-9: 112px;
+  --section: clamp(72px, 10vw, 140px);
+  --w-text: 68ch;
+  --w-content: 1120px;
+  --w-wide: 1360px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --r-s: 6px; --r-m: 12px; --r-l: 20px; --r-pill: 999px;
+  --line: 1px solid var(--border);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+  --btn-h: 48px;
+  --btn-pad: 0 22px;
+  --btn-bg: var(--text);
+  --btn-fg: var(--bg);
+  --btn-ghost-line: var(--border-strong);
+  --card-bg: var(--surface);
+  --card-line: var(--border);
+  --card-pad: clamp(20px, 3vw, 32px);
+  --card-radius: var(--r-m);
+  --player-idle-bg: var(--text);
+  --player-idle-fg: var(--bg);
+  --player-loading-opacity: .6;
+  --player-active-line: var(--aqua-ink);
+  --player-progress: var(--aqua);
+  --player-glow: var(--aqua-dim);
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-head: 450ms;
+  --dur-text: 300ms;
+  --dur-image: 900ms;
+  --stagger: 80ms;
+  --rise: 10px;
+}
+html[data-theme="dark"]:root {
+  --bg: #0E1013;
+  --text: #ECEEEF;
+  --text-secondary: #CDD2D5;
+  --text-light: #9AA1A6;
+  --label: #CDD2D5;
+  --white: #181B1F;
+  --surface: #181B1F;
+  --border: #2E3337;
+  --border-strong: #454B50;
+  --focus: #2DD4F0;
+  --signal: #2DD4F0;
+  --player-active-line: var(--aqua);
+}
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ilisten.is-playing { border-color: var(--player-active-line); }
+.ilisten.is-loading .ilisten-btn { opacity: var(--player-loading-opacity); }
+.ilisten.is-playing .ilisten-btn { box-shadow: 0 0 0 1px var(--player-active-line), 0 0 18px var(--player-glow); }
+.ilisten-bar span { background: var(--player-progress); }
+.logo svg, .sf-mark svg { display: block; height: 1em; width: auto; fill: currentColor; }
+.ds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--btn-h); padding: var(--btn-pad); border-radius: var(--r-pill);
+  font: 500 .95rem/1 var(--font-sans); letter-spacing: .02em; text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-fg); border: 1px solid transparent; cursor: pointer;
+}
+.ds-btn--ghost { background: transparent; color: var(--text); border-color: var(--btn-ghost-line); }
+.ds-card {
+  background: var(--card-bg); border: 1px solid var(--card-line);
+  border-radius: var(--card-radius); padding: var(--card-pad);
+}
+.ds-label {
+  font: 500 var(--fs-label)/1.4 var(--font-mono); letter-spacing: var(--ls-label);
+  text-transform: uppercase; color: var(--label);
+}
+html.motion .mv { transition: opacity var(--dur-text) var(--ease-out), transform var(--dur-text) var(--ease-out); }
+html.motion .mv:not(.mv-in) { opacity: 0; transform: translateY(var(--rise)); }
+html.motion .mv-h { transition-duration: var(--dur-head); }
+html.motion .mv-card { transition-delay: calc(var(--mv-i, 0) * var(--stagger)); }
+html.motion .mv-img:not(.mv-in) { transform: none; }
+html.motion .mv-img { transition: opacity var(--dur-image) var(--ease-out); overflow: hidden; }
+html.motion .mv-img img { transition: transform 1.4s var(--ease-out); }
+html.motion .mv-img:not(.mv-in) img { transform: scale(1.04); }
+html.motion .mv-draw:not(.mv-in) { transform: none; }
+html.motion .mv-draw path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease-out); }
+html.motion .mv-draw:not(.mv-in) path { stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) { html.motion .mv { opacity: 1 !important; transform: none !important; } }
+@media print { .mv { opacity: 1 !important; transform: none !important; } }
+a.logo { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -456,7 +629,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
 
     <header>
         <div class="header-inner">
-            <a href="/" class="logo">ECHO.11</a>
+            <a href="/" class="logo" aria-label="ECHO.11, home"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a>
             <div class="header-right">
                 <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -470,11 +643,11 @@ footer .footer-inner .footer-h { font-weight: 600; }
         <nav>
             <ul class="menu-list">
             <li>
-                <a href="/frequencies.html" class="menu-link">The Sessions</a>
+                <a href="/frequencies.html" class="menu-link">Sessions</a>
                 <ul class="menu-sublist">
                     <li><a href="/frequency.html" class="menu-sublink">10 Hz &middot; Calm</a></li>
                     <li><a href="/40hz.html" class="menu-sublink">40 Hz &middot; Focus</a></li>
-                    <li><a href="/sleep.html" class="menu-sublink">Delta &middot; Sleep</a></li>
+                    <li><a href="/sleep.html" class="menu-sublink">Sleep</a></li>
                 </ul>
             </li>
             <li>
@@ -487,7 +660,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
                 <a href="/index.html#vision" class="menu-link">The Vision</a>
             </li>
             <li>
-                <a href="/about.html" class="menu-link">About Echo.11</a>
+                <a href="/about.html" class="menu-link">About</a>
             </li>
             </ul>
             <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
@@ -518,6 +691,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
                         <span>8&ndash;13 Hz</span>
                         <span>Calm</span>
                         <a href="/frequency.html">Session: 10 Hz &middot; The 11-Minute Reset&nbsp;&rarr;</a>
+                        <a href="#play">Play on this page&nbsp;&darr;</a>
                     </div>
                     <!-- Band signature: 1.25 seconds of the alpha rhythm, drawn at 9.6 Hz. -->
                     <svg class="band-sig" viewBox="0 0 600 56" preserveAspectRatio="none"
@@ -677,6 +851,15 @@ footer .footer-inner .footer-h { font-weight: 600; }
                         <span class="band-listen-line">Eleven minutes at 10 Hz, in the middle of the alpha band. Eyes closed, stereo headphones.</span>
                     </span>
                 </a>
+                <div class="ilisten" id="play" data-id="10hz" data-hz="10" data-l="200" data-r="210" data-min="11" data-name="the 10 Hz session">
+                    <button type="button" class="ilisten-btn" aria-pressed="false" aria-label="Play the 10 Hz session on this page"><svg class="ilisten-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14l11-7-11-7z"/></svg><svg class="ilisten-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                    <div>
+                        <span class="ilisten-label">Play it here &middot; 10 Hz &middot; 11 min</span>
+                        <span class="ilisten-line">The same tones as the full session: 200 Hz in the left ear, 210 Hz in the right. Stereo headphones, low volume. Nothing loads until you press play.</span>
+                        <span class="ilisten-meta"><span class="ilisten-time">11:00</span><span class="ilisten-state" role="status"></span></span>
+                        <span class="ilisten-bar" aria-hidden="true"><span></span></span>
+                    </div>
+                </div>
                 <p>Prefer YouTube? The same 11-minute 10 Hz reset, as a video.</p>
                 <button type="button" class="yt-facade" data-yt="2d9BfW2142Q"
                     aria-label="Play 10 Hz Binaural Beats for Calm, 11-minute Alpha Reset, headphones (YouTube)">
@@ -758,6 +941,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
 
                 <div class="essay-foot">
                     <a href="/bands/">All bands</a>
+                    <a href="/he/alpha-waves.html" lang="he" dir="rtl" hreflang="he">גלי אלפא בעברית</a>
                     <a href="/frequencies.html">The sessions</a>
                     <a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field notes</a>
                 </div>
@@ -771,42 +955,19 @@ footer .footer-inner .footer-h { font-weight: 600; }
         Listen &middot; 10 Hz, 11 min
     </a>
 
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">ECHO.11</div>
-            <div class="footer-contact">
-                <p class="footer-h">Let's connect in the noise</p>
-                <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a>
-            </div>
-            <div class="footer-col">
-                <p class="footer-h">Channels</p>
-                <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest</a>
-                <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
-            </div>
-            <div class="footer-col">
-                <p class="footer-h">Explore</p>
-                <a href="/about.html">About</a>
-                <a href="/bands/">The Bands</a>
-                <a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes</a>
-                <a href="/frequencies.html">The Sessions</a>
-            </div>
-            <div class="footer-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
-                </svg>
-            </div>
-        </div>
-        <div class="footer-legal">
-            <p>&copy; 2026 ECHO.11 by Shira Sarid. All rights reserved.</p>
-            <div class="footer-legal-links">
-                <a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast — archive</a>
-                <a href="/privacy.html">Privacy Policy</a>
-                <a href="/accessibility.html">Accessibility</a>
-            </div>
-        </div>
-    </footer>
+    <!-- SITE-FOOTER:START (written by tools/site_footer.py) -->
+<footer class="site-foot" data-tone="dark"><div class="sf-wrap">
+<div class="sf-grid">
+<div><a class="sf-mark" href="/" aria-label="ECHO.11, home" lang="en"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a><p class="sf-tag">Sound, science and human perception. Self-care, not medical advice.</p></div>
+<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">Listen</p><ul><li><a href="/frequency.html">10 Hz &middot; Calm</a></li><li><a href="/40hz.html">40 Hz &middot; Focus</a></li><li><a href="/sleep.html">Sleep</a></li><li><a href="/frequencies.html">All sessions</a></li></ul></nav>
+<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">Science</p><ul><li><a href="/bands/">All frequencies</a><span class="sf-bands"><a href="/bands/delta.html">Delta</a> &middot; <a href="/bands/theta.html">Theta</a> &middot; <a href="/bands/alpha.html">Alpha</a> &middot; <a href="/bands/beta.html">Beta</a> &middot; <a href="/bands/gamma.html">Gamma</a></span></li><li><a href="/rem-sleep.html">REM sleep</a></li><li><a href="/archive.html">From the Archive</a></li></ul></nav>
+<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">App</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">Open the app &#8599;</a></li><li><a href="/app.html">What&rsquo;s inside</a></li></ul></nav>
+<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">Read and watch</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes</a></li><li><a href="/book.html">The book</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></nav>
+<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">About</p><ul><li><a href="/about.html">About</a></li><li><a href="/shira-sarid.html">Shira Sarid</a></li><li><a href="mailto:shirasarid@gmail.com">Write to Shira &rarr;</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/accessibility.html">Accessibility statement</a></li></ul></nav>
+</div>
+<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) by Shira Sarid &middot; Sound for self-care. Not medical advice.</p><p><a href="/he/alpha-waves.html" lang="he" hreflang="he">עברית</a> &middot; <a href="https://orion11.space/" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>Accessibility options</button></p></div>
+</div></footer>
+<!-- SITE-FOOTER:END -->
 
     <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="Cookie consent">
         <span>We use Google Analytics to understand site usage. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">Read the privacy policy</a></span>
@@ -868,14 +1029,17 @@ footer .footer-inner .footer-h { font-weight: 600; }
             });
         }
     </script>
-    <script src="/assets/js/site-header.js?v=20261124" defer></script>
-    <script src="/assets/js/quiet-mode.js" defer></script>
+    <script src="/assets/js/site-header.js?v=20261220" defer></script>
+    <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
+    <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="/assets/js/micro-interactions.js" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
-    <script src="/assets/js/a11y-widget.js" defer></script>
-    <script src="/assets/js/band-interactive.js?v=20261124" defer></script>
+    <script src="/assets/js/a11y-widget.js?v=20261213" defer></script>
+    <script src="/assets/js/band-interactive.js?v=20261212" defer></script>
     <!-- YouTube facade: below the fold, so load its script after the page, off the LCP path -->
     <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
+    <!-- Inline player: its CSS loads after the page (the block is below the fold); listen-inline.js is fetched on the first press of a .ilisten-btn, never on page load -->
+    <script>addEventListener('load',function(){var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/css/listen-inline.css?v=20261212';document.head.appendChild(l);});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261215';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
     <script defer src="/_vercel/insights/script.js"></script>
 </body>
