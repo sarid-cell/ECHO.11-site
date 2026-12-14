@@ -17,12 +17,12 @@
       "permanent": true
     },
     {
-      "source": "/:page(about|book|sleep|frequency|40hz|frequencies|privacy|accessibility|shira-sarid|rem-sleep)",
+      "source": "/:page(about|book|sleep|frequency|40hz|frequencies|privacy|accessibility|shira-sarid|rem-sleep|app|archive)",
       "destination": "/:page.html",
       "permanent": true
     },
     {
-      "source": "/he/:page(sheina|teder-10hz|teder-40hz|alpha-waves|delta-waves|shnat-rem)",
+      "source": "/he/:page(sheina|teder-10hz|teder-40hz|alpha-waves|delta-waves|shnat-rem|theta-waves|beta-waves|gamma-waves)",
       "destination": "/he/:page.html",
       "permanent": true
     },
@@ -38,7 +38,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; frame-src https://www.paypal.com https://www.youtube-nocookie.com https://shirasarid.substack.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; frame-src https://www.paypal.com https://www.youtube-nocookie.com https://shirasarid.substack.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com"
         },
         {
           "key": "X-Content-Type-Options",
