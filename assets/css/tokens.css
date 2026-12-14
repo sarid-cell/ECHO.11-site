@@ -1,0 +1,172 @@
+/* ECHO.11 design tokens - the single source for colour, type, space and
+   component states. Inlined into every page by tools/inline_css.py, placed
+   last in <head> so these values win over older per-page :root blocks.
+   Edit here, then run: python3 tools/inline_css.py
+
+   Palette: Ink #0E1013, Graphite #202427, Silver #CDD2D5, Paper #F7F7F7,
+   Signal Aqua #2DD4F0. Aqua is reserved for sound, active states and
+   meaningful interactions. On light surfaces aqua text uses --aqua-ink
+   (5.5:1 on Paper); raw aqua is too pale to read there (1.7:1).
+
+   Contrast (WCAG): every text token is >= 4.5:1 on its own background.
+     light  --text 17.8  --text-secondary 8.8  --text-light 5.7  --label 5.7
+     dark   --text 16.4  --text-secondary 12.5 --text-light 7.3  --label 12.5 */
+
+html:root {
+  /* brand palette - fixed in both themes */
+  --ink: #0E1013;
+  --graphite: #202427;
+  --silver: #CDD2D5;
+  --paper: #F7F7F7;
+  --aqua: #2DD4F0;
+  --aqua-ink: #0B6F80;
+  --aqua-dim: rgba(45,212,240,.18);
+
+  /* theme roles (light) - the names older stylesheets already use */
+  --bg: #F7F7F7;
+  --text: #0E1013;
+  --text-secondary: #41474C;
+  --text-light: #5C6369;
+  --label: #5C6369;
+  --white: #FFFFFF;
+  --surface: #FFFFFF;
+  --border: #DDE1E3;
+  --border-strong: #B9BFC3;
+  --focus: #0B6F80;
+  --signal: #0B6F80;
+  --accent: #2DD4F0;
+
+  /* cinematic surfaces - stay dark in both themes */
+  --cine-bg: #0E1013;
+  --cine-raise: #202427;
+  --cine-text: #ECEEEF;
+  --cine-muted: #CDD2D5;
+
+  /* type */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Outfit', 'Heebo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-display: clamp(2.6rem, 6.2vw, 5.4rem);
+  --fs-h1: clamp(2.1rem, 4.6vw, 3.6rem);
+  --fs-h2: clamp(1.55rem, 2.8vw, 2.3rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-label: .72rem;
+  --fw-light: 300;   /* selected headlines, short editorial lines only */
+  --fw-body: 400;    /* all long-form reading, English and Hebrew */
+  --fw-medium: 500;  /* h3, buttons, emphasis */
+  --lh-body: 1.75;
+  --lh-tight: 1.15;
+  --ls-label: .16em;
+
+  /* space (4px base) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --space-9: 112px;
+  --section: clamp(72px, 10vw, 140px);
+
+  /* layout widths */
+  --w-text: 68ch;
+  --w-content: 1120px;
+  --w-wide: 1360px;
+  --gutter: clamp(20px, 5vw, 64px);
+
+  /* shape */
+  --r-s: 6px; --r-m: 12px; --r-l: 20px; --r-pill: 999px;
+  --line: 1px solid var(--border);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+
+  /* buttons */
+  --btn-h: 48px;
+  --btn-pad: 0 22px;
+  --btn-bg: var(--text);
+  --btn-fg: var(--bg);
+  --btn-ghost-line: var(--border-strong);
+
+  /* cards */
+  --card-bg: var(--surface);
+  --card-line: var(--border);
+  --card-pad: clamp(20px, 3vw, 32px);
+  --card-radius: var(--r-m);
+
+  /* audio player states */
+  --player-idle-bg: var(--text);
+  --player-idle-fg: var(--bg);
+  --player-loading-opacity: .6;
+  --player-active-line: var(--aqua-ink);
+  --player-progress: var(--aqua);
+  --player-glow: var(--aqua-dim);
+
+  /* motion */
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-head: 450ms;
+  --dur-text: 300ms;
+  --dur-image: 900ms;
+  --stagger: 80ms;
+  --rise: 10px;
+}
+
+html[data-theme="dark"]:root {
+  --bg: #0E1013;
+  --text: #ECEEEF;
+  --text-secondary: #CDD2D5;
+  --text-light: #9AA1A6;
+  --label: #CDD2D5;
+  --white: #181B1F;
+  --surface: #181B1F;
+  --border: #2E3337;
+  --border-strong: #454B50;
+  --focus: #2DD4F0;
+  --signal: #2DD4F0;
+  --player-active-line: var(--aqua);
+}
+
+/* base */
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* player states - one look for every inline and session player */
+.ilisten.is-playing { border-color: var(--player-active-line); }
+.ilisten.is-loading .ilisten-btn { opacity: var(--player-loading-opacity); }
+.ilisten.is-playing .ilisten-btn { box-shadow: 0 0 0 1px var(--player-active-line), 0 0 18px var(--player-glow); }
+.ilisten-bar span { background: var(--player-progress); }
+
+/* the logo: inline SVG wordmark inherits the text colour */
+.logo svg, .sf-mark svg { display: block; height: 1em; width: auto; fill: currentColor; }
+
+/* shared components for new markup */
+.ds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--btn-h); padding: var(--btn-pad); border-radius: var(--r-pill);
+  font: 500 .95rem/1 var(--font-sans); letter-spacing: .02em; text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-fg); border: 1px solid transparent; cursor: pointer;
+}
+.ds-btn--ghost { background: transparent; color: var(--text); border-color: var(--btn-ghost-line); }
+.ds-card {
+  background: var(--card-bg); border: 1px solid var(--card-line);
+  border-radius: var(--card-radius); padding: var(--card-pad);
+}
+.ds-label {
+  font: 500 var(--fs-label)/1.4 var(--font-mono); letter-spacing: var(--ls-label);
+  text-transform: uppercase; color: var(--label);
+}
+
+/* scroll reveal (motion.js). html.motion is set only by the script and
+   never under reduced motion, so without it everything is plainly visible. */
+html.motion .mv { transition: opacity var(--dur-text) var(--ease-out), transform var(--dur-text) var(--ease-out); }
+html.motion .mv:not(.mv-in) { opacity: 0; transform: translateY(var(--rise)); }
+html.motion .mv-h { transition-duration: var(--dur-head); }
+html.motion .mv-card { transition-delay: calc(var(--mv-i, 0) * var(--stagger)); }
+html.motion .mv-img:not(.mv-in) { transform: none; }
+html.motion .mv-img { transition: opacity var(--dur-image) var(--ease-out); overflow: hidden; }
+html.motion .mv-img img { transition: transform 1.4s var(--ease-out); }
+html.motion .mv-img:not(.mv-in) img { transform: scale(1.04); }
+html.motion .mv-draw:not(.mv-in) { transform: none; }
+html.motion .mv-draw path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease-out); }
+html.motion .mv-draw:not(.mv-in) path { stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) { html.motion .mv { opacity: 1 !important; transform: none !important; } }
+@media print { .mv { opacity: 1 !important; transform: none !important; } }
+
+/* the SVG logo keeps a full-size tap target (WCAG 2.5.8) */
+a.logo { display: inline-flex; align-items: center; min-height: 44px; }

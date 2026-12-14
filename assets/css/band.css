@@ -74,7 +74,7 @@ html[data-theme="dark"] .band-hero-inner::before {
 .band-hero .essay-eyebrow a { color: var(--text-secondary); }
 .band-hero h1 {
     font-size: clamp(2rem, 4.5vw, 3.1rem);
-    font-weight: 200; letter-spacing: -0.025em; line-height: 1.12;
+    font-weight: 300; letter-spacing: -0.025em; line-height: 1.12;
     margin-bottom: 1.1rem;
 }
 
@@ -151,7 +151,7 @@ a.band-listen:focus-visible { outline: 2px solid var(--text); outline-offset: 3p
     font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em;
     text-transform: uppercase; display: block; margin-bottom: 0.6rem;
 }
-.band-listen-line { font-size: 0.95rem; font-weight: 300; color: var(--text-secondary); }
+.band-listen-line { font-size: 0.95rem; font-weight: 400; color: var(--text-secondary); }
 
 /* ── No-session card ──
    The three bands without a session get the same bordered card, so
@@ -166,7 +166,7 @@ a.band-listen:focus-visible { outline: 2px solid var(--text); outline-offset: 3p
     text-transform: uppercase; display: block; margin-bottom: 0.6rem;
 }
 .band-none-line {
-    font-size: 0.95rem; font-weight: 300; color: var(--text-secondary);
+    font-size: 0.95rem; font-weight: 400; color: var(--text-secondary);
     margin-bottom: 1.4rem;
 }
 .band-none-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -209,7 +209,7 @@ a.band-listen:focus-visible { outline: 2px solid var(--text); outline-offset: 3p
 /* Source line under a claim — quieter than the paragraph it backs */
 .band-cite {
     font-size: 0.82rem; line-height: 1.7;
-    color: var(--text-light); font-weight: 300;
+    color: var(--text-light); font-weight: 400;
     margin-top: -0.4rem;
 }
 .band-cite a { color: inherit; }
@@ -319,6 +319,7 @@ html[data-theme="dark"] .band-jump a { background: rgba(14,16,19,0.6); }
 .band-jump a:hover, .band-jump a:focus-visible { border-color: var(--text); }
 .band-jump a.is-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 .band-jump a.is-primary:hover, .band-jump a.is-primary:focus-visible { background: transparent; color: var(--text); }
+html[data-theme="dark"] .band-jump a.is-primary { background: var(--text); color: var(--bg); }
 .band-jump svg { width: 10px; height: 10px; fill: currentColor; }
 
 /* ── Short facade (shared with the bands hub) ── */
@@ -343,9 +344,9 @@ html[data-theme="dark"] .band-jump a { background: rgba(14,16,19,0.6); }
 }
 .band-facts li:first-child { padding-top: 0.2rem; }
 .band-fact-num {
-    font-size: 1.55rem; font-weight: 200; letter-spacing: -0.02em; line-height: 1.1; color: var(--text);
+    font-size: 1.55rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; color: var(--text);
 }
-.band-fact-line { font-size: 0.95rem; line-height: 1.6; font-weight: 300; color: var(--text-secondary); }
+.band-fact-line { font-size: 0.95rem; line-height: 1.6; font-weight: 400; color: var(--text-secondary); }
 .band-quick-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 1.1rem; font-size: 0.85rem; }
 @media (max-width: 640px) {
     .band-quick-grid { grid-template-columns: 1fr; }
@@ -386,12 +387,12 @@ html[data-theme="dark"] .band-jump a { background: rgba(14,16,19,0.6); }
 .band-chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .band-live {
     margin: 0.9rem 0 0; min-height: 3.4em; font-size: 0.95rem; line-height: 1.65;
-    color: var(--text); font-weight: 300;
+    color: var(--text); font-weight: 400;
 }
 .band-live strong { font-weight: 500; }
 
 /* ── Feel the rhythm ── */
-.band-rhythm-hz { font-size: 1.9rem; font-weight: 200; letter-spacing: -0.02em; line-height: 1; color: var(--text); }
+.band-rhythm-hz { font-size: 1.9rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1; color: var(--text); }
 .band-rhythm-stage { position: relative; height: 130px; overflow: hidden; border-bottom: 1px solid var(--border); }
 .band-rhythm-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .band-rhythm-stage .r-axis { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -507,7 +508,7 @@ html[data-theme="dark"] .band-jump a { background: rgba(14,16,19,0.6); }
    Uses only the fonts the site already loads (Outfit, Plex Mono).
    ══════════════════════════════════════════════════════════════ */
 .band-page--editorial .band-hero h1 {
-    font-size: clamp(2.5rem, 6.4vw, 4.4rem); font-weight: 200; letter-spacing: -0.035em; line-height: 1.02;
+    font-size: clamp(2.5rem, 6.4vw, 4.4rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.02;
 }
 .band-page--editorial .essay-body { counter-reset: bsec; }
 
@@ -516,7 +517,7 @@ html[data-theme="dark"] .band-jump a { background: rgba(14,16,19,0.6); }
     counter-increment: bsec;
     display: grid; grid-template-columns: auto 1fr; column-gap: 1.1rem; align-items: start;
     font-family: var(--sans); font-size: clamp(1.75rem, 3.4vw, 2.55rem);
-    font-weight: 250; letter-spacing: -0.025em; line-height: 1.12;
+    font-weight: 300; letter-spacing: -0.025em; line-height: 1.12;
     text-transform: none; color: var(--text);
     margin-top: 6rem; margin-bottom: 1.6rem; padding-top: 2.4rem;
     border-top: 1px solid var(--border);
@@ -571,7 +572,7 @@ html[data-theme="dark"] .band-glance tr { background: rgba(255,255,255,0.03); }
     margin: 2.6rem 0 !important; padding: 0.4rem 0 0.4rem 1.4rem;
     border-left: 2px solid var(--accent);
     font-size: clamp(1.3rem, 2.4vw, 1.6rem) !important; line-height: 1.45 !important;
-    font-weight: 250 !important; letter-spacing: -0.015em; color: var(--text) !important;
+    font-weight: 300 !important; letter-spacing: -0.015em; color: var(--text) !important;
 }
 
 /* Source numbers: small, quiet, still one tap from the reference */
@@ -588,7 +589,7 @@ html[data-theme="dark"] .band-page--editorial .band-ref a { color: #a3a3a0; }
 .band-ref-tip {
     position: absolute; z-index: 50; max-width: 22rem; padding: 0.75rem 0.9rem;
     background: var(--text); color: var(--bg); border-radius: 10px;
-    font-size: 0.8rem; line-height: 1.5; font-weight: 300; pointer-events: none;
+    font-size: 0.8rem; line-height: 1.5; font-weight: 400; pointer-events: none;
     box-shadow: 0 10px 30px rgba(0,0,0,0.18);
 }
 .band-ref-tip[hidden] { display: none; }
@@ -665,12 +666,13 @@ html[data-theme="dark"] .band-stage { background: rgba(255,255,255,0.03); }
 /* ── The short version of the evidence ── */
 .band-verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin: 1.6rem 0 0.4rem; }
 .band-verdict-cell { border-top: 2px solid var(--accent); padding-top: 0.9rem; }
-.band-verdict-num { display: block; font-size: 1.7rem; font-weight: 200; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); margin-bottom: 0.45rem; }
-.band-verdict-line { font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); font-weight: 300; }
+.band-verdict-num { display: block; font-size: 1.7rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); margin-bottom: 0.45rem; }
+.band-verdict-line { font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); font-weight: 400; }
 @media (max-width: 640px) { .band-verdict { grid-template-columns: 1fr; } }
 
 /* ── Scroll reveal: blocks rise in, headings word by word ── */
-.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
+.rv { opacity: 0; transform: translateY(var(--rise, 10px)); transition: opacity var(--dur-text, 300ms) var(--ease-out, ease), transform var(--dur-text, 300ms) var(--ease-out, ease); transition-delay: var(--d, 0ms); }
+.rv-h { transition-duration: var(--dur-head, 450ms); }
 .rv.is-in { opacity: 1; transform: none; }
 .rv-words .w { display: inline-block; opacity: 0; transform: translateY(0.45em); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 55ms); }
 .rv-words.is-in .w { opacity: 1; transform: none; }

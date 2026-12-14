@@ -1,5 +1,5 @@
 {
-  "_readme": "Hand-picked image/alt/link text for specific Substack posts. 'match' is any part of the post title (case-insensitive). Posts not listed here get their Substack cover image automatically.",
+  "_readme": "Hand-picked image/alt/link for specific Substack posts. 'match' is any part of the post title (case-insensitive). Posts not listed here get their Substack cover image automatically.",
   "posts": [
     {
       "match": "An AI asked me what makes me uncomfortable",
