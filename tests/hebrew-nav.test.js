@@ -49,6 +49,26 @@ for (const [u, p] of Object.entries(pages)) {
   if (crumbs.length) check(u + ': breadcrumb home → /he/', crumbs[0] === SITE + '/he/', crumbs[0]);
 }
 
+// 1b. Hebrew pages stay in Hebrew: lang + dir, and no link to an English page
+// unless it is the language switch (hreflang="en")
+for (const [u, p] of Object.entries(pages)) {
+  if (p.lang !== 'he') continue;
+  check(u + ': dir="rtl"', /<html[^>]*\bdir="rtl"/.test(p.s));
+  const body = p.s.slice(p.s.indexOf('</head>'));
+  for (const m of body.matchAll(/<a\b([^>]*)>/g)) {
+    const h = (m[1].match(/href="([^"]*)"/) || [])[1];
+    if (!h || /hreflang="en"/.test(m[1])) continue;
+    const local = h.replace(SITE, '');
+    if (/^\/(?!he\/|assets\/|_vercel|#)/.test(local)) check(u + ': links only to Hebrew pages', false, h);
+  }
+}
+
+// 1c. every indexable English page has a Hebrew twin
+for (const [u, p] of Object.entries(pages)) {
+  if (p.lang === 'he' || p.noindex) continue;
+  check(u + ': has a Hebrew twin', !!p.alt.he && p.alt.he !== SITE + u, JSON.stringify(p.alt));
+}
+
 // 2. canonicals and reciprocal hreflang
 for (const [u, p] of Object.entries(pages)) {
   if (p.noindex) continue;
@@ -103,6 +123,26 @@ for (const [u, p] of Object.entries(pages)) {
       const href = await pg.evaluate(l => { const a = document.querySelector('.pm-minor a[hreflang="' + l + '"]'); return a && a.getAttribute('href'); }, p.lang === 'he' ? 'en' : 'he');
       const want = twin.replace(SITE, '');
       check(u + ': menu language link → ' + want, href === want || href === want.replace(/\.html$/, ''), String(href));
+    }
+    // the language choice is remembered: choose Hebrew on an English page,
+    // then an English page offers its Hebrew twin (and never redirects)
+    {
+      const ctx = await b.newContext();
+      const p2 = await ctx.newPage();
+      await p2.goto(base + '/about.html', { waitUntil: 'domcontentloaded' });
+      await p2.waitForFunction(() => document.querySelector('.pm-minor a[hreflang="he"]'), null, { timeout: 5000 }).catch(() => {});
+      await Promise.all([
+        p2.waitForURL('**/he/odot.html'),
+        p2.evaluate(() => document.querySelector('.pm-minor a[hreflang="he"]').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })))
+      ]);
+      check('language choice stored', await p2.evaluate(() => localStorage.getItem('echo11_lang')) === 'he');
+      await p2.goto(base + '/app.html', { waitUntil: 'load' });
+      const hint = await p2.evaluate(() => { const a = document.querySelector('.lang-hint a'); return a && a.getAttribute('href'); });
+      check('English page offers its Hebrew twin', hint === '/he/aplikatzia.html', String(hint));
+      check('no redirect', new URL(p2.url()).pathname === '/app.html', p2.url());
+      await p2.goto(base + '/he/odot.html', { waitUntil: 'load' });
+      check('no hint on a page in the chosen language', await p2.evaluate(() => !document.querySelector('.lang-hint')));
+      await ctx.close();
     }
     await b.close(); srv.close();
   } else console.log('playwright not installed: browser checks skipped');

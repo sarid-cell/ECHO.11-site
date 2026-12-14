@@ -5,7 +5,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -66,6 +66,8 @@
     <meta name="twitter:title" content="מה זה גלי גמא? 30-100 הרץ, הסבר פשוט + סשן 40 הרץ חינם">
     <meta name="twitter:description" content="גלי גמא הם קצב המוח המהיר ביותר, 30 עד 100 הרץ. מה ידוע עליהם, מה זה פרץ גמא, מה באמת נמצא על 40 הרץ, וסשן 40 הרץ להאזנה כאן.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/ghost-machine.png">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/heebo-hebrew-variable.woff2" crossorigin>
 
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
@@ -637,24 +639,28 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
         <nav>
             <ul class="menu-list">
-                <li><span class="menu-link menu-group">סשנים</span>
+                <li><a href="/he/tedarim.html" class="menu-link">סשנים</a>
                     <ul class="menu-sublist">
-                        <li><a href="/he/teder-10hz.html" class="menu-sublink">10 הרץ · הרגעה</a></li>
-                        <li><a href="/he/teder-40hz.html" class="menu-sublink">40 הרץ · ריכוז</a></li>
-                        <li><a href="/he/sheina.html" class="menu-sublink">שינה · 30 דקות</a></li>
+                    <li><a href="/he/teder-10hz.html" class="menu-sublink">10 הרץ · רוגע</a></li>
+                    <li><a href="/he/teder-40hz.html" class="menu-sublink">40 הרץ · ריכוז</a></li>
+                    <li><a href="/he/sheina.html" class="menu-sublink">שינה</a></li>
                     </ul>
                 </li>
-                <li><span class="menu-link menu-group">גלי מוח ושינה</span>
+                <li><a href="/he/galei-moach.html" class="menu-link">המדע</a>
                     <ul class="menu-sublist">
-                        <li><a href="/he/delta-waves.html" class="menu-sublink">גלי דלתא</a></li>
-                        <li><a href="/he/theta-waves.html" class="menu-sublink">גלי תטא</a></li>
-                        <li><a href="/he/alpha-waves.html" class="menu-sublink">גלי אלפא</a></li>
-                        <li><a href="/he/beta-waves.html" class="menu-sublink">גלי בטא</a></li>
-                        <li><a href="/he/gamma-waves.html" class="menu-sublink">גלי גמא</a></li>
-                        <li><a href="/he/shnat-rem.html" class="menu-sublink">שנת REM</a></li>
+                    <li><a href="/he/delta-waves.html" class="menu-sublink">גלי דלתא</a></li>
+                    <li><a href="/he/theta-waves.html" class="menu-sublink">גלי תטא</a></li>
+                    <li><a href="/he/alpha-waves.html" class="menu-sublink">גלי אלפא</a></li>
+                    <li><a href="/he/beta-waves.html" class="menu-sublink">גלי בטא</a></li>
+                    <li><a href="/he/gamma-waves.html" class="menu-sublink">גלי גמא</a></li>
+                    <li><a href="/he/shnat-rem.html" class="menu-sublink">שנת REM</a></li>
+                    <li><a href="/he/archion.html" class="menu-sublink">מהארכיון</a></li>
                     </ul>
                 </li>
-                <li><a href="/" class="menu-link" lang="en" hreflang="en">English</a></li>
+                <li><a href="/he/aplikatzia.html" class="menu-link">האפליקציה</a></li>
+                <li><a href="/he/hasefer.html" class="menu-link">הספר</a></li>
+                <li><a href="/he/odot.html" class="menu-link">אודות</a></li>
+                <li><a href="/bands/gamma.html" class="menu-link" lang="en" hreflang="en">English</a></li>
             </ul>
             <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
                 <span class="menu-app-title">האפליקציה
@@ -679,7 +685,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                     <div class="essay-eyebrow"><a href="/he/teder-40hz.html">ריכוז</a><span>גלי גמא</span></div>
                     <h1>מה זה גלי גמא?</h1>
                     <p class="band-answer"><strong>גלי גמא הם קצב חשמלי במוח של בערך 30 עד 100 גלים בשנייה (30 עד 100 הרץ), המהיר ביותר שמודדים בדרך כלל.</strong> ב-EEG הם קטנים מאוד, ושרירי הלסת והעיניים מייצרים אות באותו תחום, ולכן קשה למדוד אותם נקי. חוקרים בודקים את הקשר שלהם לתפיסה, לקשב ולזיכרון, ו-40 הרץ הוא הקצב שהכי הרבה ניסויים משתמשים בו.</p>
-                    <p class="band-byline">מאת <a href="/shira-sarid.html">שירה שריד</a> &middot; עודכן <time datetime="2026-12-05">5 בדצמבר 2026</time> &middot; <a href="/bands/gamma.html" lang="en" hreflang="en">English</a></p>
+                    <p class="band-byline">מאת <a href="/he/shira-sarid.html">שירה שריד</a> &middot; עודכן <time datetime="2026-12-05">5 בדצמבר 2026</time> &middot; <a href="/he/gamma-waves.html" lang="en" hreflang="en">English</a></p>
                     <div class="band-spec">
                         <span class="ltr">30–100 Hz</span>
                         <span>ריכוז</span>
@@ -748,7 +754,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 <p>הביטוי מגיע ממחקרים שתיעדו פרץ פתאומי של פעילות גמא במוח סביב רגע המוות, קודם בחולדות ואחר כך בבני אדם. מחקר מ-2023 בכתב העת PNAS תיאר את זה אצל שניים מתוך ארבעה מטופלים, אחרי שהופסקה התמיכה בחייהם. מדובר במעט מאוד מקרים, ומה הפרץ הזה אומר עדיין לא ידוע.<sup class="band-ref"><a href="#ref-8" aria-label="מקור 8">8</a></sup></p>
 
                 <h2 id="gamma-not">מה גלי גמא לא</h2>
-                <p>גמא הוא לא כפתור שמדליקים כדי לחשוב טוב יותר, וסשן שמע של 40 הרץ הוא לא המחקר מ-MIT. המחקר ההוא משלב אור וצליל, נעשה בהקשר קליני, ועוסק במחלה אצל חיות מעבדה. כאן מדובר בצליל של 11 דקות לאדם שמנסה להתחיל משימה.</p>
+                <p>גמא הוא לא כפתור שמדליקים כדי לחשוב טוב יותר, וסשן שמע של 40 הרץ הוא לא המחקר מ-MIT. המחקר ההוא משלב אור וצליל פועם, לא ביטים בינאורליים, נעשה בהקשר קליני, ועוסק במחלה אצל חיות מעבדה. כאן מדובר בצליל של 11 דקות לאדם שמנסה להתחיל משימה.</p>
                 <p>זה גם לא טיפול באלצהיימר, ושום דבר באתר הזה לא אמור להשתמע כך. אם יש חשש לזיכרון, אצלך או אצל מישהו קרוב, המקום לבדוק את זה הוא אצל רופא.</p>
 
                 <h2 id="gamma-reports">מה מאזינים מספרים</h2>
@@ -833,10 +839,10 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 
                 <aside class="band-author">
                     <p class="band-author-kicker">על הכותבת</p>
-                    <p>שירה שריד בנתה את Echo.11, סשני הצליל החינמיים באתר הזה, ומגישה את הפודקאסט CTRL+HUMAN. היא כתבה את <a href="/book.html">The ECHO.11 Book</a>. היא לא חוקרת מוח ולא רופאה. העמוד הזה הוא הסיכום שלה למחקר שפורסם, ולא עבר בדיקה של רופא או חוקר.</p>
+                    <p>שירה שריד בנתה את Echo.11, סשני הצליל החינמיים באתר הזה, ומגישה את הפודקאסט CTRL+HUMAN. היא כתבה את <a href="/he/hasefer.html">The ECHO.11 Book</a>. היא לא חוקרת מוח ולא רופאה. העמוד הזה הוא הסיכום שלה למחקר שפורסם, ולא עבר בדיקה של רופא או חוקר.</p>
                     <p class="band-author-links">
-                        <a href="/about.html" lang="en">About ECHO.11</a>
-                        <a href="/shira-sarid.html">שירה שריד</a>
+                        <a href="/he/odot.html" lang="en">About ECHO.11</a>
+                        <a href="/he/shira-sarid.html">שירה שריד</a>
                         <a href="https://www.linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a>
                     </p>
@@ -866,21 +872,21 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 <footer class="site-foot" data-tone="dark"><div class="sf-wrap">
 <div class="sf-grid">
 <div><a class="sf-mark" href="/he/" aria-label="ECHO.11 – לדף הבית"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a><p class="sf-tag">צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.</p></div>
-<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li></ul></nav>
-<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/delta-waves.html">גלי דלתא</a></li><li><a href="/he/theta-waves.html">גלי תטא</a></li><li><a href="/he/alpha-waves.html">גלי אלפא</a></li><li><a href="/he/beta-waves.html">גלי בטא</a></li><li><a href="/he/gamma-waves.html">גלי גמא</a></li><li><a href="/he/shnat-rem.html">שנת REM</a></li></ul></nav>
-<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li></ul></nav>
-<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/book.html">The book (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></nav>
-<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/privacy.html" lang="en">Privacy Policy</a></li><li><a href="/accessibility.html" lang="en">Accessibility statement</a></li></ul></nav>
+<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li><li><a href="/he/tedarim.html">כל הסשנים</a></li></ul></nav>
+<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/galei-moach.html">כל גלי המוח</a><span class="sf-bands"><a href="/he/delta-waves.html">דלתא</a> &middot; <a href="/he/theta-waves.html">תטא</a> &middot; <a href="/he/alpha-waves.html">אלפא</a> &middot; <a href="/he/beta-waves.html">בטא</a> &middot; <a href="/he/gamma-waves.html">גמא</a></span></li><li><a href="/he/shnat-rem.html">שנת REM</a></li><li><a href="/he/archion.html">מהארכיון</a></li></ul></nav>
+<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li><li><a href="/he/aplikatzia.html">מה יש בה</a></li></ul></nav>
+<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/he/hasefer.html">הספר (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">הפודקאסט CTRL+HUMAN</a></li></ul></nav>
+<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="/he/odot.html">אודות</a></li><li><a href="/he/shira-sarid.html">שירה שריד</a></li><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/he/pratiut.html">מדיניות פרטיות</a></li><li><a href="/he/negishut.html">הצהרת נגישות</a></li></ul></nav>
 </div>
 <div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p><p><a href="/bands/gamma.html" lang="en" hreflang="en">English</a> &middot; <a href="https://orion11.space/he" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>אפשרויות נגישות</button></p></div>
 </div></footer>
 <!-- SITE-FOOTER:END -->
 
     <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
-        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
+        <span>האתר משתמש ב-Google Analytics כדי להבין איך משתמשים בו. <a href="/he/pratiut.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
         <div style="display:flex;gap:8px;">
             <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
-            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא, תודה</button>
         </div>
     </div>
     <script>
@@ -936,7 +942,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             });
         }
     </script>
-    <script src="/assets/js/site-header.js?v=20261218" defer></script>
+    <script src="/assets/js/site-header.js?v=20261220" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="/assets/js/micro-interactions.js" defer></script>

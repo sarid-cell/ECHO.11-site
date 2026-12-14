@@ -6,7 +6,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
 
   // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
@@ -52,6 +52,9 @@
     <meta name="author" content="Shira Sarid">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://echo11.app/app.html" />
+    <link rel="alternate" hreflang="en" href="https://echo11.app/app.html" />
+    <link rel="alternate" hreflang="he" href="https://echo11.app/he/aplikatzia.html" />
+    <link rel="alternate" hreflang="x-default" href="https://echo11.app/app.html" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="The ECHO.11 App: Free Binaural Beats &amp; Pure Tones in Your Browser">
@@ -1414,7 +1417,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 <nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">Read and watch</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes</a></li><li><a href="/book.html">The book</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></nav>
 <nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">About</p><ul><li><a href="/about.html">About</a></li><li><a href="/shira-sarid.html">Shira Sarid</a></li><li><a href="mailto:shirasarid@gmail.com">Write to Shira &rarr;</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/accessibility.html">Accessibility statement</a></li></ul></nav>
 </div>
-<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) by Shira Sarid &middot; Sound for self-care. Not medical advice.</p><p><a href="/he/" lang="he" hreflang="he">עברית</a> &middot; <a href="https://orion11.space/" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>Accessibility options</button></p></div>
+<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) by Shira Sarid &middot; Sound for self-care. Not medical advice.</p><p><a href="/he/aplikatzia.html" lang="he" hreflang="he">עברית</a> &middot; <a href="https://orion11.space/" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>Accessibility options</button></p></div>
 </div></footer>
 <!-- SITE-FOOTER:END -->
 
@@ -1597,7 +1600,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     function set(){h.textContent=r.value;b.textContent=band(+r.value);}
     r.addEventListener('input',set);set();})();
     </script>
-    <script src="/assets/js/site-header.js?v=20261218" defer></script>
+    <script src="/assets/js/site-header.js?v=20261220" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
     <script defer src="/_vercel/insights/script.js"></script>

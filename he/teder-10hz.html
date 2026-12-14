@@ -5,7 +5,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied' });
+      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -69,6 +69,8 @@
     <meta name="twitter:title" content="תדר 10 הרץ להרגעה: סשן בינאורלי חינם, 11 דקות | ECHO.11">
     <meta name="twitter:description" content="11 דקות של גלי אלפא בתדר 10 הרץ. תדר להרגעה, חינם, ישר בדפדפן.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/10hz-og.jpg">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/heebo-hebrew-variable.woff2" crossorigin>
 
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-variable-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
@@ -316,6 +318,8 @@ footer .footer-inner .footer-h { font-weight: 600; }
     <noscript><link rel="stylesheet" href="/assets/css/micro-interactions.css"></noscript>
     <link rel="stylesheet" href="/assets/css/session.css?v=20261216">
     <link rel="stylesheet" href="/assets/css/rtl.css">
+    <link rel="stylesheet" href="/assets/css/yt-facade.css?v=20261212" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/yt-facade.css?v=20261212"></noscript>
     <style>
         .hero-plate picture { display: block; width: 100%; height: 100%; }
         .hero-plate img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: grayscale(100%); }
@@ -340,6 +344,212 @@ footer .footer-inner .footer-h { font-weight: 600; }
         html[data-theme="dark"] .hero .timer-time { color: rgba(255,255,255,0.92); }
         html[data-theme="dark"] .hero .state-text,
         html[data-theme="dark"] .hero .tone-note { color: rgba(255,255,255,0.82); }
+    </style>
+    <style>
+        /* ═══ The Descent — lower page layout ═══
+           The page gets quietly darker as you read down, the way the
+           session itself moves toward silence. Everything else stays still. */
+        .descent {
+            --ink-accent: #0a6f80;            /* accent for text on light */
+            --deep-1: #f2f4f5; --deep-2: #e7ebee;
+            --card: #ffffff;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--deep-1) 45%, var(--deep-2) 100%);
+            padding: 0 1.25rem 4rem;
+        }
+        html[data-theme="dark"] .descent {
+            --ink-accent: #6fe3f6;
+            --deep-1: #0b0d10; --deep-2: #060709;
+            --card: #13161a;
+        }
+        .descent .d-wrap { max-width: 60rem; margin: 0 auto; padding-top: clamp(4rem, 9vw, 7rem); scroll-margin-top: 4.5rem; }
+        .descent .d-narrow { max-width: 44rem; }
+        .d-eyebrow {
+            font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--text-light); margin-bottom: 1rem;
+        }
+        .d-h2 {
+            font-family: var(--sans); font-weight: 300; color: var(--text);
+            font-size: clamp(1.75rem, 4.2vw, 2.7rem); line-height: 1.12; letter-spacing: -0.02em;
+            margin: 0 0 1.25rem; text-wrap: balance;
+        }
+        .d-lede { font-size: 1.05rem; line-height: 1.75; color: var(--text-secondary); font-weight: 400; max-width: 36rem; margin: 0; }
+        .descent strong { color: var(--text); font-weight: 500; }
+        .descent a:not([class]) { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+        /* On this page */
+        .page-jump {
+            max-width: 60rem; margin: 0 auto; padding: 2rem 0 0;
+            display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none;
+            -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+                    mask-image: linear-gradient(90deg, #000 85%, transparent);
+        }
+        .page-jump::-webkit-scrollbar { display: none; }
+        .page-jump a {
+            flex: none; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+            color: var(--text-secondary); text-decoration: none; white-space: nowrap;
+            border: 1px solid var(--border); border-radius: 999px; padding: 0.5rem 0.9rem;
+            transition: border-color .25s ease, color .25s ease;
+        }
+        .page-jump a:hover { border-color: var(--text-secondary); color: var(--text); }
+
+        /* In short */
+        .descent .d-short { padding-top: 2.5rem; }
+        .short-box { border: 1px solid var(--border); background: var(--card); padding: 1.6rem 1.75rem 1.4rem; border-left: 2px solid var(--accent); }
+        .short-list { list-style: none; margin: 0; padding: 0; }
+        .short-list li { display: grid; grid-template-columns: 11rem 1fr; gap: 1.25rem; padding: 0.85rem 0; border-top: 1px solid var(--border); }
+        .short-list li:first-child { border-top: 0; padding-top: 0.2rem; }
+        .short-list b { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); padding-top: 0.2rem; }
+        .short-list span { font-size: 0.98rem; line-height: 1.7; color: var(--text-secondary); font-weight: 400; }
+        .short-meta { margin-top: 1rem; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--text-light); }
+        .short-meta a { color: var(--text-secondary); }
+
+        /* 2 · Steps — a real sequence, so it is numbered */
+        .steps { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+        .step { background: var(--card); padding: 1.75rem 1.6rem 1.9rem; }
+        .step-n { display: block; font-family: var(--sans); font-weight: 300; font-size: 3rem; line-height: 1; color: var(--ink-accent); margin-bottom: 1.1rem; }
+        .step strong { display: block; font-size: 1.02rem; line-height: 1.4; margin-bottom: 0.5rem; scroll-margin-top: 6rem; }
+        .step p { margin: 0; font-size: 0.92rem; line-height: 1.7; color: var(--text-secondary); font-weight: 400; }
+
+        /* 3 · Questions — folded, one open */
+        .qa-list { border-top: 1px solid var(--border); margin-top: 1.5rem; }
+        .qa { border-bottom: 1px solid var(--border); }
+        .qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.35rem 0; }
+        .qa summary::-webkit-details-marker { display: none; }
+        .qa summary h3 { margin: 0; font-family: var(--sans); font-weight: 400; font-size: 1.15rem; line-height: 1.35; color: var(--text); }
+        .qa summary::after {
+            content: ''; flex: none; width: 13px; height: 13px;
+            background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+                        linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+            color: var(--text-secondary); transition: transform .35s ease;
+        }
+        .qa[open] summary::after { transform: rotate(45deg); }
+        .qa summary:hover h3 { color: var(--ink-accent); }
+        .qa-a { padding: 0 2.5rem 1.6rem 0; font-size: 1rem; line-height: 1.8; color: var(--text-secondary); font-weight: 400; }
+        .qa[open] .qa-a { animation: qa-in .45s ease; }
+        @keyframes qa-in { from { opacity: 0; transform: translateY(-6px); } }
+        .qa .feel-tags { margin-top: 0.9rem; }
+
+        .d-plate { max-width: 60rem; margin: clamp(4rem, 9vw, 7rem) auto 0; aspect-ratio: 21 / 9; overflow: hidden; }
+        .d-plate picture, .d-plate img { display: block; width: 100%; height: 100%; }
+        .d-plate img { object-fit: cover; object-position: 50% 38%; filter: grayscale(100%); }
+        html[data-theme="dark"] .d-plate img { filter: grayscale(100%) brightness(0.7); }
+
+        /* 4 · Research — each finding carries its evidence weight */
+        .d-quote { font-size: clamp(2rem, 5.2vw, 3.3rem); }
+        .d-quote em { font-style: normal; color: var(--ink-accent); }
+        .findings { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+        .finding { padding: 1.9rem 0; border-top: 1px solid var(--border); }
+        .finding h3 { font-family: var(--sans); font-weight: 500; font-size: 1.12rem; line-height: 1.4; color: var(--text); margin: 0.85rem 0 0.6rem; }
+        .finding p { margin: 0; font-size: 0.98rem; line-height: 1.8; color: var(--text-secondary); font-weight: 400; }
+        .ev {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+        }
+        .ev::before { content: ''; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--text-light); }
+        .ev-strong::before { background: var(--accent); border-color: var(--accent); }
+        .ev-weak::before { background: transparent; }
+        .cite {
+            font-family: var(--mono); font-size: 0.62rem; vertical-align: super; line-height: 0;
+            color: var(--ink-accent); text-decoration: none; padding: 0 0.12em; margin-left: 0.05em;
+        }
+        .cite + .cite::before { content: ','; color: var(--text-light); margin-right: 0.1em; }
+        .cite:hover { text-decoration: underline; }
+        .d-note { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+
+        .closer { margin: 3.5rem 0 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--accent); max-width: 44rem; }
+        .closer h3 { font-family: var(--mono); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); margin: 0 0 0.9rem; }
+        .closer p { margin: 0; font-family: var(--sans); font-weight: 300; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.55; color: var(--text); }
+        /* 7 · Fine print, folded */
+        .fine-box { padding: 1.75rem; background: var(--card); border: 1px solid var(--border); scroll-margin-top: 5rem; }
+        .fine-lead { margin: 0; font-size: 0.95rem; line-height: 1.75; color: var(--text-secondary); }
+        .fold summary {
+            list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 0.75rem;
+            font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--text);
+            padding: 1.1rem 0 0;
+        }
+        .fold summary::-webkit-details-marker { display: none; }
+        .fold summary::before { content: '+'; font-size: 0.95rem; color: var(--ink-accent); width: 0.8rem; transition: transform .3s ease; }
+        .fold[open] summary::before { content: '–'; }
+        .fold-body { padding-top: 1rem; animation: qa-in .45s ease; }
+        .fold-body p { margin: 0 0 0.9rem; font-size: 0.9rem; line-height: 1.75; color: var(--text-secondary); font-weight: 400; }
+        .fold-sources { margin-top: 1rem; padding: 0 1.75rem 1.5rem; border: 1px solid var(--border); scroll-margin-top: 5rem; }
+        .fold-sources > summary { padding-top: 1.5rem; }
+        .fold-count { color: var(--text-light); font-size: 0.68rem; letter-spacing: 0.06em; }
+        .descent .refs { padding-left: 1.4rem; }
+        .descent .refs li { scroll-margin-top: 6rem; transition: background-color 1.2s ease; }
+        .descent .refs li.ref-hit { animation: ref-hit 2.4s ease; }
+        @keyframes ref-hit { 0%, 40% { background: var(--accent-dim); } 100% { background: transparent; } }
+        .refs-also { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.7; margin: 0.5rem 0 0; }
+
+        /* 8 · Next */
+        .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .next-card {
+            display: flex; flex-direction: column; gap: 0.45rem; padding: 1.5rem; text-decoration: none;
+            background: var(--card); border: 1px solid var(--border);
+            transition: border-color .3s ease, transform .3s ease;
+        }
+        .next-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .nc-tag { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-light); }
+        .nc-title { font-size: 1.08rem; color: var(--text); line-height: 1.35; }
+        .nc-title::after { content: ' →'; color: var(--ink-accent); }
+        .nc-note { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; font-weight: 400; }
+        .next-more { margin: 1.5rem 0 0; font-size: 0.9rem; line-height: 1.8; color: var(--text-secondary); }
+
+        /* How it works: the beat figure */
+        .beat { margin: 2.75rem 0 0; }
+        .beat-svg { display: block; width: 100%; height: clamp(90px, 13vw, 140px); overflow: visible; }
+        .bt-side { fill: none; stroke: var(--text-light); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+        .bt-mid { fill: none; stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+        .bt-env { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.45; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+        .beat.reveal .beat-svg path { clip-path: inset(0 100% 0 0); }
+        .beat.reveal.visible .beat-svg path { animation: score-draw 2.6s cubic-bezier(.45,.05,.25,1) .2s forwards; }
+        .beat-labels { display: grid; grid-template-columns: 170fr 260fr 170fr; margin-top: 1.1rem; border-top: 1px solid var(--border); }
+        .bl { padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+        .bl-mid { text-align: center; }
+        .bl:last-child { text-align: right; }
+        .bl-tag { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); }
+        .bl-hz { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; color: var(--text); }
+        .bl-mid .bl-hz { color: var(--ink-accent); font-size: 1.8rem; }
+        .bl-note { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+        /* Whole images, never cropped: sized to the frame, not cut to it */
+        .d-plate-tall { aspect-ratio: auto; max-width: 34rem; overflow: visible; }
+        .d-plate-tall img { height: auto; object-fit: contain; }
+        .finding p + p { margin-top: 0.9rem; }
+        @keyframes score-draw { to { clip-path: inset(0 0 0 0); } }
+        .descent .beat-after { margin-top: 1.75rem; }
+        @media (max-width: 860px) {
+            .steps, .next-grid { grid-template-columns: 1fr; }
+            .short-list li { grid-template-columns: 1fr; gap: 0.3rem; }
+            .d-plate { aspect-ratio: 16 / 10; }
+            .fine-box { padding-left: 1.2rem; padding-right: 1.2rem; }
+            .beat-labels { grid-template-columns: 1fr 1.3fr 1fr; gap: 0.5rem; }
+            .bl-note { display: none; }
+            .bl-hz { font-size: 1rem; } .bl-mid .bl-hz { font-size: 1.3rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .qa[open] .qa-a, .fold-body { animation: none; }
+            .beat.reveal .beat-svg path { clip-path: none; animation: none !important; }
+        }
+
+        /* ═══ Right-to-left: only the rules that carry a direction ═══ */
+        [dir="rtl"] .page-jump { -webkit-mask-image: linear-gradient(270deg, #000 85%, transparent); mask-image: linear-gradient(270deg, #000 85%, transparent); }
+        [dir="rtl"] .short-box { border-left: 1px solid var(--border); border-right: 2px solid var(--accent); }
+        [dir="rtl"] .qa-a { padding: 0 0 1.6rem 2.5rem; }
+        [dir="rtl"] .ev { padding: 0.3rem 0.6rem 0.3rem 0.75rem; }
+        [dir="rtl"] .closer { padding: 0 1.5rem 0 0; border-left: 0; border-right: 2px solid var(--accent); }
+        [dir="rtl"] .nc-title::after { content: ' ←'; }
+        /* The figure is physical: left ear on the left, as in the drawing */
+        [dir="rtl"] .beat-labels { direction: ltr; }
+        [dir="rtl"] .bl { direction: rtl; text-align: left; }
+        [dir="rtl"] .bl-mid { text-align: center; }
+        [dir="rtl"] .bl:last-child { text-align: right; }
+        /* The mono face has no Hebrew letters (and wide mono spaces):
+           Hebrew labels use the sans face, without the Latin tracking */
+        [dir="rtl"] .d-eyebrow, [dir="rtl"] .page-jump a, [dir="rtl"] .short-list b,
+        [dir="rtl"] .ev, [dir="rtl"] .closer h3, [dir="rtl"] .fold summary,
+        [dir="rtl"] .bl-tag, [dir="rtl"] .nc-tag, [dir="rtl"] .short-meta { font-family: var(--sans); letter-spacing: 0.02em; }
+        [dir="rtl"] .yt-links--row a { overflow-wrap: anywhere; }
     </style>
 
     <script type="application/ld+json">
@@ -381,7 +591,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             "speakable": {
                 "@type": "SpeakableSpecification",
                 "cssSelector": [
-                    "#anxiety-he"
+                    "#why-10hz"
                 ]
             }
         },
@@ -445,31 +655,55 @@ footer .footer-inner .footer-h { font-weight: 600; }
                     "name": "מה זה ביט בינאורלי?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "שני צלילים שונים במעט, אחד לכל אוזן. המוח קולט את ההפרש ומייצר צליל שלישי שלא קיים באוויר. בגלל זה צריך אוזניות סטריאו."
+                        "text": "משמיעים טון אחד באוזן שמאל וטון שונה במעט באוזן ימין, נניח 200 הרץ ו-210 הרץ, ושומעים פעימה איטית בקצב ההפרש: 10 הרץ. הפעימה הזאת לא נמצאת בהקלטה. המוח מרכיב אותה, ולכן ביטים בינאורליים עובדים רק עם אוזניות סטריאו. הפיזיקאי היינריך וילהלם דובה תיאר את התופעה לראשונה ב-1839."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "האם תדר 10 הרץ עוזר להרגעת חרדה?",
+                    "name": "למה דווקא 10 הרץ?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "המחקר על ביטים בינאורליים קטן והתוצאות צנועות. בחלק מהמחקרים אנשים דיווחו שהרגישו פחות מתוחים אחרי האזנה, אבל ההבדלים בין המחקרים גדולים, והרבה אנשים לא מרגישים כלום. זה לא טיפול בחרדה. אם חרדה מפריעה לך לחיות, כדאי לדבר עם איש מקצוע, ואם קשה עכשיו, ער\"ן זמינים ב-1201 בכל שעה."
+                        "text": "10 הרץ יושב בתוך תחום גלי האלפא, 8 עד 13 הרץ. זה הקצב שמופיע ב-EEG כשאנחנו ערים אבל רגועים, לרוב בעיניים עצומות. הסשן משתמש בו כיעד לקשב שקט ולא ממהר. האם האזנה לביט של 10 הרץ באמת משנה את גלי המוח של מי שמאזין? זה עדיין שנוי במחלוקת."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "כמה זמן נמשך הסשן?",
+                    "name": "מה התועלת בביטים בינאורליים?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "11 דקות. אין אורך \"נכון\" מוסכם לסשן של ביטים בינאורליים; 11 דקות הן בחירה עיצובית, לא סף קליני. אפשר לעצור בכל רגע."
+                        "text": "התשובה הכנה: צנועה, ומשתנה מאוד. סקירה מ-2019 שאיחדה 22 מחקרים (Garcia-Argibay ועמיתיו) מצאה השפעות ממוצעות קטנות עד בינוניות על דברים כמו קשב, זיכרון ומידת המתח שאנשים דיווחו עליה, עם הבדלים גדולים בין המחקרים. הרבה אנשים מרגישים שההאזנה נעימה ומרגיעה. לא מעט אנשים לא מרגישים כלום. כדאי לחשוב על זה כעל תרגול האזנה, לא כעל טיפול."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "האם צריך אוזניות?",
+                    "name": "מה אמורים להרגיש?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "כן. האזנה עם אוזניות סטריאו היא תנאי. רמקולים מערבבים את שני הערוצים והאפקט לא נוצר."
+                        "text": "התגובה אישית ומשתנה, ויש לא מעט אנשים שלא מרגישים כלום. מה שמדווח הכי הרבה: בהירות מחשבתית, פחות רעש פנימי, חום עדין, קשב מחודד, נוכחות ברגע."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "צלילים איזוכרוניים או ביטים בינאורליים: מה ההבדל?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "שניהם פועמים בקצב קבוע. ביט בינאורלי יוצר את הפעימה בתוך הראש משני צלילים, אחד לכל אוזן, ולכן צריך אוזניות. צליל איזוכרוני הוא טון אחד שנדלק ונכבה, כך שהפעימה נמצאת בצליל עצמו ועובדת גם ברמקולים. צלילים איזוכרוניים נשמעים קצביים יותר, ביטים בינאורליים חלקים יותר. לאף אחד מהם אין ראיות חזקות שהוא עובד טוב יותר מהשני. הסשן הזה הוא ביט בינאורלי."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "מה התדר הכי טוב לשינה?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "אין תדר אחד מוכח. בשינה עמוקה קצב הדלתא של המוח עצמו, 0.5 עד 4 הרץ, הוא החזק ביותר, ולכן הרבה רצועות שינה משתמשות בדלתא. אבל ביט באוזניים הוא לא אותו דבר כמו מוח שמייצר דלתא, והמחקרים על ביטים בזמן שינה זעירים. לשעת השינה יש ב-Echo.11 סשן נפרד, רעש חום לשינה, חינם, שמוותר על הביט ועובד גם ברמקול ליד המיטה."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "זה טיפול בחרדה?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "לא. זה תרגול חינמי של האזנה ונשימה, לא טיפול רפואי. המחקר על ביטים בינאורליים קטן והתוצאות צנועות: בחלק מהמחקרים אנשים דיווחו שהרגישו פחות מתוחים אחרי האזנה, אבל ההבדלים בין המחקרים גדולים, והרבה אנשים לא מרגישים כלום. אם חרדה מפריעה לך לחיות, כדאי לדבר עם רופא או מטפל. ואם קשה עכשיו, ער\"ן (עזרה ראשונה נפשית) זמינים ב-1201 בכל שעה."
                     }
                 }
             ]
@@ -488,7 +722,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
                     "@type": "ListItem",
                     "position": 2,
                     "name": "הסשנים",
-                    "item": "https://echo11.app/frequencies.html"
+                    "item": "https://echo11.app/he/tedarim.html"
                 },
                 {
                     "@type": "ListItem",
@@ -496,6 +730,28 @@ footer .footer-inner .footer-h { font-weight: 600; }
                     "name": "תדר 10 הרץ להרגעה: סשן בינאורלי חינם, 11 דקות | ECHO.11"
                 }
             ]
+        },
+        {
+            "@type": "VideoObject",
+            "@id": "https://echo11.app/he/teder-10hz.html#video",
+            "name": "Calm Music for an Anxious Mind | Tuned to 432 Hz | 1 Hour · Soft Landing",
+            "description": "One hour of slow, calm music for an anxious mind: soft chords, a few quiet bells, and a lot of space. Tuned to 432 Hz.",
+            "thumbnailUrl": [
+                "https://i.ytimg.com/vi/52V1dwB3ldU/maxresdefault.jpg",
+                "https://i.ytimg.com/vi/52V1dwB3ldU/hqdefault.jpg"
+            ],
+            "uploadDate": "2026-10-05T00:00:00+03:00",
+            "duration": "PT1H1S",
+            "embedUrl": "https://www.youtube-nocookie.com/embed/52V1dwB3ldU",
+            "contentUrl": "https://www.youtube.com/watch?v=52V1dwB3ldU",
+            "author": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "publisher": {
+                "@id": "https://echo11.app/#shira-sarid"
+            },
+            "inLanguage": "en",
+            "isAccessibleForFree": true
         }
     ]
 }
@@ -646,24 +902,28 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
         <nav>
             <ul class="menu-list">
-                <li><span class="menu-link menu-group">סשנים</span>
+                <li><a href="/he/tedarim.html" class="menu-link">סשנים</a>
                     <ul class="menu-sublist">
-                        <li><a href="/he/teder-10hz.html" class="menu-sublink">10 הרץ · הרגעה</a></li>
-                        <li><a href="/he/teder-40hz.html" class="menu-sublink">40 הרץ · ריכוז</a></li>
-                        <li><a href="/he/sheina.html" class="menu-sublink">שינה · 30 דקות</a></li>
+                    <li><a href="/he/teder-10hz.html" class="menu-sublink">10 הרץ · רוגע</a></li>
+                    <li><a href="/he/teder-40hz.html" class="menu-sublink">40 הרץ · ריכוז</a></li>
+                    <li><a href="/he/sheina.html" class="menu-sublink">שינה</a></li>
                     </ul>
                 </li>
-                <li><span class="menu-link menu-group">גלי מוח ושינה</span>
+                <li><a href="/he/galei-moach.html" class="menu-link">המדע</a>
                     <ul class="menu-sublist">
-                        <li><a href="/he/delta-waves.html" class="menu-sublink">גלי דלתא</a></li>
-                        <li><a href="/he/theta-waves.html" class="menu-sublink">גלי תטא</a></li>
-                        <li><a href="/he/alpha-waves.html" class="menu-sublink">גלי אלפא</a></li>
-                        <li><a href="/he/beta-waves.html" class="menu-sublink">גלי בטא</a></li>
-                        <li><a href="/he/gamma-waves.html" class="menu-sublink">גלי גמא</a></li>
-                        <li><a href="/he/shnat-rem.html" class="menu-sublink">שנת REM</a></li>
+                    <li><a href="/he/delta-waves.html" class="menu-sublink">גלי דלתא</a></li>
+                    <li><a href="/he/theta-waves.html" class="menu-sublink">גלי תטא</a></li>
+                    <li><a href="/he/alpha-waves.html" class="menu-sublink">גלי אלפא</a></li>
+                    <li><a href="/he/beta-waves.html" class="menu-sublink">גלי בטא</a></li>
+                    <li><a href="/he/gamma-waves.html" class="menu-sublink">גלי גמא</a></li>
+                    <li><a href="/he/shnat-rem.html" class="menu-sublink">שנת REM</a></li>
+                    <li><a href="/he/archion.html" class="menu-sublink">מהארכיון</a></li>
                     </ul>
                 </li>
-                <li><a href="/" class="menu-link" lang="en" hreflang="en">English</a></li>
+                <li><a href="/he/aplikatzia.html" class="menu-link">האפליקציה</a></li>
+                <li><a href="/he/hasefer.html" class="menu-link">הספר</a></li>
+                <li><a href="/he/odot.html" class="menu-link">אודות</a></li>
+                <li><a href="/frequency.html" class="menu-link" lang="en" hreflang="en">English</a></li>
             </ul>
             <a class="menu-app" href="https://www.echo11.space/?utm_source=echo11.app&utm_medium=referral&utm_content=menu" target="_blank" rel="noopener">
                 <span class="menu-app-title">האפליקציה
@@ -785,49 +1045,126 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         </section>
 
         <!-- ── הסבר ── -->
-        <section class="science">
-            <div class="science-inner">
+        <section class="science descent">
 
-                <h2 class="section-label reveal">איך זה עובד</h2>
+            <nav class="page-jump" aria-label="בעמוד הזה">
+                <a href="#how-it-works">איך זה עובד</a>
+                <a href="#how-to-use">איך משתמשים</a>
+                <a href="#questions">שאלות</a>
+                <a href="#research">המחקר</a>
+                <a href="#eleven-minutes">למה 11 דקות</a>
+                <a href="#disclaimer">בטיחות</a>
+            </nav>
 
-                <div class="freq-diagram reveal">
-                    <div class="ear">
-                        <div class="ear-tag">אוזן שמאל</div>
-                        <div class="ear-hz ltr">200 Hz</div>
-                        <div class="ear-note">צליל נושא, נשמע לבדו</div>
-                    </div>
-                    <div class="brain">
-                        <div class="brain-tag">המוח מפיק</div>
-                        <div class="brain-hz ltr">10 Hz</div>
-                        <div class="brain-wave">גלי אלפא · צליל ההפרש</div>
-                    </div>
-                    <div class="ear right">
-                        <div class="ear-tag">אוזן ימין</div>
-                        <div class="ear-hz ltr">210 Hz</div>
-                        <div class="ear-note">צליל נושא, נשמע לבדו</div>
-                    </div>
+            <!-- בקצרה -->
+            <aside class="d-wrap d-short reveal" aria-label="בקצרה">
+                <div class="short-box">
+                    <div class="d-eyebrow">ב-20 שניות</div>
+                    <ul class="short-list">
+                        <li><b>מה זה</b><span>סשן בינאורלי חינמי של 11 דקות, שנבנה בזמן אמת בדפדפן: 200 הרץ באוזן שמאל, 210 הרץ באוזן ימין. ה-10 הרץ הם ההפרש שהמוח קולט. צריך אוזניות סטריאו, בלי הרשמה.</span></li>
+                        <li><b>מה המחקר אומר</b><span>המחקרים קטנים והתוצאות לא אחידות. יש מי שמדווחים שהם פחות מתוחים אחרי ההאזנה, ולא מעט אנשים לא מרגישים כלום. זה כלי לטיפוח עצמי, לא טיפול.</span></li>
+                        <li><b>בלי מסך?</b><span>אותן 11 דקות נמצאות גם <a href="https://youtu.be/2d9BfW2142Q" target="_blank" rel="noopener noreferrer">ביוטיוב</a> (באנגלית).</span></li>
+                    </ul>
+                    <div class="short-meta">עודכן באוקטובר 2026 · <a href="#disclaimer">הערות בטיחות</a></div>
                 </div>
+            </aside>
 
-                <div class="info-grid reveal">
-                    <div class="info-block">
-                        <div class="info-q">מה זה ביט בינאורלי</div>
-                        <div class="info-a">שני צלילים שונים במעט — אחד לכל אוזן. המוח קולט את ההפרש ביניהם ומייצר <strong>צליל שלישי שלא קיים באוויר</strong>. אשליה שמיעתית עם השפעה נוירולוגית מדידה, שתוארה לראשונה על ידי הפיזיקאי היינריך וילהלם דובה ב-1839. בגלל זה ההאזנה עם אוזניות היא תנאי ולא המלצה.</div>
+            <!-- ארוך יותר ביוטיוב: שעה של מוזיקה רגועה, למי ש-11 דקות לא מספיקות -->
+            <div class="d-wrap" id="longer">
+                <div class="d-eyebrow">רוצים יותר זמן?</div>
+                <h2 class="d-h2">שעה של רוגע, ביוטיוב</h2>
+                <p class="d-lede">כשאחת-עשרה דקות לא מספיקות, שעה של מוזיקה איטית ב-432 הרץ שומרת על החדר שקט. לא צריך אוזניות, ובאפליקציית יוטיוב היא ממשיכה להתנגן גם כשהמסך כבוי. הסרטון באנגלית.</p>
+                <button type="button" class="yt-facade" data-yt="52V1dwB3ldU"
+                    aria-label="לנגן ביוטיוב: Calm Music for an Anxious Mind, 432 Hz, שעה (באנגלית)">
+                    <picture>
+                        <source type="image/webp" srcset="https://i.ytimg.com/vi_webp/52V1dwB3ldU/maxresdefault.webp">
+                        <img class="yt-thumb" src="https://i.ytimg.com/vi/52V1dwB3ldU/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+                    </picture>
+                    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14l11-7-11-7z"/></svg></span>
+                </button>
+                <div class="yt-links yt-links--row">
+                    <a href="https://youtu.be/2d9BfW2142Q" target="_blank" rel="noopener" data-yt-out="10hz-longer">אותו סשן של 10 הרץ, 11 דקות, ביוטיוב (באנגלית)</a>
+                    <a href="https://www.youtube.com/@shira_sarid?sub_confirmation=1" target="_blank" rel="noopener" data-yt-out="10hz-subscribe">להירשם לערוץ ולקבל סשנים חדשים (באנגלית)</a>
+                </div>
+            </div>
+
+            <!-- 1. איך זה עובד: שני צלילים, ביט אחד -->
+            <div class="d-wrap" id="how-it-works">
+                <div class="d-eyebrow">איך זה עובד</div>
+                <h2 class="d-h2">שני צלילים נכנסים, ביט אחד שהמוח בונה</h2>
+                <p class="d-lede">כל אוזן מקבלת טון יציב משלה. אף אוזן לא שומעת 10 הרץ: הביט נוצר רק כשהמוח מחבר את שני הצלילים יחד.</p>
+
+                <figure class="beat reveal" aria-label="תרשים: טון של 200 הרץ באוזן שמאל וטון של 210 הרץ באוזן ימין. המוח קולט את ההפרש, 10 הרץ, כפעימה איטית">
+                    <svg class="beat-svg" viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="bt-side" d="M0,70.0 L2,57.6 L5,49.5 L8,48.6 L10,55.2 L12,67.0 L15,79.8 L18,89.2 L20,91.9 L22,86.9 L25,76.0 L28,63.0 L30,52.4 L32,48.0 L35,51.3 L38,61.1 L40,74.0 L42,85.6 L45,91.6 L48,90.1 L50,81.6 L52,69.0 L55,56.7 L58,49.1 L60,48.8 L62,55.9 L65,68.0 L68,80.7 L70,89.7 L72,91.8 L75,86.3 L78,75.0 L80,62.1 L82,51.9 L85,48.0 L88,51.9 L90,62.1 L92,75.0 L95,86.3 L98,91.8 L100,89.7 L102,80.7 L105,68.0 L108,55.9 L110,48.8 L112,49.1 L115,56.7 L118,69.0 L120,81.6 L122,90.1 L125,91.6 L128,85.6 L130,74.0 L132,61.1 L135,51.3 L138,48.0 L140,52.4 L142,63.0 L145,76.0 L148,86.9 L150,91.9 L152,89.2 L155,79.8 L158,67.0 L160,55.2 L162,48.6 L165,49.5 L168,57.6 L170,70.0"/>
+                        <path class="bt-env" d="M200,40 L205,40 L210,41 L215,43 L220,46 L225,49 L230,52 L235,56 L240,61 L245,65 L250,70 L255,65 L260,61 L265,56 L270,52 L275,49 L280,46 L285,43 L290,41 L295,40 L300,40 L305,40 L310,41 L315,43 L320,46 L325,49 L330,52 L335,56 L340,61 L345,65 L350,70 L355,65 L360,61 L365,56 L370,52 L375,49 L380,46 L385,43 L390,41 L395,40 L400,40 M200,100 L205,100 L210,99 L215,97 L220,94 L225,91 L230,88 L235,84 L240,79 L245,75 L250,70 L255,75 L260,79 L265,84 L270,88 L275,91 L280,94 L285,97 L290,99 L295,100 L300,100 L305,100 L310,99 L315,97 L320,94 L325,91 L330,88 L335,84 L340,79 L345,75 L350,70 L355,75 L360,79 L365,84 L370,88 L375,91 L380,94 L385,97 L390,99 L395,100 L400,100"/>
+                        <path class="bt-mid" d="M200,70.0 L202,47.5 L203,40.4 L204,53.3 L206,77.3 L208,96.0 L209,96.8 L210,79.6 L212,56.6 L214,43.3 L215,48.4 L216,67.5 L218,87.3 L220,94.5 L221,85.1 L222,66.4 L224,51.5 L226,50.0 L227,61.6 L228,77.4 L230,86.8 L232,84.2 L233,72.9 L234,61.4 L236,57.3 L238,61.9 L239,70.6 L240,77.0 L242,77.3 L244,73.1 L245,68.5 L246,67.0 L248,68.3 L250,69.9 L251,69.5 L252,67.7 L254,67.1 L256,69.8 L257,74.8 L258,77.9 L260,75.4 L262,67.7 L263,59.6 L264,57.6 L266,64.7 L268,77.1 L269,86.3 L270,84.9 L272,72.4 L274,56.6 L275,48.8 L276,55.3 L278,72.9 L280,89.8 L281,94.0 L282,81.6 L284,60.3 L286,44.7 L287,45.9 L288,63.9 L290,86.8 L292,98.8 L293,91.3 L294,69.1 L296,47.1 L298,40.5 L299,53.9 L300,78.4 L302,97.1 L304,97.4 L305,79.2 L306,55.0 L308,41.5 L310,47.3 L311,68.2 L312,89.6 L314,97.1 L316,86.2 L317,65.2 L318,48.4 L320,46.9 L322,60.7 L323,79.6 L324,90.7 L326,87.3 L328,73.0 L329,58.3 L330,52.8 L332,59.0 L334,71.4 L335,81.0 L336,82.0 L338,75.3 L340,66.7 L341,62.2 L342,63.8 L344,68.6 L346,72.4 L347,72.8 L348,71.1 L350,70.0 L352,71.1 L353,72.8 L354,72.4 L356,68.6 L358,63.8 L359,62.2 L360,66.7 L362,75.3 L364,82.0 L365,81.0 L366,71.4 L368,59.0 L370,52.8 L371,58.3 L372,73.0 L374,87.3 L376,90.7 L377,79.6 L378,60.7 L380,46.9 L382,48.4 L383,65.2 L384,86.2 L386,97.1 L388,89.6 L389,68.2 L390,47.3 L392,41.5 L394,55.0 L395,79.2 L396,97.4 L398,97.1 L400,78.4"/>
+                        <path class="bt-side" d="M430,70.0 L432,57.0 L435,49.0 L438,49.2 L440,57.4 L442,70.5 L445,83.4 L448,91.1 L450,90.7 L452,82.2 L455,69.0 L458,56.2 L460,48.7 L462,49.5 L465,58.2 L468,71.5 L470,84.2 L472,91.4 L475,90.3 L478,81.3 L480,68.0 L482,55.4 L485,48.5 L488,49.9 L490,59.1 L492,72.5 L495,85.0 L498,91.6 L500,89.9 L502,80.4 L505,67.0 L508,54.7 L510,48.3 L512,50.4 L515,60.0 L518,73.5 L520,85.7 L522,91.8 L525,89.4 L528,79.5 L530,66.0 L532,53.9 L535,48.2 L538,50.8 L540,60.9 L542,74.5 L545,86.4 L548,91.9 L550,88.9 L552,78.6 L555,65.0 L558,53.3 L560,48.1 L562,51.3 L565,61.9 L568,75.5 L570,87.1 L572,92.0 L575,88.4 L578,77.7 L580,64.0 L582,52.6 L585,48.0 L588,51.9 L590,62.8 L592,76.5 L595,87.7 L598,92.0 L600,87.8"/>
+                    </svg>
+                    <div class="beat-labels">
+                        <div class="bl">
+                            <span class="bl-tag">אוזן שמאל</span>
+                            <span class="bl-hz ltr">200 Hz</span>
+                            <span class="bl-note">טון נושא, נשמע לבדו</span>
+                        </div>
+                        <div class="bl bl-mid">
+                            <span class="bl-tag">המוח קולט</span>
+                            <span class="bl-hz ltr">10 Hz</span>
+                            <span class="bl-note">גלי אלפא · צליל ההפרש</span>
+                        </div>
+                        <div class="bl">
+                            <span class="bl-tag">אוזן ימין</span>
+                            <span class="bl-hz ltr">210 Hz</span>
+                            <span class="bl-note">טון נושא, נשמע לבדו</span>
+                        </div>
                     </div>
-                    <div class="info-block">
-                        <div class="info-q">למה דווקא תדר 10 הרץ</div>
-                        <div class="info-a" id="anxiety-he">10 הרץ יושב בתוך <strong>תחום גלי אלפא (8 עד 13 הרץ)</strong>. אלפא הוא הקצב שמופיע ב-EEG כשאנחנו ערים ורגועים, לרוב בעיניים עצומות. זה התדר להרגעה שאליו חוזרים הכי הרבה.</div>
-                    </div>
-                    <div class="info-block">
-                        <div class="info-q">מה קורה במוח</div>
-                        <div class="info-a">יש השערה שהמוח נוטה להסתנכרן עם קצב שהוא שומע, תהליך שנקרא <strong>היסחפות עצבית</strong>. המחקר על זה בביטים בינאורליים עדיין לא חד.</div>
-                    </div>
-                    <div class="info-block">
-                        <div class="info-q">האם תדרים להרגעת חרדה באמת עוזרים</div>
-                        <div class="info-a">המחקר על ביטים בינאורליים קטן והתוצאות צנועות. בחלק מהמחקרים אנשים דיווחו שהרגישו פחות מתוחים אחרי האזנה, אבל ההבדלים בין המחקרים גדולים, והרבה אנשים לא מרגישים כלום. זה לא טיפול בחרדה. אם חרדה מפריעה לך לחיות, כדאי לדבר עם איש מקצוע, ואם קשה עכשיו, ער"ן זמינים ב-1201 בכל שעה.</div>
-                    </div>
-                    <div class="info-block info-block-wide">
-                        <div class="info-q">מה אמורים להרגיש</div>
-                        <div class="info-a">התגובה אישית ומשתנה. מה שמדווח הכי הרבה:
+                </figure>
+                <p class="d-lede beat-after">יש השערה שהמוח נוטה להסתנכרן עם קצב שהוא שומע, תהליך שנקרא <strong>היסחפות עצבית</strong>. המחקר על זה בביטים בינאורליים עדיין לא חד.</p>
+            </div>
+
+            <!-- 2. איך משתמשים (תואם לצעדי ה-HowTo) -->
+            <div class="d-wrap" id="how-to-use">
+                <div class="d-eyebrow">איך משתמשים</div>
+                <h2 class="d-h2">שלושה צעדים, אחת-עשרה דקות</h2>
+                <ol class="steps reveal">
+                    <li class="step">
+                        <span class="step-n" aria-hidden="true">1</span>
+                        <strong id="step1">לשים אוזניות סטריאו</strong>
+                        <p>כל אוזן צריכה לשמוע צליל אחר. רמקולים מערבבים את שני הערוצים והאפקט לא נוצר.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-n" aria-hidden="true">2</span>
+                        <strong id="step2">ללחוץ נגן</strong>
+                        <p>הצליל נבנה בדפדפן בזמן אמת. אין הורדה ואין הרשמה.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-n" aria-hidden="true">3</span>
+                        <strong id="step3">להישאר 11 דקות</strong>
+                        <p>11 דקות הן בחירה עיצובית, לא מינון קליני. אפשר לעצור בכל רגע.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- 3. שאלות -->
+            <div class="d-wrap d-narrow" id="questions">
+                <div class="d-eyebrow">שאלות שאנשים שואלים</div>
+                <h2 class="d-h2">לפני שלוחצים נגן</h2>
+                <div class="qa-list reveal">
+                    <details class="qa" open>
+                        <summary><h3>מה זה ביט בינאורלי?</h3></summary>
+                        <div class="qa-a">משמיעים טון אחד באוזן שמאל וטון שונה במעט באוזן ימין, נניח 200 הרץ ו-210 הרץ, ושומעים פעימה איטית בקצב ההפרש: 10 הרץ. הפעימה הזאת לא נמצאת בהקלטה. המוח מרכיב אותה, ולכן ביטים בינאורליים עובדים רק עם אוזניות סטריאו. הפיזיקאי היינריך וילהלם דובה תיאר את התופעה לראשונה ב-1839.</div>
+                    </details>
+                    <details class="qa" id="why-10hz-q">
+                        <summary><h3>למה דווקא 10 הרץ?</h3></summary>
+                        <div class="qa-a" id="why-10hz">10 הרץ יושב בתוך תחום גלי האלפא, 8 עד 13 הרץ. זה הקצב שמופיע ב-EEG כשאנחנו ערים אבל רגועים, לרוב בעיניים עצומות. הסשן משתמש בו כיעד לקשב שקט ולא ממהר. האם האזנה לביט של 10 הרץ באמת משנה את גלי המוח של מי שמאזין? זה עדיין שנוי במחלוקת.</div>
+                    </details>
+                    <details class="qa">
+                        <summary><h3>מה התועלת בביטים בינאורליים?</h3></summary>
+                        <div class="qa-a">התשובה הכנה: צנועה, ומשתנה מאוד. סקירה מ-2019 שאיחדה 22 מחקרים (<span lang="en" dir="ltr">Garcia-Argibay</span> ועמיתיו) מצאה השפעות ממוצעות קטנות עד בינוניות על דברים כמו קשב, זיכרון ומידת המתח שאנשים דיווחו עליה, עם הבדלים גדולים בין המחקרים. הרבה אנשים מרגישים שההאזנה נעימה ומרגיעה. לא מעט אנשים לא מרגישים כלום. כדאי לחשוב על זה כעל תרגול האזנה, לא כעל טיפול.</div>
+                    </details>
+                    <details class="qa">
+                        <summary><h3>מה אמורים להרגיש?</h3></summary>
+                        <div class="qa-a">התגובה אישית ומשתנה, ויש לא מעט אנשים שלא מרגישים כלום. מה שמדווח הכי הרבה:
                             <div class="feel-tags">
                                 <span class="feel-tag">בהירות מחשבתית</span>
                                 <span class="feel-tag">פחות רעש פנימי</span>
@@ -836,69 +1173,137 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                                 <span class="feel-tag">נוכחות ברגע</span>
                             </div>
                         </div>
-                    </div>
-                    <div class="info-block info-block-img">
-                        <picture>
-                            <source srcset="/assets/images/10hz-480.webp 480w, /assets/images/10hz-720.webp 720w, /assets/images/10hz.webp 914w" sizes="100vw" type="image/webp">
-                            <img src="/assets/images/10hz.png" alt="דיוקן אסטרונאוטית בעיניים עצומות — סשן גלי אלפא ב-10 הרץ" loading="lazy" width="914" height="896">
-                        </picture>
-                    </div>
+                    </details>
+                    <details class="qa">
+                        <summary><h3>צלילים איזוכרוניים או ביטים בינאורליים: מה ההבדל?</h3></summary>
+                        <div class="qa-a">שניהם פועמים בקצב קבוע. ביט בינאורלי יוצר את הפעימה בתוך הראש משני צלילים, אחד לכל אוזן, ולכן צריך אוזניות. צליל איזוכרוני הוא טון אחד שנדלק ונכבה, כך שהפעימה נמצאת בצליל עצמו ועובדת גם ברמקולים. צלילים איזוכרוניים נשמעים קצביים יותר, ביטים בינאורליים חלקים יותר. לאף אחד מהם אין ראיות חזקות שהוא עובד טוב יותר מהשני. הסשן הזה הוא ביט בינאורלי.</div>
+                    </details>
+                    <details class="qa">
+                        <summary><h3>מה התדר הכי טוב לשינה?</h3></summary>
+                        <div class="qa-a">אין תדר אחד מוכח. בשינה עמוקה קצב הדלתא של המוח עצמו, 0.5 עד 4 הרץ, הוא החזק ביותר, ולכן הרבה רצועות שינה משתמשות בדלתא. אבל ביט באוזניים הוא לא אותו דבר כמו מוח שמייצר דלתא, והמחקרים על ביטים בזמן שינה זעירים. לשעת השינה יש ב-<span lang="en" dir="ltr">Echo.11</span> סשן נפרד, <a href="/he/sheina.html">רעש חום לשינה, חינם</a>, שמוותר על הביט ועובד גם ברמקול ליד המיטה.</div>
+                    </details>
+                    <details class="qa">
+                        <summary><h3 id="anxiety-note">זה טיפול בחרדה?</h3></summary>
+                        <div class="qa-a" id="anxiety-he">לא. זה תרגול חינמי של האזנה ונשימה, לא טיפול רפואי. המחקר על ביטים בינאורליים קטן והתוצאות צנועות: בחלק מהמחקרים אנשים דיווחו שהרגישו פחות מתוחים אחרי האזנה, אבל ההבדלים בין המחקרים גדולים, והרבה אנשים לא מרגישים כלום. אם חרדה מפריעה לך לחיות, כדאי לדבר עם רופא או מטפל. ואם קשה עכשיו, ער"ן (עזרה ראשונה נפשית) זמינים ב-1201 בכל שעה.</div>
+                    </details>
                 </div>
-
-                <div class="callout reveal">
-                    <span class="callout-tag">היסטוריה, לא ראיה · הוסר מסיווג ב-2003</span>
-                    <p>ב-1983 הזמין צבא ארצות הברית ניתוח מסווג של מחקרי מכון מונרו על תדרים בינאורליים ועל שינוי מצבי תודעה. המסמך — <strong>Analysis and Assessment of Gateway Process</strong> — הוסר מסיווג ופורסם על ידי ה-CIA ב-2003.<br><br>
-                    המסמך מתאר ביטים בינאורליים כדרך להזיז פעילות של גלי מוח ולהשקיט "רעש" במוח. החוויה הזאת קיבלה ממנו השראה, אבל <strong>הוא מקור היסטורי ונקודת פתיחה לסקרנות, לא ראיה מדעית</strong>.<br><br>
-                    אין שום שיוך או חסות של גוף ממשלתי כלשהו.</p>
-                    <a href="https://www.cia.gov/readingroom/docs/CIA-RDP96-00788R001700210016-5.pdf" target="_blank" rel="noopener noreferrer">צפייה במסמך ה-CIA שהוסר מסיווג ←</a>
-                </div>
-
-                <div class="info-block reveal" style="border:1px solid var(--border);">
-                    <div class="info-q">למה 11 דקות</div>
-                    <div class="info-a">אין אורך "נכון" מוסכם לסשן של ביטים בינאורליים. 11 דקות הן <strong>בחירה עיצובית, לא סף קליני</strong>: מספיק זמן כדי להפסיק להציץ בשעון, ומספיק קצר כדי באמת לעשות את זה. וזה גם המספר שבשם ECHO.11.</div>
-                </div>
-
-                <div class="disclaimer reveal" id="disclaimer">
-                    <span class="callout-tag">הבהרה מלאה</span>
-                    <p>ECHO.11 הוא כלי לטיפוח עצמי, לא מכשיר רפואי, ואין כאן ייעוץ רפואי. הסשן של 10 הרץ אינו אבחנה, אינו טיפול, ואינו תחליף לליווי של רופא, מטפל או פסיכיאטר. אם חרדה, כאב או קשיי שינה מפריעים לך לחיות — דברי עם איש מקצוע. זה יכול ללוות את העבודה הזאת, לא להחליף אותה.</p>
-                    <p>התגובה שונה מאדם לאדם, ויש אנשים שלא מרגישים דבר. זו תוצאה נורמלית, לא כישלון שלך.</p>
-                    <p>כמה מגבלות מעשיות. אין להאזין בזמן נהיגה או הפעלת מכשיר שדורש תשומת לב. הסשן בנוי לשכיבה או לישיבה בשקט עם עיניים עצומות. אם יש לך אפילפסיה או הפרעת פרכוסים, קוצב לב או שתל שבלול — התייעצי עם רופא לפני שימוש בהיסחפות שמיעתית מכל סוג. שמרי על עוצמת שמע נמוכה; האפקט מגיע מהתדר, לא מהעוצמה. אם סשן מותיר אותך מסוחררת, מבולבלת או נסערת יותר מכפי שהתחלת — עצרי והורידי את האוזניות.</p>
-                    <p>המחקר המתואר בעמוד הזה מסתמך על עבודות שפורסמו בנושא ביטים בינאורליים והיסחפות עצבית. הוא מתאר מה נצפה במחקרים באופן כללי — לא מה יקרה לך, ואין כאן טענה למספרי יעילות של ההקלטה הספציפית הזאת.</p>
-                    <p>זה לא שירות חירום. אם את בסכנה או חושבת לפגוע בעצמך, פני מיד למספר החירום המקומי או לקו סיוע.</p>
-                </div>
-
-                <div class="next-step reveal">
-                    <span class="next-step-tag">להמשיך מכאן</span>
-                    <p>סשנים חדשים והערות קצרות על איך המוח משתנה עולים קודם באינסטגרם — אחת ביום, בלי מילוי. התוכן שם באנגלית.</p>
-                    <p>אותן 11 דקות נמצאות גם <a href="https://youtu.be/2d9BfW2142Q" target="_blank" rel="noopener noreferrer">ביוטיוב</a>, למי שמעדיפה להאזין משם.</p>
-                    <p>רוצה להבין מה קורה במוח? <a href="/he/alpha-waves.html">מה זה גלי אלפא</a>, ומה המחקר באמת אומר על צלילים ואלפא.</p>
-                    <p><a href="/frequencies.html">כל הסשנים הבינאורליים החינמיים</a> נמצאים בעמוד אחד, באנגלית.</p>
-                    <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">לעקוב אחרי ‎@shira.sarid ←</a>
-                </div>
-
             </div>
+
+            <figure class="d-plate d-plate-tall reveal">
+                <picture>
+                    <source srcset="/assets/images/10hz-480.webp 480w, /assets/images/10hz-720.webp 720w, /assets/images/10hz.webp 914w" sizes="(max-width: 34rem) 100vw, 34rem" type="image/webp">
+                    <img src="/assets/images/10hz.jpg" alt="דיוקן אסטרונאוטית בעיניים עצומות — סשן גלי אלפא ב-10 הרץ" loading="lazy" decoding="async" width="914" height="896">
+                </picture>
+            </figure>
+
+            <!-- 4. המחקר -->
+            <div class="d-wrap d-narrow" id="research">
+                <div class="d-eyebrow">מה המחקר באמת מראה</div>
+                <h2 class="d-h2 d-quote">לא תרופה.<br><em>דימר.</em></h2>
+                <ul class="findings reveal">
+                    <li class="finding">
+                        <span class="ev ev-strong">מחקרים קטנים · השפעות צנועות</span>
+                        <h3>המחקר קטן, וההשפעות צנועות.</h3>
+                        <p>במחקר על ביטים בינאורליים, הממצא שחוזר הכי הרבה הוא שיש אנשים שמדווחים שהם פחות מתוחים אחרי ההאזנה, וכמה מחקרים מדווחים על דירוגי כאב נמוכים יותר. ההשפעות על זיכרון או ריכוז פחות עקביות. המחקרים קטנים, ההשפעות צנועות, והרבה מאזינים לא מרגישים כלום. זה לא טיפול. אפשר לחשוב על זה כעל נשיפה איטית שאפשר להאזין לה.</p>
+                    </li>
+                    <li class="finding">
+                        <span class="ev ev-weak">היסטוריה · לא ראיה</span>
+                        <h3>השראה מחקרית · מסמך מ-1983, פורסם ב-2003</h3>
+                        <p>ב-1983 הזמין צבא ארצות הברית ניתוח מסווג של מחקרי מכון מונרו על תדרים בינאורליים ועל שינוי מצבי תודעה. המסמך, <strong lang="en" dir="ltr">Analysis and Assessment of Gateway Process</strong>, הוסר מסיווג ופורסם על ידי ה-CIA ב-2003.</p>
+                        <p>המסמך מתאר ביטים בינאורליים כדרך להזיז פעילות של גלי מוח ולהשקיט "רעש" במוח. החוויה הזאת קיבלה ממנו השראה, אבל כדאי לקרוא אותו כפיסת היסטוריה ונקודת פתיחה לסקרנות, <strong>לא כראיה מדעית</strong>. מה שכדאי לשקול הוא המחקר שפורסם בביקורת עמיתים, שמתואר למעלה.</p>
+                        <p>אין שום שיוך או חסות של גוף ממשלתי כלשהו. <a href="https://www.cia.gov/readingroom/docs/CIA-RDP96-00788R001700210016-5.pdf" target="_blank" rel="noopener noreferrer">צפייה במסמך ה-CIA שהוסר מסיווג (באנגלית) ←</a></p>
+                    </li>
+                </ul>
+                <p class="d-note">אף מחקר לא בדק את הסשנים של Echo.11 עצמם: הממצאים כאן מגיעים ממחקרים שפורסמו. ממצאי מחקר, לא טענות רפואיות, ולא ייעוץ רפואי. למי שמתמודדים עם כאב כרוני או הפרעת חרדה, זה יכול ללוות את הטיפול, לא להחליף אותו. <a href="#disclaimer">להבהרה המלאה</a>. ועל קצב המוח עצמו: <a href="/he/alpha-waves.html">מה זה גלי אלפא</a>.</p>
+            </div>
+
+            <!-- 5. למה 11 דקות -->
+            <div class="d-wrap d-narrow" id="eleven-minutes">
+                <blockquote class="closer reveal">
+                    <h3>למה 11 דקות</h3>
+                    <p>אין אורך "נכון" מוסכם לסשן של ביטים בינאורליים. 11 דקות הן <strong>בחירה עיצובית, לא סף קליני</strong>: מספיק זמן כדי להפסיק להציץ בשעון, ומספיק קצר כדי באמת לעשות את זה. וזה גם המספר שבשם ECHO.11.</p>
+                </blockquote>
+            </div>
+
+            <!-- 6. בטיחות, מקופל -->
+            <div class="d-wrap d-narrow fine">
+                <div class="fine-box reveal" id="disclaimer">
+                    <div class="d-eyebrow">בטיחות</div>
+                    <p class="fine-lead"><span lang="en" dir="ltr">Echo.11</span> הוא כלי לטיפוח עצמי, לא מכשיר רפואי, ואין כאן ייעוץ רפואי. אין להאזין בזמן נהיגה. עם אפילפסיה או הפרעת פרכוסים, קוצב לב או שתל שבלול, כדאי להתייעץ עם רופא לפני שימוש בהיסחפות שמיעתית מכל סוג. זה לא שירות חירום: במצב של סכנה או מחשבות על פגיעה עצמית, יש לפנות מיד למספר החירום המקומי או לקו סיוע.</p>
+                    <details class="fold" id="disclaimer-more">
+                        <summary>להבהרה המלאה</summary>
+                        <div class="fold-body">
+                            <p>הסשן של 10 הרץ אינו אבחנה, אינו טיפול, ואינו תחליף לליווי של רופא, מטפל או פסיכיאטר. אם חרדה, כאב או קשיי שינה מפריעים לך לחיות, דברי עם איש מקצוע. זה יכול ללוות את העבודה הזאת, לא להחליף אותה.</p>
+                            <p>התגובה שונה מאדם לאדם, ויש אנשים שלא מרגישים דבר. זו תוצאה נורמלית, לא כישלון שלך.</p>
+                            <p>כמה מגבלות מעשיות. אין להאזין בזמן נהיגה או הפעלת מכשיר שדורש תשומת לב. הסשן בנוי לשכיבה או לישיבה בשקט עם עיניים עצומות. שמרי על עוצמת שמע נמוכה; האפקט מגיע מהתדר, לא מהעוצמה. אם סשן מותיר אותך מסוחררת, מבולבלת או נסערת יותר מכפי שהתחלת, עצרי והורידי את האוזניות.</p>
+                            <p>המחקר המתואר בעמוד הזה מסתמך על עבודות שפורסמו בנושא ביטים בינאורליים והיסחפות עצבית. הוא מתאר מה נצפה במחקרים באופן כללי, לא מה יקרה לך, ואין כאן טענה למספרי יעילות של ההקלטה הספציפית הזאת.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- 7. להמשיך מכאן -->
+            <div class="d-wrap" id="next">
+                <div class="d-eyebrow">להעמיק מכאן</div>
+                <div class="next-grid reveal">
+                    <a class="next-card" href="https://youtu.be/2d9BfW2142Q" target="_blank" rel="noopener noreferrer">
+                        <span class="nc-tag">מסך כבוי</span>
+                        <span class="nc-title">אותן 11 דקות ביוטיוב</span>
+                        <span class="nc-note">רוצים להאזין מהטלפון עם מסך כבוי? אותו סשן, אותם צלילים. העמוד ביוטיוב באנגלית.</span>
+                    </a>
+                    <a class="next-card" href="/he/teder-40hz.html">
+                        <span class="nc-tag">עיניים פקוחות</span>
+                        <span class="nc-title">סשן הריכוז של 40 הרץ</span>
+                        <span class="nc-note">כשהקושי הוא להתחיל ולא להירגע: אותן אחת-עשרה דקות, בעיניים פקוחות.</span>
+                    </a>
+                    <a class="next-card" href="/he/tedarim.html">
+                        <span class="nc-tag">כל הסשנים</span>
+                        <span class="nc-title">כל הסשנים הבינאורליים החינמיים</span>
+                        <span class="nc-note">רוגע, ריכוז ושינה. חינם, בדפדפן, בלי הרשמה.</span>
+                    </a>
+                </div>
+                <p class="next-more">סשנים חדשים והערות קצרות על איך המוח משתנה עולים קודם באינסטגרם: אחת ביום, בלי מילוי. התוכן שם באנגלית. · <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">לעקוב אחרי ‎@shira.sarid ←</a></p>
+            </div>
+
         </section>
+
+        <script>
+            /* A link to an anchor inside a folded answer opens it first */
+            (function () {
+                function openFor(hash) {
+                    var t = hash && document.getElementById(hash.slice(1));
+                    if (!t) return;
+                    var d = t.tagName === 'DETAILS' ? t : t.closest('details');
+                    if (d && !d.open) d.open = true;
+                }
+                document.addEventListener('click', function (e) {
+                    var a = e.target.closest('a[href^="#"]');
+                    if (a) openFor(a.getAttribute('href'));
+                });
+                openFor(location.hash);
+            })();
+        </script>
     </main>
 
     <!-- SITE-FOOTER:START (written by tools/site_footer.py) -->
 <footer class="site-foot" data-tone="dark"><div class="sf-wrap">
 <div class="sf-grid">
 <div><a class="sf-mark" href="/he/" aria-label="ECHO.11 – לדף הבית"><svg viewBox="0 -16 3708 726" aria-hidden="true" focusable="false"><path d="M82 694V0H176V694ZM146 694V608H544V694ZM146 380V298H511V380ZM146 86V0H538V86Z M1062 704Q987 704 923 677Q859 650 812 600Q764 551 738 486Q712 421 712 347Q712 272 738 207Q764 142 811 94Q858 45 922 18Q986 -10 1060 -10Q1142 -10 1205 18Q1267 46 1314 94L1250 159Q1217 122 1169 101Q1122 80 1060 80Q1006 80 960 100Q914 119 880 155Q846 191 828 240Q809 289 809 347Q809 405 828 454Q846 503 880 539Q914 575 960 594Q1006 614 1061 614Q1126 614 1174 592Q1222 571 1255 534L1320 598Q1272 648 1208 676Q1143 704 1062 704Z M1510 694V0H1604V694ZM1958 694V0H2052V694ZM1574 378V292H1980V378Z M2607 704Q2533 704 2469 676Q2405 649 2357 600Q2309 550 2282 486Q2256 420 2256 346Q2256 271 2282 207Q2309 142 2357 93Q2404 44 2468 17Q2531 -10 2605 -10Q2679 -10 2742 17Q2806 44 2854 93Q2902 142 2929 207Q2956 272 2956 347Q2956 422 2929 486Q2902 552 2854 600Q2807 649 2744 676Q2680 704 2607 704ZM2605 614Q2680 614 2736 579Q2793 545 2826 484Q2858 424 2858 346Q2858 288 2840 240Q2821 191 2787 155Q2753 119 2707 100Q2661 80 2605 80Q2531 80 2474 114Q2418 148 2385 208Q2352 268 2352 346Q2352 404 2371 453Q2390 503 2424 538Q2457 574 2504 594Q2550 614 2605 614Z M3223 704Q3194 704 3176 685Q3158 666 3158 638Q3158 610 3176 591Q3194 573 3223 573Q3251 573 3269 591Q3288 610 3288 638Q3288 666 3269 685Q3251 704 3223 704Z"/><rect x="3408" y="0" width="80" height="694" rx="40"/><rect x="3628" y="0" width="80" height="694" rx="40"/></svg></a><p class="sf-tag">צליל, מדע ותפיסה אנושית. טיפוח עצמי, לא ייעוץ רפואי.</p></div>
-<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li></ul></nav>
-<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/delta-waves.html">גלי דלתא</a></li><li><a href="/he/theta-waves.html">גלי תטא</a></li><li><a href="/he/alpha-waves.html">גלי אלפא</a></li><li><a href="/he/beta-waves.html">גלי בטא</a></li><li><a href="/he/gamma-waves.html">גלי גמא</a></li><li><a href="/he/shnat-rem.html">שנת REM</a></li></ul></nav>
-<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li></ul></nav>
-<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/book.html">The book (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">CTRL+HUMAN podcast</a></li></ul></nav>
-<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/privacy.html" lang="en">Privacy Policy</a></li><li><a href="/accessibility.html" lang="en">Accessibility statement</a></li></ul></nav>
+<nav aria-labelledby="sf-l"><p class="sf-h" id="sf-l">האזנה</p><ul><li><a href="/he/teder-10hz.html">10 הרץ &middot; רוגע</a></li><li><a href="/he/teder-40hz.html">40 הרץ &middot; ריכוז</a></li><li><a href="/he/sheina.html">שינה</a></li><li><a href="/he/tedarim.html">כל הסשנים</a></li></ul></nav>
+<nav aria-labelledby="sf-s"><p class="sf-h" id="sf-s">המדע</p><ul><li><a href="/he/galei-moach.html">כל גלי המוח</a><span class="sf-bands"><a href="/he/delta-waves.html">דלתא</a> &middot; <a href="/he/theta-waves.html">תטא</a> &middot; <a href="/he/alpha-waves.html">אלפא</a> &middot; <a href="/he/beta-waves.html">בטא</a> &middot; <a href="/he/gamma-waves.html">גמא</a></span></li><li><a href="/he/shnat-rem.html">שנת REM</a></li><li><a href="/he/archion.html">מהארכיון</a></li></ul></nav>
+<nav aria-labelledby="sf-a"><p class="sf-h" id="sf-a">האפליקציה</p><ul><li><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" data-ga-placement="footer">לפתוח את האפליקציה &#8599;</a></li><li><a href="/he/aplikatzia.html">מה יש בה</a></li></ul></nav>
+<nav aria-labelledby="sf-r"><p class="sf-h" id="sf-r">קריאה וצפייה</p><ul><li><a href="https://shirasarid.substack.com/" target="_blank" rel="noopener noreferrer">Field Notes (באנגלית)</a></li><li><a href="/he/hasefer.html">הספר (באנגלית)</a></li><li><a href="https://www.youtube.com/@shira_sarid" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://podcasts.apple.com/us/podcast/ctrl-human-is-a-podcast-created-by-shira-sarid/id1812866120" target="_blank" rel="noopener noreferrer">הפודקאסט CTRL+HUMAN</a></li></ul></nav>
+<nav aria-labelledby="sf-b"><p class="sf-h" id="sf-b">אודות</p><ul><li><a href="/he/odot.html">אודות</a></li><li><a href="/he/shira-sarid.html">שירה שריד</a></li><li><a href="mailto:shirasarid@gmail.com">לכתוב לשירה &larr;</a></li><li><a href="/he/pratiut.html">מדיניות פרטיות</a></li><li><a href="/he/negishut.html">הצהרת נגישות</a></li></ul></nav>
 </div>
 <div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p><p><a href="/frequency.html" lang="en" hreflang="en">English</a> &middot; <a href="https://orion11.space/he" target="_blank" rel="noopener" data-orion>ORION &#8599;</a> &middot; <a href="https://instagram.com/shira.sarid" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a> &middot; <a href="https://linkedin.com/in/shirasarid" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a> &middot; <a href="https://www.pinterest.com/shirasaridAI/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a> &middot; <button type="button" class="sf-a11y" hidden>אפשרויות נגישות</button></p></div>
 </div></footer>
 <!-- SITE-FOOTER:END -->
 
     <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
-        <span>אנחנו משתמשים ב-Google Analytics כדי להבין איך משתמשים באתר. <a href="/privacy.html" style="color:#fff;text-decoration:underline;">קראי את מדיניות הפרטיות</a></span>
+        <span>האתר משתמש ב-Google Analytics כדי להבין איך משתמשים בו. <a href="/he/pratiut.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
         <div style="display:flex;gap:8px;">
             <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
-            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא תודה</button>
+            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא, תודה</button>
         </div>
     </div>
     <script>
@@ -947,7 +1352,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     <script src="/assets/js/session.js?v=20261216" defer></script>
     <!-- YouTube facade: below the fold, so load its script after the page, off the LCP path -->
     <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '/assets/js/yt-facade.js'; document.body.appendChild(s); });</script>
-    <script src="/assets/js/site-header.js?v=20261218" defer></script>
+    <script src="/assets/js/site-header.js?v=20261220" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="/assets/js/micro-interactions.js" defer></script>
