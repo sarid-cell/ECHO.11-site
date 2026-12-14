@@ -3,5 +3,12 @@
 tools/
 audit/
 .vercelignore
+# Unpublished essay drafts and the Substack template: kept in the repo, not served.
+# Field Notes are published on Substack. See essays/README.md.
+essays/
+
+# Regression tests: repo only
+tests/
+
 # Book protection: no PDF is ever deployed (keep the book off the public site)
 *.pdf

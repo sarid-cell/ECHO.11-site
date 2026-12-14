@@ -1,21 +1,31 @@
 /* ECHO.11 — shared header behavior
    Loaded on every page (single source of truth):
-   1. Navigation: a glass capsule (menu · logo · Listen) + centred panel (edit PANEL below)
+   1. Navigation: a glass capsule (menu · accessibility · logo · Listen) + centred panel (edit PANEL below)
    2. Glassmorphism surface
-   3. The bar stays fixed and visible while scrolling, in both directions
+   3. The capsule steps aside while reading down and returns on any scroll up
    Progressive enhancement over the static header markup in each page —
    with JS disabled the header simply stays fixed and fully functional. */
 (function () {
   'use strict';
 
-  /* The panel under the capsule: four big links, each section's pages in a
-     small row beneath it. */
+  /* The panel under the capsule: the big links, each section's pages in a
+     small row beneath it. Sessions are things to play; The Science is the
+     brainwave and sleep reading, band by band. */
   var PANEL = [
     { href: '/frequencies.html', label: 'Sessions', children: [
         { href: '/frequency.html', label: '10 Hz · Calm' },
         { href: '/40hz.html',      label: '40 Hz · Focus' },
         { href: '/sleep.html',     label: 'Sleep' } ] },
-    { href: '/bands/', label: 'The Science' },
+    { href: '/bands/', label: 'The Science', children: [
+        { href: '/bands/delta.html', label: 'Delta' },
+        { href: '/bands/theta.html', label: 'Theta' },
+        { href: '/bands/alpha.html', label: 'Alpha' },
+        { href: '/bands/beta.html',  label: 'Beta' },
+        { href: '/bands/gamma.html', label: 'Gamma' },
+        { href: '/rem-sleep.html',   label: 'REM sleep' },
+        { href: '/archive.html',     label: 'From the Archive' } ] },
+    { href: '/app.html',   label: 'The App' },
+    { href: '/#insights',  label: 'Field Notes' },
     { href: '/book.html',  label: 'The Book' },
     { href: '/about.html', label: 'About' }
   ];
@@ -36,6 +46,10 @@
      have one, so there is never a dead link. Keys are paths without
      .html so clean URLs match too. */
   var TWINS = {
+    '':                 { href: '/he/',               label: 'עברית',   lang: 'he' },
+    '/index':           { href: '/he/',               label: 'עברית',   lang: 'he' },
+    '/he':              { href: '/',                  label: 'English', lang: 'en' },
+    '/he/index':        { href: '/',                  label: 'English', lang: 'en' },
     '/frequency':        { href: '/he/teder-10hz.html', label: 'עברית',   lang: 'he' },
     '/40hz':             { href: '/he/teder-40hz.html', label: 'עברית',   lang: 'he' },
     '/he/teder-10hz':    { href: '/frequency.html',     label: 'English', lang: 'en' },
@@ -87,17 +101,23 @@
         }).join('') + '</div>' : '';
         return '<li>' + head + sub + '</li>';
       }).join('');
+      // theme: Light · Dark · System (System is the default; see quiet-mode.js)
+      var T = isHebrew ? ['ערכת צבע', 'בהיר', 'כהה', 'מערכת'] : ['Theme', 'Light', 'Dark', 'System'];
+      var themeCtl = '<div class="pm-theme" role="group" aria-label="' + T[0] + '">' +
+        ['light', 'dark', 'system'].map(function (m, i) {
+          return '<button type="button" data-theme-set="' + m + '" aria-pressed="false">' + T[i + 1] + '</button>';
+        }).join('') + '</div>';
+      var a11yBtn = '<button type="button" class="pm-a11y">' + (isHebrew ? 'נגישות' : 'Accessibility') + '</button>';
       var minor = isHebrew
-        ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'),
-           '<button type="button" class="pm-quiet">מצב שקט</button>']
+        ? [link(twin ? twin.href : '/', 'English', '', ' lang="en" hreflang="en"'), a11yBtn, themeCtl]
         : (twin ? [link(twin.href, 'עברית', '', ' lang="he" hreflang="he" dir="rtl"')] : [])
-            .concat(['<button type="button" class="pm-quiet">Quiet mode</button>']);
+            .concat([a11yBtn, themeCtl]);
       // the free app leads (dark, full width); YouTube and the book share a row
       var YT = 'https://www.youtube.com/@shira_sarid';
       var cards =
         '<div class="pm-cards">' +
           '<a class="pm-card pm-card--feature" href="' + APP + '" target="_blank" rel="noopener">' +
-            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr">.11</span>' +
+            '<span class="pm-card-img pm-app-icon" aria-hidden="true" dir="ltr"><svg viewBox="0 -16 550 726" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="65" cy="638" r="65"/><rect x="250" y="0" width="80" height="694" rx="40"/><rect x="470" y="0" width="80" height="694" rx="40"/></svg></span>' +
             '<span class="pm-card-text">' +
               '<strong>' + (isHebrew ? 'האפליקציה החינמית&nbsp;&#8599;' : 'The free app&nbsp;&#8599;') + '</strong>' +
               '<span class="pm-card-k">' + (isHebrew ? '22 תדרים · בלי הרשמה' : '22 frequencies · No signup') + '</span>' +
@@ -122,6 +142,14 @@
       nav.innerHTML = clock + '<ul class="pm-list">' + big + '</ul>' +
         '<div class="pm-minor">' + minor.join('') + '</div>' + cards;
       sideMenu.setAttribute('aria-label', isHebrew ? 'תפריט' : 'Menu');
+      if (window.EchoTheme) window.EchoTheme.sync();
+      else {
+        var stored = null; try { stored = localStorage.getItem('echo11_theme'); } catch (e) {}
+        var cur = stored === 'light' || stored === 'dark' ? stored : 'system';
+        Array.prototype.forEach.call(nav.querySelectorAll('[data-theme-set]'), function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === cur ? 'true' : 'false');
+        });
+      }
       // on open: fetch the thumbnail (first time only), set the clock, move
       // focus into the panel; on close: focus goes back to the menu button
       var clockEl = nav.querySelector('.pm-clock b'), tick = null;
@@ -148,9 +176,10 @@
         }
       }).observe(sideMenu, { attributes: true, attributeFilter: ['class'] });
       nav.addEventListener('click', function (e) {
-        if (e.target.closest('.pm-quiet')) {
-          var q = document.querySelector('.quiet-toggle');
-          if (q) q.click();
+        if (e.target.closest('[data-theme-set]')) return; // quiet-mode.js handles it
+        if (e.target.closest('.pm-a11y')) {
+          if (sideMenu.classList.contains('active')) hamburger.click();
+          setTimeout(openA11y, 80);
           return;
         }
         // page scripts bound their close-toggle to the original anchors;
@@ -283,6 +312,24 @@
     'html.pill-nav header .hamburger.active span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }',
     'html.pill-nav header .hamburger.active span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); opacity: 1; }',
     'html.pill-nav header .hamburger:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    // the accessibility button sits in the capsule, beside the menu: never over the page
+    'html.pill-nav header .header-inner { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }',
+    'html.pill-nav header .cap-l { justify-self: start; display: flex; align-items: center; gap: 6px; }',
+    'html.pill-nav header .a11y-widget.a11y-widget { position: relative; inset: auto; z-index: auto; opacity: 1; visibility: visible; }',
+    'html.pill-nav header .a11y-toggle.a11y-toggle { width: 44px; height: 44px; border-radius: 50%; padding: 0;',
+    '  border: 1px solid rgba(26,26,26,0.14); background: transparent; color: var(--text, #1a1a1a); box-shadow: none; transform: none; }',
+    'html.pill-nav header .a11y-toggle.a11y-toggle:hover { transform: none; box-shadow: none; background: rgba(26,26,26,0.05); }',
+    'html.pill-nav header .a11y-toggle svg { width: 20px; height: 20px; }',
+    'html.pill-nav header .a11y-toggle:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    'html.pill-nav header .a11y-menu.a11y-menu { bottom: auto; top: calc(100% + 14px); left: -6px; right: auto; text-align: start; max-height: calc(100vh - 110px); overflow-y: auto; }',
+    'html[dir="rtl"].pill-nav header .a11y-menu.a11y-menu { left: auto; right: -6px; }',
+    'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle { border-color: rgba(255,255,255,0.18); }',
+    'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle:hover { background: rgba(255,255,255,0.08); }',
+    'body.a11y-high-contrast header .a11y-toggle.a11y-toggle { background: #fff; color: #000; }',
+    // tucking away: transform only, so nothing on the page moves
+    'html.pill-nav header { transition: transform .4s cubic-bezier(.2,.7,.2,1); }',
+    'html.pill-nav.cap-tuck header { transform: translateY(calc(-100% - 20px)); }',
+    '@media (prefers-reduced-motion: reduce) { html.pill-nav header { transition: none; } }',
     // the call to action: label + round arrow
     'html.pill-nav .pill-cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px;',
     '  padding: 0 4px 0 1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14);',
@@ -371,8 +418,10 @@
     'html.pill-nav .side-menu.active .pm-list > li:nth-child(2) { animation-delay: .08s; }',
     'html.pill-nav .side-menu.active .pm-list > li:nth-child(3) { animation-delay: .12s; }',
     'html.pill-nav .side-menu.active .pm-list > li:nth-child(4) { animation-delay: .16s; }',
-    'html.pill-nav .side-menu.active .pm-minor { animation-delay: .2s; }',
-    'html.pill-nav .side-menu.active .pm-cards { animation-delay: .24s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(5) { animation-delay: .2s; }',
+    'html.pill-nav .side-menu.active .pm-list > li:nth-child(6) { animation-delay: .24s; }',
+    'html.pill-nav .side-menu.active .pm-minor { animation-delay: .26s; }',
+    'html.pill-nav .side-menu.active .pm-cards { animation-delay: .3s; }',
     // a mouse click on the menu button shows no ring; the keyboard still does
     'html.pill-nav header .hamburger:focus:not(:focus-visible) { outline: none; box-shadow: none; }',
     // ══ Quiet mode: dark glass ══
@@ -403,6 +452,33 @@
     'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-card-k { color: rgba(14,16,19,0.72); }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-card--feature .pm-app-icon { background: #0e1013; color: #fafafa; }',
     'html[data-theme="dark"].pill-nav .side-menu .pm-yt-icon { background: #fafafa; color: #0e1013; }',
+    // ══ Now playing: the Listen pill becomes the session's own control ══
+    'html.pill-nav .np-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 4px 0 0.85rem;',
+    '  border-radius: 999px; border: 1px solid #0B6F80; background: transparent; color: var(--text, #1a1a1a); cursor: pointer;',
+    "  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }",
+    'html.pill-nav .np-btn[hidden], html.np-on.pill-nav .pill-cta { display: none; }',
+    'html.pill-nav .np-btn i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #1a1a1a; color: #fff; }',
+    'html.pill-nav .np-btn .np-dot { width: 6px; height: 6px; border-radius: 50%; background: #0B6F80; flex: none; }',
+    'html.pill-nav .np-btn .np-t { font-variant-numeric: tabular-nums; }',
+    'html.pill-nav .np-btn .np-a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }',
+    'html.pill-nav .np-btn .np-n { max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
+    'html.pill-nav .np-btn:hover { background: rgba(26,26,26,0.05); }',
+    'html.pill-nav .np-btn:focus-visible { outline: 2px solid var(--text, #1a1a1a); outline-offset: 2px; }',
+    'html.np-playing .np-btn .np-dot { animation: np-breathe 2.4s ease-in-out infinite; }',
+    '@keyframes np-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(45,212,240,0.55); } 50% { box-shadow: 0 0 0 5px rgba(45,212,240,0); } }',
+    'html[lang="he"].pill-nav .np-btn { padding: 0 0.85rem 0 4px; }',
+    'html[lang="he"].pill-nav .np-btn .np-n { font-family: inherit; letter-spacing: 0; text-transform: none; font-size: 0.85rem; }',
+    'html[data-theme="dark"].pill-nav .np-btn { color: #fff; border-color: #2DD4F0; }',
+    'html[data-theme="dark"].pill-nav .np-btn .np-dot { background: #2DD4F0; }',
+    'html[data-theme="dark"].pill-nav .np-btn i { background: #fff; color: #0e1013; }',
+    '@media (max-width: 600px) { html.pill-nav .np-btn .np-n { display: none; } }',
+    '@media (max-width: 380px) { html.pill-nav .np-btn .np-dot { display: none; } html.pill-nav .np-btn { padding-inline-start: 0.6rem; } }',
+    '@media (prefers-reduced-motion: reduce) { html.np-playing .np-btn .np-dot { animation: none; } }',
+    '.echo-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 100000; max-width: calc(100vw - 32px);',
+    "  margin: 0; background: rgba(14,16,19,0.94); color: #ececea; font: 500 12px/1.5 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em;",
+    '  padding: 12px 18px; border-radius: 999px; text-align: center; opacity: 0; transition: opacity .3s ease; pointer-events: none; }',
+    'html[lang="he"] .echo-toast { font-family: inherit; font-size: 14px; letter-spacing: 0; }',
+    '.echo-toast.on { opacity: 1; }',
     // no blur support or a request for less transparency: solid surfaces
     '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {',
     '  html.pill-nav header .header-inner, html.pill-nav .side-menu { background: var(--bg, #fafafa); }',
@@ -412,7 +488,25 @@
     '}',
     '@media (prefers-reduced-motion: reduce) { html.pill-nav .side-menu { transition: opacity .15s ease, visibility 0s linear .15s; }',
     '  html.pill-nav .side-menu.active * { animation: none !important; } }',
-    'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }'
+    'body.a11y-high-contrast.pill-nav .side-menu .pm-sub a, html.pill-nav body.a11y-high-contrast .side-menu .pm-minor a { color: #1a1a1a !important; }',
+    // theme control: one quiet segmented row (Light · Dark · System)
+    'html.pill-nav .side-menu .pm-minor .pm-theme { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin: 6px 0; border-radius: 999px;',
+    '  border: 1px solid rgba(14,16,19,0.14); }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button { min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 0.6875rem; color: #41474C; }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button:hover { text-decoration: none; color: #0E1013; }',
+    'html.pill-nav .side-menu .pm-minor .pm-theme button[aria-pressed="true"] { background: #0E1013; color: #F7F7F7; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme { border-color: rgba(255,255,255,0.18); }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme button { color: #CDD2D5; }',
+    'html[data-theme="dark"].pill-nav .side-menu .pm-minor .pm-theme button[aria-pressed="true"] { background: #F7F7F7; color: #0E1013; }',
+    'html[lang="he"].pill-nav .side-menu .pm-minor .pm-theme button { font-size: 0.875rem; }',
+    'html.pill-nav .side-menu .pm-minor { align-items: center; }',
+    // the app card carries the brand mark (dot + two slim bars)
+    'html.pill-nav .side-menu .pm-app-icon svg { height: 20px; width: auto; display: block; }',
+    // small phones: cards never run off the panel edge
+    'html.pill-nav .side-menu .pm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }',
+    'html.pill-nav .side-menu .pm-card { min-width: 0; }',
+    '@media (max-width: 420px) { html.pill-nav .side-menu .pm-card strong, html.pill-nav .side-menu .pm-card-k { white-space: normal; }',
+    '  html.pill-nav .side-menu .pm-card { padding-inline-end: 0.6rem; gap: 0.6rem; } }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
@@ -443,7 +537,46 @@
     heroObs.observe(hero);
   }
 
-  /* ── 4. No hide-on-scroll: the menu stays in view as the reader scrolls down. ── */
+  /* ── 4. The capsule steps aside while the reader scrolls down, so it never
+     covers values, headings or controls, and returns on any scroll up.
+     It stays put near the top, while the menu or the accessibility panel is
+     open, while focus is inside it, and just after a jump to a section.
+     One passive listener, at most one check per frame; transform only. ── */
+  (function () {
+    var root = document.documentElement;
+    var last = window.scrollY, run = 0, ticking = false, hold = 0;
+    var show = function () { run = 0; root.classList.remove('cap-tuck'); };
+    // keyboard focus in the capsule keeps it; a mouse click that leaves focus on a button does not
+    var focusVisibleIn = function (el) {
+      var a = document.activeElement;
+      if (!a || !el.contains(a)) return false;
+      try { return a.matches(':focus-visible'); } catch (e) { return true; }
+    };
+    var keep = function () {
+      return window.scrollY < 160 || Date.now() < hold ||
+        focusVisibleIn(header) ||
+        (sideMenu && sideMenu.classList.contains('active')) ||
+        document.querySelector('.a11y-menu.active') ||
+        root.classList.contains('np-on');
+    };
+    var tick = function () {
+      ticking = false;
+      var y = window.scrollY, d = y - last; last = y;
+      if (keep()) return show();
+      if (d > 0) { run += d; if (run > 32) root.classList.add('cap-tuck'); }
+      else if (d < 0) show();
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+    }, { passive: true });
+    header.addEventListener('focusin', function () { if (focusVisibleIn(header)) show(); });
+    var jump = function () { hold = Date.now() + 900; show(); };
+    window.addEventListener('hashchange', jump);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a[href^="#"], a[href*=".html#"]')) jump();
+    }, true);
+    window.EchoCapsule = { show: function () { hold = Date.now() + 900; show(); } };
+  })();
 
   /* ── 5. Where listeners go next: one event for every way off the site that
      matters (the app beta, Instagram, YouTube, Substack), with where on the
@@ -458,9 +591,184 @@
       : (host === 'youtube.com' || host === 'youtu.be') ? 'youtube'
       : /(^|\.)substack\.com$/.test(host) ? 'substack' : '';
     if (!dest) return;
-    var place = a.closest('#completeModal') ? 'session_complete'
+    var tagged = a.closest('[data-ga-placement]');
+    var place = tagged ? tagged.getAttribute('data-ga-placement')
+      : a.closest('#completeModal') ? 'session_complete'
       : a.closest('.side-menu') ? 'menu'
       : a.closest('footer') ? 'footer' : 'page';
     gtag('event', 'outbound_click', { destination: dest, placement: place, link_url: a.href, page: location.pathname });
   }, true);
+
+  /* language_switch: a link to this site in the other language (any a[hreflang]
+     whose language differs from the page's). Only the two language codes and
+     where the link sat are sent. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[hreflang]');
+    if (!a || typeof gtag !== 'function' || a.origin !== location.origin) return;
+    var from = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    var to = a.getAttribute('hreflang').slice(0, 2).toLowerCase();
+    if (!to || to === from) return;
+    var tagged = a.closest('[data-ga-placement]');
+    var place = tagged ? tagged.getAttribute('data-ga-placement')
+      : a.closest('.side-menu') ? 'menu'
+      : a.closest('footer') ? 'footer' : 'page';
+    gtag('event', 'language_switch', { from: from, to: to, placement: place });
+  }, true);
+
+  /* ── 7. One sound at a time, and a now-playing control in the capsule ──
+     Every player on the site (the inline rows, the session pages, the
+     homepage demo) registers here as it starts: EchoAudio.claim(owner),
+     where owner = { name, isPlaying(), remaining() (seconds or null),
+     pause(reason), resume() }. Starting one pauses whatever else plays, in
+     this tab and, through a BroadcastChannel, in any other ECHO.11 tab.
+     While a session is on, the capsule's Listen pill becomes a pause/resume
+     button with the session's name and the time left. And while sound
+     plays, a link that would replace this page opens in a new tab instead,
+     with a short notice, so navigating never cuts the sound off. ── */
+  (function () {
+    var root = document.documentElement;
+    var L = isHebrew
+      ? { pause: 'השהיית', resume: 'המשך', toast: 'הצליל ממשיך כאן · העמוד נפתח בלשונית חדשה', other: 'הושהה כאן: צליל התחיל בלשונית אחרת' }
+      : { pause: 'Pause', resume: 'Resume', toast: 'Sound keeps playing here · the page opened in a new tab', other: 'Paused here: sound started in another tab' };
+    var ICON_PAUSE = '<svg viewBox="0 0 12 14" width="11" height="12" fill="currentColor"><path d="M2 1h3v12H2zM7 1h3v12H7z"/></svg>';
+    var ICON_PLAY = '<svg viewBox="0 0 12 14" width="11" height="12" fill="currentColor"><path d="M2 1l9 6-9 6z"/></svg>';
+    var cur = null, tickT = null, btn = null, toastEl = null, lastState = '';
+    var TAB = Math.random().toString(36).slice(2);
+    var bc = null;
+    try { bc = new BroadcastChannel('echo11-audio'); } catch (e) {}
+
+    function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function toast(msg) {
+      if (!toastEl) {
+        toastEl = document.createElement('p');
+        toastEl.className = 'echo-toast';
+        toastEl.setAttribute('role', 'status');
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      toastEl.classList.add('on');
+      clearTimeout(toastEl.t);
+      toastEl.t = setTimeout(function () { toastEl.classList.remove('on'); }, 4500);
+    }
+    function ensureBtn() {
+      if (btn) return btn;
+      var right = header.querySelector('.header-right');
+      if (!right) return null;
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'np-btn';
+      btn.hidden = true;
+      btn.innerHTML = '<span class="np-dot" aria-hidden="true"></span><span class="np-a"></span><span class="np-n"></span><span class="np-t" aria-hidden="true"></span><i aria-hidden="true"></i>';
+      right.insertBefore(btn, right.querySelector('.pill-cta'));
+      btn.addEventListener('click', function () {
+        if (!cur) return;
+        if (cur.isPlaying()) cur.pause('pause'); else cur.resume();
+        render();
+      });
+      return btn;
+    }
+    function render() {
+      var b = ensureBtn();
+      var on = !!cur, playing = on && cur.isPlaying();
+      root.classList.toggle('np-on', on);
+      root.classList.toggle('np-playing', playing);
+      if (!b) return;
+      b.hidden = !on;
+      if (!on) { clearInterval(tickT); tickT = null; lastState = ''; return; }
+      var left = cur.remaining ? cur.remaining() : null;
+      b.querySelector('.np-t').textContent = left != null ? fmt(left) : '';
+      var state = (playing ? 'p' : 's') + cur.name;
+      if (state !== lastState) {
+        lastState = state;
+        b.querySelector('.np-n').textContent = cur.name;
+        b.querySelector('i').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+        // the action word is read out but not shown; the name stays the visible words (WCAG 2.5.3)
+        b.querySelector('.np-a').textContent = (playing ? L.pause : L.resume) + ' ';
+        b.classList.toggle('is-paused', !playing);
+      }
+    }
+    window.EchoAudio = {
+      claim: function (o) {
+        var prev = cur;
+        cur = o;
+        if (prev && prev !== o && prev.isPlaying()) { try { prev.pause('other'); } catch (e) {} }
+        if (bc) { try { bc.postMessage({ t: 'claim', id: TAB }); } catch (e) {} }
+        if (!tickT) tickT = setInterval(render, 1000);
+        render();
+      },
+      update: function () { render(); },
+      release: function (o) { if (cur === o) cur = null; render(); },
+      current: function () { return cur; }
+    };
+    if (bc) bc.onmessage = function (e) {
+      if (!e.data || e.data.t !== 'claim' || e.data.id === TAB) return;
+      if (cur && cur.isPlaying()) { cur.pause('other_tab'); render(); toast(L.other); }
+    };
+    // while sound plays, links that would replace this page open in a new tab
+    document.addEventListener('click', function (e) {
+      if (!cur || !cur.isPlaying()) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.hasAttribute('download')) return;
+      var t = a.getAttribute('target');
+      if (t && t !== '_self') return;
+      if (/^\s*(mailto:|tel:|javascript:|#)/i.test(a.getAttribute('href'))) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search && u.hash) return;
+      a.setAttribute('target', '_blank');
+      if (!/\bnoopener\b/.test(a.rel)) a.rel = (a.rel ? a.rel + ' ' : '') + 'noopener';
+      setTimeout(function () { a.removeAttribute('target'); }, 0);
+      toast(L.toast);
+    }, true);
+  })();
+
+  /* ── 6. Accessibility settings, reachable from anywhere: the button in the
+     capsule (beside the menu), the menu entry and the footer button all open
+     the same panel. The widget is moved into the capsule from wherever the
+     page put it (inline, or injected by a11y-widget.js), so it never sits
+     over the page. With no JS it simply stays where the page put it. ── */
+  function dockA11y() {
+    var w = document.querySelector('.a11y-widget');
+    var t = document.getElementById('a11yToggle');
+    var m = document.getElementById('a11yMenu');
+    var inner = header.querySelector('.header-inner');
+    if (!w || !t || !hamburger || !inner || w.closest('header')) return;
+    var cap = document.createElement('div');
+    cap.className = 'cap-l';
+    hamburger.parentNode.insertBefore(cap, hamburger);
+    cap.appendChild(hamburger);
+    cap.appendChild(w);
+    t.setAttribute('aria-label', isHebrew ? 'הגדרות נגישות' : 'Accessibility options');
+    if (m) {
+      t.setAttribute('aria-controls', 'a11yMenu');
+      var sync = function () { t.setAttribute('aria-expanded', m.classList.contains('active') ? 'true' : 'false'); };
+      sync();
+      new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['class'] });
+      w.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && m.classList.contains('active')) { m.classList.remove('active'); t.focus(); }
+      });
+    }
+  }
+  function openA11y() {
+    var t = document.getElementById('a11yToggle');
+    var m = document.getElementById('a11yMenu');
+    if (!t) return;
+    if (window.EchoCapsule) window.EchoCapsule.show();
+    if (!m || !m.classList.contains('active')) t.click();
+    var first = m && m.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function wireFooter() {
+    var fb = document.querySelector('.sf-a11y');
+    if (!fb || !document.getElementById('a11yToggle')) return;
+    fb.hidden = false;
+    fb.addEventListener('click', function (e) { e.stopPropagation(); openA11y(); });
+  }
+  dockA11y();
+  // a11y-widget.js runs after this file and adds its widget then: dock it once the page is parsed
+  if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', dockA11y);
+  window.addEventListener('load', dockA11y);
+  if (document.readyState === 'complete') wireFooter();
+  else window.addEventListener('load', wireFooter);
 })();
