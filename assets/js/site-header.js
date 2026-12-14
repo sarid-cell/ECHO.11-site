@@ -281,7 +281,11 @@
     // capsule inside it is a surface
     'html.pill-nav header { background: transparent !important; border: 0 !important;',
     '  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;',
-    '  box-shadow: none !important; padding: 12px 12px 0; pointer-events: none; }',
+    '  box-shadow: none !important; padding: 12px 12px 0; }',
+    // click-through and tucking belong to the site bar only (body > header):
+    // a bare "header" also matched the band pages' hero <header>, which made
+    // its "Play on this page" link unclickable and slid the hero up on scroll
+    'html.pill-nav body > header { pointer-events: none; }',
     'html.pill-nav { --header-h: 76px; }',
     'html.pill-nav header .header-inner {',
     '  pointer-events: auto; position: relative;',
@@ -320,9 +324,9 @@
     'html[data-theme="dark"].pill-nav header .a11y-toggle.a11y-toggle:hover { background: rgba(255,255,255,0.08); }',
     'body.a11y-high-contrast header .a11y-toggle.a11y-toggle { background: #fff; color: #000; }',
     // tucking away: transform only, so nothing on the page moves
-    'html.pill-nav header { transition: transform .4s cubic-bezier(.2,.7,.2,1); }',
-    'html.pill-nav.cap-tuck header { transform: translateY(calc(-100% - 20px)); }',
-    '@media (prefers-reduced-motion: reduce) { html.pill-nav header { transition: none; } }',
+    'html.pill-nav body > header { transition: transform .4s cubic-bezier(.2,.7,.2,1); }',
+    'html.pill-nav.cap-tuck body > header { transform: translateY(calc(-100% - 20px)); }',
+    '@media (prefers-reduced-motion: reduce) { html.pill-nav body > header { transition: none; } }',
     // the call to action: label + round arrow
     'html.pill-nav .pill-cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px;',
     '  padding: 0 4px 0 1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14);',

@@ -47,7 +47,7 @@
     <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
     <title>Accessibility Statement | ECHO.11</title>
-    <meta name="description" content="How ECHO.11 approaches digital accessibility: WCAG 2.1 AA conformance, keyboard and screen-reader support, known limitations, and how to send feedback.">
+    <meta name="description" content="How ECHO.11 approaches accessibility: what is in place, how it was tested against WCAG 2.1 AA, known limitations, and how to send feedback.">
     <meta name="author" content="Shira Sarid">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://echo11.app/accessibility.html" />
@@ -56,7 +56,7 @@
     <link rel="alternate" hreflang="x-default" href="https://echo11.app/accessibility.html" />
     <meta property="og:url" content="https://echo11.app/accessibility.html" />
     <meta property="og:title" content="Accessibility Statement | ECHO.11">
-    <meta property="og:description" content="Accessibility Statement for ECHO.11 - Our commitment to digital accessibility.">
+    <meta property="og:description" content="How ECHO.11 approaches accessibility: what is in place, how it was tested against WCAG 2.1 AA, known limitations, and how to send feedback.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ECHO.11">
     <meta property="og:image" content="https://echo11.app/assets/images/hero.png">
@@ -64,7 +64,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Accessibility Statement | ECHO.11">
-    <meta name="twitter:description" content="Accessibility Statement for ECHO.11 - Our commitment to digital accessibility.">
+    <meta name="twitter:description" content="How ECHO.11 approaches accessibility: what is in place, how it was tested against WCAG 2.1 AA, known limitations, and how to send feedback.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/hero.png">
 
     <!-- Structured Data for LLMs and Search Engines -->
@@ -100,7 +100,7 @@
             "@id": "https://echo11.app/accessibility.html#webpage",
             "url": "https://echo11.app/accessibility.html",
             "name": "Accessibility Statement | ECHO.11",
-            "description": "Accessibility Statement for ECHO.11 - Our commitment to digital accessibility.",
+            "description": "How ECHO.11 approaches accessibility: what is in place, how it was tested against WCAG 2.1 AA, known limitations, and how to send feedback.",
             "isPartOf": { "@id": "https://echo11.app/#website" },
             "publisher": { "@id": "https://echo11.app/#shira-sarid" },
             "breadcrumb": { "@id": "https://echo11.app/accessibility.html#breadcrumb" },
@@ -820,75 +820,59 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 
     <main id="main-content">
         <h1>Accessibility Statement</h1>
-        <p class="last-updated">Last updated: March 2026</p>
+        <p class="last-updated">Last updated: 14 December 2026</p>
 
         <div class="commitment-box">
-            <p>"Technology should empower everyone. At ECHO.11, we believe that digital experiences must be accessible to all users, regardless of ability or circumstance."</p>
+            <p>"Technology should empower everyone. At Echo.11, we believe that digital experiences must be accessible to all users, regardless of ability or circumstance."</p>
         </div>
 
         <h2>Our Commitment</h2>
-        <p>ECHO.11 is committed to ensuring digital accessibility for people with disabilities. We continually work to improve the user experience for everyone and apply the relevant accessibility standards to achieve this goal.</p>
+        <p>Echo.11 wants every visitor to be able to read the pages and use the sessions, including people who use a keyboard, a screen reader, magnification or other assistive technology. This statement describes what has been done and tested so far, and what is still limited.</p>
 
         <h2>Conformance Status</h2>
-        <p>We strive to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards. These guidelines explain how to make web content more accessible to people with disabilities and more user-friendly for everyone.</p>
+        <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. The site has not had an independent accessibility audit, so we do not claim full conformance. The results below come from our own testing.</p>
 
-        <h2>Accessibility Features</h2>
-        <p>The following accessibility features have been implemented on this website:</p>
+        <h2>What Is in Place</h2>
         <ul>
-            <li><strong>Semantic HTML:</strong> We use proper heading hierarchy and semantic elements to ensure screen readers can navigate content effectively.</li>
-            <li><strong>Keyboard Navigation:</strong> All interactive elements are accessible via keyboard navigation, including skip links to bypass repetitive content.</li>
-            <li><strong>Alt Text:</strong> All images include descriptive alternative text to convey information to users who cannot see images.</li>
-            <li><strong>Color Contrast:</strong> Text and interactive elements meet WCAG AA contrast ratio requirements for readability.</li>
-            <li><strong>Focus Indicators:</strong> Visible focus states are provided for all interactive elements to assist keyboard users.</li>
-            <li><strong>Responsive Design:</strong> The website is fully responsive and works across all device sizes and orientations.</li>
-            <li><strong>Reduced Motion:</strong> We respect the user's motion preferences and disable animations when the "prefers-reduced-motion" setting is enabled.</li>
-            <li><strong>ARIA Labels:</strong> Where appropriate, ARIA labels and roles are used to provide additional context for assistive technologies.</li>
-            <li><strong>Readable Fonts:</strong> We use clean, legible typefaces at appropriate sizes for comfortable reading.</li>
+            <li><strong>Structure:</strong> One main heading per page, headings in order, landmarks (header, navigation, main content, footer) and lists marked up as lists.</li>
+            <li><strong>Keyboard:</strong> A "Skip to main content" link is the first stop on every page. Links, buttons, the menu and the audio players can be used with a keyboard, with a visible focus outline.</li>
+            <li><strong>Images:</strong> Every image has a text alternative. Purely decorative images have an empty one, so screen readers skip them.</li>
+            <li><strong>Language and direction:</strong> Each page declares its language. Hebrew pages are set right-to-left, and English phrases inside them are marked as English.</li>
+            <li><strong>Audio players:</strong> Play and pause buttons have text labels that change with their state. Nothing plays until you press play.</li>
+            <li><strong>Reduced motion:</strong> If your device asks for reduced motion, scrolling jumps instead of gliding, and animations are switched off or shortened.</li>
+            <li><strong>Accessibility menu:</strong> The accessibility button in the top bar offers larger text, high contrast, grayscale and highlighted links, with a reset. Your choice is remembered in your browser.</li>
+            <li><strong>Light and dark themes:</strong> Follow your device, or choose one in the menu.</li>
+            <li><strong>Touch targets:</strong> Main buttons and links in the top bar are at least 44 × 44 pixels.</li>
         </ul>
 
-        <h2>Assistive Technology Compatibility</h2>
-        <p>This website is designed to be compatible with the following assistive technologies:</p>
+        <h2>How We Tested</h2>
+        <p>In December 2026 we checked the site's 39 public pages, in English and Hebrew, at phone and desktop widths:</p>
         <ul>
-            <li>Screen readers (such as NVDA, JAWS, VoiceOver, and TalkBack)</li>
-            <li>Screen magnification software</li>
-            <li>Speech recognition software</li>
-            <li>Keyboard-only navigation</li>
+            <li>Automated checks with axe-core against the WCAG 2.1 A and AA rules found no violations once page animations had finished.</li>
+            <li>Lighthouse accessibility scores of 100 on the pages we measured.</li>
+            <li>Keyboard-only checks of the skip link, the menu and the audio players.</li>
+            <li>Automated browser tests for the in-page "Play on this page" links, in Chromium, Firefox and WebKit.</li>
         </ul>
+        <p>We have not yet tested with every screen reader. Automated tools cannot find every barrier, so your reports matter.</p>
 
         <h2>Known Limitations</h2>
-        <p>While we strive for comprehensive accessibility, some content may have limitations:</p>
         <ul>
-            <li>Some third-party content (such as embedded social media feeds) may not be fully accessible.</li>
-            <li>Older PDF documents may not be fully accessible; we are working to remediate these.</li>
-            <li>Some interactive elements with complex animations may have reduced functionality when motion is reduced.</li>
-        </ul>
-
-        <h2>Continuous Improvement</h2>
-        <p>We view accessibility as an ongoing effort. We regularly:</p>
-        <ul>
-            <li>Conduct accessibility audits of our website</li>
-            <li>Train our content creators on accessibility best practices</li>
-            <li>Review and update our accessibility features based on user feedback</li>
-            <li>Stay informed about evolving accessibility standards and technologies</li>
+            <li><strong>YouTube videos:</strong> The video player and its captions come from YouTube, and we do not control them.</li>
+            <li><strong>Newsletter box:</strong> The Substack sign-up box on the homepage is provided by Substack.</li>
+            <li><strong>Linked sites:</strong> Sites we link to, including the echo·11 app at echo11.space, are not covered by this statement.</li>
+            <li><strong>Animations:</strong> Some animations fade text in as you scroll. Until the fade finishes, that text has lower contrast. With reduced motion turned on, it appears at once.</li>
         </ul>
 
         <h2>Feedback</h2>
-        <p>We welcome your feedback on the accessibility of ECHO.11. If you encounter any accessibility barriers or have suggestions for improvement, please contact us:</p>
+        <p>If something on the site is hard to use, or you need content in another format, please tell us:</p>
         <p><strong>Email:</strong> <a href="mailto:shirasarid@gmail.com">shirasarid@gmail.com</a></p>
-        <p>We try to respond to accessibility feedback within 5 business days and will work with you to resolve any issues.</p>
+        <p>We try to reply to accessibility feedback within 5 business days.</p>
 
         <h2>Formal Complaints</h2>
-        <p>If you are not satisfied with our response to your accessibility concern, you may escalate the matter to the relevant regulatory authority in your jurisdiction.</p>
+        <p>If you are not satisfied with our response, you may contact the authority responsible for accessibility where you live.</p>
 
         <h2>Technical Specifications</h2>
-        <p>This website relies on the following technologies for accessibility:</p>
-        <ul>
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>JavaScript</li>
-            <li>WAI-ARIA</li>
-        </ul>
-        <p>These technologies are relied upon for conformance with the accessibility standards used.</p>
+        <p>The site is built with HTML, CSS and JavaScript, with WAI-ARIA attributes where native HTML is not enough. We test it in the engines behind Chrome and Edge (Chromium), Firefox, and Safari (WebKit).</p>
     </main>
 
     <!-- SITE-FOOTER:START (written by tools/site_footer.py) -->
@@ -999,7 +983,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             });
         })();
     </script>
-    <script src="assets/js/site-header.js?v=20261219" defer></script>
+    <script src="assets/js/site-header.js?v=20261220" defer></script>
     <script src="assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="assets/js/micro-interactions.js" defer></script>

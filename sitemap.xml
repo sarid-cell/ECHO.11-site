@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://echo11.app/</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/"/>
@@ -21,7 +21,7 @@
     </url>
     <url>
         <loc>https://echo11.app/shira-sarid.html</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/shira-sarid.html"/>
@@ -39,7 +39,7 @@
     </url>
     <url>
         <loc>https://echo11.app/about.html</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/about.html"/>
@@ -57,7 +57,7 @@
     </url>
     <url>
         <loc>https://echo11.app/book.html</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-10-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/book.html"/>
@@ -75,7 +75,7 @@
     </url>
     <url>
         <loc>https://echo11.app/frequencies.html</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-10-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/frequencies.html"/>
@@ -183,7 +183,7 @@
     </url>
     <url>
         <loc>https://echo11.app/bands/</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-11-09</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/bands/"/>
@@ -309,7 +309,7 @@
     </url>
     <url>
         <loc>https://echo11.app/app.html</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/app.html"/>
@@ -327,7 +327,7 @@
     </url>
     <url>
         <loc>https://echo11.app/archive.html</loc>
-        <lastmod>2026-12-14</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://echo11.app/archive.html"/>
