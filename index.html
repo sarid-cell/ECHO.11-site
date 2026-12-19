@@ -1892,7 +1892,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     </script>
     <!-- Home players: the session rows are .ilisten blocks. listen-inline.js (the same engine and GA events as the band pages)
          is fetched on the first press of a play button, never on page load. -->
-    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261215';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261221';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
     <script src="/assets/js/expedition.js?v=20261218"></script>
     <script>
     /* The homepage: the session status line, the first-signal demo, the
@@ -1992,7 +1992,11 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             var C = window.AudioContext || window.webkitAudioContext;
             if (!C || demo) return;
             if (window.EchoListen) window.EchoListen.players.forEach(function (p) { if (p.playing) p.pause('other'); });
-            demoCtx = demoCtx || new C();
+            if (!demoCtx) {
+                demoCtx = new C();
+                // the system can stop the sound (screen lock, a call): show the demo as stopped
+                demoCtx.onstatechange = function () { if (demo && demoCtx.state !== 'running' && demoCtx.state !== 'suspended') stopDemo(); };
+            }
             if (demoCtx.resume) demoCtx.resume();
             var c = demoCtx, g = c.createGain(), m = c.createChannelMerger(2), l = c.createOscillator(), r = c.createOscillator(), b = +beat.value;
             l.frequency.value = 200; r.frequency.value = 200 + b;
@@ -2007,7 +2011,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             status.classList.add('live');
             setStatus('Live · ' + (c.sampleRate / 1000).toFixed(1).replace('.0', '') + ' kHz', b + ' Hz beat · the first signal');
             live.textContent = 'Playing a ' + b + ' hertz beat';
-            if (typeof gtag === 'function') gtag('event', 'signal_demo', { hz: String(b), page: location.pathname });
+            if (typeof gtag === 'function') gtag('event', 'signal_demo', { hz: String(b), frequency_hz: b, band: bandOf(b).n.toLowerCase(), page_language: 'en', page: location.pathname });
         }
         $('#hear').addEventListener('click', function () {
             if (demo) { stopDemo(); live.textContent = 'Stopped'; return; }
@@ -2033,7 +2037,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         });
     })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261220" defer></script>
+    <script src="/assets/js/site-header.js?v=20261221" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->

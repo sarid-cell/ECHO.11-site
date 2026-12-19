@@ -18,8 +18,8 @@
    it plays through an <audio> element, which keeps going with the
    screen locked (a live Web Audio graph is suspended there), and the
    timer follows the file's own clock. `headphones: false` skips the
-   headphone check, `beatHz: null` marks a session with no beat, and
-   `progressMinutes` overrides the analytics milestones.
+   headphone check, and `beatHz: null` marks a session with no beat.
+   Analytics milestones are 25/50/75/90% of real listening time (see FUNNEL).
 
    Everything else (aria labels, timer, analytics dimensions) is derived.
    `strings` exists so a translated page can run this same engine rather
@@ -37,21 +37,22 @@ var cfg = Object.assign({
     loop: false,
     ogImage: '',
     audioSrc: '',
-    headphones: true,
-    progressMinutes: [1, 3, 5, 8]
+    headphones: true
 }, window.ECHO_SESSION || {});
 var FILE_MODE = !!cfg.audioSrc;
 // analytics dimension: the beat frequency, or the session id when there is none
 var HZ_DIM = cfg.beatHz != null ? String(cfg.beatHz) : cfg.id;
 
+var HE = (document.documentElement.lang || '').indexOf('he') === 0;
 var STRINGS = Object.assign({
     play:       'Play the '  + cfg.beatHz + 'Hz session',
     pause:      'Pause the ' + cfg.beatHz + 'Hz session',
     active:     'Session active',
     paused:     'Paused — press play to continue',
     complete:   'Session complete.',
-    loading:    'Loading the sound…',
-    error:      'The sound didn’t load. Check your connection and press play again.',
+    loading:    HE ? 'טוענים את הצליל…' : 'Loading the sound…',
+    error:      HE ? 'הצליל לא נטען. כדאי לבדוק את החיבור וללחוץ שוב על נגן.' : 'The sound didn’t load. Check your connection and press play again.',
+    blocked:    HE ? 'הדפדפן לא התחיל את הצליל. לוחצים שוב על נגן.' : 'The browser didn’t start the sound. Press play again.',
     cycles:     function (n) { return n + ' continuous cycles'; },
     sessionsToday: function (n) { return n + ' sessions today'; }
 }, cfg.strings || {});
@@ -150,9 +151,12 @@ function getMedia() {
         // the file streams on demand: say so while it buffers, and say
         // plainly if it fails, instead of "active" over silence
         mediaEl.addEventListener('waiting', () => { if (isPlaying) setState(STRINGS.loading); });
-        mediaEl.addEventListener('playing', () => { if (isPlaying) setState(STRINGS.active); });
+        // 'playing' is the moment sound really starts: that is what counts as a start
+        mediaEl.addEventListener('playing', () => { if (isPlaying) { confirmStart(); setState(STRINGS.active); } });
         mediaEl.addEventListener('error', () => {
-            if (isPlaying) pauseSession('error');
+            const code = mediaEl.error && mediaEl.error.code;
+            const type = ({ 1: 'aborted', 2: 'network', 3: 'decode', 4: 'source_not_supported' })[code] || 'unknown';
+            if (isPlaying) failPlayback('error', type);
             setState(STRINGS.error);
         });
     }
@@ -171,20 +175,39 @@ function startAudio() {
         // line the breathing halo up with the swell in the file (10 s cycle)
         document.documentElement.style.setProperty('--breath-delay', -(el.currentTime % 10) + 's');
         const p = el.play();
-        if (p && p.catch) p.catch(() => { if (isPlaying) pauseSession(); });
+        // a rejected play() is a failed start, not a pause: say why, count it as an error
+        if (p && p.catch) p.catch((err) => {
+            if (!isPlaying) return; // our own pause interrupted it (AbortError)
+            const blocked = err && err.name === 'NotAllowedError';
+            failPlayback(blocked ? 'blocked' : 'error', blocked ? 'not_allowed' : 'play_rejected');
+            setState(blocked ? STRINGS.blocked : STRINGS.error);
+        });
         return;
     }
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { failPlayback('error', 'web_audio_unsupported'); setState(STRINGS.error); return; }
+    audioCtx = new AC();
     // The browser can suspend the graph mid-session (iOS screen lock, a call,
     // Bluetooth headphones dropping). Without this the timer kept counting in
     // silence; now the session pauses and one tap on Play continues it.
     const ctx = audioCtx;
     let ctxRan = ctx.state === 'running';
     ctx.onstatechange = () => {
-        if (ctx.state === 'running') { ctxRan = true; return; }
+        if (ctx.state === 'running') { ctxRan = true; if (isPlaying && ctx === audioCtx) confirmStart(); return; }
         if (ctxRan && isPlaying && ctx === audioCtx && ctx.state !== 'closed') pauseSession('interrupted');
     };
-    if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(() => {});
+    if (ctx.state === 'running') setTimeout(() => { if (isPlaying && ctx === audioCtx) confirmStart(); }, 0);
+    else {
+        if (ctx.resume) ctx.resume().catch(() => {});
+        // a context that never starts (blocked by the browser) is silence:
+        // stop the "active" display instead of counting a listen
+        setTimeout(() => {
+            if (isPlaying && ctx === audioCtx && !ctxRan && ctx.state !== 'running') {
+                failPlayback('blocked', 'audio_context_' + ctx.state);
+                setState(STRINGS.blocked);
+            }
+        }, 3000);
+    }
     const merger = audioCtx.createChannelMerger(2);
     merger.connect(audioCtx.destination);
     const t0 = audioCtx.currentTime;
@@ -335,50 +358,81 @@ function setState(text) {
 function enterFocus() { document.body.classList.add('session-active'); }
 function exitFocus()  { document.body.classList.remove('session-active'); }
 
-let sessionCounted = false; // count once per full session, not on every resume
+// A listening session runs from the first press until it completes (or the
+// page closes). sessionStarted: sound really began (frequency_start was sent).
+// awaitingStart: Play was pressed and the start isn't confirmed yet.
+let sessionStarted = false, awaitingStart = false, completeSent = false;
 
 // ── FUNNEL EVENTS ──
 // The player is the whole product, so the drop-off points are worth
 // measuring: how many see the headphone gate, how many pass it, how
 // far into the session people actually get, and where they leave.
-const PROGRESS_MINUTES = cfg.progressMinutes;
+// Progress is real listening time (the audio clock, or the file's own
+// position), so paused time and a throttled background timer never count.
+const PROGRESS_PCT = [25, 50, 75, 90];
 let playedSeconds = 0;     // seconds of real playback this session
-let progressFired = [];    // minute milestones already reported
+let progressFired = [];    // percent milestones already reported
 let stopReported = false;  // one stop per interruption, reset on resume
 
 function ev(name, params) {
     if (typeof gtag === 'function') gtag('event', name, params || {});
 }
+function pct() { return Math.min(100, Math.floor(playedSeconds / TOTAL * 100)); }
 function evDims(extra) {
-    // same parameters as the inline players (listen-inline.js), so one report covers both
+    // the same parameters as the inline players (listen-inline.js), so one report covers both
+    const o = { id: cfg.id, hz: cfg.beatHz, total: TOTAL, location: 'session_page' };
+    if (window.EchoTrack) return window.EchoTrack.dims(o, extra);
     return Object.assign({ hz: HZ_DIM, id: cfg.id, placement: 'session', page: location.pathname }, extra || {});
 }
+function confirmStart() {
+    if (!awaitingStart) return;
+    awaitingStart = false; sessionStarted = true;
+    increment();
+    ev('frequency_start', evDims());
+    if (window.EchoTrack) window.EchoTrack.started({ id: cfg.id, hz: cfg.beatHz, total: TOTAL, location: 'session_page' });
+}
 function reportProgress() {
-    PROGRESS_MINUTES.forEach(function (m) {
-        if (playedSeconds >= m * 60 && progressFired.indexOf(m) === -1) {
-            progressFired.push(m);
-            ev('frequency_progress', evDims({ minute: m }));
+    if (!sessionStarted) return;
+    PROGRESS_PCT.forEach(function (p) {
+        if (playedSeconds >= TOTAL * p / 100 && progressFired.indexOf(p) === -1) {
+            progressFired.push(p);
+            ev('frequency_progress', evDims({ progress_percent: p, listened_seconds: playedSeconds }));
         }
     });
 }
-// Reasons: 'pause' (deliberate), 'interrupted' (the system stopped the
-// audio), 'error' (the audio file failed to load), 'hidden' (tab or app switched away), 'pagehide' (navigating away
-// or closing). Beacon transport so the
-// request survives the page going away.
-function reportStop(reason) {
-    if (stopReported || playedSeconds === 0) return;
+// Internal reasons: 'pause' (the listener paused), 'other' / 'other_tab'
+// (another sound started), 'interrupted' (the system stopped the audio),
+// 'error' (the sound failed), 'blocked' (the browser refused to start it),
+// 'pagehide' (navigating away or closing). EchoTrack maps them to stop_reason.
+// A natural end is never a stop: it sends frequency_complete instead.
+// Switching tabs is not a stop either: the sound keeps playing.
+// Beacon transport so the request survives the page going away.
+function reportStop(reason, errorType) {
+    if (stopReported || !sessionStarted) return;
     stopReported = true;
     ev('frequency_stop', evDims({
+        stop_reason: window.EchoTrack ? window.EchoTrack.stopReason(reason) : reason,
+        playback_error_type: errorType,
+        listened_seconds: playedSeconds,
+        progress_percent: pct(),
         seconds_played: playedSeconds,
         reason: reason,
         transport_type: 'beacon'
     }));
 }
+// the sound failed or was refused. Before a confirmed start it is not a
+// listen at all, so it is reported as frequency_error, never as a start or stop.
+function failPlayback(reason, errorType) {
+    if (awaitingStart) {
+        ev('frequency_error', evDims({
+            stop_reason: window.EchoTrack ? window.EchoTrack.stopReason(reason) : reason,
+            playback_error_type: errorType
+        }));
+        awaitingStart = false;
+    }
+    if (isPlaying) pauseSession(reason, errorType);
+}
 
-document.addEventListener('visibilitychange', () => {
-    // a file keeps playing with the screen off, so hiding isn't a stop there
-    if (document.visibilityState === 'hidden' && isPlaying && !FILE_MODE) reportStop('hidden');
-});
 window.addEventListener('pagehide', () => {
     if (isPlaying) reportStop('pagehide');
 });
@@ -409,7 +463,9 @@ const hubOwner = {
 function endSession() {
     clearInterval(timerInt); stopAudio();
     if (mediaEl) mediaEl.currentTime = 0;
-    isPlaying = false; sessionCounted = false;
+    isPlaying = false;
+    const wasStarted = sessionStarted;
+    sessionStarted = false; awaitingStart = false;
     // natural end: the finishing cycle isn't yet in completedCycles.
     // loop Stop: it is, and the in-progress partial cycle doesn't count.
     const cycles = pendingComplete ? completedCycles : completedCycles + 1;
@@ -420,7 +476,10 @@ function endSession() {
     playBtn.setAttribute('aria-label', cfg.playLabel);
     setState(STRINGS.complete);
     remaining = TOTAL; timerEl.textContent = fmt(TOTAL); updateRing();
-    ev('frequency_complete', evDims({ duration: TOTAL * cycles }));
+    if (wasStarted && !completeSent) {
+        completeSent = true;
+        ev('frequency_complete', evDims({ listened_seconds: playedSeconds, progress_percent: 100, duration: TOTAL * cycles }));
+    }
     const sessionsRow = document.querySelector('.sessions-row');
     const metaParts = [];
     if (cycles > 1) metaParts.push(STRINGS.cycles(cycles));
@@ -432,7 +491,16 @@ function endSession() {
 }
 
 function beginSession() {
+    if (!sessionStarted) {
+        // a fresh listening session, not a resume: counters start over, and the
+        // start is reported once the sound is confirmed (confirmStart)
+        playedSeconds = 0; progressFired = []; completeSent = false;
+        awaitingStart = true;
+    }
+    stopReported = false;
+    isPlaying = true;
     startAudio();
+    if (!isPlaying) return; // failed at once (no Web Audio)
     timerInt = setInterval(() => {
         let el = 0;
         if (FILE_MODE) {
@@ -459,22 +527,12 @@ function beginSession() {
         updateRing();
         if (remaining <= 0) endSession();
     }, 1000);
-    isPlaying = true;
     if (window.EchoAudio) window.EchoAudio.claim(hubOwner);
     iconPlay.style.display = 'none'; iconPause.style.display = 'block';
     playBtn.classList.add('playing'); timerWrap.classList.add('playing');
     playBtn.setAttribute('aria-label', cfg.pauseLabel);
     enterFocus();
-    setState(STRINGS.active);
-    stopReported = false;
-    if (!sessionCounted) {
-        // fresh session, not a resume — a start counted on every resume
-        // would inflate the gate_confirmed -> start conversion
-        sessionCounted = true;
-        playedSeconds = 0; progressFired = [];
-        increment();
-        ev('frequency_start', evDims());
-    }
+    setState(FILE_MODE && mediaEl && mediaEl.readyState < 3 ? STRINGS.loading : STRINGS.active);
     // where this stretch of listening starts on the audio clock
     segStart = clockNow(); segPlayed = playedSeconds; segRemaining = remaining;
     if ('mediaSession' in navigator) {
@@ -488,10 +546,11 @@ function beginSession() {
     }
 }
 
-function pauseSession(reason) {
-    clearInterval(timerInt); stopAudio();
+function pauseSession(reason, errorType) {
+    clearInterval(timerInt);
     isPlaying = false;
-    reportStop(reason || 'pause');
+    stopAudio();
+    reportStop(reason || 'pause', errorType);
     exitFocus();
     iconPlay.style.display = 'block'; iconPause.style.display = 'none';
     playBtn.classList.remove('playing'); timerWrap.classList.remove('playing');
