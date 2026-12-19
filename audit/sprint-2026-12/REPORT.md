@@ -2,7 +2,7 @@
 
 **Branch:** `claude/pensive-edison-qg3jlh` · **Base:** `main` @ `e742715` (production) · **Date:** 19 Dec 2026
 **Scope:** echo11.app only (repo `sarid-cell/ECHO.11-site`). echo11.space was not touched.
-**Status:** preview only. Nothing merged, nothing deployed to production.
+**Status:** preview only. Nothing merged, nothing deployed to production. Sprint 2 (same branch) is in §15.
 
 **How this was tested.** Every browser check ran in **Chromium (Playwright) on a local copy** of the site. Phone sizes were **viewport simulation** (touch + mobile emulation), not real devices. **No physical iPhone or Android device was available.** Anything about iOS Safari or Android Chrome audio comes from the code plus known browser behaviour, and is listed under "Needs a real device" (§11). This sandbox cannot reach echo11.app or echo11.space, so live HTTP codes and redirects were not checked (§11).
 
@@ -150,28 +150,38 @@ Chromium, viewport simulation at 320, 375, 390, 430, 768 and 1440 px, 12 pages (
 | Result | Detail |
 |---|---|
 | Pass | No horizontal overflow at any width; no page errors; menu and language link work everywhere; headphone dialog fits at 320 px; new elements never clip or overflow; all new buttons ≥ 44 × 44 px |
-| Pre-existing, not changed | Loop toggle on 10/40 Hz pages is 40 px tall (passes WCAG 2.2 AA at 24 px, below the 44 px comfort size) |
-| Pre-existing, needs your decision | On small phones (375 × 667 and smaller), the cookie banner covers the first homepage play button until it is answered (banner top 531 px, button bottom 607 px at 375 × 667). Fixing it means the slimmer banner from the November audit (B1) |
+| Pre-existing, fixed in sprint 2 | Loop toggle on 10/40 Hz pages was 40 px tall; now 44 px (§15.6) |
+| Pre-existing, fixed in sprint 2 | On small phones the cookie banner covered the first homepage play button; the slim banner clears it from 375 × 667 up (§15.3) |
 | New layout | Returning visitors on phones: one extra line in the player header ("Play again" sits above the fold at every size). First visit: identical to production |
 
 Existing suites: `aqua-thread` (328 checks), `hebrew-nav` (518, was 439), `play-link` (606), new `listening-events` (54). All pass in Chromium. Firefox/WebKit run in CI.
 
 ## 9. Performance and accessibility (Lighthouse)
 
-Lighthouse 12, Chromium headless, local static server (no CDN, so absolute times are slower than on Vercel). **Before** = `main` (production code), **after** = this branch, same machine, alternating runs. Medians of 3 mobile runs and 2 desktop runs per page. YouTube thumbnails could not load in this sandbox on either version.
+**Where these numbers come from:** all **local Lighthouse** (Lighthouse 12, Chromium headless, on this sandbox). **Not measured:** the Vercel preview (it sits behind a Vercel login, which Lighthouse cannot pass) and production (the PageSpeed Insights API refused: daily quota exceeded). No preview or production score is reported anywhere in this file.
+
+Sprint 1 run: local static server **without compression** (no CDN), so absolute times are slower than on Vercel. **Before** = `main` (production code), **after** = the sprint-1 branch (`bc3348e`), same machine, alternating runs. Medians of 3 mobile runs and 2 desktop runs per page. YouTube thumbnails could not load in this sandbox on either version. Sprint 2 numbers are in §15.
 
 | Page | Form | Perf before → after | LCP (s) | CLS | TBT (ms) | A11y | BP | SEO |
 |---|---|---|---|---|---|---|---|---|
+| `/` | mobile (3/3 runs) | 92 → 92 | 3.26 → 3.26 | 0.000 → 0.000 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/he/` | mobile (3/3 runs) | 93 → 93 | 3.12 → 3.12 | 0.000 → 0.000 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/frequency.html` | mobile (3/3 runs) | 91 → 91 | 3.35 → 3.45 | 0.026 → 0.000 | 44 → 33 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/sleep.html` | mobile (3/3 runs) | 91 → 91 | 3.34 → 3.35 | 0.026 → 0.026 | 37 → 38 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/he/teder-10hz.html` | mobile (3/3 runs) | 67 → 67 | 3.34 → 3.36 | 1.000 → 1.026 | 41 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/bands/alpha.html` | mobile (3/3 runs) | 73 → 73 | 3.75 → 3.68 | 0.301 → 0.301 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/` | desktop (2/2 runs) | 100 → 100 | 0.70 → 0.71 | 0.000 → 0.050 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/frequency.html` | desktop (2/2 runs) | 99 → 99 | 0.75 → 0.75 | 0.049 → 0.049 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
 
 **Reading it:** no score went down. Performance, accessibility (100), best practices (96) and SEO (100) are identical before and after on every page. LCP differences are within run-to-run noise (±0.1 s). No new library, font, image or network request on page load: the new code is ~4 KB inside scripts that were already loading.
 
 **One number looks worse and isn't:** desktop homepage CLS 0 → 0.05. Lighthouse records a shift of the site header (`.header-inner` grows from 0 to 12 px padding) plus the hero. Measured directly with throttling, 6 loads each, this shift happens **identically on production and on this branch** (typically 0.061; one production load hit 0.415). It's a pre-existing race that Lighthouse sometimes catches and sometimes misses. The same shift shows on `/frequency.html` desktop in both versions.
 
-**Pre-existing, worth a separate fix (not touched here):**
+**Pre-existing in sprint 1, fixed in sprint 2 (§15.5, numbers in §15.9):**
 - `/he/teder-10hz.html` mobile: CLS ≈ 1.0 → Performance 67 (the English twin scores 91). Lighthouse sees the whole `<main>` move; not reproduced in a plain browser load, so it needs a focused look.
 - `/bands/alpha.html` mobile: CLS 0.30 → Performance 73.
 - Header padding shift on desktop (above).
-Fixing these would likely lift those pages' PageSpeed scores the most. I didn't touch them because they're layout work outside this brief.
+These were outside the sprint-1 brief; sprint 2 found the causes and fixed them.
 
 ## 10. Manual actions for you
 
@@ -213,10 +223,10 @@ Check that **Web Analytics** is enabled for `echo-11-site` (the privacy page say
 - How to test: open the preview with `?events=1` on the phone and watch the event panel.
 
 **Not done, needs your decision:**
-- Cookie banner over the first play button on small phones (§8).
-- The Sleep page's visible H1 is "Delta" (with an honest "Then why is it called Delta?" answer). For "brown noise for sleep" searches, a subtitle naming brown noise would help. That's a brand call.
+- ~~Cookie banner over the first play button on small phones~~: done in sprint 2 (§15.3).
+- The Sleep page's visible H1 is "Delta" (with an honest "Then why is it called Delta?" answer). For "brown noise for sleep" searches, a subtitle naming brown noise would help. That's a brand call. *Done in sprint 2 as a subtitle under "Delta" (§15.4).*
 - UTM vs cross-domain for app links (§10.4).
-- Loop toggle tap height (40 px).
+- ~~Loop toggle tap height (40 px)~~: 44 px in sprint 2.
 
 **Measurement limits:**
 - Recently played and returning listeners are per browser and device. Clearing site data, private mode, another browser or another device all look like a new person. Visitors who decline cookies are never counted as returning. Treat `returning_listener` as a floor, not a total.
@@ -257,3 +267,165 @@ With ~10 users a week, look for direction, not percentages. One person can be 10
 3. **How to use binaural beats**: headphones, volume, length, when not to. Fits "online binaural beats player" intent and links to all three sessions.
 4. REM: a short "why you can't remember your dreams" section, **only** with real peer-reviewed sources on dream recall (not written here: needs sources checked one by one).
 5. Hebrew twins of each of the above (Phase 2), written natively.
+
+---
+
+## 15. Sprint 2: final UX, performance and analytics fixes (19 Dec 2026)
+
+Same branch, same draft PR. echo11.space not touched. `vercel.json` not touched. No new library, font, image or request on page load. Visual identity, astronaut imagery, typography, colours, animations and copy kept, apart from the subtitle you asked for.
+
+### 15.1 Commits
+
+| Commit | What |
+|---|---|
+| `a1a60ef` Recently played: follow the latest start, Play again plays it | Task 1 |
+| `6c59a2c` Cookie banner: one slim on-brand bar that clears the Play button | Task 2 (all 43 pages) |
+| `7abc0fd` Sleep: name the sound under 'Delta' (EN and HE) | Task 3 |
+| `835b87b` Video facade: reserve its 16:9 box before the deferred CSS | Task 4, root cause 1 (12 pages) |
+| `5ee74c7` Header: final capsule size from the first paint | Task 4, root cause 2 (43 pages) |
+| `77200b7` Loop toggle: 44px touch target on session pages | Task 5 |
+| `8bb481f` Players: on return, show a silently stopped sound as paused | Task 5 |
+| `7b86fb4` Privacy: change the analytics choice later; work with storage blocked | Task 6 (43 pages) |
+| `deebb24` Sleep: use the new name in llms.txt, lists and social titles | Task 7 |
+| `Sprint 2 report` (this file and screenshots) | Tasks 8–9 |
+
+### 15.2 Recently played (task 1)
+
+**Cause.** The line was drawn once, before the first paint, from what was stored at load time. A start later in the same visit updated the stored record but not the line, and Play again pressed the row the line was drawn for (10 Hz).
+
+**Fix.** When a session really starts (sound confirmed), `EchoTrack.started()` saves it and tells the page (`echo:recent`); another tab's start arrives through the browser's `storage` event. The label, the Play again target and the `recently_played_click` / `session_type` parameters all follow the latest start at once. Unchanged: a first visit stays clean (the line appears on the next visit, never during the first one), × forgets the record and keeps the line hidden for the rest of the visit, nothing ever plays by itself.
+
+**Regression test** (`tests/listening-events.test.js`, block 2b), the exact sequence, English and Hebrew: play 10 Hz → reload → play 40 Hz → pause → Play again. 8 checks per language. On the old code: 6 failures. With the fix: all pass.
+
+### 15.3 Cookie banner (task 2)
+
+One slim graphite bar (the brand's `#202427`, 13 px Outfit/Heebo), text and two equal pill buttons on one line: **Decline** and **Accept** (HE: **לא, תודה** / **אישור**), same size, same style, neither one pushed. 44 px tall buttons, visible aqua focus ring, safe-area padding for phones with a home bar, privacy-policy link kept. Consent logic unchanged (Accept → consent update + `page_view`; Decline → stays denied). Reading the stored choice no longer throws when storage is blocked.
+
+Banner height: **136 → 53 px** at every phone size.
+
+| Viewport | Banner top before → after | First homepage Play button (top–bottom) | Covered? before → after |
+|---|---|---|---|
+| 430 × 932 | 796 → 879 px | 616–660 px | no → no |
+| 390 × 844 | 708 → 791 px | 558–602 px | no → no |
+| 375 × 667 | 531 → 614 px | 558–602 px | **yes → no** |
+| 320 × 568 | 432 → 515 px | 557–601 px (already below the 568 px screen edge) | yes → the visible sliver, see below |
+
+Checked on `/`, `/he/`, 10 Hz, 40 Hz and Sleep (EN/HE). **Honest limit at 320 × 568:** on that screen the first homepage Play button (557–601 px) and the 10/40 Hz Play button already sit at or below the bottom edge of the 568 px screen, before any banner. The bar covers what is visible of them until the visitor scrolls about 75 px or answers. Clearing it fully would mean moving the hero, which the brief rules out.
+
+Screenshots: `screens2/cookie-{before,after}-{home-en,home-he,10hz-en}-{320x568,375x667,390x844,430x932}.png` and `cookie-*-home-en-1440x900.png`.
+
+### 15.4 Sleep subtitle (task 3)
+
+"Delta" stays the large brand word. The existing subtitle line under it now reads **30 Minutes of Brown Noise for Sleep** / **30 דקות של רעש חום לשינה** (same element, same style; `text-wrap: balance` so it breaks evenly on phones). The AudioObject names in the structured data say the same, and the Open Graph/Twitter titles now match the page title. In the sessions list, the Delta band page link and `llms.txt` the old name "The 30-Minute Descent" was replaced. Nothing calls the sound a delta binaural beat or promises a sleep stage; the existing "Then why is it called Delta?" answer stays. Kept on purpose: the lock-screen label "The 30-Minute Descent" (a play label, not a description) and the YouTube video's own title in VideoObject (it must match YouTube).
+
+Screenshots: `screens2/sleep-{en,he}-{before,after}-{320x568,390x844,1440x900}.png`.
+
+### 15.5 Layout shifts (task 4): root causes
+
+Found by bisecting Lighthouse traces, one change at a time:
+
+1. **The video preview had no size until its CSS arrived.** `yt-facade.css` loads deferred (by design, for speed). Until it arrives, the preview image renders at its raw 1280 × 720 or collapses, then snaps to 16:9. On `/he/teder-10hz.html` the video sits high, so the whole `<main>` moved: CLS ≈ 1.0. Proof: dir=ltr, removing the video block, or loading that CSS normally each dropped CLS to ≈ 0.03. **Fix:** a few lines of inline CSS reserve the 16:9 box before the deferred file arrives (12 pages with a video). Shorts keep their 9:16 rule.
+2. **The header capsule was styled after the first paint.** `site-header.js` (deferred) injects the capsule CSS, so the header grew from 80 to 131 px on phones and gained 12 px padding on desktop after the page had painted. **Fix:** the capsule's size rules are inline in the `<head>` and `<html>` carries the `pill-nav` class from the start; the script adds the rest as before. Pixel comparison of the top 100 px, before vs after, at 390 and 1440 px on 9 pages: identical.
+3. **Small remaining desktop shift (≈ 0.02) on the homepage:** the italic Instrument Serif font swaps in. Left as is: fixing it means preloading one more font file on every page, which costs more than it saves.
+
+Also fixed on the way: the REM jump link "Dreams & brainwaves" (sprint 1) wrapped the band bar onto two lines on desktop; the short jump label is back ("Dreams & gamma"), the heading keeps the longer wording.
+
+Results are in 15.9.
+
+### 15.6 Mobile audio (task 5)
+
+**Loop:** 40 → 44 px tall on 10 Hz and 40 Hz (EN and HE), checked at 320, 390 and 1440 px. Screenshots: `screens2/loop-{before,after}-40hz-390x844.png`.
+
+**The screen must never say "Playing" over silence.** Already in place before this sprint: the session pages and rows pause themselves and send `frequency_stop` (`interrupted`) when the browser suspends the sound and says so (AudioContext `statechange`, audio `pause`). **New:** some browsers stop the sound while the page is hidden **without** that signal. Now, every time the page becomes visible again (unlocked screen, back from another tab or app, back/forward cache: `visibilitychange`, `pageshow`, `focus`), both players check what is really playing; a silent session is shown as Paused and reported once as `interrupted`. A session that is still playing is left alone.
+
+Tested in Chromium (block 7 of `listening-events`): a sound that keeps running across a tab switch stays Playing; a suspension with an event pauses; a suspension **without** an event pauses on return (this check fails on the old code, passes now). Switching sessions (`session_switch`), resuming (not a new start) and refused starts were already covered and still pass.
+
+| Scenario | What the code does | Tested here? |
+|---|---|---|
+| Returning from another tab | Web Audio keeps playing in a background tab: still Playing. If it stopped: Paused | Yes (Chromium simulation) |
+| Switching sessions | One sound at a time, the old one stops with `session_switch` (same tab and other tabs) | Yes |
+| Resuming an interrupted session | One tap on Play continues; counted as a resume, not a new start | Yes |
+| Screen lock, iPhone | iOS suspends Web Audio: 10/40 Hz pause, shown as Paused on return. The sleep file can keep playing locked. No fake background playback | **Needs a real iPhone** |
+| Screen lock, Android | Chrome usually keeps Web Audio playing; if not, Paused on return | **Needs a real Android phone** |
+| Incoming call | The system takes the audio: Paused (event or return check) | **Needs a real phone** |
+| Headphones disconnected | The sleep file and inline file rows pause (browsers pause media elements when headphones go). **Web Audio (10/40 Hz) keeps playing through the speaker**: no browser tells a web page reliably that headphones left, so the site cannot pause it, and pretending would be worse. The UI stays truthful (it is playing) | **Needs a real phone** |
+
+How to check on a phone: open the preview with `?events=1`, play, then lock / call / unplug, and watch the event panel.
+
+### 15.7 Analytics and privacy (task 6)
+
+**Found and fixed:**
+- **No way to change the cookie choice later.** Once answered, the banner never came back; the only way out was clearing site data. The privacy pages (EN + HE) now have a small control under "Stored in Your Browser": it shows the current choice and one button (**Turn off analytics** / **Allow analytics**; HE **לכבות את המדידה** / **לאפשר מדידה**). Turning analytics off saves "declined", tells Google Analytics (`consent update → denied`), deletes the listen dates and the `_ga` cookies. The policy text says so. Screenshots: `screens2/privacy-control-{en,he}-390x844.png`.
+- **Blocked storage broke parts of the site.** With strict privacy settings (storage blocked), the first line of the GA tag threw, the accessibility buttons threw, and **on 10/40 Hz pages the Play button did nothing** (the headphone note could not be remembered). Every storage read and write is now guarded: everything works, choices just aren't remembered. A sweep of all 43 pages with storage blocked: 0 errors.
+- The privacy page's list of stored items now also names the `?internal=1` marker (only on your own devices).
+
+**Validated (automated, Chromium):**
+
+| Scenario | Result |
+|---|---|
+| No choice yet | Analytics storage denied; no `returning_listener`; no listen dates kept |
+| Declined | Same; local storage holds only what the policy lists (choice, Recently played, today's count, theme, accessibility, language) |
+| Accepted | Analytics storage granted from the first line; `returning_listener` once on a new calendar day |
+| Withdrawn (privacy page, EN and HE) | Choice → declined, listen dates and `_ga` cookies removed, GA told; no `returning_listener` afterwards; denied on the next page |
+| Storage blocked | Consent stays denied, GA still configured (cookieless), sound starts on `/`, `/he/`, 10 Hz; no `returning_listener`; no page errors |
+| Private browsing | Behaves as a first visit (fresh storage): clean page, no Recently played, no returning listener |
+| Several sessions the same day | `returning_listener` at most once per calendar day |
+| A different calendar day | One `returning_listener` with the right day gap |
+
+`returning_listener` never fires without consent in any of these. Lifecycle of `frequency_start`, `progress`, `stop`, `complete`, `error`, `signal_demo`, `demo_to_session_click`, `recently_played_shown`, `recently_played_click`: covered by the same suite (see §6). Not changed, as asked: GA4 admin settings and the app's UTM parameters (§10.4).
+
+### 15.8 SEO and AI discoverability (task 7)
+
+Checked on all 43 pages: one H1 each (the only exception is a `noindex` essay template), canonical on every page, every indexable page in the sitemap and every sitemap URL exists, nothing `noindex` in the sitemap, `robots.txt` allows everything (AI crawlers included) except PDFs, all JSON-LD parses, author/founder = the Person entity on every article. Every band page links to its session and back (EN and HE). Educational pages (bands, REM, archive) and listening pages (10 Hz, 40 Hz, Sleep) are separate URLs with their own schema (Article vs HowTo/AudioObject). `llms.txt` describes the site as free sessions generated live in the browser, no signup, with honest limits.
+
+Fixed (small, factual): the old sleep name in `llms.txt`, the sessions list, the Delta band link and the social titles; `llms.txt` said only two sessions exist in Hebrew (all three do).
+
+**Recommendations, need your approval (not changed):**
+1. **Homepage title** says "Free Binaural Beats for Calm, Focus & Sleep", but the sleep session is brown noise, not a binaural beat. Suggested: "Free Binaural Beats & Brown Noise for Calm, Focus and Sleep | ECHO.11". A homepage title change can move rankings for a few weeks, so it's your call.
+2. **Homepage structured data** describes the app (echo11.space) as the WebApplication, but not the three in-browser sessions on echo11.app itself. Adding them (as an ItemList of the three session pages, like the sessions hub already has) would tell search engines and AI assistants plainly that the site itself is a free browser-based player.
+3. **WebSite description** could name what's there: "Free binaural beats and brown noise in your browser, and plain-language notes on brainwaves."
+4. The homepage H1 ("The Architecture of Resonance.") is brand, not description. The sentence under it ("Free binaural beats for calm and focus…") does the describing; keep it as the first text after the H1.
+
+### 15.9 Lighthouse, sprint 2 (local)
+
+**Local Lighthouse only** (Lighthouse 12, Chromium headless, Lighthouse's default mobile throttling). This time the local server **compresses files and caches `/assets` like Vercel**, so absolute numbers are closer to real ones than the sprint-1 table (§9), and the two tables should not be compared with each other. **Before** = `main` @ `e742715` (production code), **after** = this branch @ `deebb24`, same machine, alternating runs, medians of 3 mobile / 2 desktop runs. **Vercel preview and production: not measured** (login wall; PageSpeed API quota exceeded).
+
+| Page | Form | Perf before → after | LCP (s) | CLS | TBT (ms) | A11y | BP | SEO |
+|---|---|---|---|---|---|---|---|---|
+| `/` | desktop (2/2 runs) | 100 → 100 | 0.53 → 0.53 | 0.050 → 0.024 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/frequency.html` | desktop (2/2 runs) | 100 → 100 | 0.56 → 0.58 | 0.049 → 0.001 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/` | mobile (3/3 runs) | 99 → 98 | 2.21 → 2.38 | 0.018 → 0.000 | 0 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/bands/alpha.html` | mobile (3/3 runs) | 80 → 95 | 2.85 → 2.93 | 0.301 → 0.005 | 2 → 0 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/frequency.html` | mobile (3/3 runs) | 97 → 97 | 2.55 → 2.55 | 0.026 → 0.005 | 44 → 23 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/he/` | mobile (3/3 runs) | 99 → 99 | 2.13 → 2.22 | 0.000 → 0.000 | 0 → 41 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/he/sheina.html` | mobile (3/3 runs) | 98 → 97 | 2.41 → 2.55 | 0.026 → 0.005 | 9 → 18 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/he/teder-10hz.html` | mobile (3/3 runs) | 72 → 97 | 2.55 → 2.55 | 1.000 → 0.005 | 22 → 59 | 100 → 100 | 96 → 96 | 100 → 100 |
+| `/sleep.html` | mobile (3/3 runs) | 97 → 97 | 2.55 → 2.55 | 0.026 → 0.005 | 70 → 54 | 100 → 100 | 96 → 96 | 100 → 100 |
+
+**Reading it:**
+- **CLS below 0.1 on every page measured.** `/he/teder-10hz.html`: 1.0 → 0.005 (mobile performance 72 → 97). `/bands/alpha.html`: 0.30 → 0.005 (80 → 95). The 0.005 left is the logo moving a hair when the script moves the menu button in.
+- **Mobile performance above 90 on every page measured** (95–99). Accessibility 100 and SEO 100 everywhere, before and after.
+- `/he/teder-10hz.html` "before" was a race: 1 of 3 runs had no big shift (97), 2 of 3 had CLS 1.0 (72). After: 97 in all 3.
+- Best practices 96 everywhere is a **local-only** artifact: the Vercel Analytics script (`/_vercel/insights/script.js`) exists only on Vercel, so it 404s on the local server and Lighthouse logs a console error. Same on both versions.
+- Small differences in LCP (±0.15 s) and TBT (0–60 ms) between runs are noise at this sample size; LCP did not move on the two pages that were fixed.
+
+### 15.10 Tests
+
+| Suite | Checks | Result |
+|---|---|---|
+| `listening-events` (Chromium) | 101 (sprint 1: 54) | pass. New: Recently-played sequence EN/HE (2b), system stops with and without an event (7), consent none/declined/accepted/withdrawn and blocked storage (8) |
+| `hebrew-nav` | 518 | pass |
+| `play-link` (Chromium) | 606 | pass |
+| `aqua-thread` (Chromium) | 328 | pass |
+| Storage-blocked sweep, all 43 pages | 43 | 0 page errors |
+| Viewport sweep: 16 key pages EN/HE × 320/390/768/1440 | 64 page views | no horizontal overflow, no page errors |
+
+Firefox and WebKit runs of `aqua-thread` and `play-link` happen in CI on push.
+
+### 15.11 Remaining issues
+
+- Real-device checks in 15.6 (iPhone, Android: lock, call, headphones).
+- 320 × 568: the banner covers the sliver of the Play button that is visible before scrolling (15.3).
+- Desktop homepage: small font-swap shift (≈ 0.02, 15.5 item 3).
+- Preview and production Lighthouse not measured (login wall, API quota). After the merge, run PageSpeed Insights on the live pages to confirm.
+- Not changed, waiting for separate steps: GA4 admin (§10), cross-domain + UTM removal (§10.4).
