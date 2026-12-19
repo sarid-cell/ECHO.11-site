@@ -1000,6 +1000,11 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 .phead .lbl::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px rgba(95,224,239,.8)}
 html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2}
 @keyframes point{0%,100%{box-shadow:0 0 10px rgba(95,224,239,.8)}50%{box-shadow:0 0 0 7px rgba(95,224,239,0),0 0 18px rgba(95,224,239,.9)}}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0;margin-inline-start:auto;color:var(--w2)}
+.recent b{font-weight:500;color:var(--w1)}
+.recent button{min-height:44px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--aqua);text-decoration:underline;text-underline-offset:5px}
+.recent .rx{width:44px;text-decoration:none;color:var(--w2);font-size:18px;line-height:1}
+.recent button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px;border-radius:4px}
 .inst .next{margin-top:10px;text-align:center}
 .inst .next .deep{justify-content:center}
 .kw{padding:12px 12px 0;font-size:16.5px;line-height:1.5;color:var(--w2);max-width:34em}
@@ -1511,7 +1516,18 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
   <h1 id="home-h1" data-m="rise" style="--d:.15s">The Architecture of Resonance.</h1>
   <p class="hdek" data-m="rise" style="--d:.3s">An exploration of sound, science and human perception.</p>
   <div class="player" id="sessions" data-m="rise" style="--d:.42s">
-   <div class="phead"><p class="lbl">Choose your signal</p></div>
+   <div class="phead"><p class="lbl">Choose your signal</p><p class="recent spec" id="recent" hidden><span>Recently played: <b id="recentN"></b></span><button type="button" id="recentPlay">Play again</button><button type="button" class="rx" id="recentX" aria-label="Forget the recently played session">&times;</button></p></div>
+   <script>
+   /* Recently played: drawn before the first paint (no layout shift), only when this browser remembers a session */
+   (function () {
+    var N = { '10hz': '10 Hz \u00b7 Calm', '40hz': '40 Hz \u00b7 Focus', 'sleep': 'Sleep' }, r = null;
+    try { r = JSON.parse(localStorage.getItem('echo11_recent') || 'null'); } catch (e) {}
+    if (!r || !N[r.k]) return;
+    document.getElementById('recentN').textContent = N[r.k];
+    document.getElementById('recent').hidden = false;
+    window.__echoRecent = r.k;
+   })();
+   </script>
    <p class="kw"><b>Free binaural beats</b> for calm and focus, on headphones. <b>Brown noise</b> for sleep, on any speaker. Generated live in your browser. Press play. No sign-up.</p>
    <div role="group" aria-labelledby="grp-bb">
     <p class="gl spec" id="grp-bb"><span>Binaural beats</span><span aria-hidden="true">&middot;</span><span>Headphones</span></p>
@@ -2047,6 +2063,25 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 demo_playing: wasPlaying, page_language: 'en', page: location.pathname, transport_type: 'beacon' });
         }, true);
         draw();
+
+        /* Recently played (see the script in the hero): Play again presses that
+           session's own play button here; × forgets it. Never plays by itself. */
+        var rec = $('#recent'), RT = { '10hz': 'alpha_binaural', '40hz': 'gamma_binaural', 'sleep': 'brown_noise' };
+        if (rec && !rec.hidden && window.__echoRecent) {
+            var rk = window.__echoRecent;
+            if (typeof gtag === 'function') gtag('event', 'recently_played_shown', { session_type: RT[rk], page_language: 'en' });
+            $('#recentPlay').addEventListener('click', function () {
+                var row = $('.prow.ilisten[data-id="' + rk + '"]');
+                if (typeof gtag === 'function') gtag('event', 'recently_played_click', { session_type: RT[rk], page_language: 'en' });
+                if (row && !row.classList.contains('is-playing')) row.querySelector('.ilisten-btn').click();
+            });
+            $('#recentX').addEventListener('click', function () {
+                try { localStorage.removeItem('echo11_recent'); } catch (e) {}
+                rec.hidden = true;
+                live.textContent = 'Forgotten';
+                var f = $('#sessions .ilisten-btn'); if (f) f.focus();
+            });
+        }
 
         /* Field Notes by email: Substack's form loads only after this click */
         $('#subB').addEventListener('click', function () {

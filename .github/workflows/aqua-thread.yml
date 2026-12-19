@@ -1,5 +1,6 @@
 # Homepage aqua thread (scroll indicator) in three engines, and the
-# Hebrew navigation / hreflang / sitemap consistency check.
+# Hebrew navigation / hreflang / sitemap consistency check, and the
+# listening analytics (tests/listening-events.test.js).
 name: Aqua thread
 
 on:
@@ -12,6 +13,12 @@ on:
       - "he/**"
       - "sitemap.xml"
       - "assets/js/site-header.js"
+      - "assets/js/session.js"
+      - "assets/js/listen-inline.js"
+      - "frequency.html"
+      - "40hz.html"
+      - "sleep.html"
+      - "privacy.html"
       - "tests/**"
       - ".github/workflows/aqua-thread.yml"
   workflow_dispatch: {}
@@ -52,3 +59,4 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node tests/hebrew-nav.test.js
+      - run: node tests/listening-events.test.js
