@@ -1550,6 +1550,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
    (function () {
     var N = { '10hz': '10 \u05d4\u05e8\u05e5 \u00b7 \u05e8\u05d5\u05d2\u05e2', '40hz': '40 \u05d4\u05e8\u05e5 \u00b7 \u05e8\u05d9\u05db\u05d5\u05d6', 'sleep': '\u05e9\u05d9\u05e0\u05d4' }, r = null;
     try { r = JSON.parse(localStorage.getItem('echo11_recent') || 'null'); } catch (e) {}
+    window.__echoRecentN = N;
     if (!r || !N[r.k]) return;
     document.getElementById('recentN').textContent = N[r.k];
     document.getElementById('recent').hidden = false;
@@ -2092,8 +2093,20 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
         /* הושמע לאחרונה: "להשמיע שוב" לוחץ על כפתור הנגינה של אותו סשן כאן; × שוכח אותו. אף פעם לא מנגן לבד */
         var rec = $('#recent'), RT = { '10hz': 'alpha_binaural', '40hz': 'gamma_binaural', 'sleep': 'brown_noise' };
         if (rec && !rec.hidden && window.__echoRecent) {
-            var rk = window.__echoRecent;
+            var rk = window.__echoRecent, RN = window.__echoRecentN || {};
             if (typeof gtag === 'function') gtag('event', 'recently_played_shown', { session_type: RT[rk], page_language: 'he' });
+            /* follow the latest real start (this tab or another), so the label and Play again
+               always name the same session. A first visit stays clean: the line only appears on a later visit. */
+            var follow = function (k) {
+                if (!RT[k] || rec.hidden) return;
+                rk = k;
+                $('#recentN').textContent = RN[k] || k;
+            };
+            window.addEventListener('echo:recent', function (e) { follow(e.detail && e.detail.k); });
+            window.addEventListener('storage', function (e) {
+                if (e.key !== 'echo11_recent') return;
+                try { var r = JSON.parse(e.newValue || 'null'); if (r) follow(r.k); } catch (x) {}
+            });
             $('#recentPlay').addEventListener('click', function () {
                 var row = $('.prow.ilisten[data-id="' + rk + '-he"]');
                 if (typeof gtag === 'function') gtag('event', 'recently_played_click', { session_type: RT[rk], page_language: 'he' });
@@ -2124,7 +2137,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
         });
     })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261221" defer></script>
+    <script src="/assets/js/site-header.js?v=20261222" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->

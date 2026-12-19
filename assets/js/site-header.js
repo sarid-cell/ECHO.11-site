@@ -64,6 +64,8 @@
       var ls = store(), key = baseId(o.id);
       if (!ls || !TYPES[key]) return;
       try { ls.setItem(RECENT, JSON.stringify({ k: key, t: Date.now() })); } catch (e) {}
+      // lets a "Recently played" line on this page follow along without a reload
+      try { window.dispatchEvent(new CustomEvent('echo:recent', { detail: { k: key } })); } catch (e) {}
       // returning listener: only with analytics consent, at most once per calendar day
       if (ls.getItem('echo11_consent') !== 'granted') return;
       var days = [];

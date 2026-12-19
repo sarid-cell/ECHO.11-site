@@ -183,6 +183,43 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     check('return: × hides and forgets', await p.evaluate(() => getComputedStyle(document.getElementById('recent')).display === 'none' && localStorage.getItem('echo11_recent') === null));
     await ctx.close();
   }
+  // ── 2b. Regression (reproduced on the preview, Dec 2026): play 10 Hz, reload,
+  //        play 40 Hz and pause, Play again → it played 10 Hz, and the label
+  //        stayed on 10 Hz until a reload. Run in English and Hebrew.
+  for (const [url, sfx, n10, n40] of [['/', '', '10 Hz · Calm', '40 Hz · Focus'], ['/he/', '-he', '10 הרץ · רוגע', '40 הרץ · ריכוז']]) {
+    const tag = url === '/' ? 'live update (en)' : 'live update (he)';
+    const ctx = await fresh();
+    const p = await open(ctx, url);
+    const label = () => p.evaluate(() => { const r = document.getElementById('recent');
+      return getComputedStyle(r).display === 'none' ? null : document.getElementById('recentN').textContent; });
+    await p.click('.prow[data-id="10hz' + sfx + '"] .ilisten-btn');
+    await wait(1200);
+    await p.click('.prow[data-id="10hz' + sfx + '"] .ilisten-btn'); // pause
+    check(tag + ': first visit stays clean while listening', await label() === null);
+    await p.reload({ waitUntil: 'load' });
+    check(tag + ': after a reload the line names 10 Hz', await label() === n10, await label());
+    await p.click('.prow[data-id="40hz' + sfx + '"] .ilisten-btn');
+    await wait(1200);
+    check(tag + ': the label follows to 40 Hz as soon as it plays, no reload', await label() === n40, await label());
+    await p.click('.prow[data-id="40hz' + sfx + '"] .ilisten-btn'); // pause
+    await wait(200);
+    check(tag + ': nothing is playing before Play again', await p.evaluate(() => document.querySelectorAll('.is-playing').length) === 0);
+    await p.click('#recentPlay');
+    await wait(1200);
+    const playing = await p.evaluate(() => [...document.querySelectorAll('.prow.is-playing')].map(r => r.dataset.id));
+    check(tag + ': Play again plays 40 Hz, not 10 Hz', JSON.stringify(playing) === JSON.stringify(['40hz' + sfx]), JSON.stringify(playing));
+    const ev = await events(p);
+    const click = named(ev, 'recently_played_click').pop();
+    check(tag + ': recently_played_click names 40 Hz', click && click.p.session_type === 'gamma_binaural', click && JSON.stringify(click.p));
+    check(tag + ': a resume through Play again is not a new start',
+      named(ev, 'frequency_start').filter(e => e.p.id === '40hz' + sfx).length === 1);
+    // × forgets, and a later start this visit does not bring the line back
+    await p.click('#recentX');
+    await p.click('.prow[data-id="10hz' + sfx + '"] .ilisten-btn');
+    await wait(1200);
+    check(tag + ': after ×, the line stays hidden this visit', await label() === null);
+    await ctx.close();
+  }
   {
     // no consent → no returning_listener, but Recently played still works locally
     const ctx = await fresh();
