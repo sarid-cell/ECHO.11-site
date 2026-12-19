@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="supports-dark">
+<html lang="en" class="supports-dark pill-nav">
 <head>
     <meta charset="UTF-8">
     <script>
@@ -522,6 +522,7 @@ html.motion .mv-draw:not(.mv-in) path { stroke-dashoffset: 1; }
 @media print { .mv { opacity: 1 !important; transform: none !important; } }
 a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
+<style>/* header capsule geometry, so the bar has its final size at first paint; site-header.js adds the rest */html.pill-nav header{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 12px 0}html.pill-nav{--header-h:76px}html.pill-nav header .header-inner{position:relative;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:.5rem;width:100%;max-width:560px;margin:0 auto;padding:6px;min-height:56px;box-sizing:border-box;border-radius:999px;border:1px solid transparent}html.pill-nav header .logo{justify-self:center;font-size:1rem;letter-spacing:.04em;padding:0 .5rem}html.pill-nav header .header-right{justify-self:end;gap:.35rem}html.pill-nav header .clock,html.pill-nav header .back-link,html.pill-nav header .quiet-toggle,html.pill-nav header .header-nav,html.pill-nav header .lang-toggle{display:none!important}html.pill-nav header .hamburger{justify-self:start;width:44px;height:44px;border-radius:50%;padding:0}@media (max-width:600px){html.pill-nav header .logo{font-size:.92rem;padding:0 .25rem}}</style>
 </head>
     <!-- ════════════════════════════════════════════════════════════
          DRAFT. This page is noindex and is deliberately not linked
