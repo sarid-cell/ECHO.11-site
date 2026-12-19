@@ -193,9 +193,10 @@ function startAudio() {
     const ctx = audioCtx;
     let ctxRan = ctx.state === 'running';
     ctx.onstatechange = () => {
-        if (ctx.state === 'running') { ctxRan = true; if (isPlaying && ctx === audioCtx) confirmStart(); return; }
+        if (ctx.state === 'running') { ctxRan = ctx.echoRan = true; if (isPlaying && ctx === audioCtx) confirmStart(); return; }
         if (ctxRan && isPlaying && ctx === audioCtx && ctx.state !== 'closed') pauseSession('interrupted');
     };
+    if (ctx.state === 'running') ctx.echoRan = true;
     if (ctx.state === 'running') setTimeout(() => { if (isPlaying && ctx === audioCtx) confirmStart(); }, 0);
     else {
         if (ctx.resume) ctx.resume().catch(() => {});
@@ -559,6 +560,20 @@ function pauseSession(reason, errorType) {
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     if (window.EchoAudio) window.EchoAudio.update();
 }
+
+// Back on the page (screen unlocked, back from another tab or app, back/forward
+// cache): a browser can stop the sound while the page is hidden without telling
+// it. Check what is really playing, and show a silent session as paused.
+function reconcilePlayback() {
+    if (!isPlaying || document.visibilityState === 'hidden') return;
+    const silent = FILE_MODE
+        ? !!(mediaEl && mediaEl.paused && !mediaEl.ended)
+        : !!(audioCtx && audioCtx.echoRan && audioCtx.state !== 'running');
+    if (silent) pauseSession('interrupted');
+}
+document.addEventListener('visibilitychange', reconcilePlayback);
+window.addEventListener('pageshow', reconcilePlayback);
+window.addEventListener('focus', reconcilePlayback);
 
 playBtn.addEventListener('click', () => {
     if (!isPlaying) {

@@ -343,6 +343,54 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await ctx.close();
   }
 
+  // ── 7. The system stops the sound (screen lock, a call, headphones, another app) ──
+  // Every AudioContext is kept in window.__ctxs. Taking its onstatechange away
+  // before suspend() plays a browser that stops the sound without an event:
+  // the page must notice on return (visibilitychange / pageshow / focus) and
+  // show a pause, never "Playing" over silence.
+  const keepCtxs = () => {
+    const A = window.AudioContext;
+    window.__ctxs = [];
+    window.AudioContext = window.webkitAudioContext = function (o) { const c = new A(o); window.__ctxs.push(c); return c; };
+    window.AudioContext.prototype = A.prototype;
+  };
+  const back = p => p.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  for (const [label, url, prep, btn, isOn] of [
+    ['session page', '/40hz.html', p => p.evaluate(() => sessionStorage.setItem('echo11_headphone_ack', '1')), '#playBtn',
+      p => p.evaluate(() => document.getElementById('playBtn').classList.contains('playing'))],
+    ['home row', '/', null, '.prow.ilisten[data-id="10hz"] .ilisten-btn',
+      p => p.evaluate(() => document.querySelector('.prow.ilisten[data-id="10hz"]').classList.contains('is-playing'))]
+  ]) {
+    for (const silentEvent of [false, true]) {
+      const ctx = await fresh();
+      await ctx.addInitScript(keepCtxs);
+      const p = await open(ctx, url);
+      if (prep) await prep(p);
+      await p.click(btn);
+      await wait(1200);
+      await back(p); // back from another tab while the sound still runs
+      const kept = await isOn(p);
+      if (!silentEvent) check('system stop (' + label + '): returning while it still plays keeps it playing', kept);
+      await p.evaluate(async quiet => {
+        const c = window.__ctxs.filter(x => x.state === 'running').pop();
+        if (quiet) c.onstatechange = null;
+        await c.suspend();
+      }, silentEvent);
+      await wait(200);
+      if (silentEvent) await back(p);
+      const ev = await events(p);
+      const st = named(ev, 'frequency_stop').pop();
+      check('system stop (' + label + (silentEvent ? ', no event' : '') + '): shown as paused, stop_reason interrupted',
+        !(await isOn(p)) && st && st.p.stop_reason === 'interrupted', JSON.stringify(st && st.p));
+      await ctx.close();
+    }
+  }
+
   check('no page errors', errors.length === 0, errors.join(' | '));
   await browser.close();
   srv.close();

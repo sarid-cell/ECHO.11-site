@@ -321,6 +321,20 @@ for (var i = 0; i < boxes.length; i++) players.push(new Player(boxes[i]));
 window.addEventListener('pagehide', function () {
     players.forEach(function (p) { if (p.playing) p.pause('pagehide'); });
 });
+// back on the page: a browser can stop the sound while the page is hidden
+// without an event; a silent block is shown as paused, never as playing
+function reconcile() {
+    if (document.visibilityState === 'hidden') return;
+    players.forEach(function (p) {
+        if (!p.playing) return;
+        var silent = p.src ? (p.audio && p.audio.paused && !p.audio.ended)
+                           : (p.ctx && p.ran && p.ctx.state !== 'running');
+        if (silent) p.pause('interrupted');
+    });
+}
+document.addEventListener('visibilitychange', reconcile);
+window.addEventListener('pageshow', reconcile);
+window.addEventListener('focus', reconcile);
 
 window.EchoListen = { players: players };
 
