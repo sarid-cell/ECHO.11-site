@@ -6,7 +6,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('consent', 'default', { analytics_storage: (function () { try { return localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -834,8 +834,33 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         </ul>
 
         <h2>Stored in Your Browser</h2>
-        <p>To remember your choices, the site saves a few small items in your browser's storage (localStorage and sessionStorage, not cookies): your theme, your accessibility settings, your cookie choice, your language preference, a count of sessions played today, whether you have seen the headphones note, whether you closed the language suggestion, and the last session you started, so the homepage can offer it again under "Recently played" (the &times; next to it forgets it). They stay on your device and are not sent to us. You can remove them by clearing this site's data in your browser.</p>
-        <p>Only if you pressed Accept on the cookie notice, the site also keeps the dates on which you started a session (dates only, the last 60). When you start one on a new day, Google Analytics receives a single "returning listener" event with the number of days since your last listen. The dates themselves never leave your browser.</p>
+        <p>To remember your choices, the site saves a few small items in your browser's storage (localStorage and sessionStorage, not cookies): your theme, your accessibility settings, your cookie choice, your language preference, a count of sessions played today, whether you have seen the headphones note, whether you closed the language suggestion, the last session you started, so the homepage can offer it again under "Recently played" (the &times; next to it forgets it), and, only on the site owner's own devices, a marker that keeps her visits out of the statistics. They stay on your device and are not sent to us. You can remove them by clearing this site's data in your browser.</p>
+        <p>Only if you pressed Accept on the cookie notice, the site also keeps the dates on which you started a session (dates only, the last 60). When you start one on a new day, Google Analytics receives a single "returning listener" event with the number of days since your last listen. The dates themselves never leave your browser. You can change your choice here at any time: turning analytics off also deletes these dates and the Google Analytics cookies.</p>
+        <style>.consent-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:1.25rem 0 0;padding:.9rem 1rem;border:1px solid var(--border);border-radius:14px}.consent-ctl p{margin:0;flex:1 1 16rem}.consent-ctl button{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:500;cursor:pointer}.consent-ctl button:focus-visible{outline:2px solid var(--aqua,#2DD4F0);outline-offset:2px}</style>
+        <div class="consent-ctl" id="consentCtl" hidden><p id="consentState" aria-live="polite"></p><button type="button" id="consentToggle"></button></div>
+        <script>
+        // change the cookie choice later: Decline also forgets the listen dates and removes Google Analytics cookies
+        (function () {
+            var box = document.getElementById('consentCtl'), out = document.getElementById('consentState'), btn = document.getElementById('consentToggle');
+            function get() { try { return localStorage.getItem('echo11_consent'); } catch (e) { return null; } }
+            function render() { var on = get() === 'granted'; out.textContent = on ? T.on : T.off; btn.textContent = on ? T.turnOff : T.turnOn; }
+            var T = { on: 'Analytics cookies are on for this browser.', off: 'Analytics cookies are off for this browser.', turnOff: 'Turn off analytics', turnOn: 'Allow analytics' };
+            box.hidden = false; render();
+            btn.addEventListener('click', function () {
+                var on = get() === 'granted';
+                try { localStorage.setItem('echo11_consent', on ? 'denied' : 'granted'); if (on) localStorage.removeItem('echo11_listen_days'); } catch (e) {}
+                if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: on ? 'denied' : 'granted' });
+                if (on) document.cookie.split(';').forEach(function (c) {
+                    var n = c.split('=')[0].trim();
+                    if (n === '_ga' || n.indexOf('_ga_') === 0) ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+                        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+                    });
+                });
+                var b = document.getElementById('cookieConsent'); if (b) b.style.display = 'none';
+                render();
+            });
+        })();
+    </script>
 
         <h2>How We Use Information</h2>
         <ul>
@@ -933,7 +958,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         const a11yMenu = document.getElementById('a11yMenu');
         const a11yBtns = document.querySelectorAll('.a11y-btn');
         const a11yReset = document.getElementById('a11yReset');
-        const savedA11y = JSON.parse(localStorage.getItem('a11y') || '{}');
+        const savedA11y = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
         Object.keys(savedA11y).forEach(mode => { if (savedA11y[mode]) document.body.classList.add(mode); });
         a11yBtns.forEach(btn => { if (document.body.classList.contains(btn.dataset.mode)) btn.classList.add('active'); });
         a11yToggle.addEventListener('click', () => a11yMenu.classList.toggle('active'));
@@ -942,14 +967,14 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             btn.addEventListener('click', () => {
                 document.body.classList.toggle(btn.dataset.mode);
                 btn.classList.toggle('active');
-                const current = JSON.parse(localStorage.getItem('a11y') || '{}');
+                const current = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
                 current[btn.dataset.mode] = document.body.classList.contains(btn.dataset.mode);
-                localStorage.setItem('a11y', JSON.stringify(current));
+                try { localStorage.setItem('a11y', JSON.stringify(current)); } catch (e) {}
             });
         });
         a11yReset.addEventListener('click', () => {
             a11yBtns.forEach(btn => { document.body.classList.remove(btn.dataset.mode); btn.classList.remove('active'); });
-            localStorage.removeItem('a11y');
+            try { localStorage.removeItem('a11y'); } catch (e) {}
         });
     </script>
 

@@ -577,7 +577,7 @@ window.addEventListener('focus', reconcilePlayback);
 
 playBtn.addEventListener('click', () => {
     if (!isPlaying) {
-        if (!cfg.headphones || sessionStorage.getItem('echo11_headphone_ack')) {
+        if (!cfg.headphones || hasAck()) {
             beginSession();
         } else {
             ev('gate_shown', evDims());
@@ -599,7 +599,7 @@ playBtn.addEventListener('click', () => {
 // plays" — this is what a real music/podcast app does too).
 if ('mediaSession' in navigator) {
     navigator.mediaSession.setActionHandler('play', () => {
-        if (!isPlaying && (!cfg.headphones || sessionStorage.getItem('echo11_headphone_ack'))) beginSession();
+        if (!isPlaying && (!cfg.headphones || hasAck())) beginSession();
     });
     navigator.mediaSession.setActionHandler('pause', () => {
         if (!isPlaying) return;
@@ -668,11 +668,17 @@ function closeModal(modal) {
     if (lastFocusedEl) lastFocusedEl.focus();
 }
 
+// the headphone note is shown once per tab; with storage blocked (strict
+// privacy settings) it is remembered for this page only, and Play still works
+let ackHere = false;
+function hasAck() { if (ackHere) return true; try { return !!sessionStorage.getItem('echo11_headphone_ack'); } catch (e) { return false; } }
+function saveAck() { ackHere = true; try { sessionStorage.setItem('echo11_headphone_ack', '1'); } catch (e) {} }
+
 // single tap: the gate acknowledges and starts the session in one press
 // (a session without the headphone check has no gate in its markup)
 const headphoneConfirm = document.getElementById('headphoneConfirm');
 if (headphoneConfirm) headphoneConfirm.addEventListener('click', () => {
-    sessionStorage.setItem('echo11_headphone_ack', '1');
+    saveAck();
     ev('gate_confirmed', evDims());
     closeModal(headphoneModal);
     beginSession();
@@ -681,7 +687,7 @@ if (headphoneConfirm) headphoneConfirm.addEventListener('click', () => {
 // The modal already says the beat needs stereo; this just never blocks anyone.
 const headphoneSkip = document.getElementById('headphoneSkip');
 if (headphoneSkip) headphoneSkip.addEventListener('click', () => {
-    sessionStorage.setItem('echo11_headphone_ack', '1');
+    saveAck();
     ev('gate_skipped', evDims());
     closeModal(headphoneModal);
     beginSession();
@@ -706,14 +712,14 @@ document.addEventListener('keydown', e => {
 // ── SESSIONS COUNTER ──
 const TODAY = new Date().toISOString().split('T')[0];
 
+function readFreq() { try { return JSON.parse(localStorage.getItem('echo11_freq') || '{}') || {}; } catch (e) { return {}; } }
 function localCount() {
-    const d = JSON.parse(localStorage.getItem('echo11_freq')||'{}');
-    return d[TODAY] || 0;
+    return readFreq()[TODAY] || 0;
 }
 function localIncrement() {
-    const d = JSON.parse(localStorage.getItem('echo11_freq')||'{}');
+    const d = readFreq();
     d[TODAY] = (d[TODAY]||0) + 1;
-    localStorage.setItem('echo11_freq', JSON.stringify(d));
+    try { localStorage.setItem('echo11_freq', JSON.stringify(d)); } catch (e) {}
     return d[TODAY];
 }
 

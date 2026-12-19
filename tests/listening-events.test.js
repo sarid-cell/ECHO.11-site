@@ -391,6 +391,95 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     }
   }
 
+  // ── 8. Consent: none given, declined, withdrawn later, storage blocked ──
+  const consentDefault = p => p.evaluate(() => { const c = (window.dataLayer || []).find(a => a && a[0] === 'consent' && a[1] === 'default'); return c && c[2].analytics_storage; });
+  const keys = p => p.evaluate(() => Object.keys(localStorage).sort());
+  for (const choice of [null, 'denied']) {
+    const tag = choice ? 'declined' : 'no choice yet';
+    const ctx = await fresh();
+    const p = await open(ctx, '/');
+    if (choice) await p.click('#cookieDecline');
+    await p.click('.prow[data-id="10hz"] .ilisten-btn');
+    await wait(1200);
+    await p.reload({ waitUntil: 'load' });
+    await p.click('.prow[data-id="40hz"] .ilisten-btn');
+    await wait(1200);
+    const ev = await events(p);
+    check('consent ' + tag + ': analytics storage stays denied', await consentDefault(p) === 'denied');
+    check('consent ' + tag + ': no returning_listener', named(ev, 'returning_listener').length === 0);
+    const k = await keys(p);
+    check('consent ' + tag + ': no listen dates kept', k.indexOf('echo11_listen_days') === -1, JSON.stringify(k));
+    check('consent ' + tag + ': only the items the privacy policy lists are stored',
+      k.every(x => ['echo11_consent', 'echo11_recent', 'echo11_freq', 'echo11_theme', 'a11y', 'echo11_lang'].indexOf(x) !== -1), JSON.stringify(k));
+    await ctx.close();
+  }
+  {
+    // accepted, two listen days, then withdrawn on the privacy page
+    const ctx = await fresh();
+    await ctx.addInitScript(() => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('echo11_consent', 'granted');
+      localStorage.setItem('echo11_listen_days', JSON.stringify(['2026-01-01']));
+    });
+    const p = await open(ctx, '/');
+    check('consent accepted: analytics storage granted from the first line', await consentDefault(p) === 'granted');
+    await p.click('.prow[data-id="10hz"] .ilisten-btn');
+    await wait(1200);
+    check('consent accepted: a new day sends returning_listener', named(await events(p), 'returning_listener').length === 1);
+    for (const [url, onText] of [['/privacy.html', 'Turn off analytics'], ['/he/pratiut.html', 'לכבות את המדידה']]) {
+      await p.evaluate(() => localStorage.setItem('echo11_consent', 'granted'));
+      await p.goto(base + url, { waitUntil: 'load' });
+      await p.evaluate(() => { document.cookie = '_ga=GA1.1.1.1; path=/'; document.cookie = '_ga_TP9YRD6TN8=GS1; path=/'; });
+      const t = await p.textContent('#consentToggle');
+      check('withdraw (' + url + '): the control shows the current choice', t === onText, t);
+      await p.click('#consentToggle');
+      const after = await p.evaluate(() => ({ c: localStorage.getItem('echo11_consent'), d: localStorage.getItem('echo11_listen_days'), ck: document.cookie,
+        upd: (window.dataLayer || []).filter(a => a && a[0] === 'consent' && a[1] === 'update').pop() }));
+      check('withdraw (' + url + '): choice saved as declined, listen dates and _ga cookies removed, GA told',
+        after.c === 'denied' && after.d === null && !/_ga/.test(after.ck) && after.upd && after.upd[2].analytics_storage === 'denied', JSON.stringify(after));
+    }
+    await p.goto(base + '/', { waitUntil: 'load' });
+    await p.evaluate(() => localStorage.setItem('echo11_listen_days', JSON.stringify(['2026-01-01'])));
+    await p.click('.prow[data-id="40hz"] .ilisten-btn');
+    await wait(1200);
+    check('withdrawn: no returning_listener afterwards', named(await events(p), 'returning_listener').length === 0);
+    check('withdrawn: analytics storage denied on the next page', await consentDefault(p) === 'denied');
+    await ctx.close();
+  }
+  {
+    // strict privacy settings: localStorage and sessionStorage throw on access
+    const ctx = await fresh();
+    await ctx.addInitScript(() => {
+      const no = () => { throw new DOMException('The operation is insecure.', 'SecurityError'); };
+      Object.defineProperty(window, 'localStorage', { get: no, configurable: true });
+      Object.defineProperty(window, 'sessionStorage', { get: no, configurable: true });
+    });
+    const errs = [];
+    for (const [url, btn] of [['/', '.prow[data-id="10hz"] .ilisten-btn'], ['/he/', '.prow[data-id="10hz-he"] .ilisten-btn'], ['/frequency.html', '#playBtn'], ['/privacy.html', null]]) {
+      const p = await ctx.newPage();
+      p.on('pageerror', e => errs.push(url + ': ' + e.message));
+      await p.goto(base + url, { waitUntil: 'load' });
+      if (url === '/') {
+        check('storage blocked: the consent line still runs (denied) and GA is configured',
+          await consentDefault(p) === 'denied' && await p.evaluate(() => (window.dataLayer || []).some(a => a && a[0] === 'config')));
+        await p.click('#cookieAccept');
+        check('storage blocked: Accept still closes the banner', await p.evaluate(() => document.getElementById('cookieConsent').style.display === 'none'));
+      }
+      if (btn) {
+        await p.click(btn);
+        if (url === '/frequency.html') { await wait(300); if (await p.isVisible('#headphoneConfirm')) await p.click('#headphoneConfirm'); }
+        await wait(1200);
+        const ev = await events(p);
+        check('storage blocked (' + url + '): the sound starts', named(ev, 'frequency_start').length === 1, JSON.stringify(ev.map(e => e.name)));
+        check('storage blocked (' + url + '): no returning_listener', named(ev, 'returning_listener').length === 0);
+      }
+      await p.close();
+    }
+    check('storage blocked: no page errors', errs.length === 0, errs.join(' | '));
+    await ctx.close();
+  }
+
   check('no page errors', errors.length === 0, errors.join(' | '));
   await browser.close();
   srv.close();

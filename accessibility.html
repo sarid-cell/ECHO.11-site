@@ -6,7 +6,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('consent', 'default', { analytics_storage: (function () { try { return localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -935,7 +935,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         const a11yMenu = document.getElementById('a11yMenu');
         const a11yBtns = document.querySelectorAll('.a11y-btn');
         const a11yReset = document.getElementById('a11yReset');
-        const savedA11y = JSON.parse(localStorage.getItem('a11y') || '{}');
+        const savedA11y = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
         Object.keys(savedA11y).forEach(mode => { if (savedA11y[mode]) document.body.classList.add(mode); });
         a11yBtns.forEach(btn => { if (document.body.classList.contains(btn.dataset.mode)) btn.classList.add('active'); });
         a11yToggle.addEventListener('click', () => a11yMenu.classList.toggle('active'));
@@ -944,14 +944,14 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             btn.addEventListener('click', () => {
                 document.body.classList.toggle(btn.dataset.mode);
                 btn.classList.toggle('active');
-                const current = JSON.parse(localStorage.getItem('a11y') || '{}');
+                const current = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
                 current[btn.dataset.mode] = document.body.classList.contains(btn.dataset.mode);
-                localStorage.setItem('a11y', JSON.stringify(current));
+                try { localStorage.setItem('a11y', JSON.stringify(current)); } catch (e) {}
             });
         });
         a11yReset.addEventListener('click', () => {
             a11yBtns.forEach(btn => { document.body.classList.remove(btn.dataset.mode); btn.classList.remove('active'); });
-            localStorage.removeItem('a11y');
+            try { localStorage.removeItem('a11y'); } catch (e) {}
         });
     </script>
 
