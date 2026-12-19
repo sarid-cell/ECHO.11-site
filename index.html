@@ -1000,6 +1000,8 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 .phead .lbl::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px rgba(95,224,239,.8)}
 html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2}
 @keyframes point{0%,100%{box-shadow:0 0 10px rgba(95,224,239,.8)}50%{box-shadow:0 0 0 7px rgba(95,224,239,0),0 0 18px rgba(95,224,239,.9)}}
+.inst .next{margin-top:10px;text-align:center}
+.inst .next .deep{justify-content:center}
 .kw{padding:12px 12px 0;font-size:16.5px;line-height:1.5;color:var(--w2);max-width:34em}
 .kw b{color:var(--w1);font-weight:500}
 .gl{display:flex;gap:10px;padding:14px 12px 2px;color:var(--w2)}
@@ -1573,6 +1575,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
    <div class="slide"><span aria-hidden="true">1 Hz</span><input class="rng" id="beat" type="range" min="1" max="40" step="0.5" value="10" aria-label="Beat frequency" aria-valuetext="10 hertz, alpha band"><span aria-hidden="true">40 Hz</span></div>
    <p class="bandline" id="bl" aria-live="polite"><b>Alpha</b><span>8&ndash;13 Hz &middot; on an EEG, strongest awake, calm, eyes closed.</span><a class="deep" href="/bands/alpha.html">Alpha, in depth &rarr;</a></p>
    <button type="button" class="hear" id="hear" aria-pressed="false"><span class="c" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span><span id="hearT">Hear it &middot; on headphones</span></button>
+   <p class="next" id="nextS"><a class="deep" href="/frequency.html" data-band="alpha" data-dest="10hz">Continue with the 11-minute Alpha session &rarr;</a></p>
   </div>
   <div class="facts" data-m="rise">
    <ul class="ev">
@@ -1945,6 +1948,16 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             { n: 'Beta', lo: 13, hi: 30, seen: 'common when alert and thinking', href: '/bands/beta.html' },
             { n: 'Gamma', lo: 30, hi: 100, seen: 'linked in studies to attention', href: '/bands/gamma.html' }
         ];
+        /* where each band leads next: its full session where one exists. Sleep is
+           brown noise, not a delta beat, and the link says so; theta and beta
+           have no session of their own, so they lead to the three that exist. */
+        var NEXT = {
+            Delta: { href: '/sleep.html', dest: 'sleep', t: 'For sleep: 30 minutes of brown noise' },
+            Theta: { href: '/frequencies.html', dest: 'sessions_hub', t: 'Listen to the three full sessions' },
+            Alpha: { href: '/frequency.html', dest: '10hz', t: 'Continue with the 11-minute Alpha session' },
+            Beta: { href: '/frequencies.html', dest: 'sessions_hub', t: 'Listen to the three full sessions' },
+            Gamma: { href: '/40hz.html', dest: '40hz', t: 'Start an 11-minute Focus session' }
+        };
         var beat = $('#beat');
         function bandOf(f) { for (var i = 0; i < BANDS.length; i++) if (f >= BANDS[i].lo && f < BANDS[i].hi) return BANDS[i]; return BANDS[4]; }
         function path(id, fn, n) {
@@ -1962,6 +1975,9 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             beat.setAttribute('aria-valuetext', b + ' hertz, ' + band.n.toLowerCase() + ' band');
             $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.textContent === band.n)); });
             $('#bl').innerHTML = '<b>' + band.n + '</b><span>' + band.lo + '–' + band.hi + ' Hz · on an EEG, ' + band.seen + '.</span><a class="deep" href="' + band.href + '">' + band.n + ', in depth →</a>';
+            var nx = NEXT[band.n], na = $('#nextS a');
+            na.href = nx.href; na.textContent = nx.t + ' →';
+            na.setAttribute('data-band', band.n.toLowerCase()); na.setAttribute('data-dest', nx.dest);
             if (demo) { demo.r.frequency.setTargetAtTime(200 + b, demoCtx.currentTime, 0.05); demoOwner.name = b + ' Hz demo'; $('#hearT').textContent = 'Stop · ' + b + ' Hz'; if (window.EchoAudio) window.EchoAudio.update(); }
         }
         beat.addEventListener('input', draw);
@@ -2018,6 +2034,18 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             startDemo();
         });
         addEventListener('pagehide', stopDemo);
+        /* demo → full session: stop the demo first (so the link opens here, not in
+           a new tab beside a playing demo), then go; the session page keeps its
+           own headphone check and never plays before its own Play press */
+        window.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('#nextS a');
+            if (!a) return;
+            var wasPlaying = !!demo;
+            stopDemo();
+            if (typeof gtag === 'function') gtag('event', 'demo_to_session_click', {
+                band: a.getAttribute('data-band'), frequency_hz: +beat.value, destination: a.getAttribute('data-dest'),
+                demo_playing: wasPlaying, page_language: 'en', page: location.pathname, transport_type: 'beacon' });
+        }, true);
         draw();
 
         /* Field Notes by email: Substack's form loads only after this click */

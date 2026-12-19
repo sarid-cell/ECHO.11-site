@@ -1002,6 +1002,8 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 .phead .lbl::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px rgba(95,224,239,.8)}
 html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2}
 @keyframes point{0%,100%{box-shadow:0 0 10px rgba(95,224,239,.8)}50%{box-shadow:0 0 0 7px rgba(95,224,239,0),0 0 18px rgba(95,224,239,.9)}}
+.inst .next{margin-top:10px;text-align:center}
+.inst .next .deep{justify-content:center}
 .kw{padding:12px 12px 0;font-size:16.5px;line-height:1.5;color:var(--w2);max-width:34em}
 .kw b{color:var(--w1);font-weight:500}
 .gl{display:flex;gap:10px;padding:14px 12px 2px;color:var(--w2)}
@@ -1600,6 +1602,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
    <div class="slide"><span aria-hidden="true">1 הרץ</span><input class="rng" id="beat" type="range" min="1" max="40" step="0.5" value="10" aria-label="תדר הפעימה" aria-valuetext="10 הרץ, תחום אלפא"><span aria-hidden="true">40 הרץ</span></div>
    <p class="bandline" id="bl" aria-live="polite"><b>אלפא</b><span><span dir="ltr">8&ndash;13</span> הרץ &middot; ב-EEG, הכי בולט בערות רגועה ובעיניים עצומות.</span><a class="deep" href="/he/alpha-waves.html">אלפא, לעומק &larr;</a></p>
    <button type="button" class="hear" id="hear" aria-pressed="false"><span class="c" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span><span id="hearT">להאזין &middot; באוזניות</span></button>
+   <p class="next" id="nextS"><a class="deep" href="/he/teder-10hz.html" data-band="alpha" data-dest="10hz">להמשיך לסשן אלפא של 11 דקות &larr;</a></p>
   </div>
   <div class="facts" data-m="rise">
    <ul class="ev">
@@ -1971,6 +1974,15 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
             { k: 'Beta', n: 'בטא', lo: 13, hi: 30, seen: 'נפוץ בערנות ובחשיבה', href: '/he/beta-waves.html' },
             { k: 'Gamma', n: 'גמא', lo: 30, hi: 100, seen: 'קשור במחקרים לקשב', href: '/he/gamma-waves.html' }
         ];
+        /* לאן כל תחום ממשיך: לסשן המלא שלו, אם יש. השינה היא רעש חום ולא ביט דלתא,
+           והקישור אומר את זה; לתטא ולבטא אין סשן משלהם, אז הם מובילים לשלושת הסשנים */
+        var NEXT = {
+            Delta: { href: '/he/sheina.html', dest: 'sleep', t: 'לשינה: 30 דקות של רעש חום' },
+            Theta: { href: '/he/tedarim.html', dest: 'sessions_hub', t: 'לשלושת הסשנים המלאים' },
+            Alpha: { href: '/he/teder-10hz.html', dest: '10hz', t: 'להמשיך לסשן אלפא של 11 דקות' },
+            Beta: { href: '/he/tedarim.html', dest: 'sessions_hub', t: 'לשלושת הסשנים המלאים' },
+            Gamma: { href: '/he/teder-40hz.html', dest: '40hz', t: 'להתחיל סשן ריכוז של 11 דקות' }
+        };
         var beat = $('#beat');
         function bandOf(f) { for (var i = 0; i < BANDS.length; i++) if (f >= BANDS[i].lo && f < BANDS[i].hi) return BANDS[i]; return BANDS[4]; }
         function path(id, fn, n) {
@@ -1988,6 +2000,9 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
             beat.setAttribute('aria-valuetext', b + ' הרץ, תחום ' + band.n);
             $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.textContent === band.n)); });
             $('#bl').innerHTML = '<b>' + band.n + '</b><span><span dir="ltr">' + band.lo + '–' + band.hi + '</span>' + ' הרץ · ב-EEG, ' + band.seen + '.</span><a class="deep" href="' + band.href + '">' + band.n + ', לעומק ←</a>';
+            var nx = NEXT[band.k], na = $('#nextS a');
+            na.href = nx.href; na.textContent = nx.t + ' ←';
+            na.setAttribute('data-band', band.k.toLowerCase()); na.setAttribute('data-dest', nx.dest);
             if (demo) { demo.r.frequency.setTargetAtTime(200 + b, demoCtx.currentTime, 0.05); demoOwner.name = b + ' הרץ · הדגמה'; $('#hearT').textContent = 'עצירה · ' + b + ' הרץ'; if (window.EchoAudio) window.EchoAudio.update(); }
         }
         beat.addEventListener('input', draw);
@@ -2044,6 +2059,17 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
             startDemo();
         });
         addEventListener('pagehide', stopDemo);
+        /* מההדגמה לסשן המלא: קודם עוצרים את ההדגמה (כדי שהקישור ייפתח כאן ולא בלשונית
+           חדשה), ואז עוברים. עמוד הסשן שומר על בדיקת האוזניות שלו ולא מנגן לפני לחיצה */
+        window.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('#nextS a');
+            if (!a) return;
+            var wasPlaying = !!demo;
+            stopDemo();
+            if (typeof gtag === 'function') gtag('event', 'demo_to_session_click', {
+                band: a.getAttribute('data-band'), frequency_hz: +beat.value, destination: a.getAttribute('data-dest'),
+                demo_playing: wasPlaying, page_language: 'he', page: location.pathname, transport_type: 'beacon' });
+        }, true);
         draw();
 
         /* Field Notes by email: Substack's form loads only after this click */
