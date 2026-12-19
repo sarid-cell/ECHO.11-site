@@ -18,9 +18,16 @@
      playing). Remembers it as "Recently played" (this browser only) and, when
      analytics cookies were accepted, reports a returning_listener once per new
      calendar day.
-   EchoTrack.recent() / EchoTrack.forget(): read or clear that memory. ── */
+   EchoTrack.recent() / EchoTrack.forget(): read or clear that memory.
+
+   Preview and local copies never load GA (see the <head> snippet), so on any
+   host other than echo11.app every event is also printed to the console and
+   kept in window.__echoEvents. Add ?events=1 to the URL to see them on screen,
+   which is how to check the event sequence on a real phone. Nothing reaches GA
+   from there. ── */
 (function () {
   'use strict';
+  var PROD = /(^|\.)echo11\.app$/.test(location.hostname);
   var LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var TYPES = { '10hz': 'alpha_binaural', '40hz': 'gamma_binaural', 'sleep': 'brown_noise' };
   var REASONS = { pause: 'manual_pause', other: 'session_switch', other_tab: 'session_switch',
@@ -80,6 +87,39 @@
     forget: function () { var ls = store(); if (ls) try { ls.removeItem(RECENT); } catch (e) {} }
   };
 
+  if (PROD) return;
+  /* preview / local: show what would have been sent */
+  var log = window.__echoEvents = window.__echoEvents || [];
+  var panel = null, show = /[?&]events=1\b/.test(location.search);
+  function paint() {
+    if (!show) return;
+    if (!panel) {
+      panel = document.createElement('ol');
+      panel.setAttribute('aria-label', 'Analytics events (preview only)');
+      panel.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:100000;max-height:38vh;overflow:auto;margin:0;' +
+        'padding:8px 8px 8px 28px;background:rgba(10,12,14,.92);color:#bff3fb;font:11px/1.45 ui-monospace,monospace;border-radius:8px;direction:ltr;text-align:left';
+      (document.body || document.documentElement).appendChild(panel);
+    }
+    panel.innerHTML = log.slice(-12).map(function (e) {
+      return '<li><b>' + e.name + '</b> ' + JSON.stringify(e.params).replace(/</g, '&lt;') + '</li>';
+    }).join('');
+    panel.scrollTop = panel.scrollHeight;
+  }
+  function record(args) {
+    if (!args || args[0] !== 'event') return;
+    var e = { name: args[1], params: args[2] || {}, t: Math.round(performance.now()) };
+    log.push(e);
+    try { console.info('[GA preview · not sent]', e.name, e.params); } catch (x) {}
+    paint();
+  }
+  var dl = window.dataLayer = window.dataLayer || [];
+  for (var i = 0; i < dl.length; i++) record(dl[i]);
+  var push = dl.push;
+  dl.push = function () {
+    for (var j = 0; j < arguments.length; j++) record(arguments[j]);
+    return push.apply(dl, arguments);
+  };
+  if (show && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
 })();
 
 (function () {
