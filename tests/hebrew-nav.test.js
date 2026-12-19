@@ -69,6 +69,28 @@ for (const [u, p] of Object.entries(pages)) {
   check(u + ': has a Hebrew twin', !!p.alt.he && p.alt.he !== SITE + u, JSON.stringify(p.alt));
 }
 
+// 1d. a language link (<a hreflang="x">) really goes to a page in that
+// language. Regression: Hebrew "English" links pointed back to the same
+// Hebrew page, so the switch went nowhere and was still counted (and
+// remembered) as a switch to English.
+const pageAt = href => {
+  let local = href.replace(SITE, '').split('#')[0].split('?')[0];
+  if (!local.startsWith('/')) return null;
+  local = local.replace(/\.html$/, '').replace(/\/index$/, '/');
+  return Object.entries(pages).find(([u]) => u.replace(/\.html$/, '') === local);
+};
+for (const [u, p] of Object.entries(pages)) {
+  const body = p.s.slice(p.s.indexOf('</head>'));
+  for (const m of body.matchAll(/<a\b([^>]*)>/g)) {
+    const hl = (m[1].match(/hreflang="([a-z]+)/) || [])[1];
+    const h = (m[1].match(/href="([^"]*)"/) || [])[1];
+    if (!hl || !h || h.includes("'")) continue;
+    const t = pageAt(h);
+    if (!t) continue;
+    check(u + ': hreflang="' + hl + '" link goes to a page in that language', t[1].lang.slice(0, 2) === hl, h + ' is ' + t[1].lang);
+  }
+}
+
 // 2. canonicals and reciprocal hreflang
 for (const [u, p] of Object.entries(pages)) {
   if (p.noindex) continue;
