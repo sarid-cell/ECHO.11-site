@@ -76,7 +76,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   {
     const ctx = await fresh();
     const p = await open(ctx, '/');
-    check('home: no Recently played on a first visit', await p.evaluate(() => document.getElementById('recent').hidden));
+    // what is on screen, not just the attribute: a display rule once overrode [hidden]
+    check('home: no Recently played on a first visit', await p.evaluate(() => {
+      const r = document.getElementById('recent'); return r.hidden && getComputedStyle(r).display === 'none' && r.getBoundingClientRect().height === 0; }));
     await shorten(p, '10hz', 0.08); // 4.8 s
     await p.click('.prow[data-id="10hz"] .ilisten-btn');
     await wait(6500);
@@ -178,7 +180,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     check('return: returning_listener counts the days', rl[0] && rl[0].p.days_since_last_listen === 2 && rl[0].p.listen_days === 2, rl[0] && JSON.stringify(rl[0].p));
     // forget
     await p.click('#recentX');
-    check('return: × hides and forgets', await p.evaluate(() => document.getElementById('recent').hidden && localStorage.getItem('echo11_recent') === null));
+    check('return: × hides and forgets', await p.evaluate(() => getComputedStyle(document.getElementById('recent')).display === 'none' && localStorage.getItem('echo11_recent') === null));
     await ctx.close();
   }
   {
@@ -201,6 +203,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const ctx = await fresh();
     await ctx.addInitScript(() => localStorage.setItem('echo11_recent', JSON.stringify({ k: '40hz', t: 1 })));
     const p = await open(ctx, '/he/');
+    check('he: Recently played visible', await p.evaluate(() => document.getElementById('recent').getBoundingClientRect().height > 0));
     check('he: Recently played in Hebrew', await p.evaluate(() => document.getElementById('recentN').textContent === '40 הרץ · ריכוז' && /להשמיע שוב/.test(document.getElementById('recentPlay').textContent)));
     await p.click('#recentPlay');
     await wait(1200);
