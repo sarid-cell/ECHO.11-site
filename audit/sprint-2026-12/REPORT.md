@@ -455,3 +455,51 @@ Only `<head>` metadata and structured data changed on `/` and `/he/` (plus the s
 **Kept on purpose:** "Decoding the Algorithm of Human Resilience" is still the subtitle of the book on `book.html` and `he/hasefer.html`: that is the book's real title, not a site tagline. The "researcher of human resilience" sentence on `about.html` is visible story text and was not part of this request.
 
 **Not changed:** the H1 and subtitle, the player copy, `og:image` and its alt text, canonical, hreflang, sitemap, `vercel.json`, echo11.space. No medical or scientific claim added.
+
+### 15.13 Hebrew homepage hero: image flip and fade (20 Dec)
+
+**What you saw (1363 × 936, Hebrew):** a hard vertical edge where the astronaut image ends, the astronaut facing away from the text, and the player's durations, wave names and arrows sitting on the bright part of the image.
+
+**Root cause: two rules fighting over one CSS property.**
+- On Hebrew desktop (≥ 761 px), the image is mirrored with `transform: scaleX(-1)`, so the astronaut faces the right-hand text and the fade mask (`linear-gradient(to right, transparent → opaque)`) flips with it to the text side.
+- The "dawn" entrance animation also uses `transform` (`scale(1.035)` → `none`). It keeps its end state (`animation-fill-mode: both`), and its first-screen rule `[data-first] [data-m=dawn]{transform:none}` is more specific than the Hebrew rule. Either one alone cancels the flip.
+- Result: the computed transform was the identity matrix at every desktop width (measured). The image wasn't mirrored, so the fade sat on the outer screen edge instead of toward the text. That produced the hard edge at x = 818 (60 % of 1363) and put the bright side of the image under the player.
+- This was already live: it came with the Hebrew launch (#88), not this sprint.
+
+What I checked and ruled out:
+- RTL alignment, player width and position: already exact mirrors of English (player 600 px, the same 57–90 px into the image area at 1280–1363).
+- Gradient direction: the 264° background is the correct mirror of the English 96°.
+- Mask direction: correct once the flip applies.
+
+**Fix: one line in `he/index.html`.** The flip now uses the independent `scale` property (`scale: -1 1`) instead of `transform`. The entrance animation and the scroll transition keep animating `transform` as before, and the two now combine instead of overriding each other. No new rule, no workaround, nothing else touched.
+
+**Verified (Chromium, local):**
+- **Flip holds at every frame.** The dawn animation still runs (1.035 → 1 over 2.2 s) and the flip holds throughout, during the scroll-out transition, and with reduced motion (no animation, flip on).
+- **Pixel comparison, before vs after:**
+  - English: identical at all 9 widths.
+  - Hebrew at 320 / 375 / 390: identical (phones use the stacked layout with a bottom fade, as before).
+  - Hebrew from 768 px up: only the hero image changed (now mirrored with the soft fade).
+- **No horizontal overflow, no page errors** at 320, 375, 390, 768, 1024, 1280, 1363, 1440 and 1920, in English and Hebrew.
+- **Label contrast** (durations and wave names, text colour vs the median background behind each label):
+
+| Width | Hebrew before | Hebrew after | English |
+|---|---|---|---|
+| 768 | 2.8 / 2.1 / 4.7 | 4.8 / 4.4 / 4.7 | 5.2 / 5.1 / 5.2 |
+| 1024 | 1.5 / 1.4 / 1.7 | 3.3 / 3.1 / 3.6 | 4.0 / 3.9 / 4.5 |
+| 1280 | 1.0 / 1.8 / 1.2 | 3.1 / 3.0 / 3.3 | 3.7 / 3.6 / 4.1 |
+| 1363 | 1.0 / 1.7 / 1.3 | 4.2 / 4.0 / 4.4 | 4.9 / 4.8 / 4.9 |
+| 1440 | 5.2 / 4.9 / 5.0 | 5.2 / 4.9 / 5.0 | 5.4 / 5.2 / 5.3 |
+| 1920 | 7.0 | 7.0 | 7.0 |
+
+The small gap between Hebrew-after and English is the shorter Hebrew words: same position, size and colour, but a narrower box that doesn't reach as far into the dark area. The worst single pixel behind the labels is equal in both languages (2.00 vs 2.03 at 1363).
+
+**Honest limit (both languages, unchanged design):** at 1024–1363 px the outer end of each player row (the duration label and arrow) overlaps the start of the image fade in **English too**. Small-text contrast there is about 3–4.5:1, below the 4.5:1 WCAG guideline in places. I didn't change it: it is the English design you asked me to keep, and Hebrew now matches it exactly. If you want it, a subtle shared fix (for example, a slightly darker start to the fade behind the player column at those widths) would lift both languages. It needs your approval.
+
+- Regression suites: `listening-events` 101, `hebrew-nav` 518, `play-link` 606, `aqua-thread` 328: all pass.
+- Lighthouse, `/he/` desktop, local: Performance 100, Accessibility 100, SEO 100, CLS 0.002.
+
+**Screenshots** (`screens3/`):
+- `compare-he-before-after-{768x1024,1024x768,1280x800,1363x936,1440x900,1920x1080}.png`: Hebrew before | after.
+- `compare-en-he-after-*.png`: English | Hebrew after, side by side.
+- `hero-{before,after}-he-*.png` and `hero-after-en-*.png`: full first screens at all 9 widths.
+- `hero-after-he-1363x936-scrolled.png`: the scroll transition.

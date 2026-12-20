@@ -1511,7 +1511,8 @@ html[lang=he] .xp-main :is(.arrow,.chip,.hear,.nfoot button){font-family:'Heebo'
 @media (min-width:761px){
 html[lang=he] .hero{background:linear-gradient(264deg,var(--g1) 0%,#33373c 34%,#8f9398 66%,#d9dadc 100%)}
 html[lang=he] .hero .fig{right:auto;left:0}
-html[lang=he] .hero .fig img{transform:scaleX(-1)}
+/* mirror with the scale property, not transform: the dawn entrance animates transform and its end state (none) cancelled the flip and with it the fade mask */
+html[lang=he] .hero .fig img{scale:-1 1}
 }
 </style>
 <style id="he-extra">html[lang=he] .xp-main .en-note{font-weight:500;color:inherit}</style>
