@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="supports-dark">
+<html lang="en" class="supports-dark pill-nav">
 <head>
     <meta charset="UTF-8">
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('consent', 'default', { analytics_storage: (function () { try { return localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -41,8 +41,8 @@
     <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml">
     <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
-    <title>Free Sessions for Calm, Focus and Sleep — 10Hz, 40Hz and Sleep Sounds | ECHO.11</title>
-    <meta name="description" content="Three free sessions — 10Hz alpha to settle a racing mind, 40Hz gamma to start the task, and a 30-minute sleep descent for a bedside speaker. Pick one, press play.">
+    <title>Free Online Binaural Beats and Brown Noise, No Sign-Up | ECHO.11</title>
+    <meta name="description" content="Three free sessions in your browser: 10 Hz alpha to settle a racing mind, 40 Hz gamma for focus, and 30 minutes of brown noise for sleep. No sign-up.">
     <meta name="keywords" content="binaural beats, 10hz, 40hz, sleep sounds, alpha waves, gamma waves, delta waves, anxiety relief, deep focus, fall asleep">
     <meta name="author" content="Shira Sarid">
     <meta name="robots" content="index, follow">
@@ -52,7 +52,7 @@
     <link rel="alternate" hreflang="x-default" href="https://echo11.app/frequencies.html" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Free Sessions for Calm, Focus and Sleep | ECHO.11">
+    <meta property="og:title" content="Free Online Binaural Beats and Brown Noise | ECHO.11">
     <meta property="og:description" content="Three free sessions: 10Hz calm and 40Hz focus binaural beats, plus a 30-minute sleep descent that needs no headphones. No signup.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://echo11.app/frequencies.html">
@@ -63,7 +63,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Free Sessions for Calm, Focus and Sleep | ECHO.11">
+    <meta name="twitter:title" content="Free Online Binaural Beats and Brown Noise | ECHO.11">
     <meta name="twitter:description" content="Three free sessions: 10Hz calm and 40Hz focus binaural beats, plus a 30-minute sleep descent that needs no headphones. No signup.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/10hz-og.jpg">
 
@@ -515,7 +515,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
             "@type": "CollectionPage",
             "@id": "https://echo11.app/frequencies.html#webpage",
             "url": "https://echo11.app/frequencies.html",
-            "name": "Free Sessions for Calm, Focus and Sleep — 10Hz, 40Hz and Sleep Sounds | ECHO.11",
+            "name": "Free Online Binaural Beats and Brown Noise, No Sign-Up | ECHO.11",
             "description": "Three free sessions: a 10Hz alpha binaural reset for anxiety, a 40Hz gamma binaural session for deep focus, and a 30-minute sleep descent of brown noise and a slow-breathing tone for a bedside speaker. No signup.",
             "isPartOf": { "@id": "https://echo11.app/#website" },
             "publisher": { "@id": "https://echo11.app/#shira-sarid" },
@@ -543,7 +543,7 @@ footer .footer-inner .footer-h { font-weight: 600; }
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Delta — The 30-Minute Descent",
+                    "name": "Delta: 30 Minutes of Brown Noise for Sleep",
                     "description": "A 30-minute sleep session: brown noise and a low tone that swell at six breaths a minute, then fade to silence. Not a binaural beat — made for a bedside speaker, no headphones.",
                     "url": "https://echo11.app/sleep.html"
                 }
@@ -700,6 +700,7 @@ html.motion .mv-draw:not(.mv-in) path { stroke-dashoffset: 1; }
 @media print { .mv { opacity: 1 !important; transform: none !important; } }
 a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
+<style>/* header capsule geometry, so the bar has its final size at first paint; site-header.js adds the rest */html.pill-nav header{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 12px 0}html.pill-nav{--header-h:76px}html.pill-nav header .header-inner{position:relative;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:.5rem;width:100%;max-width:560px;margin:0 auto;padding:6px;min-height:56px;box-sizing:border-box;border-radius:999px;border:1px solid transparent}html.pill-nav header .logo{justify-self:center;font-size:1rem;letter-spacing:.04em;padding:0 .5rem}html.pill-nav header .header-right{justify-self:end;gap:.35rem}html.pill-nav header .clock,html.pill-nav header .back-link,html.pill-nav header .quiet-toggle,html.pill-nav header .header-nav,html.pill-nav header .lang-toggle{display:none!important}html.pill-nav header .hamburger{justify-self:start;width:44px;height:44px;border-radius:50%;padding:0}@media (max-width:600px){html.pill-nav header .logo{font-size:.92rem;padding:0 .25rem}}</style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -898,20 +899,20 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         }
     </script>
 
-    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="Cookie consent">
-        <span>We use Google Analytics to understand site usage. <a href="privacy.html" style="color:#fff;text-decoration:underline;">Read the privacy policy</a></span>
-        <div style="display:flex;gap:8px;">
-            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">Accept</button>
-            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">Decline</button>
-        </div>
+    <style>#cookieConsent{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;margin:0;padding:4px max(12px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;background:#202427;border-top:1px solid rgba(255,255,255,.12);color:#c3c5c8;font:400 13px/1.3 Outfit,"Heebo",system-ui,-apple-system,sans-serif;letter-spacing:0;text-align:start;text-transform:none}#cookieConsent p{margin:0;min-width:0;flex:0 1 auto}#cookieConsent a{color:#f2f2f0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#cookieConsent .cc-b{display:flex;gap:8px;flex:none}#cookieConsent button{min-height:44px;min-width:44px;margin:0;padding:0 16px;border:1px solid rgba(242,242,240,.55);border-radius:999px;background:transparent;color:#f2f2f0;font-family:inherit;font-size:13px;font-weight:500;line-height:1;letter-spacing:0;cursor:pointer}#cookieConsent button:hover{background:rgba(242,242,240,.1)}#cookieConsent a:focus-visible,#cookieConsent button:focus-visible{outline:2px solid #5fe0ef;outline-offset:2px}@media (max-width:359px){#cookieConsent{gap:8px;font-size:12.5px}#cookieConsent button{padding:0 12px}}</style>
+    <div id="cookieConsent" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <p>Allow analytics cookies? <a href="privacy.html">Privacy policy</a></p>
+        <div class="cc-b"><button type="button" id="cookieDecline">Decline</button><button type="button" id="cookieAccept">Accept</button></div>
     </div>
     <script>
         (function(){
-            var consent = localStorage.getItem('echo11_consent');
-            var banner = document.getElementById('cookieConsent');
+            var banner = document.getElementById('cookieConsent'), consent = null;
+            // storage can be blocked (strict privacy settings): then the choice is not remembered, but the buttons still work
+            try { consent = localStorage.getItem('echo11_consent'); } catch (e) {}
             if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            function save(v) { try { localStorage.setItem('echo11_consent', v); } catch (e) {} }
             document.getElementById('cookieAccept').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'granted');
+                save('granted');
                 if (typeof gtag === 'function') {
                     gtag('consent', 'update', { analytics_storage: 'granted' });
                     // count this page again with cookies on, so the visit keeps its real
@@ -922,17 +923,17 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 banner.style.display = 'none';
             });
             document.getElementById('cookieDecline').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'denied');
+                save('denied');
                 banner.style.display = 'none';
             });
         })();
     </script>
-    <script src="assets/js/site-header.js?v=20261220" defer></script>
+    <script src="assets/js/site-header.js?v=20261222" defer></script>
     <script src="assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="assets/js/micro-interactions.js" defer></script>
     <script src="assets/js/echo-ripple.js" defer></script>
-    <script src="assets/js/a11y-widget.js?v=20261213" defer></script>
+    <script src="assets/js/a11y-widget.js?v=20261222" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
     <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="supports-dark xp xp-home">
+<html lang="he" dir="rtl" class="supports-dark xp xp-home pill-nav">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('consent', 'default', { analytics_storage: (function () { try { return localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
 
   // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
@@ -47,21 +47,21 @@
     <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml">
     <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
-    <title>ECHO.11 בעברית — ביטים בינאורליים חינם להרגעה, ריכוז ושינה</title>
+    <title>ECHO.11 | ביטים בינאורליים לריכוז והרגעה ורעש חום לשינה</title>
     <link rel="alternate" hreflang="en" href="https://echo11.app/">
     <link rel="alternate" hreflang="he" href="https://echo11.app/he/">
     <link rel="alternate" hreflang="x-default" href="https://echo11.app/">
 
-    <meta name="description" content="סשנים חינמיים של צליל שנוצר בזמן אמת בדפדפן: 10 הרץ להרגעה, 40 הרץ לריכוז ורעש חום של 30 דקות לשינה. בלי הרשמה ובלי הורדה.">
+    <meta name="description" content="האזנה חינמית לביטים בינאורליים: 10 הרץ להרגעה, 40 הרץ לריכוז, ו־30 דקות של רעש חום לשינה. מתנגן מיד בדפדפן, בלי הרשמה ובלי הורדה.">
     <meta name="author" content="Shira Sarid">
-    <meta name="keywords" content="binaural beats, 10hz frequency, calm technology, consumer psychology, generative AI, human resilience, sound frequencies, digital strategy, marketing psychology">
+    <meta name="keywords" content="ביטים בינאורליים, רעש חום, 10 הרץ, 40 הרץ, רעש חום לשינה, צלילים לשינה, binaural beats, brown noise">
     <meta name="robots" content="index, follow">
     <meta name="p:domain_verify" content="594ebcdfe77c6d09a6e48410de8560d0"/>
     <link rel="canonical" href="https://echo11.app/he/" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content="ECHO.11 בעברית — ביטים בינאורליים חינם להרגעה, ריכוז ושינה">
-    <meta property="og:description" content="סשנים חינמיים של צליל שנוצר בזמן אמת בדפדפן: 10 הרץ להרגעה, 40 הרץ לריכוז ורעש חום של 30 דקות לשינה. בלי הרשמה ובלי הורדה.">
+    <meta property="og:title" content="ECHO.11 | ביטים בינאורליים לריכוז והרגעה ורעש חום לשינה">
+    <meta property="og:description" content="האזנה חינמית לביטים בינאורליים: 10 הרץ להרגעה, 40 הרץ לריכוז, ו־30 דקות של רעש חום לשינה. מתנגן מיד בדפדפן, בלי הרשמה ובלי הורדה.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://echo11.app/he/">
     <meta property="og:site_name" content="ECHO.11">
@@ -73,8 +73,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ECHO.11 בעברית — ביטים בינאורליים חינם להרגעה, ריכוז ושינה">
-    <meta name="twitter:description" content="סשנים חינמיים של צליל שנוצר בזמן אמת בדפדפן: 10 הרץ להרגעה, 40 הרץ לריכוז ורעש חום של 30 דקות לשינה. בלי הרשמה ובלי הורדה.">
+    <meta name="twitter:title" content="ECHO.11 | ביטים בינאורליים לריכוז והרגעה ורעש חום לשינה">
+    <meta name="twitter:description" content="האזנה חינמית לביטים בינאורליים: 10 הרץ להרגעה, 40 הרץ לריכוז, ו־30 דקות של רעש חום לשינה. מתנגן מיד בדפדפן, בלי הרשמה ובלי הורדה.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/og/og-home-he.jpg">
     <meta name="twitter:image:alt" content="ECHO.11 בעברית: הארכיטקטורה של התהודה. דמות בקסדה שקופה עם אוזניות מובנות.">
 
@@ -119,7 +119,7 @@
             "name": "ECHO.11",
             "alternateName": ["echo11", "Echo 11", "ECHO 11"],
             "url": "https://echo11.app/",
-            "description": "Free sound sessions for calm, focus and sleep, and plain-language notes on how the brain rewires.",
+            "description": "Free binaural beats and brown noise that play directly in your browser, and plain-language pages on brainwaves and what the research shows.",
             "author": {
                 "@id": "https://echo11.app/#shira-sarid"
             },
@@ -150,8 +150,8 @@
             "@type": "WebPage",
             "@id": "https://echo11.app/he/#webpage",
             "url": "https://echo11.app/he/",
-            "name": "ECHO.11 בעברית — ביטים בינאורליים חינם להרגעה, ריכוז ושינה",
-            "description": "ECHO.11 blends consumer psychology, generative AI, and 10Hz sound frequencies: free sound sessions for calm, focus and sleep, and essays on human resilience.",
+            "name": "ECHO.11 | ביטים בינאורליים לריכוז והרגעה ורעש חום לשינה",
+            "description": "האזנה חינמית לביטים בינאורליים: 10 הרץ להרגעה, 40 הרץ לריכוז, ו־30 דקות של רעש חום לשינה. מתנגן מיד בדפדפן, בלי הרשמה ובלי הורדה.",
             "isPartOf": {
                 "@id": "https://echo11.app/#website"
             },
@@ -159,6 +159,51 @@
                 "@id": "https://echo11.app/#shira-sarid"
             },
             "inLanguage": "he"
+        },
+        {
+            "@type": "ItemList",
+            "@id": "https://echo11.app/he/#sessions",
+            "name": "סשנים חינמיים להאזנה ב־echo11.app",
+            "description": "שלושה סשנים חינמיים שמתנגנים ישירות בדפדפן באתר echo11.app, בלי הרשמה ובלי הורדה. האפליקציה הנפרדת echo·11 בכתובת echo11.space מתוארת בנפרד כ־WebApplication.",
+            "numberOfItems": 3,
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                        "@type": "WebPage",
+                        "name": "10 הרץ – הרגעה",
+                        "description": "ביט בינאורלי של 10 הרץ בתחום גלי האלפא, 11 דקות, להרגעה. מתנגן בדפדפן, צריך אוזניות סטריאו.",
+                        "url": "https://echo11.app/he/teder-10hz.html",
+                        "isAccessibleForFree": true,
+                        "inLanguage": "he"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                        "@type": "WebPage",
+                        "name": "40 הרץ – ריכוז",
+                        "description": "ביט בינאורלי של 40 הרץ בתחום גלי הגמא, 11 דקות, לריכוז. מתנגן בדפדפן, צריך אוזניות סטריאו.",
+                        "url": "https://echo11.app/he/teder-40hz.html",
+                        "isAccessibleForFree": true,
+                        "inLanguage": "he"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "item": {
+                        "@type": "WebPage",
+                        "name": "רעש חום – שינה",
+                        "description": "30 דקות של רעש חום עם טון נמוך ורך שדועך לשקט. לא ביט בינאורלי: מתנגן ברמקול, בלי אוזניות.",
+                        "url": "https://echo11.app/he/sheina.html",
+                        "isAccessibleForFree": true,
+                        "inLanguage": "he"
+                    }
+                }
+            ]
         },
         {
             "@type": "WebApplication",
@@ -994,6 +1039,15 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 .hero .fig img{width:100%;height:100%;object-fit:cover;object-position:30% 0;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 34%);mask-image:linear-gradient(to right,transparent 0%,#000 34%)}
 .hero .wrap{position:relative;z-index:1;padding-top:112px;padding-bottom:48px;width:100%}
 .hcol{max-width:min(52vw,840px)}
+/* Readability: a soft, full-height graphite fade behind the copy column (tablet and up), so the durations, arrows and copy
+   keep WCAG AA contrast where the row ends meet the light part of the image. It ends (--f) before the face; mobile is untouched. */
+@media (min-width:761px){
+ .hcol{position:relative}
+ .hcol::before{--f:clamp(90px,9vw,150px);content:'';position:absolute;z-index:-1;pointer-events:none;top:-200vh;bottom:-200vh;inset-inline-start:-100vw;inset-inline-end:calc(100% - min(100%,600px) - var(--f));opacity:.7;background:linear-gradient(to left,#202427 0,#202427 calc(100% - var(--f)),rgba(32,36,39,.896) calc(100% - var(--f)*.8),rgba(32,36,39,.648) calc(100% - var(--f)*.6),rgba(32,36,39,.352) calc(100% - var(--f)*.4),rgba(32,36,39,.104) calc(100% - var(--f)*.2),rgba(32,36,39,0) 100%)}
+}
+@media (min-width:1101px){.hcol::before{opacity:.64}}
+@media (min-width:1401px){.hcol::before{opacity:.52}}
+@media (min-width:1701px){.hcol::before{opacity:.35}}
 .hero h1{font-size:clamp(46px,5.3vw,92px);line-height:.98;letter-spacing:-.015em}
 .hdek{font:italic 400 clamp(22px,1.9vw,31px)/1.2 var(--serif);color:var(--w2);margin:16px 0 0;max-width:22em}
 .player{max-width:600px;margin-top:clamp(28px,3vw,44px)}
@@ -1002,6 +1056,14 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 .phead .lbl::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px rgba(95,224,239,.8)}
 html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2}
 @keyframes point{0%,100%{box-shadow:0 0 10px rgba(95,224,239,.8)}50%{box-shadow:0 0 0 7px rgba(95,224,239,0),0 0 18px rgba(95,224,239,.9)}}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0;margin-inline-start:auto;color:var(--w2)}
+.recent[hidden]{display:none}
+.recent b{font-weight:500;color:var(--w1)}
+.recent button{min-height:44px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--aqua);text-decoration:underline;text-underline-offset:5px}
+.recent .rx{width:44px;text-decoration:none;color:var(--w2);font-size:18px;line-height:1}
+.recent button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px;border-radius:4px}
+.inst .next{margin-top:10px;text-align:center}
+.inst .next .deep{justify-content:center}
 .kw{padding:12px 12px 0;font-size:16.5px;line-height:1.5;color:var(--w2);max-width:34em}
 .kw b{color:var(--w1);font-weight:500}
 .gl{display:flex;gap:10px;padding:14px 12px 2px;color:var(--w2)}
@@ -1458,10 +1520,12 @@ html[lang=he] .xp-main :is(.arrow,.chip,.hear,.nfoot button){font-family:'Heebo'
 @media (min-width:761px){
 html[lang=he] .hero{background:linear-gradient(264deg,var(--g1) 0%,#33373c 34%,#8f9398 66%,#d9dadc 100%)}
 html[lang=he] .hero .fig{right:auto;left:0}
-html[lang=he] .hero .fig img{transform:scaleX(-1)}
+/* mirror with the scale property, not transform: the dawn entrance animates transform and its end state (none) cancelled the flip and with it the fade mask */
+html[lang=he] .hero .fig img{scale:-1 1}
 }
 </style>
 <style id="he-extra">html[lang=he] .xp-main .en-note{font-weight:500;color:inherit}</style>
+<style>/* header capsule geometry, so the bar has its final size at first paint; site-header.js adds the rest */html.pill-nav header{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 12px 0}html.pill-nav{--header-h:76px}html.pill-nav header .header-inner{position:relative;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:.5rem;width:100%;max-width:560px;margin:0 auto;padding:6px;min-height:56px;box-sizing:border-box;border-radius:999px;border:1px solid transparent}html.pill-nav header .logo{justify-self:center;font-size:1rem;letter-spacing:.04em;padding:0 .5rem}html.pill-nav header .header-right{justify-self:end;gap:.35rem}html.pill-nav header .clock,html.pill-nav header .back-link,html.pill-nav header .quiet-toggle,html.pill-nav header .header-nav,html.pill-nav header .lang-toggle{display:none!important}html.pill-nav header .hamburger{justify-self:start;width:44px;height:44px;border-radius:50%;padding:0}@media (max-width:600px){html.pill-nav header .logo{font-size:.92rem;padding:0 .25rem}}</style>
 </head>
 <body>
     <!-- Custom Cursor -->
@@ -1536,7 +1600,19 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
   <h1 id="home-h1" data-m="rise" style="--d:.15s">הארכיטקטורה של התהודה.</h1>
   <p class="hdek" data-m="rise" style="--d:.3s">מסע בין צליל, מדע ותפיסה אנושית.</p>
   <div class="player" id="sessions" data-m="rise" style="--d:.42s">
-   <div class="phead"><p class="lbl">בחרו צליל</p></div>
+   <div class="phead"><p class="lbl">בחרו צליל</p><p class="recent spec" id="recent" hidden><span>הושמע לאחרונה: <b id="recentN"></b></span><button type="button" id="recentPlay">להשמיע שוב</button><button type="button" class="rx" id="recentX" aria-label="לשכוח את הסשן האחרון">&times;</button></p></div>
+   <script>
+   /* הושמע לאחרונה: מצויר לפני הציור הראשון (בלי קפיצת עימוד), ורק אם הדפדפן זוכר סשן */
+   (function () {
+    var N = { '10hz': '10 \u05d4\u05e8\u05e5 \u00b7 \u05e8\u05d5\u05d2\u05e2', '40hz': '40 \u05d4\u05e8\u05e5 \u00b7 \u05e8\u05d9\u05db\u05d5\u05d6', 'sleep': '\u05e9\u05d9\u05e0\u05d4' }, r = null;
+    try { r = JSON.parse(localStorage.getItem('echo11_recent') || 'null'); } catch (e) {}
+    window.__echoRecentN = N;
+    if (!r || !N[r.k]) return;
+    document.getElementById('recentN').textContent = N[r.k];
+    document.getElementById('recent').hidden = false;
+    window.__echoRecent = r.k;
+   })();
+   </script>
    <p class="kw"><b>ביטים בינאורליים בחינם</b> להרגעה ולריכוז, באוזניות. <b>רעש חום</b> לשינה, בכל רמקול. הצליל נוצר בזמן אמת בדפדפן. לוחצים על הפעלה, בלי הרשמה.</p>
    <div role="group" aria-labelledby="grp-bb">
     <p class="gl spec" id="grp-bb"><span>ביטים בינאורליים</span><span aria-hidden="true">&middot;</span><span>אוזניות</span></p>
@@ -1568,7 +1644,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
   </div>
   <p class="status spec" id="status" data-m="rise" style="--d:.5s"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stA">מוכן</span><span id="stB"></span><span aria-hidden="true">&middot;</span><a href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=home_he" target="_blank" rel="noopener">או פתחו את האפליקציה החינמית &#8599;</a></p>
   <p class="sr" id="live" aria-live="polite"></p>
-  <p class="heln"><span lang="en" dir="ltr">In English: <a href="/he/" hreflang="en">Home</a> &middot; <a href="/he/teder-10hz.html" hreflang="en">Calm</a> &middot; <a href="/he/teder-40hz.html" hreflang="en">Focus</a> &middot; <a href="/he/sheina.html" hreflang="en">Sleep</a></span></p>
+  <p class="heln"><span lang="en" dir="ltr">In English: <a href="/" hreflang="en">Home</a> &middot; <a href="/frequency.html" hreflang="en">Calm</a> &middot; <a href="/40hz.html" hreflang="en">Focus</a> &middot; <a href="/sleep.html" hreflang="en">Sleep</a></span></p>
  </div></div>
 </section>
 
@@ -1600,13 +1676,14 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
    <div class="slide"><span aria-hidden="true">1 הרץ</span><input class="rng" id="beat" type="range" min="1" max="40" step="0.5" value="10" aria-label="תדר הפעימה" aria-valuetext="10 הרץ, תחום אלפא"><span aria-hidden="true">40 הרץ</span></div>
    <p class="bandline" id="bl" aria-live="polite"><b>אלפא</b><span><span dir="ltr">8&ndash;13</span> הרץ &middot; ב-EEG, הכי בולט בערות רגועה ובעיניים עצומות.</span><a class="deep" href="/he/alpha-waves.html">אלפא, לעומק &larr;</a></p>
    <button type="button" class="hear" id="hear" aria-pressed="false"><span class="c" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span><span id="hearT">להאזין &middot; באוזניות</span></button>
+   <p class="next" id="nextS"><a class="deep" href="/he/teder-10hz.html" data-band="alpha" data-dest="10hz">להמשיך לסשן אלפא של 11 דקות &larr;</a></p>
   </div>
   <div class="facts" data-m="rise">
    <ul class="ev">
     <li><i aria-hidden="true">&#9679;</i><span><b>מבוסס.</b> את הפעימה יוצרת השמיעה, לא האוויר.</span></li>
     <li><i aria-hidden="true">&#9680;</i><span><b>עדיין פתוח.</b> השפעה על מצב רוח או ריכוז: מחקרים קטנים, תוצאות מעורבות.</span></li>
    </ul>
-   <p class="more"><a class="arrow" href="/he/archion.html" hreflang="en">&#9634; מהארכיון</a><a class="arrow" href="/he/alpha-waves.html">גלי המוח, אחד אחד</a></p>
+   <p class="more"><a class="arrow" href="/he/archion.html">&#9634; מהארכיון</a><a class="arrow" href="/he/alpha-waves.html">גלי המוח, אחד אחד</a></p>
   </div>
  </div>
  <p class="wrap foot">צליל לטיפוח עצמי, לא ייעוץ רפואי.</p>
@@ -1636,7 +1713,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
   <p class="lbl" data-m="rise"><span class="no">V</span>הכלי האישי &middot; אפליקציה חינמית</p>
   <h2 id="app-h" data-m="rise" style="--d:.1s">מרחב משלכם. בכל מקום.</h2>
   <p class="sub">22 תדרים, החוגה, תרגילי נשימה והיסטוריית ההאזנה שלכם. נפתחת בדפדפן, והכול חינם בתקופת הגישה המוקדמת.</p>
-  <div class="ctas"><a class="btn w" href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=home_he" target="_blank" rel="noopener">לפתיחת האפליקציה <i aria-hidden="true">&#8599;</i></a><a class="arrow" href="/he/aplikatzia.html" hreflang="en">מה יש בפנים</a></div>
+  <div class="ctas"><a class="btn w" href="https://www.echo11.space/?utm_source=echo11.app&amp;utm_medium=referral&amp;utm_content=home_he" target="_blank" rel="noopener">לפתיחת האפליקציה <i aria-hidden="true">&#8599;</i></a><a class="arrow" href="/he/aplikatzia.html">מה יש בפנים</a></div>
   <div class="phones" data-m="stagger">
    <div class="phone side"><img src="/assets/images/expedition/app-library2.webp" alt="ספריית התדרים באפליקציה" width="560" height="1212" loading="lazy" decoding="async"></div>
    <div class="phone mid"><img src="/assets/images/expedition/app-home.webp" alt="מסך הבית של האפליקציה" width="560" height="1212" loading="lazy" decoding="async"></div>
@@ -1840,7 +1917,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
         const a11yReset = document.getElementById('a11yReset');
 
         // Load saved preferences
-        const savedA11y = JSON.parse(localStorage.getItem('a11y') || '{}');
+        const savedA11y = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
         Object.keys(savedA11y).forEach(mode => {
             if (savedA11y[mode]) document.body.classList.add(mode);
         });
@@ -1864,9 +1941,9 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
                 btn.classList.toggle('active');
                 
                 // Save preference
-                const current = JSON.parse(localStorage.getItem('a11y') || '{}');
+                const current = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
                 current[mode] = document.body.classList.contains(mode);
-                localStorage.setItem('a11y', JSON.stringify(current));
+                try { localStorage.setItem('a11y', JSON.stringify(current)); } catch (e) {}
             });
         });
 
@@ -1875,7 +1952,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
                 document.body.classList.remove(btn.dataset.mode);
                 btn.classList.remove('active');
             });
-            localStorage.removeItem('a11y');
+            try { localStorage.removeItem('a11y'); } catch (e) {}
         });
 
         function updateButtonStates() {
@@ -1887,20 +1964,20 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
         }
     </script>
 
-    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
-        <span>האתר משתמש ב-Google Analytics כדי להבין איך משתמשים בו. <a href="/he/pratiut.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
-        <div style="display:flex;gap:8px;">
-            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
-            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא, תודה</button>
-        </div>
+    <style>#cookieConsent{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;margin:0;padding:4px max(12px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;background:#202427;border-top:1px solid rgba(255,255,255,.12);color:#c3c5c8;font:400 13px/1.3 Outfit,"Heebo",system-ui,-apple-system,sans-serif;letter-spacing:0;text-align:start;text-transform:none}#cookieConsent p{margin:0;min-width:0;flex:0 1 auto}#cookieConsent a{color:#f2f2f0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#cookieConsent .cc-b{display:flex;gap:8px;flex:none}#cookieConsent button{min-height:44px;min-width:44px;margin:0;padding:0 16px;border:1px solid rgba(242,242,240,.55);border-radius:999px;background:transparent;color:#f2f2f0;font-family:inherit;font-size:13px;font-weight:500;line-height:1;letter-spacing:0;cursor:pointer}#cookieConsent button:hover{background:rgba(242,242,240,.1)}#cookieConsent a:focus-visible,#cookieConsent button:focus-visible{outline:2px solid #5fe0ef;outline-offset:2px}@media (max-width:359px){#cookieConsent{gap:8px;font-size:12.5px}#cookieConsent button{padding:0 12px}}</style>
+    <div id="cookieConsent" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <p>לאפשר עוגיות מדידה? <a href="/he/pratiut.html">מדיניות הפרטיות</a></p>
+        <div class="cc-b"><button type="button" id="cookieDecline">לא, תודה</button><button type="button" id="cookieAccept">אישור</button></div>
     </div>
     <script>
         (function(){
-            var consent = localStorage.getItem('echo11_consent');
-            var banner = document.getElementById('cookieConsent');
+            var banner = document.getElementById('cookieConsent'), consent = null;
+            // storage can be blocked (strict privacy settings): then the choice is not remembered, but the buttons still work
+            try { consent = localStorage.getItem('echo11_consent'); } catch (e) {}
             if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            function save(v) { try { localStorage.setItem('echo11_consent', v); } catch (e) {} }
             document.getElementById('cookieAccept').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'granted');
+                save('granted');
                 if (typeof gtag === 'function') {
                     gtag('consent', 'update', { analytics_storage: 'granted' });
                     // count this page again with cookies on, so the visit keeps its real
@@ -1911,14 +1988,14 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
                 banner.style.display = 'none';
             });
             document.getElementById('cookieDecline').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'denied');
+                save('denied');
                 banner.style.display = 'none';
             });
         })();
     </script>
     <!-- Home players: the session rows are .ilisten blocks. listen-inline.js (the same engine and GA events as the band pages)
          is fetched on the first press of a play button, never on page load. -->
-    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261215';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261222';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
     <script src="/assets/js/expedition.js?v=20261218"></script>
     <script>
     /* The homepage: the session status line, the first-signal demo, the
@@ -1965,12 +2042,21 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
 
         /* the first signal: two tones and their sum, drawn true to the sound (slowed so it can be seen) */
         var BANDS = [
-            { n: 'דלתא', lo: 0.5, hi: 4, seen: 'הכי בולט בשינה עמוקה', href: '/he/delta-waves.html' },
-            { n: 'תטא', lo: 4, hi: 8, seen: 'נפוץ בנמנום ובשינה קלה', href: '/he/theta-waves.html' },
-            { n: 'אלפא', lo: 8, hi: 13, seen: 'הכי בולט בערות רגועה ובעיניים עצומות', href: '/he/alpha-waves.html' },
-            { n: 'בטא', lo: 13, hi: 30, seen: 'נפוץ בערנות ובחשיבה', href: '/he/beta-waves.html' },
-            { n: 'גמא', lo: 30, hi: 100, seen: 'קשור במחקרים לקשב', href: '/he/gamma-waves.html' }
+            { k: 'Delta', n: 'דלתא', lo: 0.5, hi: 4, seen: 'הכי בולט בשינה עמוקה', href: '/he/delta-waves.html' },
+            { k: 'Theta', n: 'תטא', lo: 4, hi: 8, seen: 'נפוץ בנמנום ובשינה קלה', href: '/he/theta-waves.html' },
+            { k: 'Alpha', n: 'אלפא', lo: 8, hi: 13, seen: 'הכי בולט בערות רגועה ובעיניים עצומות', href: '/he/alpha-waves.html' },
+            { k: 'Beta', n: 'בטא', lo: 13, hi: 30, seen: 'נפוץ בערנות ובחשיבה', href: '/he/beta-waves.html' },
+            { k: 'Gamma', n: 'גמא', lo: 30, hi: 100, seen: 'קשור במחקרים לקשב', href: '/he/gamma-waves.html' }
         ];
+        /* לאן כל תחום ממשיך: לסשן המלא שלו, אם יש. השינה היא רעש חום ולא ביט דלתא,
+           והקישור אומר את זה; לתטא ולבטא אין סשן משלהם, אז הם מובילים לשלושת הסשנים */
+        var NEXT = {
+            Delta: { href: '/he/sheina.html', dest: 'sleep', t: 'לשינה: 30 דקות של רעש חום' },
+            Theta: { href: '/he/tedarim.html', dest: 'sessions_hub', t: 'לשלושת הסשנים המלאים' },
+            Alpha: { href: '/he/teder-10hz.html', dest: '10hz', t: 'להמשיך לסשן אלפא של 11 דקות' },
+            Beta: { href: '/he/tedarim.html', dest: 'sessions_hub', t: 'לשלושת הסשנים המלאים' },
+            Gamma: { href: '/he/teder-40hz.html', dest: '40hz', t: 'להתחיל סשן ריכוז של 11 דקות' }
+        };
         var beat = $('#beat');
         function bandOf(f) { for (var i = 0; i < BANDS.length; i++) if (f >= BANDS[i].lo && f < BANDS[i].hi) return BANDS[i]; return BANDS[4]; }
         function path(id, fn, n) {
@@ -1988,6 +2074,9 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
             beat.setAttribute('aria-valuetext', b + ' הרץ, תחום ' + band.n);
             $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.textContent === band.n)); });
             $('#bl').innerHTML = '<b>' + band.n + '</b><span><span dir="ltr">' + band.lo + '–' + band.hi + '</span>' + ' הרץ · ב-EEG, ' + band.seen + '.</span><a class="deep" href="' + band.href + '">' + band.n + ', לעומק ←</a>';
+            var nx = NEXT[band.k], na = $('#nextS a');
+            na.href = nx.href; na.textContent = nx.t + ' ←';
+            na.setAttribute('data-band', band.k.toLowerCase()); na.setAttribute('data-dest', nx.dest);
             if (demo) { demo.r.frequency.setTargetAtTime(200 + b, demoCtx.currentTime, 0.05); demoOwner.name = b + ' הרץ · הדגמה'; $('#hearT').textContent = 'עצירה · ' + b + ' הרץ'; if (window.EchoAudio) window.EchoAudio.update(); }
         }
         beat.addEventListener('input', draw);
@@ -2018,7 +2107,11 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
             var C = window.AudioContext || window.webkitAudioContext;
             if (!C || demo) return;
             if (window.EchoListen) window.EchoListen.players.forEach(function (p) { if (p.playing) p.pause('other'); });
-            demoCtx = demoCtx || new C();
+            if (!demoCtx) {
+                demoCtx = new C();
+                // המערכת יכולה לעצור את הצליל (נעילת מסך, שיחה): ההדגמה מוצגת כעצורה
+                demoCtx.onstatechange = function () { if (demo && demoCtx.state !== 'running' && demoCtx.state !== 'suspended') stopDemo(); };
+            }
             if (demoCtx.resume) demoCtx.resume();
             var c = demoCtx, g = c.createGain(), m = c.createChannelMerger(2), l = c.createOscillator(), r = c.createOscillator(), b = +beat.value;
             l.frequency.value = 200; r.frequency.value = 200 + b;
@@ -2033,14 +2126,55 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
             status.classList.add('live');
             setStatus('חי · ' + (c.sampleRate / 1000).toFixed(1).replace('.0', '') + ' kHz', b + ' הרץ · האות הראשון');
             live.textContent = 'מתנגנת פעימה של ' + b + ' הרץ';
-            if (typeof gtag === 'function') gtag('event', 'signal_demo', { hz: String(b), page: location.pathname });
+            if (typeof gtag === 'function') gtag('event', 'signal_demo', { hz: String(b), frequency_hz: b, band: bandOf(b).k.toLowerCase(), page_language: 'he', page: location.pathname });
         }
         $('#hear').addEventListener('click', function () {
             if (demo) { stopDemo(); live.textContent = 'נעצר'; return; }
             startDemo();
         });
         addEventListener('pagehide', stopDemo);
+        /* מההדגמה לסשן המלא: קודם עוצרים את ההדגמה (כדי שהקישור ייפתח כאן ולא בלשונית
+           חדשה), ואז עוברים. עמוד הסשן שומר על בדיקת האוזניות שלו ולא מנגן לפני לחיצה */
+        window.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('#nextS a');
+            if (!a) return;
+            var wasPlaying = !!demo;
+            stopDemo();
+            if (typeof gtag === 'function') gtag('event', 'demo_to_session_click', {
+                band: a.getAttribute('data-band'), frequency_hz: +beat.value, destination: a.getAttribute('data-dest'),
+                demo_playing: wasPlaying, page_language: 'he', page: location.pathname, transport_type: 'beacon' });
+        }, true);
         draw();
+
+        /* הושמע לאחרונה: "להשמיע שוב" לוחץ על כפתור הנגינה של אותו סשן כאן; × שוכח אותו. אף פעם לא מנגן לבד */
+        var rec = $('#recent'), RT = { '10hz': 'alpha_binaural', '40hz': 'gamma_binaural', 'sleep': 'brown_noise' };
+        if (rec && !rec.hidden && window.__echoRecent) {
+            var rk = window.__echoRecent, RN = window.__echoRecentN || {};
+            if (typeof gtag === 'function') gtag('event', 'recently_played_shown', { session_type: RT[rk], page_language: 'he' });
+            /* follow the latest real start (this tab or another), so the label and Play again
+               always name the same session. A first visit stays clean: the line only appears on a later visit. */
+            var follow = function (k) {
+                if (!RT[k] || rec.hidden) return;
+                rk = k;
+                $('#recentN').textContent = RN[k] || k;
+            };
+            window.addEventListener('echo:recent', function (e) { follow(e.detail && e.detail.k); });
+            window.addEventListener('storage', function (e) {
+                if (e.key !== 'echo11_recent') return;
+                try { var r = JSON.parse(e.newValue || 'null'); if (r) follow(r.k); } catch (x) {}
+            });
+            $('#recentPlay').addEventListener('click', function () {
+                var row = $('.prow.ilisten[data-id="' + rk + '-he"]');
+                if (typeof gtag === 'function') gtag('event', 'recently_played_click', { session_type: RT[rk], page_language: 'he' });
+                if (row && !row.classList.contains('is-playing')) row.querySelector('.ilisten-btn').click();
+            });
+            $('#recentX').addEventListener('click', function () {
+                try { localStorage.removeItem('echo11_recent'); } catch (e) {}
+                rec.hidden = true;
+                live.textContent = 'נשכח';
+                var f = $('#sessions .ilisten-btn'); if (f) f.focus();
+            });
+        }
 
         /* Field Notes by email: Substack's form loads only after this click */
         $('#subB').addEventListener('click', function () {
@@ -2059,7 +2193,7 @@ html[lang=he] .hero .fig img{transform:scaleX(-1)}
         });
     })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261220" defer></script>
+    <script src="/assets/js/site-header.js?v=20261222" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->

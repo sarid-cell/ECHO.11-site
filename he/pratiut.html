@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="pill-nav">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('consent', 'default', { analytics_storage: (function () { try { return localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
       var echoInternal = false;
@@ -765,6 +765,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
   ]
 }
     </script>
+<style>/* header capsule geometry, so the bar has its final size at first paint; site-header.js adds the rest */html.pill-nav header{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 12px 0}html.pill-nav{--header-h:76px}html.pill-nav header .header-inner{position:relative;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:.5rem;width:100%;max-width:560px;margin:0 auto;padding:6px;min-height:56px;box-sizing:border-box;border-radius:999px;border:1px solid transparent}html.pill-nav header .logo{justify-self:center;font-size:1rem;letter-spacing:.04em;padding:0 .5rem}html.pill-nav header .header-right{justify-self:end;gap:.35rem}html.pill-nav header .clock,html.pill-nav header .back-link,html.pill-nav header .quiet-toggle,html.pill-nav header .header-nav,html.pill-nav header .lang-toggle{display:none!important}html.pill-nav header .hamburger{justify-self:start;width:44px;height:44px;border-radius:50%;padding:0}@media (max-width:600px){html.pill-nav header .logo{font-size:.92rem;padding:0 .25rem}}</style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
@@ -823,7 +824,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 
     <main id="main-content">
         <h1>מדיניות פרטיות</h1>
-        <p class="last-updated">עודכן לאחרונה: 14 בדצמבר 2026</p>
+        <p class="last-updated">עודכן לאחרונה: 19 בדצמבר 2026</p>
 
         <p>המדיניות הזאת מתארת מה קורה בפועל למידע כשמשתמשים ב־echo11.app, האתר של Echo.11 מאת שירה שריד. היא חלה על האתר הזה בלבד. אפליקציית הרשת echo·11 בכתובת <a href="https://www.echo11.space/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">echo11.space</a> היא אתר נפרד.</p>
 
@@ -846,7 +847,33 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         </ul>
 
         <h2>מה נשמר בדפדפן שלך</h2>
-        <p>כדי לזכור את הבחירות שלך, האתר שומר כמה פריטים קטנים באחסון של הדפדפן (localStorage ו־sessionStorage, לא עוגיות): ערכת הצבעים, הגדרות הנגישות, הבחירה לגבי עוגיות, העדפת השפה, מספר הסשנים שהושמעו היום, האם ראית את ההערה על אוזניות, והאם סגרת את ההצעה לעבור שפה. הם נשארים במכשיר שלך ולא נשלחים אלינו. אפשר למחוק אותם דרך ניקוי נתוני האתר בהגדרות הדפדפן.</p>
+        <p>כדי לזכור את הבחירות שלך, האתר שומר כמה פריטים קטנים באחסון של הדפדפן (localStorage ו־sessionStorage, לא עוגיות): ערכת הצבעים, הגדרות הנגישות, הבחירה לגבי עוגיות, העדפת השפה, מספר הסשנים שהושמעו היום, האם ראית את ההערה על אוזניות, האם סגרת את ההצעה לעבור שפה, הסשן האחרון שהתחלת, כדי שעמוד הבית יוכל להציע אותו שוב תחת "הושמע לאחרונה" (ה־&times; שלידו מוחק אותו), ורק במכשירים של בעלת האתר, סימון שמוציא את הביקורים שלה מהסטטיסטיקה. הם נשארים במכשיר שלך ולא נשלחים אלינו. אפשר למחוק אותם דרך ניקוי נתוני האתר בהגדרות הדפדפן.</p>
+        <p>רק אם לחצת "אישור" בהודעת העוגיות, האתר שומר גם את התאריכים שבהם התחלת סשן (תאריכים בלבד, 60 האחרונים). כשמתחילים סשן ביום חדש, Google Analytics מקבל אירוע אחד של "מאזין חוזר" עם מספר הימים מאז ההאזנה הקודמת. התאריכים עצמם לא יוצאים מהדפדפן. אפשר לשנות את הבחירה כאן בכל עת: כיבוי המדידה מוחק גם את התאריכים האלה ואת עוגיות Google Analytics.</p>
+        <style>.consent-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:1.25rem 0 0;padding:.9rem 1rem;border:1px solid var(--border);border-radius:14px}.consent-ctl p{margin:0;flex:1 1 16rem}.consent-ctl button{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:500;cursor:pointer}.consent-ctl button:focus-visible{outline:2px solid var(--aqua,#2DD4F0);outline-offset:2px}</style>
+        <div class="consent-ctl" id="consentCtl" hidden><p id="consentState" aria-live="polite"></p><button type="button" id="consentToggle"></button></div>
+        <script>
+        // change the cookie choice later: Decline also forgets the listen dates and removes Google Analytics cookies
+        (function () {
+            var box = document.getElementById('consentCtl'), out = document.getElementById('consentState'), btn = document.getElementById('consentToggle');
+            function get() { try { return localStorage.getItem('echo11_consent'); } catch (e) { return null; } }
+            function render() { var on = get() === 'granted'; out.textContent = on ? T.on : T.off; btn.textContent = on ? T.turnOff : T.turnOn; }
+            var T = { on: 'עוגיות המדידה פעילות בדפדפן הזה.', off: 'עוגיות המדידה כבויות בדפדפן הזה.', turnOff: 'לכבות את המדידה', turnOn: 'לאפשר מדידה' };
+            box.hidden = false; render();
+            btn.addEventListener('click', function () {
+                var on = get() === 'granted';
+                try { localStorage.setItem('echo11_consent', on ? 'denied' : 'granted'); if (on) localStorage.removeItem('echo11_listen_days'); } catch (e) {}
+                if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: on ? 'denied' : 'granted' });
+                if (on) document.cookie.split(';').forEach(function (c) {
+                    var n = c.split('=')[0].trim();
+                    if (n === '_ga' || n.indexOf('_ga_') === 0) ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+                        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+                    });
+                });
+                var b = document.getElementById('cookieConsent'); if (b) b.style.display = 'none';
+                render();
+            });
+        })();
+    </script>
 
         <h2>איך אנחנו משתמשים במידע</h2>
         <ul>
@@ -944,7 +971,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         const a11yMenu = document.getElementById('a11yMenu');
         const a11yBtns = document.querySelectorAll('.a11y-btn');
         const a11yReset = document.getElementById('a11yReset');
-        const savedA11y = JSON.parse(localStorage.getItem('a11y') || '{}');
+        const savedA11y = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
         Object.keys(savedA11y).forEach(mode => { if (savedA11y[mode]) document.body.classList.add(mode); });
         a11yBtns.forEach(btn => { if (document.body.classList.contains(btn.dataset.mode)) btn.classList.add('active'); });
         a11yToggle.addEventListener('click', () => a11yMenu.classList.toggle('active'));
@@ -953,31 +980,31 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             btn.addEventListener('click', () => {
                 document.body.classList.toggle(btn.dataset.mode);
                 btn.classList.toggle('active');
-                const current = JSON.parse(localStorage.getItem('a11y') || '{}');
+                const current = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
                 current[btn.dataset.mode] = document.body.classList.contains(btn.dataset.mode);
-                localStorage.setItem('a11y', JSON.stringify(current));
+                try { localStorage.setItem('a11y', JSON.stringify(current)); } catch (e) {}
             });
         });
         a11yReset.addEventListener('click', () => {
             a11yBtns.forEach(btn => { document.body.classList.remove(btn.dataset.mode); btn.classList.remove('active'); });
-            localStorage.removeItem('a11y');
+            try { localStorage.removeItem('a11y'); } catch (e) {}
         });
     </script>
 
-    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
-        <span>האתר משתמש ב-Google Analytics כדי להבין איך משתמשים בו. <a href="/he/pratiut.html" style="color:#fff;text-decoration:underline;">למדיניות הפרטיות</a></span>
-        <div style="display:flex;gap:8px;">
-            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">אישור</button>
-            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">לא, תודה</button>
-        </div>
+    <style>#cookieConsent{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;margin:0;padding:4px max(12px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;background:#202427;border-top:1px solid rgba(255,255,255,.12);color:#c3c5c8;font:400 13px/1.3 Outfit,"Heebo",system-ui,-apple-system,sans-serif;letter-spacing:0;text-align:start;text-transform:none}#cookieConsent p{margin:0;min-width:0;flex:0 1 auto}#cookieConsent a{color:#f2f2f0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#cookieConsent .cc-b{display:flex;gap:8px;flex:none}#cookieConsent button{min-height:44px;min-width:44px;margin:0;padding:0 16px;border:1px solid rgba(242,242,240,.55);border-radius:999px;background:transparent;color:#f2f2f0;font-family:inherit;font-size:13px;font-weight:500;line-height:1;letter-spacing:0;cursor:pointer}#cookieConsent button:hover{background:rgba(242,242,240,.1)}#cookieConsent a:focus-visible,#cookieConsent button:focus-visible{outline:2px solid #5fe0ef;outline-offset:2px}@media (max-width:359px){#cookieConsent{gap:8px;font-size:12.5px}#cookieConsent button{padding:0 12px}}</style>
+    <div id="cookieConsent" role="dialog" aria-live="polite" aria-label="הסכמה לעוגיות">
+        <p>לאפשר עוגיות מדידה? <a href="/he/pratiut.html">מדיניות הפרטיות</a></p>
+        <div class="cc-b"><button type="button" id="cookieDecline">לא, תודה</button><button type="button" id="cookieAccept">אישור</button></div>
     </div>
     <script>
         (function(){
-            var consent = localStorage.getItem('echo11_consent');
-            var banner = document.getElementById('cookieConsent');
+            var banner = document.getElementById('cookieConsent'), consent = null;
+            // storage can be blocked (strict privacy settings): then the choice is not remembered, but the buttons still work
+            try { consent = localStorage.getItem('echo11_consent'); } catch (e) {}
             if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            function save(v) { try { localStorage.setItem('echo11_consent', v); } catch (e) {} }
             document.getElementById('cookieAccept').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'granted');
+                save('granted');
                 if (typeof gtag === 'function') {
                     gtag('consent', 'update', { analytics_storage: 'granted' });
                     // count this page again with cookies on, so the visit keeps its real
@@ -988,12 +1015,12 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 banner.style.display = 'none';
             });
             document.getElementById('cookieDecline').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'denied');
+                save('denied');
                 banner.style.display = 'none';
             });
         })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261220" defer></script>
+    <script src="/assets/js/site-header.js?v=20261222" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/motion.js?v=20261212" defer></script>
     <script src="/assets/js/micro-interactions.js" defer></script>

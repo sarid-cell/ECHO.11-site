@@ -83,7 +83,7 @@
       var current = {};
       try { current = JSON.parse(localStorage.getItem('a11y') || '{}'); } catch (e) {}
       current[mode] = document.body.classList.contains(mode);
-      localStorage.setItem('a11y', JSON.stringify(current));
+      try { localStorage.setItem('a11y', JSON.stringify(current)); } catch (e) {}
     });
   });
   reset.addEventListener('click', function () {
@@ -91,6 +91,6 @@
       document.body.classList.remove(btn.dataset.mode);
       btn.classList.remove('active');
     });
-    localStorage.removeItem('a11y');
+    try { localStorage.removeItem('a11y'); } catch (e) {}
   });
 })();

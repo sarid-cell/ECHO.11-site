@@ -5,6 +5,125 @@
    3. The capsule steps aside while reading down and returns on any scroll up
    Progressive enhancement over the static header markup in each page —
    with JS disabled the header simply stays fixed and fully functional. */
+
+/* ── 0. Listening analytics and history, shared by every player ──
+   session.js (the session pages), listen-inline.js (the homepage and article
+   rows) and the homepage demo all describe a listen the same way, so one GA4
+   report covers every player.
+
+   EchoTrack.dims(o, extra): the parameters every listening event carries.
+     o = { id, hz, total (seconds), location ('session_page' | 'homepage' | 'article') }
+   EchoTrack.stopReason(r): the player's internal reason → the reported stop_reason.
+   EchoTrack.started(o): call once a listen has really started (sound is
+     playing). Remembers it as "Recently played" (this browser only) and, when
+     analytics cookies were accepted, reports a returning_listener once per new
+     calendar day.
+   EchoTrack.recent() / EchoTrack.forget(): read or clear that memory.
+
+   Preview and local copies never load GA (see the <head> snippet), so on any
+   host other than echo11.app every event is also printed to the console and
+   kept in window.__echoEvents. Add ?events=1 to the URL to see them on screen,
+   which is how to check the event sequence on a real phone. Nothing reaches GA
+   from there. ── */
+(function () {
+  'use strict';
+  var PROD = /(^|\.)echo11\.app$/.test(location.hostname);
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  var TYPES = { '10hz': 'alpha_binaural', '40hz': 'gamma_binaural', 'sleep': 'brown_noise' };
+  var REASONS = { pause: 'manual_pause', other: 'session_switch', other_tab: 'session_switch',
+    pagehide: 'navigation', interrupted: 'interrupted', error: 'playback_error', blocked: 'autoplay_blocked' };
+  var RECENT = 'echo11_recent', DAYS = 'echo11_listen_days';
+
+  function baseId(id) { return String(id || '').replace(/-he$/, ''); }
+  function ga() { if (typeof window.gtag === 'function') window.gtag.apply(null, arguments); }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+
+  window.EchoTrack = {
+    dims: function (o, extra) {
+      var id = baseId(o.id), d = {
+        session_type: TYPES[id] || id,
+        session_duration_seconds: Math.round(o.total || 0),
+        player_location: o.location,
+        page_language: LANG,
+        // kept from the earlier event design so existing reports keep working
+        hz: o.hz ? String(o.hz) : o.id,
+        id: o.id,
+        placement: o.location === 'session_page' ? 'session' : 'inline',
+        page: location.pathname
+      };
+      if (o.hz) d.frequency_hz = Number(o.hz);
+      for (var k in extra) if (extra[k] !== undefined) d[k] = extra[k];
+      return d;
+    },
+    stopReason: function (r) { return REASONS[r] || r; },
+    started: function (o) {
+      var ls = store(), key = baseId(o.id);
+      if (!ls || !TYPES[key]) return;
+      try { ls.setItem(RECENT, JSON.stringify({ k: key, t: Date.now() })); } catch (e) {}
+      // lets a "Recently played" line on this page follow along without a reload
+      try { window.dispatchEvent(new CustomEvent('echo:recent', { detail: { k: key } })); } catch (e) {}
+      // returning listener: only with analytics consent, at most once per calendar day
+      if (ls.getItem('echo11_consent') !== 'granted') return;
+      var days = [];
+      try { days = JSON.parse(ls.getItem(DAYS) || '[]'); if (!Array.isArray(days)) days = []; } catch (e) { days = []; }
+      var t = today();
+      if (days.indexOf(t) !== -1) return;
+      if (days.length) {
+        var last = days[days.length - 1];
+        var gap = Math.round((new Date(t + 'T12:00:00') - new Date(last + 'T12:00:00')) / 864e5);
+        ga('event', 'returning_listener', window.EchoTrack.dims(o, {
+          days_since_last_listen: gap, listen_days: days.length + 1 }));
+      }
+      days.push(t);
+      try { ls.setItem(DAYS, JSON.stringify(days.slice(-60))); } catch (e) {}
+    },
+    recent: function () {
+      var ls = store();
+      if (!ls) return null;
+      try { var r = JSON.parse(ls.getItem(RECENT) || 'null'); return r && TYPES[r.k] ? r : null; } catch (e) { return null; }
+    },
+    forget: function () { var ls = store(); if (ls) try { ls.removeItem(RECENT); } catch (e) {} }
+  };
+
+  if (PROD) return;
+  /* preview / local: show what would have been sent */
+  var log = window.__echoEvents = window.__echoEvents || [];
+  var panel = null, show = /[?&]events=1\b/.test(location.search);
+  function paint() {
+    if (!show) return;
+    if (!panel) {
+      panel = document.createElement('ol');
+      panel.setAttribute('aria-label', 'Analytics events (preview only)');
+      panel.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:100000;max-height:38vh;overflow:auto;margin:0;' +
+        'padding:8px 8px 8px 28px;background:rgba(10,12,14,.92);color:#bff3fb;font:11px/1.45 ui-monospace,monospace;border-radius:8px;direction:ltr;text-align:left';
+      (document.body || document.documentElement).appendChild(panel);
+    }
+    panel.innerHTML = log.slice(-12).map(function (e) {
+      return '<li><b>' + e.name + '</b> ' + JSON.stringify(e.params).replace(/</g, '&lt;') + '</li>';
+    }).join('');
+    panel.scrollTop = panel.scrollHeight;
+  }
+  function record(args) {
+    if (!args || args[0] !== 'event') return;
+    var e = { name: args[1], params: args[2] || {}, t: Math.round(performance.now()) };
+    log.push(e);
+    try { console.info('[GA preview · not sent]', e.name, e.params); } catch (x) {}
+    paint();
+  }
+  var dl = window.dataLayer = window.dataLayer || [];
+  for (var i = 0; i < dl.length; i++) record(dl[i]);
+  var push = dl.push;
+  dl.push = function () {
+    for (var j = 0; j < arguments.length; j++) record(arguments[j]);
+    return push.apply(dl, arguments);
+  };
+  if (show && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+})();
+
 (function () {
   'use strict';
 

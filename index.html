@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="xp">
+<html lang="en" class="xp pill-nav">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('consent', 'default', { analytics_storage: (function () { try { return localStorage.getItem('echo11_consent') === 'granted' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
 
   // ?internal=1 marks this browser as the site owner's (GA4 'Internal traffic' filter); ?internal=0 undoes it
@@ -47,10 +47,10 @@
     <link rel="icon" href="/assets/images/favicon.svg?v=2" type="image/svg+xml">
     <link rel="icon" href="/assets/images/favicon-192.png?v=2" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/images/favicon-180.png?v=2">
-    <title>ECHO.11 (echo11) — Free Binaural Beats for Calm, Focus &amp; Sleep</title>
-    <meta name="description" content="Free sound sessions generated live in your browser: 10Hz alpha for calm, 40Hz gamma for focus, and a 30-minute wind-down for sleep. No signup, no download.">
+    <title>Free Binaural Beats &amp; Brown Noise for Sleep | ECHO.11</title>
+    <meta name="description" content="Listen to free 10 Hz binaural beats for calm, 40 Hz for focus, and 30 minutes of brown noise for sleep. Play instantly in your browser. No signup or download.">
     <meta name="author" content="Shira Sarid">
-    <meta name="keywords" content="binaural beats, 10hz frequency, calm technology, consumer psychology, generative AI, human resilience, sound frequencies, digital strategy, marketing psychology">
+    <meta name="keywords" content="binaural beats, brown noise, 10 Hz binaural beats, 40 Hz binaural beats, brown noise for sleep, free online binaural beats, sleep sounds">
     <meta name="robots" content="index, follow">
     <meta name="p:domain_verify" content="594ebcdfe77c6d09a6e48410de8560d0"/>
     <link rel="canonical" href="https://echo11.app/" />
@@ -59,8 +59,8 @@
     <link rel="alternate" hreflang="x-default" href="https://echo11.app/" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content="ECHO.11 (echo11) — Free Binaural Beats for Calm, Focus &amp; Sleep">
-    <meta property="og:description" content="Free sound sessions generated live in your browser: 10Hz alpha for calm, 40Hz gamma for focus, and a 30-minute wind-down for sleep. No signup, no download.">
+    <meta property="og:title" content="Free Binaural Beats &amp; Brown Noise for Sleep | ECHO.11">
+    <meta property="og:description" content="Listen to free 10 Hz binaural beats for calm, 40 Hz for focus, and 30 minutes of brown noise for sleep. Play instantly in your browser. No signup or download.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://echo11.app/">
     <meta property="og:site_name" content="ECHO.11">
@@ -72,8 +72,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ECHO.11 (echo11) — Free Binaural Beats for Calm, Focus &amp; Sleep">
-    <meta name="twitter:description" content="Free sound sessions generated live in your browser: 10Hz alpha for calm, 40Hz gamma for focus, and a 30-minute wind-down for sleep. No signup, no download.">
+    <meta name="twitter:title" content="Free Binaural Beats &amp; Brown Noise for Sleep | ECHO.11">
+    <meta name="twitter:description" content="Listen to free 10 Hz binaural beats for calm, 40 Hz for focus, and 30 minutes of brown noise for sleep. Play instantly in your browser. No signup or download.">
     <meta name="twitter:image" content="https://echo11.app/assets/images/og/og-home.jpg">
     <meta name="twitter:image:alt" content="ECHO.11: The Architecture of Resonance. A figure in a clear helmet with built-in headphones.">
 
@@ -118,7 +118,7 @@
             "name": "ECHO.11",
             "alternateName": ["echo11", "Echo 11", "ECHO 11"],
             "url": "https://echo11.app/",
-            "description": "Free sound sessions for calm, focus and sleep, and plain-language notes on how the brain rewires.",
+            "description": "Free binaural beats and brown noise that play directly in your browser, and plain-language pages on brainwaves and what the research shows.",
             "author": {
                 "@id": "https://echo11.app/#shira-sarid"
             },
@@ -149,8 +149,8 @@
             "@type": "WebPage",
             "@id": "https://echo11.app/#webpage",
             "url": "https://echo11.app/",
-            "name": "ECHO.11 | Decoding the Algorithm of Human Resilience",
-            "description": "ECHO.11 blends consumer psychology, generative AI, and 10Hz sound frequencies: free sound sessions for calm, focus and sleep, and essays on human resilience.",
+            "name": "Free Binaural Beats & Brown Noise for Sleep | ECHO.11",
+            "description": "Listen to free 10 Hz binaural beats for calm, 40 Hz for focus, and 30 minutes of brown noise for sleep. Play instantly in your browser. No signup or download.",
             "isPartOf": {
                 "@id": "https://echo11.app/#website"
             },
@@ -158,6 +158,51 @@
                 "@id": "https://echo11.app/#shira-sarid"
             },
             "inLanguage": "en"
+        },
+        {
+            "@type": "ItemList",
+            "@id": "https://echo11.app/#sessions",
+            "name": "Free listening sessions on echo11.app",
+            "description": "Three free sessions that play directly in the browser on echo11.app: no signup, no download. The separate echo·11 app at echo11.space is described below as its own WebApplication.",
+            "numberOfItems": 3,
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                        "@type": "WebPage",
+                        "name": "10 Hz – Calm",
+                        "description": "An 11-minute 10 Hz alpha binaural beat for calm. Plays in the browser. Stereo headphones needed.",
+                        "url": "https://echo11.app/frequency.html",
+                        "isAccessibleForFree": true,
+                        "inLanguage": "en"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                        "@type": "WebPage",
+                        "name": "40 Hz – Focus",
+                        "description": "An 11-minute 40 Hz gamma binaural beat for focus. Plays in the browser. Stereo headphones needed.",
+                        "url": "https://echo11.app/40hz.html",
+                        "isAccessibleForFree": true,
+                        "inLanguage": "en"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "item": {
+                        "@type": "WebPage",
+                        "name": "Brown Noise – Sleep",
+                        "description": "30 minutes of brown noise with a soft low tone that fades to silence. Not a binaural beat: plays on a speaker, no headphones needed.",
+                        "url": "https://echo11.app/sleep.html",
+                        "isAccessibleForFree": true,
+                        "inLanguage": "en"
+                    }
+                }
+            ]
         },
         {
             "@type": "WebApplication",
@@ -992,6 +1037,15 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 .hero .fig img{width:100%;height:100%;object-fit:cover;object-position:30% 0;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 34%);mask-image:linear-gradient(to right,transparent 0%,#000 34%)}
 .hero .wrap{position:relative;z-index:1;padding-top:112px;padding-bottom:48px;width:100%}
 .hcol{max-width:min(52vw,840px)}
+/* Readability: a soft, full-height graphite fade behind the copy column (tablet and up), so the durations, arrows and copy
+   keep WCAG AA contrast where the row ends meet the light part of the image. It ends (--f) before the face; mobile is untouched. */
+@media (min-width:761px){
+ .hcol{position:relative}
+ .hcol::before{--f:clamp(90px,9vw,150px);content:'';position:absolute;z-index:-1;pointer-events:none;top:-200vh;bottom:-200vh;inset-inline-start:-100vw;inset-inline-end:calc(100% - min(100%,600px) - var(--f));opacity:.7;background:linear-gradient(to right,#202427 0,#202427 calc(100% - var(--f)),rgba(32,36,39,.896) calc(100% - var(--f)*.8),rgba(32,36,39,.648) calc(100% - var(--f)*.6),rgba(32,36,39,.352) calc(100% - var(--f)*.4),rgba(32,36,39,.104) calc(100% - var(--f)*.2),rgba(32,36,39,0) 100%)}
+}
+@media (min-width:1101px){.hcol::before{opacity:.64}}
+@media (min-width:1401px){.hcol::before{opacity:.52}}
+@media (min-width:1701px){.hcol::before{opacity:.35}}
 .hero h1{font-size:clamp(46px,5.3vw,92px);line-height:.98;letter-spacing:-.015em}
 .hdek{font:italic 400 clamp(22px,1.9vw,31px)/1.2 var(--serif);color:var(--w2);margin:16px 0 0;max-width:22em}
 .player{max-width:600px;margin-top:clamp(28px,3vw,44px)}
@@ -1000,6 +1054,14 @@ html.rm .rail,html.rm .rail *{transition:none!important}
 .phead .lbl::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px rgba(95,224,239,.8)}
 html.js:not(.rm) .hero .phead .lbl::before{animation:point 1.8s ease-in-out 1s 2}
 @keyframes point{0%,100%{box-shadow:0 0 10px rgba(95,224,239,.8)}50%{box-shadow:0 0 0 7px rgba(95,224,239,0),0 0 18px rgba(95,224,239,.9)}}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0;margin-inline-start:auto;color:var(--w2)}
+.recent[hidden]{display:none}
+.recent b{font-weight:500;color:var(--w1)}
+.recent button{min-height:44px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--aqua);text-decoration:underline;text-underline-offset:5px}
+.recent .rx{width:44px;text-decoration:none;color:var(--w2);font-size:18px;line-height:1}
+.recent button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px;border-radius:4px}
+.inst .next{margin-top:10px;text-align:center}
+.inst .next .deep{justify-content:center}
 .kw{padding:12px 12px 0;font-size:16.5px;line-height:1.5;color:var(--w2);max-width:34em}
 .kw b{color:var(--w1);font-weight:500}
 .gl{display:flex;gap:10px;padding:14px 12px 2px;color:var(--w2)}
@@ -1437,6 +1499,7 @@ html.motion .mv-draw:not(.mv-in) path { stroke-dashoffset: 1; }
 a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
     <link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/site-footer.css?v=20261216"></noscript>
+<style>/* header capsule geometry, so the bar has its final size at first paint; site-header.js adds the rest */html.pill-nav header{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 12px 0}html.pill-nav{--header-h:76px}html.pill-nav header .header-inner{position:relative;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:.5rem;width:100%;max-width:560px;margin:0 auto;padding:6px;min-height:56px;box-sizing:border-box;border-radius:999px;border:1px solid transparent}html.pill-nav header .logo{justify-self:center;font-size:1rem;letter-spacing:.04em;padding:0 .5rem}html.pill-nav header .header-right{justify-self:end;gap:.35rem}html.pill-nav header .clock,html.pill-nav header .back-link,html.pill-nav header .quiet-toggle,html.pill-nav header .header-nav,html.pill-nav header .lang-toggle{display:none!important}html.pill-nav header .hamburger{justify-self:start;width:44px;height:44px;border-radius:50%;padding:0}@media (max-width:600px){html.pill-nav header .logo{font-size:.92rem;padding:0 .25rem}}</style>
 </head>
 <body>
     <!-- Custom Cursor -->
@@ -1509,7 +1572,19 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
   <h1 id="home-h1" data-m="rise" style="--d:.15s">The Architecture of Resonance.</h1>
   <p class="hdek" data-m="rise" style="--d:.3s">An exploration of sound, science and human perception.</p>
   <div class="player" id="sessions" data-m="rise" style="--d:.42s">
-   <div class="phead"><p class="lbl">Choose your signal</p></div>
+   <div class="phead"><p class="lbl">Choose your signal</p><p class="recent spec" id="recent" hidden><span>Recently played: <b id="recentN"></b></span><button type="button" id="recentPlay">Play again</button><button type="button" class="rx" id="recentX" aria-label="Forget the recently played session">&times;</button></p></div>
+   <script>
+   /* Recently played: drawn before the first paint (no layout shift), only when this browser remembers a session */
+   (function () {
+    var N = { '10hz': '10 Hz \u00b7 Calm', '40hz': '40 Hz \u00b7 Focus', 'sleep': 'Sleep' }, r = null;
+    try { r = JSON.parse(localStorage.getItem('echo11_recent') || 'null'); } catch (e) {}
+    window.__echoRecentN = N;
+    if (!r || !N[r.k]) return;
+    document.getElementById('recentN').textContent = N[r.k];
+    document.getElementById('recent').hidden = false;
+    window.__echoRecent = r.k;
+   })();
+   </script>
    <p class="kw"><b>Free binaural beats</b> for calm and focus, on headphones. <b>Brown noise</b> for sleep, on any speaker. Generated live in your browser. Press play. No sign-up.</p>
    <div role="group" aria-labelledby="grp-bb">
     <p class="gl spec" id="grp-bb"><span>Binaural beats</span><span aria-hidden="true">&middot;</span><span>Headphones</span></p>
@@ -1573,6 +1648,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
    <div class="slide"><span aria-hidden="true">1 Hz</span><input class="rng" id="beat" type="range" min="1" max="40" step="0.5" value="10" aria-label="Beat frequency" aria-valuetext="10 hertz, alpha band"><span aria-hidden="true">40 Hz</span></div>
    <p class="bandline" id="bl" aria-live="polite"><b>Alpha</b><span>8&ndash;13 Hz &middot; on an EEG, strongest awake, calm, eyes closed.</span><a class="deep" href="/bands/alpha.html">Alpha, in depth &rarr;</a></p>
    <button type="button" class="hear" id="hear" aria-pressed="false"><span class="c" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span><span id="hearT">Hear it &middot; on headphones</span></button>
+   <p class="next" id="nextS"><a class="deep" href="/frequency.html" data-band="alpha" data-dest="10hz">Continue with the 11-minute Alpha session &rarr;</a></p>
   </div>
   <div class="facts" data-m="rise">
    <ul class="ev">
@@ -1814,7 +1890,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         const a11yReset = document.getElementById('a11yReset');
 
         // Load saved preferences
-        const savedA11y = JSON.parse(localStorage.getItem('a11y') || '{}');
+        const savedA11y = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
         Object.keys(savedA11y).forEach(mode => {
             if (savedA11y[mode]) document.body.classList.add(mode);
         });
@@ -1838,9 +1914,9 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 btn.classList.toggle('active');
                 
                 // Save preference
-                const current = JSON.parse(localStorage.getItem('a11y') || '{}');
+                const current = (function () { try { return JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { return {}; } })();
                 current[mode] = document.body.classList.contains(mode);
-                localStorage.setItem('a11y', JSON.stringify(current));
+                try { localStorage.setItem('a11y', JSON.stringify(current)); } catch (e) {}
             });
         });
 
@@ -1849,7 +1925,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 document.body.classList.remove(btn.dataset.mode);
                 btn.classList.remove('active');
             });
-            localStorage.removeItem('a11y');
+            try { localStorage.removeItem('a11y'); } catch (e) {}
         });
 
         function updateButtonStates() {
@@ -1861,20 +1937,20 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         }
     </script>
 
-    <div id="cookieConsent" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:99999;font-family:sans-serif;font-size:14px;" role="dialog" aria-live="polite" aria-label="Cookie consent">
-        <span>We use Google Analytics to understand site usage. <a href="privacy.html" style="color:#fff;text-decoration:underline;">Read the privacy policy</a></span>
-        <div style="display:flex;gap:8px;">
-            <button id="cookieAccept" style="background:#fff;color:#1a1a1a;border:none;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">Accept</button>
-            <button id="cookieDecline" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;min-height:44px;border-radius:4px;cursor:pointer;">Decline</button>
-        </div>
+    <style>#cookieConsent{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;margin:0;padding:4px max(12px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;background:#202427;border-top:1px solid rgba(255,255,255,.12);color:#c3c5c8;font:400 13px/1.3 Outfit,"Heebo",system-ui,-apple-system,sans-serif;letter-spacing:0;text-align:start;text-transform:none}#cookieConsent p{margin:0;min-width:0;flex:0 1 auto}#cookieConsent a{color:#f2f2f0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#cookieConsent .cc-b{display:flex;gap:8px;flex:none}#cookieConsent button{min-height:44px;min-width:44px;margin:0;padding:0 16px;border:1px solid rgba(242,242,240,.55);border-radius:999px;background:transparent;color:#f2f2f0;font-family:inherit;font-size:13px;font-weight:500;line-height:1;letter-spacing:0;cursor:pointer}#cookieConsent button:hover{background:rgba(242,242,240,.1)}#cookieConsent a:focus-visible,#cookieConsent button:focus-visible{outline:2px solid #5fe0ef;outline-offset:2px}@media (max-width:359px){#cookieConsent{gap:8px;font-size:12.5px}#cookieConsent button{padding:0 12px}}</style>
+    <div id="cookieConsent" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <p>Allow analytics cookies? <a href="privacy.html">Privacy policy</a></p>
+        <div class="cc-b"><button type="button" id="cookieDecline">Decline</button><button type="button" id="cookieAccept">Accept</button></div>
     </div>
     <script>
         (function(){
-            var consent = localStorage.getItem('echo11_consent');
-            var banner = document.getElementById('cookieConsent');
+            var banner = document.getElementById('cookieConsent'), consent = null;
+            // storage can be blocked (strict privacy settings): then the choice is not remembered, but the buttons still work
+            try { consent = localStorage.getItem('echo11_consent'); } catch (e) {}
             if (consent === 'granted' || consent === 'denied') { banner.style.display = 'none'; return; }
+            function save(v) { try { localStorage.setItem('echo11_consent', v); } catch (e) {} }
             document.getElementById('cookieAccept').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'granted');
+                save('granted');
                 if (typeof gtag === 'function') {
                     gtag('consent', 'update', { analytics_storage: 'granted' });
                     // count this page again with cookies on, so the visit keeps its real
@@ -1885,14 +1961,14 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
                 banner.style.display = 'none';
             });
             document.getElementById('cookieDecline').addEventListener('click', function(){
-                localStorage.setItem('echo11_consent', 'denied');
+                save('denied');
                 banner.style.display = 'none';
             });
         })();
     </script>
     <!-- Home players: the session rows are .ilisten blocks. listen-inline.js (the same engine and GA events as the band pages)
          is fetched on the first press of a play button, never on page load. -->
-    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261215';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
+    <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ilisten-btn');if(!b||window.EchoListen||window.__ilq)return;var x=b.closest('.ilisten'),u={box:x};try{var f=x.getAttribute('data-src');if(f){u.audio=new Audio(f);u.audio.preload='none';var p=u.audio.play();if(p&&p.catch)p.catch(function(){});}else{var C=window.AudioContext||window.webkitAudioContext;if(C){u.ctx=new C();if(u.ctx.resume)u.ctx.resume();}}}catch(z){}window.__ilq=u;x.classList.add('is-loading');var s=document.createElement('script');s.src='/assets/js/listen-inline.js?v=20261222';s.onerror=function(){x.classList.remove('is-loading');if(u.audio)u.audio.pause();if(u.ctx&&u.ctx.close)u.ctx.close();window.__ilq=null;};document.body.appendChild(s);});</script>
     <script src="/assets/js/expedition.js?v=20261218"></script>
     <script>
     /* The homepage: the session status line, the first-signal demo, the
@@ -1945,6 +2021,16 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             { n: 'Beta', lo: 13, hi: 30, seen: 'common when alert and thinking', href: '/bands/beta.html' },
             { n: 'Gamma', lo: 30, hi: 100, seen: 'linked in studies to attention', href: '/bands/gamma.html' }
         ];
+        /* where each band leads next: its full session where one exists. Sleep is
+           brown noise, not a delta beat, and the link says so; theta and beta
+           have no session of their own, so they lead to the three that exist. */
+        var NEXT = {
+            Delta: { href: '/sleep.html', dest: 'sleep', t: 'For sleep: 30 minutes of brown noise' },
+            Theta: { href: '/frequencies.html', dest: 'sessions_hub', t: 'Listen to the three full sessions' },
+            Alpha: { href: '/frequency.html', dest: '10hz', t: 'Continue with the 11-minute Alpha session' },
+            Beta: { href: '/frequencies.html', dest: 'sessions_hub', t: 'Listen to the three full sessions' },
+            Gamma: { href: '/40hz.html', dest: '40hz', t: 'Start an 11-minute Focus session' }
+        };
         var beat = $('#beat');
         function bandOf(f) { for (var i = 0; i < BANDS.length; i++) if (f >= BANDS[i].lo && f < BANDS[i].hi) return BANDS[i]; return BANDS[4]; }
         function path(id, fn, n) {
@@ -1962,6 +2048,9 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             beat.setAttribute('aria-valuetext', b + ' hertz, ' + band.n.toLowerCase() + ' band');
             $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.textContent === band.n)); });
             $('#bl').innerHTML = '<b>' + band.n + '</b><span>' + band.lo + '–' + band.hi + ' Hz · on an EEG, ' + band.seen + '.</span><a class="deep" href="' + band.href + '">' + band.n + ', in depth →</a>';
+            var nx = NEXT[band.n], na = $('#nextS a');
+            na.href = nx.href; na.textContent = nx.t + ' →';
+            na.setAttribute('data-band', band.n.toLowerCase()); na.setAttribute('data-dest', nx.dest);
             if (demo) { demo.r.frequency.setTargetAtTime(200 + b, demoCtx.currentTime, 0.05); demoOwner.name = b + ' Hz demo'; $('#hearT').textContent = 'Stop · ' + b + ' Hz'; if (window.EchoAudio) window.EchoAudio.update(); }
         }
         beat.addEventListener('input', draw);
@@ -1992,7 +2081,11 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             var C = window.AudioContext || window.webkitAudioContext;
             if (!C || demo) return;
             if (window.EchoListen) window.EchoListen.players.forEach(function (p) { if (p.playing) p.pause('other'); });
-            demoCtx = demoCtx || new C();
+            if (!demoCtx) {
+                demoCtx = new C();
+                // the system can stop the sound (screen lock, a call): show the demo as stopped
+                demoCtx.onstatechange = function () { if (demo && demoCtx.state !== 'running' && demoCtx.state !== 'suspended') stopDemo(); };
+            }
             if (demoCtx.resume) demoCtx.resume();
             var c = demoCtx, g = c.createGain(), m = c.createChannelMerger(2), l = c.createOscillator(), r = c.createOscillator(), b = +beat.value;
             l.frequency.value = 200; r.frequency.value = 200 + b;
@@ -2007,14 +2100,57 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             status.classList.add('live');
             setStatus('Live · ' + (c.sampleRate / 1000).toFixed(1).replace('.0', '') + ' kHz', b + ' Hz beat · the first signal');
             live.textContent = 'Playing a ' + b + ' hertz beat';
-            if (typeof gtag === 'function') gtag('event', 'signal_demo', { hz: String(b), page: location.pathname });
+            if (typeof gtag === 'function') gtag('event', 'signal_demo', { hz: String(b), frequency_hz: b, band: bandOf(b).n.toLowerCase(), page_language: 'en', page: location.pathname });
         }
         $('#hear').addEventListener('click', function () {
             if (demo) { stopDemo(); live.textContent = 'Stopped'; return; }
             startDemo();
         });
         addEventListener('pagehide', stopDemo);
+        /* demo → full session: stop the demo first (so the link opens here, not in
+           a new tab beside a playing demo), then go; the session page keeps its
+           own headphone check and never plays before its own Play press */
+        window.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('#nextS a');
+            if (!a) return;
+            var wasPlaying = !!demo;
+            stopDemo();
+            if (typeof gtag === 'function') gtag('event', 'demo_to_session_click', {
+                band: a.getAttribute('data-band'), frequency_hz: +beat.value, destination: a.getAttribute('data-dest'),
+                demo_playing: wasPlaying, page_language: 'en', page: location.pathname, transport_type: 'beacon' });
+        }, true);
         draw();
+
+        /* Recently played (see the script in the hero): Play again presses that
+           session's own play button here; × forgets it. Never plays by itself. */
+        var rec = $('#recent'), RT = { '10hz': 'alpha_binaural', '40hz': 'gamma_binaural', 'sleep': 'brown_noise' };
+        if (rec && !rec.hidden && window.__echoRecent) {
+            var rk = window.__echoRecent, RN = window.__echoRecentN || {};
+            if (typeof gtag === 'function') gtag('event', 'recently_played_shown', { session_type: RT[rk], page_language: 'en' });
+            /* follow the latest real start (this tab or another), so the label and Play again
+               always name the same session. A first visit stays clean: the line only appears on a later visit. */
+            var follow = function (k) {
+                if (!RT[k] || rec.hidden) return;
+                rk = k;
+                $('#recentN').textContent = RN[k] || k;
+            };
+            window.addEventListener('echo:recent', function (e) { follow(e.detail && e.detail.k); });
+            window.addEventListener('storage', function (e) {
+                if (e.key !== 'echo11_recent') return;
+                try { var r = JSON.parse(e.newValue || 'null'); if (r) follow(r.k); } catch (x) {}
+            });
+            $('#recentPlay').addEventListener('click', function () {
+                var row = $('.prow.ilisten[data-id="' + rk + '"]');
+                if (typeof gtag === 'function') gtag('event', 'recently_played_click', { session_type: RT[rk], page_language: 'en' });
+                if (row && !row.classList.contains('is-playing')) row.querySelector('.ilisten-btn').click();
+            });
+            $('#recentX').addEventListener('click', function () {
+                try { localStorage.removeItem('echo11_recent'); } catch (e) {}
+                rec.hidden = true;
+                live.textContent = 'Forgotten';
+                var f = $('#sessions .ilisten-btn'); if (f) f.focus();
+            });
+        }
 
         /* Field Notes by email: Substack's form loads only after this click */
         $('#subB').addEventListener('click', function () {
@@ -2033,7 +2169,7 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         });
     })();
     </script>
-    <script src="/assets/js/site-header.js?v=20261220" defer></script>
+    <script src="/assets/js/site-header.js?v=20261222" defer></script>
     <script src="/assets/js/quiet-mode.js?v=20261212" defer></script>
     <script src="/assets/js/echo-ripple.js" defer></script>
     <!-- Vercel Web Analytics — cookieless pageview beacon, served same-origin -->
