@@ -429,3 +429,29 @@ Firefox and WebKit runs of `aqua-thread` and `play-link` happen in CI on push.
 - Desktop homepage: small font-swap shift (≈ 0.02, 15.5 item 3).
 - Preview and production Lighthouse not measured (login wall, API quota). After the merge, run PageSpeed Insights on the live pages to confirm.
 - Not changed, waiting for separate steps: GA4 admin (§10), cross-domain + UTM removal (§10.4).
+
+### 15.12 Homepage SEO, approved 20 Dec (the four §15.8 recommendations)
+
+Only `<head>` metadata and structured data changed on `/` and `/he/` (plus the shared WebSite description on `/about.html`, so every page declares the same site the same way). The H1 "The Architecture of Resonance.", its subtitle, the player text, design, layout and animations are unchanged. Canonical and hreflang unchanged. JSON-LD parses; no duplicate titles or descriptions on the site; all regression suites pass.
+
+| Page | Field | Before | After |
+|---|---|---|---|
+| `/` | Title, OG title, Twitter title | ECHO.11 (echo11) — Free Binaural Beats for Calm, Focus & Sleep | Free Binaural Beats & Brown Noise for Sleep \| ECHO.11 |
+| `/` | Description, OG, Twitter | Free sound sessions generated live in your browser: 10Hz alpha for calm, 40Hz gamma for focus, and a 30-minute wind-down for sleep. No signup, no download. | Listen to free 10 Hz binaural beats for calm, 40 Hz for focus, and 30 minutes of brown noise for sleep. Play instantly in your browser. No signup or download. |
+| `/` | WebPage name | ECHO.11 \| Decoding the Algorithm of Human Resilience | = new title |
+| `/` | WebPage description | ECHO.11 blends consumer psychology, generative AI, and 10Hz sound frequencies: … essays on human resilience. | = new description |
+| `/` | Keywords | binaural beats, 10hz frequency, calm technology, consumer psychology, generative AI, human resilience, … | binaural beats, brown noise, 10 Hz / 40 Hz binaural beats, brown noise for sleep, free online binaural beats, sleep sounds |
+| `/` | ItemList (new) | none | "Free listening sessions on echo11.app": 10 Hz – Calm → `/frequency.html`, 40 Hz – Focus → `/40hz.html`, Brown Noise – Sleep → `/sleep.html`; each free (`isAccessibleForFree`), in the browser, no signup; sleep marked "not a binaural beat" |
+| `/he/` | Title, OG, Twitter | ECHO.11 בעברית — ביטים בינאורליים חינם להרגעה, ריכוז ושינה | ECHO.11 \| ביטים בינאורליים לריכוז והרגעה ורעש חום לשינה |
+| `/he/` | Description, OG, Twitter | סשנים חינמיים של צליל שנוצר בזמן אמת בדפדפן: 10 הרץ להרגעה, 40 הרץ לריכוז ורעש חום של 30 דקות לשינה. בלי הרשמה ובלי הורדה. | האזנה חינמית לביטים בינאורליים: 10 הרץ להרגעה, 40 הרץ לריכוז, ו־30 דקות של רעש חום לשינה. מתנגן מיד בדפדפן, בלי הרשמה ובלי הורדה. |
+| `/he/` | WebPage name | = old Hebrew title | = new Hebrew title |
+| `/he/` | WebPage description | the same old English "consumer psychology … human resilience" text | = new Hebrew description |
+| `/he/` | Keywords | the same old English list | ביטים בינאורליים, רעש חום, 10 הרץ, 40 הרץ, רעש חום לשינה, צלילים לשינה, binaural beats, brown noise |
+| `/he/` | ItemList (new) | none | "סשנים חינמיים להאזנה ב־echo11.app": 10 הרץ – הרגעה, 40 הרץ – ריכוז, רעש חום – שינה → the Hebrew session pages |
+| `/`, `/he/`, `/about.html` | WebSite description (one shared entity) | Free sound sessions for calm, focus and sleep, and plain-language notes on how the brain rewires. | Free binaural beats and brown noise that play directly in your browser, and plain-language pages on brainwaves and what the research shows. |
+
+**Site vs app kept apart:** the ItemList lists only echo11.app pages and says the session plays on echo11.app; the echo·11 app keeps its own WebApplication node pointing to `www.echo11.space`. The WebSite node is one entity shared by both languages, so its description stays in English on every page.
+
+**Kept on purpose:** "Decoding the Algorithm of Human Resilience" is still the subtitle of the book on `book.html` and `he/hasefer.html`: that is the book's real title, not a site tagline. The "researcher of human resilience" sentence on `about.html` is visible story text and was not part of this request.
+
+**Not changed:** the H1 and subtitle, the player copy, `og:image` and its alt text, canonical, hreflang, sitemap, `vercel.json`, echo11.space. No medical or scientific claim added.
