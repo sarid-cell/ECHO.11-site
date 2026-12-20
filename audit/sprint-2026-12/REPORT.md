@@ -493,7 +493,7 @@ What I checked and ruled out:
 
 The small gap between Hebrew-after and English is the shorter Hebrew words: same position, size and colour, but a narrower box that doesn't reach as far into the dark area. The worst single pixel behind the labels is equal in both languages (2.00 vs 2.03 at 1363).
 
-**Honest limit (both languages, unchanged design):** at 1024–1363 px the outer end of each player row (the duration label and arrow) overlaps the start of the image fade in **English too**. Small-text contrast there is about 3–4.5:1, below the 4.5:1 WCAG guideline in places. I didn't change it: it is the English design you asked me to keep, and Hebrew now matches it exactly. If you want it, a subtle shared fix (for example, a slightly darker start to the fade behind the player column at those widths) would lift both languages. It needs your approval.
+**Honest limit (both languages, unchanged design):** at 1024–1363 px the outer end of each player row (the duration label and arrow) overlaps the start of the image fade in **English too**. Small-text contrast there is about 3–4.5:1, below the 4.5:1 WCAG guideline in places. I didn't change it: it is the English design you asked me to keep, and Hebrew now matches it exactly. If you want it, a subtle shared fix (for example, a slightly darker start to the fade behind the player column at those widths) would lift both languages. It needs your approval. *(Approved and done: see §15.14.)*
 
 - Regression suites: `listening-events` 101, `hebrew-nav` 518, `play-link` 606, `aqua-thread` 328: all pass.
 - Lighthouse, `/he/` desktop, local: Performance 100, Accessibility 100, SEO 100, CLS 0.002.
@@ -503,3 +503,64 @@ The small gap between Hebrew-after and English is the shorter Hebrew words: same
 - `compare-en-he-after-*.png`: English | Hebrew after, side by side.
 - `hero-{before,after}-he-*.png` and `hero-after-en-*.png`: full first screens at all 9 widths.
 - `hero-after-he-1363x936-scrolled.png`: the scroll transition.
+
+### 15.14 Homepage hero: readability gradient, English and Hebrew (20 Dec)
+
+**What changed.** A soft graphite fade (`.hcol::before`) sits behind the copy column on screens 761 px and wider. It runs the full height of the hero, so it has no top or bottom edge: it reads as the existing dark-to-light gradient, with the light starting a little further from the text. It ends before the astronaut's face (fade length `clamp(90px, 9vw, 150px)`, S-curve with no hard edge). The gradient is strongest where the text is closest to the light (tablet) and gentlest on wide screens: opacity .70 up to 1100 px, .64 up to 1400 px, .52 up to 1700 px, .35 above. Hebrew is the mirror (`to left`). 9 lines of CSS per page. No new files, images, fonts or scripts. Typography, spacing, layout, copy, audio, SEO and animation are unchanged; the fade moves and fades with the copy on scroll.
+
+**Mobile (320–390 px) is untouched**: the rule only applies from 761 px. The before/after screenshots are pixel-identical (0 changed pixels).
+
+**How it was measured.** For every visible text node in the hero copy (tight glyph boxes), every row arrow and every play-button ring, at 9 widths × 2 languages, the script hides the copy, captures the real rendered background in the same frame, and tests the element's colour against **every pixel** behind it. The table shows the **lowest** value, not a median. The threshold is per element: 4.5:1 for normal text, 3:1 for large text (≥ 24 px, e.g. the H1, and the subtitle from about 1264 px) and for the arrows and play buttons. Script and raw data: `audit/sprint-2026-12/tools/hero-contrast*.{js,json}`.
+
+**Result:** before, 89 of 616 measured elements failed (108 of 632 with "Recently played" shown). After: **0 failures**.
+
+
+| Width | Durations & wave labels | Arrows | Intro paragraph | Subtitle | Status & app link | Recently played ¹ | Everything else ² |
+|---|---|---|---|---|---|---|---|
+| 320 | — | 13.95 → 13.95 | 9.04 → 9.04 | 9.04 → 9.04 | — | 8.78 → 8.78 | 3.53 → 3.53 |
+| 375 | 9.04 → 9.04 | 13.95 → 13.95 | 9.04 → 9.04 | 9.04 → 9.04 | — | 8.78 → 8.78 | 3.53 → 3.53 |
+| 390 | 9.04 → 9.04 | 13.95 → 13.95 | 9.04 → 9.04 | 9.04 → 9.04 | 9.04 → 9.04 | 8.78 → 8.78 | 3.89 → 3.89 |
+| 768 | **2.64 ✗** → 6.34 | **2.49 ✗** → 8.12 | **1.48 ✗** → 5.10 | **2.06 ✗** → 5.77 | **2.72 ✗** → 6.34 | **1.80 ✗** → 5.43 | 5.41 → 7.80 |
+| 1024 | **2.26 ✗** → 5.96 | **2.42 ✗** → 8.08 | **1.54 ✗** → 5.17 | **2.68 ✗** → 6.34 | 5.76 → 7.94 | **1.59 ✗** → 5.26 | 7.04 → 8.33 |
+| 1280 | **2.33 ✗** → 5.52 | **2.65 ✗** → 7.51 | **2.01 ✗** → 5.24 | 3.14 → 6.25 | 6.72 → 8.14 | **1.72 ✗** → 4.86 | 7.15 → 8.15 |
+| 1363 | **2.97 ✗** → 6.15 | 3.31 → 8.37 | **2.64 ✗** → 5.87 | 3.29 → 6.35 | 6.93 → 8.25 | **2.23 ✗** → 5.49 | 7.25 → 8.26 |
+| 1440 | **3.78 ✗** → 6.04 | 4.02 → 7.73 | **3.29 ✗** → 5.66 | 3.24 → 5.66 | 7.03 → 8.10 | **2.79 ✗** → 5.23 | 7.35 → 8.11 |
+| 1920 | 6.52 → 7.36 | 9.03 → 10.54 | 6.62 → 7.44 | 5.76 → 6.70 | 7.36 → 7.92 | 6.32 → 7.22 | 7.67 → 8.01 |
+
+#### Hebrew (/he/) — lowest ratio, before → after
+
+| Width | Durations & wave labels | Arrows | Intro paragraph | Subtitle | Status & app link | Recently played ¹ | Everything else ² |
+|---|---|---|---|---|---|---|---|
+| 320 | — | — | 9.04 → 9.04 | 9.04 → 9.04 | — | 8.78 → 8.78 | 3.79 → 3.79 |
+| 375 | 9.04 → 9.04 | 13.95 → 13.95 | 9.04 → 9.04 | 9.04 → 9.04 | — | 8.78 → 8.78 | 3.54 → 3.54 |
+| 390 | 9.04 → 9.04 | 13.95 → 13.95 | 9.04 → 9.04 | 9.04 → 9.04 | 9.04 → 9.04 | 8.78 → 8.78 | 3.90 → 3.90 |
+| 768 | **2.68 ✗** → 6.34 | **2.49 ✗** → 8.12 | **1.67 ✗** → 5.34 | **3.88 ✗** → 7.05 | **3.67 ✗** → 7.03 | **1.69 ✗** → 5.34 | 4.85 → 7.58 |
+| 1024 | **2.23 ✗** → 5.96 | **2.42 ✗** → 8.08 | **1.76 ✗** → 5.43 | 6.93 → 8.36 | 6.32 → 8.14 | **1.59 ✗** → 5.25 | 6.94 → 8.36 |
+| 1280 | **2.33 ✗** → 5.58 | **2.65 ✗** → 7.50 | **2.12 ✗** → 5.34 | 6.93 → 8.25 | 6.93 → 8.25 | **1.72 ✗** → 4.87 | 7.14 → 8.27 |
+| 1363 | **3.01 ✗** → 6.21 | 3.31 → 8.37 | **2.79 ✗** → 5.96 | 6.93 → 8.25 | 7.03 → 8.27 | **2.23 ✗** → 5.43 | 7.15 → 8.36 |
+| 1440 | **3.72 ✗** → 6.04 | 4.02 → 7.74 | **3.54 ✗** → 5.86 | 6.93 → 8.10 | 7.14 → 8.13 | **2.79 ✗** → 5.24 | 7.24 → 8.23 |
+| 1920 | 6.52 → 7.36 | 9.03 → 10.54 | 6.72 → 7.47 | 7.24 → 7.88 | 7.47 → 8.00 | 6.32 → 7.22 | 7.58 → 8.11 |
+
+
+✗ = below the threshold for that element. ¹ The "Recently played" row, shown only to returning listeners (measured separately with it switched on). ² H1, "Choose your signal", group labels, session names, play buttons, Hebrew/English links: these all passed before and still pass. At 320–390 the lowest value there is the large H1 (needs 3:1).
+
+**The astronaut:** the fade is built to end before the face. Measured: where it meets the face (the nose at 768 and 1024 px), the change is at most 2–3 brightness levels out of 255, which is not visible. At 1280 px the last 20 px or so of the fade touch the faint outer rim of the helmet glass, up to about 4% darker. The face, headphones and the rest of the figure are unchanged.
+
+**Checks:**
+- The position of every element in the hero is identical before and after: 6 widths × 2 languages, 0 differences.
+- Scroll transition (copy rising and fading, image sinking, veil): no seam.
+- Regression suites: `listening-events` 101, `hebrew-nav` 518, `play-link` 606, `aqua-thread` 328, all pass.
+- Lighthouse, local:
+
+  | Page | Device | Performance | Accessibility | Contrast audit | CLS |
+  |---|---|---|---|---|---|
+  | / | desktop | 100 | 100 | pass | 0.024 |
+  | / | mobile | 99 | 100 | pass | 0.005 |
+  | /he/ | desktop | 100 | 100 | pass | 0.002 |
+  | /he/ | mobile | 98 | 100 | pass | 0.005 |
+
+**Honest note:** on tablet and laptop (768–1440) the change is visible if you compare side by side. The light area between the text and the face is narrower. Taking the durations from 2.3:1 to 6:1 can't be invisible, but it stays a gradient: no box, edge, card or shadow.
+
+**Screenshots** (`screens3/`):
+- `compare-contrast-{en,he}-{768x1024,1024x768,1280x800,1363x936,1440x900,1920x1080}.png`: before | after.
+- `contrast-mobile-unchanged-{en,he}-{320x568,375x667,390x844}.png`: mobile, identical before and after.
