@@ -1,0 +1,20 @@
+{
+  "_readme": "Manual fallback for the homepage Field Notes, used only when Substack refuses the automatic sync. Exactly 3 posts, newest first. Copy title, subtitle and link from Substack. Then: GitHub > Actions > Field Notes from Substack > Run workflow > source: manual. The cover is assets/images/notes/<last part of the link>.webp if that file exists (WebP, under 150KB); otherwise a default site image is used.",
+  "posts": [
+    {
+      "title": "If AI Could Think Like Me, Would You Still Need Me?",
+      "subtitle": "What a fictional doctor, chronic pain, and a whiteboard taught me about personal branding, human identity, and the future of intelligence",
+      "url": "https://shirasarid.substack.com/p/if-ai-could-think-like-me-would-you"
+    },
+    {
+      "title": "The Imagined Audience: How AI Shapes Our Digital Identity",
+      "subtitle": "I deleted a sentence from my LinkedIn post because of a comment nobody had written. What happens when AI becomes our imaginary audience?",
+      "url": "https://shirasarid.substack.com/p/the-imagined-audience-how-ai-shapes"
+    },
+    {
+      "title": "The Visibility Trap: 1.82 Million Impressions and the Things I Didn’t Say",
+      "subtitle": "A year of testing Instagram, Pinterest and LinkedIn made me question not just who sees my work, but how the pursuit of visibility changes what I choose to share.",
+      "url": "https://shirasarid.substack.com/p/the-visibility-trap-182-million-impressions"
+    }
+  ]
+}
