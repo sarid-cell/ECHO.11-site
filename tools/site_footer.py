@@ -81,7 +81,7 @@ def he_footer(en_href):
                                      a(YT, "YouTube", OUT), a(PODCAST, "הפודקאסט CTRL+HUMAN", OUT)]) + "\n"
         + nav("b", "אודות", [a("/he/odot.html", "אודות"), a("/he/shira-sarid.html", "שירה שריד"), a(MAIL, "לכתוב לשירה &larr;"),
                              a("/he/pratiut.html", "מדיניות פרטיות"), a("/he/negishut.html", "הצהרת נגישות")]) + "\n"
-        '</div>\n<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p>'
+        '</div>\n<div class="sf-legal"><p>&copy; 2026 ECHO.11 (echo11 &middot; אקו 11) &middot; שירה שריד &middot; צלילים לטיפוח עצמי. לא ייעוץ רפואי.</p>'
         f'<p>{a(en_href, "English", " lang=\"en\" hreflang=\"en\"")} &middot; {a("https://orion11.space/he", "ORION &#8599;", NEW + " data-orion")} &middot; '
         f'{a("https://instagram.com/shira.sarid", "Instagram &#8599;", OUT)} &middot; {a("https://linkedin.com/in/shirasarid", "LinkedIn &#8599;", OUT)} &middot; '
         f'{a("https://www.pinterest.com/shirasaridAI/", "Pinterest &#8599;", OUT)} &middot; {A11Y_HE}</p></div>\n</div></footer>'
