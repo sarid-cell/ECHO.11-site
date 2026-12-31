@@ -46,7 +46,7 @@ The whole site is also written in Hebrew for readers in Israel. Each Hebrew page
 
 ## More
 
-- [Shira Sarid](https://echo11.app/shira-sarid.html): Who Shira is, her latest Instagram notes, and where to follow her.
+- [Shira Sarid](https://echo11.app/shira-sarid.html): Who Shira is, selected essays, what she creates, and where to follow her.
 - [About](https://echo11.app/about.html): How ECHO.11 started.
 - [The Book: Behind the Scenes](https://echo11.app/book.html): A 111-page visual record of how ECHO.11 was built. Not on sale yet.
 - [Privacy Policy](https://echo11.app/privacy.html)
@@ -56,14 +56,15 @@ The whole site is also written in Hebrew for readers in Israel. Each Hebrew page
 
 - Name: Shira Sarid
 - Based in: Israel
-- Writes about: the brain, perception and AI: neuroplasticity, how the brain builds what we see, sleep, focus, and using AI tools to think and work better
-- Background: 15 years in digital marketing and e-commerce
+- Role: creative strategist, writer and AI product creator; founder of ECHO.11, creator of [ORION](https://orion11.space/), author of [The Human Anchor](https://shirasarid.substack.com/)
+- Writes about: how artificial intelligence shapes human behavior, attention and digital identity; on this site, brainwaves, sleep and focus
+- Background: behavioral sciences, e-commerce, digital experience and brand strategy
 - Email: shirasarid@gmail.com
 
 ## Elsewhere
 
 - [Instagram @shira.sarid](https://instagram.com/shira.sarid): Short daily notes on how the brain rewires; new sessions appear here first.
-- [Substack](https://shirasarid.substack.com): Long-form essays on human behaviour and AI.
+- [The Human Anchor, on Substack](https://shirasarid.substack.com): Essays on human behavior, AI and digital identity.
 - [YouTube @shira_sarid](https://www.youtube.com/@shira_sarid): The sessions as videos: 10 Hz calm, 40 Hz focus, and longer sleep and calm-music tracks.
 - [LinkedIn](https://linkedin.com/in/shirasarid)
 

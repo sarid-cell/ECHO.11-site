@@ -1,11 +1,21 @@
-# Daily: pull the newest Substack posts into the homepage Field Notes.
+# Daily: pull the newest Substack posts into the Field Notes on both homepages
+# (index.html and he/index.html).
+# A run that cannot read the feed FAILS (red) and leaves the pages as they are.
+# Substack often refuses GitHub's servers (403). To update by hand: edit
+# tools/field-notes-manual.json, then "Run workflow" with source = manual.
 # Commits only when something changed; Vercel then deploys main as usual.
 name: Field Notes from Substack
 
 on:
   schedule:
     - cron: "23 4 * * *"   # every day, ~06:23-07:23 Israel time
-  workflow_dispatch: {}    # "Run workflow" button in the Actions tab
+  workflow_dispatch:       # "Run workflow" button in the Actions tab
+    inputs:
+      source:
+        description: "feed = read Substack; manual = use tools/field-notes-manual.json"
+        type: choice
+        options: [feed, manual]
+        default: feed
 
 permissions:
   contents: write
@@ -24,7 +34,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "pillow==11.1.0"
-      - run: python3 tools/update_field_notes.py
+      - name: Sync Field Notes
+        env:
+          SOURCE: ${{ inputs.source }}   # empty on the daily schedule = feed
+        run: |
+          if [ "$SOURCE" = "manual" ]; then
+            python3 tools/update_field_notes.py --manual
+          else
+            python3 tools/update_field_notes.py
+          fi
       - name: Commit if the homepage changed
         run: |
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard assets/images/notes)" ]; then
@@ -33,6 +51,6 @@ jobs:
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html assets/images/notes
+          git add index.html he/index.html assets/images/notes
           git commit -m "Field Notes: sync latest Substack posts"
           git push

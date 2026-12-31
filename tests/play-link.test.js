@@ -69,11 +69,15 @@ const WHERE = () => {
     hash: location.hash, y: Math.round(scrollY) };
 };
 
-async function settle(page) {
-  let last = -1;
-  for (let i = 0; i < 40; i++) {
+// Wait for the jump to finish. A smooth scroll can start late on a busy
+// machine (seen in Firefox on CI), so first wait for the page to leave y0,
+// then for it to hold still. A link that never scrolls still fails the checks.
+async function settle(page, y0) {
+  await page.waitForFunction(y => Math.abs(scrollY - y) > 1, y0, { timeout: 3000 }).catch(() => {});
+  let last = -1, still = 0;
+  for (let i = 0; i < 60 && still < 3; i++) {
     const y = await page.evaluate(() => scrollY);
-    if (y === last) return;
+    still = y === last ? still + 1 : 0;
     last = y;
     await page.waitForTimeout(100);
   }
@@ -136,7 +140,7 @@ async function run(browserName, srv) {
             const w = await page.evaluate(WHERE);
             check(tag + ': instant jump (reduced motion)', w.top >= 0 && w.top < w.vh, JSON.stringify(w));
           }
-          await settle(page);
+          await settle(page, y0);
           const w = await page.evaluate(WHERE);
           check(tag + ': page scrolled', w.y > y0 + 50, 'from ' + y0 + ' to ' + w.y);
           check(tag + ': hash is #play', w.hash === '#play', w.hash);
