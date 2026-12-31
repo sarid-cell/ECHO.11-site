@@ -505,6 +505,14 @@ footer .footer-inner .footer-h { font-weight: 600; }
         /* 4 · Research — each finding carries its evidence weight */
         .d-quote { font-size: clamp(2rem, 5.2vw, 3.3rem); }
         .d-quote em { font-style: normal; color: var(--ink-accent); }
+        /* The research section's question heading: the plain-language H2
+           sits above the large quote line, which stays as the visual. */
+        .d-q {
+            font-family: var(--sans); font-weight: 500; color: var(--text);
+            font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.35;
+            letter-spacing: -0.01em; margin: 0 0 1rem;
+        }
+        .d-quote + .d-lede { margin-top: -0.25rem; }
         .findings { list-style: none; margin: 2.5rem 0 0; padding: 0; }
         .finding { padding: 1.9rem 0; border-top: 1px solid var(--border); }
         .finding h3 { font-family: var(--sans); font-weight: 500; font-size: 1.12rem; line-height: 1.4; color: var(--text); margin: 0.85rem 0 0.6rem; }
@@ -1226,7 +1234,9 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
             <!-- 4. Research -->
             <div class="d-wrap d-narrow" id="research">
                 <div class="d-eyebrow">What the research on sound and sleep actually shows</div>
-                <h2 class="d-h2 d-quote">Not a sleeping pill.<br><em>A dimmer switch.</em></h2>
+                <h2 class="d-q">Do sleep sounds help you fall asleep?</h2>
+                <p class="d-h2 d-quote">Not a sleeping pill.<br><em>A dimmer switch.</em></p>
+                <p class="d-lede"><strong>Short answer:</strong> they can help you feel you slept better, but they are not a sleeping pill. A 2022 Cochrane review of 13 trials found that music improved self-rated sleep quality, while sleep measured objectively did not clearly change.<a class="cite" href="#ref-1">1</a></p>
 
                 <ul class="findings reveal">
                     <li class="finding">
